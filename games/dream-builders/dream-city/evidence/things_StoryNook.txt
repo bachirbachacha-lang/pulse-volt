@@ -1,4 +1,4 @@
-deferred StoryNook: tried 19, rays 2812, seconds 4066
+StoryNook: tried 19, rays 2812, seconds 6936
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
   read             12  Show:book=12
   hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1

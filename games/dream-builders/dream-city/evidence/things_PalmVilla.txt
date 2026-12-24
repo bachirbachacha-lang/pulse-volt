@@ -1,4 +1,4 @@
-deferred PalmVilla: tried 64, rays 11906, seconds 3999
+PalmVilla: tried 64, rays 12053, seconds 6905
   hottub            1  +Particles_bubbles.Enabled=1 +Particles_mist.Enabled=1 +PointLight.Enabled=1 +Sound.Playing=1 +TubPanel@Look=1 Fx:click=1 PointLight.Color=1 UsePrompt.ActionText=1
   slide             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
   BathSeat          2  PRESS FAILED: switched off=2

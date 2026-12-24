@@ -2,6 +2,8 @@
 
 All of this ran in a copy of Roblox that I wrote for testing (`source/test/roblox.luau`). It runs the real scripts of the city, but it is **not** Roblox Studio.
 
+Tested file: `DreamBuilders_TEST_City.rbxl`, SHA-256 `d9606196e4d44440e49e264e5645a11326c505165d269f125ba4feea4029a16d`.
+
 ## A player walks up to every thing and uses it
 
 2646 tries, 0 not reachable, 0 without an effect, 0 errors, 0 warnings.
@@ -48,7 +50,7 @@ Not counted as misses: bath seats (they are switched off until the bath is full)
 
 ## Stories: longer games with one or two players
 
-4673 checks passed, 0 failed.
+4267 checks passed, 0 failed.
 
 | Story | Passed | Failed | Errors |
 |---|---|---|---|
@@ -60,9 +62,9 @@ Not counted as misses: bath seats (they are switched off until the bath is full)
 | lifts | 414 | 0 | 0 |
 | party | 24 | 0 | 0 |
 | people | 562 | 0 | 0 |
-| pool | 1493 | 0 | 0 |
+| pool | 1102 | 0 | 0 |
 | rides | 211 | 0 | 0 |
-| school | 287 | 0 | 0 |
+| school | 272 | 0 | 0 |
 | travel-deferred | 201 | 0 | 0 |
 | travel | 201 | 0 | 0 |
 | two | 139 | 0 | 0 |

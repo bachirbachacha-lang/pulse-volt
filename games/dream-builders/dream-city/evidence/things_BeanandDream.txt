@@ -1,4 +1,4 @@
-deferred BeanandDream: tried 34, rays 2816, seconds 4049
+BeanandDream: tried 34, rays 2816, seconds 6872
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1 PendantLamp.Color=1 PendantLamp.Material=1
   read              1  Show:book=1
   hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1

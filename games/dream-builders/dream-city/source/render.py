@@ -50,7 +50,7 @@ def ballm(n=16,m=9):
 WV=np.array([[-.5,-.5,-.5],[.5,-.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[-.5,.5,.5],[.5,.5,.5]]); WF=[(0,1,3,2),(2,3,5,4),(0,4,5,1),(0,2,4),(1,5,3)]
 PR={'Block':(CUBE,CF),'Truss':(CUBE,CF),'Cylinder':cylm(),'Ball':ballm(),'Wedge':(WV,WF)}
 def run(name,W,H,SA):
-    eye,tgt,lens,clip,mode=SH[name]; bright=mode=='room'; mode='in' if bright else mode; bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
+    eye,tgt,lens,clip,mode=SH[name]; bright={'room':.75,'film':1.4}.get(mode,0); mode='in' if bright else mode; bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
     by={}
     for p in d['parts']:
         if p.get('tr')==1: continue
@@ -110,7 +110,10 @@ def run(name,W,H,SA):
         c=np.array(p['c'])
         if clip and not(clip[0]<=c[0]<=clip[1] and clip[2]<=c[1]<=clip[3] and clip[4]<=c[2]<=clip[5]): continue
         if np.linalg.norm(c-np.array(eye))>220: continue
-        R=np.array(p['R']); k=seen[kind]=seen.get(kind,int(abs(c[0]*3+c[2]))%7)+1; f=PIC[kind][(k*5)%len(PIC[kind])]
+        R=np.array(p['R']); k=seen[kind]=seen.get(kind,int(abs(c[0]*3+c[2]))%7)+1; f=PIC[kind][(k*7)%len(PIC[kind])]
+        if kind=='arcade': f=[q for q in PIC[kind] if q.endswith('_%d.png'%p['ua']['Game'])][0]
+        if 'NewsStudio' in p['path']: f='/home/user/dream-city/source/out/screens/tv_1_21.png'  # the studio's own show (E changes the show)
+        if kind=='quiz': f=PIC[kind][dict(English=1,Science=2,History=3,Music=4).get((p.get('ua') or {}).get('Subject'),0)]
         n=R@np.array([0,0,-1.]); right=-(R@np.array([1.,0,0])); up=R@np.array([0,1.,0]); pos=c+n*(p['s'][2]/2+.02); a,b=p['s'][0]/2,p['s'][1]/2
         V=[pos-right*a-up*b,pos+right*a-up*b,pos+right*a+up*b,pos-right*a+up*b]; me=bpy.data.meshes.new('screen'); me.from_pydata([(v[0],-v[2],v[1]) for v in V],[],[(0,1,2,3)]); uv=me.uv_layers.new(); 
         for i,q in enumerate(((0,0),(1,0),(1,1),(0,1))): uv.data[i].uv=q
@@ -121,7 +124,7 @@ def run(name,W,H,SA):
     s=bpy.data.lights.new('s','SUN'); s.energy={'dusk':.5,'cut':2.2,'in':3}.get(mode,3.6); s.angle=.02 if mode!='cut' else .3; s.color=(1,.93,.82) if mode!='dusk' else (1,.6,.4); ob=bpy.data.objects.new('s',s); ob.rotation_euler=(Vector((.55,.75,-.75)) if mode!='cut' else Vector((.4,.5,-1.6))).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(ob)
     c=bpy.data.cameras.new('c'); c.lens=lens; c.clip_end=2000; c.clip_start=.1; co=bpy.data.objects.new('c',c); sc.collection.objects.link(co); sc.camera=co; g=lambda v:Vector((v[0],-v[2],v[1])); co.location=g(eye); co.rotation_euler=(g(tgt)-g(eye)).to_track_quat('-Z','Y').to_euler()
     sc.render.engine='CYCLES'; cy=sc.cycles; cy.samples=SA; cy.use_denoising=True; cy.max_bounces=6; cy.transparent_max_bounces=16; cy.diffuse_bounces=3; cy.caustics_reflective=False; cy.caustics_refractive=False; cy.sample_clamp_indirect=4
-    sc.render.resolution_x=W; sc.render.resolution_y=H; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast' ; sc.view_settings.exposure=.75 if bright else {'in':.1,'dusk':.6}.get(mode,0)
+    sc.render.resolution_x=W; sc.render.resolution_y=H; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast' ; sc.view_settings.exposure=bright if bright else {'in':.1,'dusk':.6}.get(mode,0)
     if os.environ.get('ONE'): sc.render.threads_mode='FIXED'; sc.render.threads=1
     sc.render.filepath=f'/home/user/dream-city/source/shots/{NAME}_{name}.png'; bpy.ops.render.render(write_still=True)
 a=sys.argv[1].split(','); W,H,SA=map(int,sys.argv[2:5]) if len(sys.argv)>4 else (640,360,12)

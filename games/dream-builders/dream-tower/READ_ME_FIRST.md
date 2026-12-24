@@ -2,7 +2,7 @@
 
 **Status: Partly done.** Built and checked by computer, not yet opened or played in Roblox Studio.
 
-**There is a newer tower in `../dream-city/`.** It has the same rooms, and there everything can be used. Take that one for the real game (`../dream-city/models/DreamTower.rbxm`).
+**There is a newer tower in `../dream-city/`.** It has the same rooms, everything in it can be used, and its bars and wine cellar became juice bars and an arcade room (Roblox makes a game with bars or wine 18+). Take that one for the real game (`../dream-city/models/DreamTower.rbxm`).
 
 ## To look at it
 Double-click `DreamBuilders_TEST_Penthouse.rbxl`, then press Play. It is a separate test place. It does not touch `DreamBuilders.rbxl`.

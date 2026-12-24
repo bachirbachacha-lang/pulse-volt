@@ -1,4 +1,4 @@
-deferred CloudCup: tried 7, rays 2162, seconds 4030
+CloudCup: tried 7, rays 2162, seconds 6870
   order             5  Show:choose=5 Toast=1
   hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1

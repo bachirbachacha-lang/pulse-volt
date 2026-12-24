@@ -1,4 +1,4 @@
-deferred ToyRocket: tried 18, rays 2361, seconds 4068
+ToyRocket: tried 18, rays 2361, seconds 6961
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
   hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
   order             1  Show:choose=1

@@ -1,4 +1,4 @@
-deferred SkylineOffices 2/2: tried 169, rays 18071, seconds 3992
+SkylineOffices 2/2: tried 169, rays 18071, seconds 6993
   pool              1  Show:pool=1
   note*            25  +Sound.Playing=25 Move:=4
   belt              2  +Belt@Step=2 +Screen@Since=2 +Screen@Speed=2 +Sound.Playing=2 Belt@Speed=2 Fx:ding=2 UsePrompt.ActionText=2

@@ -10,11 +10,17 @@ def font(px,w=700):
     except Exception: pass
     return f
 def screens(kind):
-    if kind=='tv': L=[f'out/screens/tv_{i}_{t}.png' for i,t in((1,4),(2,21),(3,4),(4,21),(5,21),(7,4),(8,21),(9,21),(10,4))]; c,r=3,3
-    else: L=['out/screens/game_1.png','out/screens/game_2.png','out/screens/game_3.png']; c,r=3,1
-    im=Image.new('RGB',(960,540),'#10131c'); w=(960-10*(c+1))//c
-    for i,f in enumerate(L):
-        a=Image.open(f).convert('RGB'); h=int(a.height*w/a.width); h=min(h,(540-10*(r+1))//r); a=a.resize((int(a.width*h/a.height),h),Image.LANCZOS); x=10+(i%c)*(w+10)+(w-a.width)//2; y=(540-(r*h+10*(r-1)))//2+(i//c)*(h+10); im.paste(a,(x,y))
+    im=Image.new('RGB',(960,540),'#10131c')
+    def put(f,x,y,w,h,box=None):
+        a=Image.open(f'out/screens/{f}.png').convert('RGB'); a=a.crop(box) if box else a; k=min(w/a.width,h/a.height); a=a.resize((round(a.width*k),round(a.height*k)),Image.LANCZOS); im.paste(a,(x+(w-a.width)//2,y+(h-a.height)//2))
+    if kind=='tv':
+        # all ten shows, and two of the computer programs
+        L=['tv_1_4','tv_2_21','tv_3_4','tv_4_21','tv_5_21','tv_6_4','tv_7_4','tv_8_21','tv_9_21','tv_10_4','pc_1_33s','pc_3_33s']
+        for i,f in enumerate(L): put(f,8+(i%4)*238,64+(i//4)*142,230,134)
+    else:
+        # only the window of the game, without the empty screen around it
+        B=(578,126,1984,1252)
+        put('game_3',10,20,624,500,B); put('game_1',644,20,306,245,B); put('game_2',644,275,306,245,B)
     return im
 if __name__=='__main__':
     if 'render' in sys.argv:

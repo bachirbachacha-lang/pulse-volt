@@ -1,4 +1,4 @@
-deferred FreshBasket: tried 29, rays 3419, seconds 4029
+FreshBasket: tried 29, rays 3419, seconds 6884
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
   hinge             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 Toast=1 UsePrompt.ActionText=2
   tap               1  +Holder_drops.CFrame=1 +Loop_water.Playing=1 +Particles_drops.Color=1 +Particles_drops.Enabled=1 +Particles_drops.Size=1 +Particles_drops.Transparency=1 +Tap@On=1 Stream.Transparency=1 UsePrompt.ActionText=1

@@ -17,6 +17,7 @@ for f in sorted(glob.glob('out/play/*.txt')):
     play.append((os.path.basename(f)[:-4],m[1] if m else 'NOT FINISHED',m[2] if m else '',e[1] if e else '')); ok+=int(m[1]) if m else 0; bad+=int(m[2]) if m else 0
 if __name__=='__main__':
     o=['# Test results','','All of this ran in a copy of Roblox that I wrote for testing (`source/test/roblox.luau`). It runs the real scripts of the city, but it is **not** Roblox Studio.','',
+    'Tested file: `DreamBuilders_TEST_City.rbxl`, SHA-256 `'+__import__('hashlib').sha256(open('../DreamBuilders_TEST_City.rbxl','rb').read()).hexdigest()+'`.','',
     '## A player walks up to every thing and uses it','',f'{tried} tries, {miss} not reachable, {noeff} without an effect, {err} errors, {warn} warnings.','','| Place | Tries | Not reachable | No effect | Errors | Warnings |','|---|---|---|---|---|---|']+['| '+' | '.join(map(str,r))+' |' for r in rows]+['',
     'Not counted as misses: bath seats (they are switched off until the bath is full), and cars, ducks and the flower arch (this test has no walking spots for them; the stories below use them).','',
     '## Stories: longer games with one or two players','',f'{ok} checks passed, {bad} failed.','','| Story | Passed | Failed | Errors |','|---|---|---|---|']+['| '+' | '.join(map(str,r))+' |' for r in play]

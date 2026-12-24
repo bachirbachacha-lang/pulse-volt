@@ -12,7 +12,7 @@ S['cottage']={'front':((-32,16,-26),(0,7,34),27,None,'day'),'back':((-34,24,104)
 S['courtyard']={'front':((-40,26,-36),(2,6,44),26,None,'day'),'top':((36,58,-14),(-2,2,50),24,None,'day'),'yard':((8.6,9,41),(-8,3,58),15,(-27,27,-1,11.0,19,77),'day'),'majlis':((-7.4,8.8,34.6),(-22,2,24),15,(-27,7,-1,11.0,19,37),'in')}
 S['townrow']={'front':((-36,18,-30),(4,11,30),26,None,'day'),'living':((3,9,36.6),(-9,3,20),15,(-10.4,10.4,-1,10.99,15,51),'in')}
 S['cabin']={'front':((-34,16,-24),(2,8,34),26,None,'day'),'living':((4.4,9,26),(-12,3,42),15,(-15,17,-1,11.05,23,47),'in')}
-S['office']={'front':((-92,44,-120),(0,44,-8),26,None,'day'),'lobby':((34,11,-30.5),(-12,3,-8),16,(-37,37,-1,13.0,-33,5),'in'),'games':((34.5,24.5,-2),(-6,16,-20),16,(-37,37,13,27.0,-33,5),'in'),'news':((-34,38,-30),(-16,31,-4),16,(-37,37,27,41.0,-33,5),'in'),'hq':((34,66.6,2),(-6,58,-20),16,(-37,37,55,69.0,-33,5),'in'),'board':((-9,80.6,-4.4),(-28,73,-26),16,(-37,37,69,83.0,-33,5),'in'),'roof':((44,112,-50),(0,86,-8),22,None,'day'),'arch':((34,52.6,2),(-8,44,-18),16,(-37,37,41,55.0,-33,5),'in')}
+S['office']={'front':((-92,44,-120),(0,44,-8),26,None,'day'),'lobby':((34,11,-30.5),(-12,3,-8),16,(-37,37,-1,13.0,-33,5),'in'),'games':((33.5,24.5,-8.6),(1,15.5,-25.5),16,(-37,37,13,27.0,-33,5),'in'),'news':((-34,38,-30),(-16,31,-4),16,(-37,37,27,41.0,-33,5),'in'),'hq':((34,66.6,2),(-6,58,-20),16,(-37,37,55,69.0,-33,5),'in'),'board':((-9,80.6,-4.4),(-28,73,-26),16,(-37,37,69,83.0,-33,5),'in'),'roof':((44,112,-50),(0,86,-8),22,None,'day'),'arch':((34,52.6,2),(-8,44,-18),16,(-37,37,41,55.0,-33,5),'in')}
 
 for _n,_w,_d in(('coffeeshop',30,40),('bakery',26,36),('pizzeria',28,38),('bookshop',26,36),('clothes',28,38),('toyshop',26,36),('florist',26,36),('icecream',26,36)):
     _h=_w/2; S[_n]={'front':((-24,15,-36),(0,12,4),26,None,'day'),'in':((_h-1.4,10,1.4),(-_h*.62,2.6,_d*.62),14,(-_h-.4,_h+.4,-1,13.0,-.4,_d+.4),'in'),'up':((_h-1.4,24.5,1.4),(-_h*.7,17,_d*.6),14,(-_h-.4,_h+.4,13,27.0,-.4,_d+.4),'in'),'roof':((26,36,-22),(-3,14,20),24,None,'day')}
@@ -37,7 +37,7 @@ for _n,_q in S.items():
         if _m=='in' and _c:
             _f=round((_c[2]+1)/14)*14 if _n not in('rosehall','supermarket') else 0
             _q['r_'+_k]=(_e,_t,_l,(_c[0],_c[1],_c[2],{'rosehall':19,'supermarket':17,'courtyard':12.6}.get(_n,_f+14.45),_c[4],_c[5]),'room')
-S['cinema']['r_in']=((24,17,27),(-9,8,62),16,(-37,37,-1,27.5,22.6,66),'room')
+S['cinema']['r_in']=((27.5,15.2,26.2),(16.2,8.2,62),18,(-37,37,-1,27.5,22.6,66),'film')
 S['firestation']['r_in']=((-1.6,12.6,42),(-18,3,8),15,(-31,0.4,-1,16.5,-.5,45),'room')
 S['school']['r_hall']=((16.5,14,55),(56,5,16),15,(13,73,-1,29.5,4,59),'room')
 S['tower']={'film':((33,120.6,-32),(54,117,-20),16,(29,57,111,126,-37,-11),'room'),'pool':((-34,137,-33),(-46,126,22),15,(-70,70,100,152,-40,40),'day'),'front':((-150,34,-205),(4,74,0),27,None,'day')}
@@ -45,11 +45,11 @@ S['tower']={'film':((33,120.6,-32),(54,117,-20),16,(29,57,111,126,-37,-11),'room
 S['city']['eve1']=((3,12.5,-218),(0,22,-112),17,None,'dusk'); S['city']['eve2']=((-30,15,-212),(6,24,-100),17,None,'dusk')
 
 # the picture sheet: building, shot, words under the picture
-SHEET=[('city','all','The whole city'),('city','square','Old Town'),('city','square_eve','Old Town in the evening'),('city','fair','Sunny Fair'),
+SHEET=[('city','all','The whole city'),('city','square','Old Town'),('city','eve1','Old Town in the evening'),('city','fair','Sunny Fair'),
  ('city','park','Sunset Park'),('school','front','Sunrise School'),('school','r_class','Classroom with quiz board'),('school','r_lab','Science lab'),
  ('school','r_hall','Sports hall'),('office','front','Skyline Offices'),('office','r_news','TV news studio'),('office','r_games','Game studio'),
  ('coffeeshop','r_in','Bean and Dream coffee shop'),('bakery','r_in','Golden Crumb bakery'),('toyshop','r_in','Toy Rocket toy shop'),('supermarket','r_in','Fresh Basket supermarket'),
  ('villa','back','Palm Villa'),('villa','r_living','Villa living room'),('courtyard','front','Courtyard House'),('courtyard','r_majlis','Majlis'),
  ('family','front','Family House'),('townrow','front','Town Houses'),('cabin','front','Pine Cabin'),('rosehall','r_in','Rose Hall: parties'),
  ('rosehall','garden','Rose Hall garden'),('cinema','front','Starlight Cinema'),('cinema','r_in','Cinema with a real film'),('firestation','r_gear','Fire station with pole'),
- ('vehicles','b','21 cars to drive'),('tower','pool','Dream Tower: real pool'),('screens','tv','10 TV shows'),('screens','games','3 arcade games')]
+ ('vehicles','b','21 cars to drive'),('tower','pool','Dream Tower: real pool'),('screens','tv','10 TV shows, and computers'),('screens','games','3 arcade games')]

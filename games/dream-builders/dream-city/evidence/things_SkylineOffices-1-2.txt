@@ -1,4 +1,4 @@
-deferred SkylineOffices 1/2: tried 168, rays 18407, seconds 3987
+SkylineOffices 1/2: tried 168, rays 18407, seconds 6967
   arcade            2  Show:arcade=2
   note*            25  +Sound.Playing=25 Move:=2
   belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 UsePrompt.ActionText=1
