@@ -1,0 +1,8 @@
+== party
+  Birthday Party: Joud (feet 0.00 above the floor), Badr (feet 0.00 above the floor)
+  Graduation Party: Wafa (feet 0.00 above the floor), Teacher Adel (feet 0.00 above the floor)
+  Wedding Party: Grandma Mariam (feet 0.00 above the floor), Amal (feet 0.00 above the floor), Sultan (feet 0.00 above the floor)
+  Garden Party: 
+PASSED 24  FAILED 0
+ERRORS 0
+WARNINGS 0

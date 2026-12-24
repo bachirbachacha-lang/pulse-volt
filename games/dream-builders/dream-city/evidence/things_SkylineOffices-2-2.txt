@@ -1,0 +1,28 @@
+deferred SkylineOffices 2/2: tried 169, rays 18071, seconds 3992
+  pool              1  Show:pool=1
+  note*            25  +Sound.Playing=25 Move:=4
+  belt              2  +Belt@Step=2 +Screen@Since=2 +Screen@Speed=2 +Sound.Playing=2 Belt@Speed=2 Fx:ding=2 UsePrompt.ActionText=2
+  switch F         11  +Downlight@GlowColour=3 +Downlight@Off=3 +PointLight.Enabled=3 +Sound.Playing=11 Downlight.Color=3 Downlight.Material=3 Fx:click=11 Fx:ding=1 Loop_water.Playing=2 Move:=6 Particles_drops.Enabled=2 Stream.Transparency=2 Tap@On=2 UsePrompt.ActionText=2
+  hinge            10  +Sound.Playing=10 Door_Handle.CFrame=10 Door_Leaf.CFrame=10 Door_Leaf.CanCollide=10 Fx:door=10 Move:=12 UsePrompt.ActionText=10
+  toilet            8  +Sound.Playing=8 Fx:flush=8 Move:=4
+  paint             2  +Board@Since=2 +Sound.Playing=2 Board@Seed=2 Fx:rustle=2 Move:=2
+  call              8  +Sound.Playing=8 Fx:ding=10 LiftDoor.CFrame=8 LiftDoor.CanCollide=8 Move:=22 Toast=1
+  button*          48  +Sound.Playing=2 Fx:ding=22 LiftDoor.CFrame=8 LiftDoor.CanCollide=8 Move:=108
+  cook              1  Show:choose=1
+  drums             1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:drums=1
+  weights           1  +Attachment.CFrame=1 +Pad@Busy=1 +UsePrompt.Enabled=1 Fx:lift=1 RESTING=1
+  quiz              1  Screen@Question=1 Show:quiz=1
+  arcade            1  Show:arcade=1
+  read              2  Move:=2 Show:book=2
+  order             6  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:click=1 Fx:sparkle=1 Move:=2 Show:choose=5 TOOL Water=1 Toast=1
+  tap               8  +Holder_drops.CFrame=8 +Loop_water.Playing=8 +Particles_drops.Color=8 +Particles_drops.Enabled=8 +Particles_drops.Size=8 +Particles_drops.Transparency=8 +Tap@On=8 Stream.Transparency=8 UsePrompt.ActionText=8
+  mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1
+  tv               28  +Screen@Fed=2 +Sound.Playing=28 Fx:click=28 Move:=18 Screen@Channel=26
+  tv F              3  +Screen@Off=3 +Sound.Playing=3 Fx:click=3
+  fire F            1  +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame.Transparency=1 Flame@On=1 Fx:ding=1 Fx:hiss=1 Move:=2 UsePrompt.ActionText=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

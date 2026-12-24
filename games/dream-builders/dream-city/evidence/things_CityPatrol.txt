@@ -1,0 +1,12 @@
+deferred CityPatrol: tried 16, rays 2436, seconds 4043
+  switch F          3  +Downlight@GlowColour=3 +Downlight@Off=3 +PointLight.Enabled=3 +Sound.Playing=3 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=1 Downlight.Color=3 Downlight.Material=3 Fx:click=3 LockerDoor.CFrame=1 Move:=1 UsePrompt.Enabled=1
+  hinge             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 Toast=1 UsePrompt.ActionText=2
+  tv F              3  +Screen@Off=3 +Sound.Playing=3 Fx:click=3
+  locker            2  +Sound.Playing=2 +UsePrompt.Enabled=2 Fx:door=2 LockerDoor.CFrame=2 Move:=3 TOOL Adventure book=1 TOOL Comic=1 Toast=2 UsePrompt.Enabled=1
+  tv                6  +Sound.Playing=6 Fx:click=6 Screen@Channel=6
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

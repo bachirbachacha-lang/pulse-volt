@@ -1,0 +1,12 @@
+== rides
+  wheel: one turn takes 90 s, from 3 to 63 studs high, 2.1 studs a second
+  carousel: 1.5 studs up and down, 2.2 studs a second
+  train: waited 0 s, goes 55 studs away, up to 9 studs a second
+  swing: 13 of 13 move
+  seesaw: 2 of 2 move
+  spin: 2 of 2 move
+  duck: 5 of 5 move
+  trampolines: 6
+PASSED 211  FAILED 0
+ERRORS 0
+WARNINGS 0

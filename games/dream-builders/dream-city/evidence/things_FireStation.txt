@@ -1,0 +1,24 @@
+deferred FireStation: tried 35, rays 5054, seconds 4051
+  locker            5  +Sound.Playing=5 +UsePrompt.Enabled=5 Fx:door=5 LockerDoor.CFrame=5 Move:=8 TOOL Apple=2 TOOL Cap=1 TOOL Juice box=1 TOOL Teddy bear=1 Toast=5 UsePrompt.Enabled=3
+  belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 UsePrompt.ActionText=1
+  switch F          3  +Downlight@GlowColour=3 +Downlight@Off=3 +PointLight.Enabled=3 +Sound.Playing=3 Downlight.Color=3 Downlight.Material=3 Fx:click=3
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  pole              1  +Sound.Playing=1 Fx:hop=1 Show:pole=1
+  cook              1  Show:choose=1
+  tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Dumbbell=1 Toast=1
+  read              1  Move:=1 Show:book=1
+  roller            2  +Sound.Playing=2 Fx:roller=2 GarageDoor.CanCollide=2 Move:=2 Toast=1
+  weights           1  +Attachment.CFrame=1 +Pad@Busy=1 +UsePrompt.Enabled=1 Fx:lift=1 RESTING=1
+  tap               1  +Holder_drops.CFrame=1 +Loop_water.Playing=1 +Particles_drops.Color=1 +Particles_drops.Enabled=1 +Particles_drops.Size=1 +Particles_drops.Transparency=1 +Tap@On=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=1 UsePrompt.ActionText=1
+  lamp F            4  +PointLight.Enabled=4 +Shade@GlowColour=4 +Shade@Off=4 +Sound.Playing=4 Fx:click=4 Shade.Color=4 Shade.Material=4
+  tv                1  +Sound.Playing=1 Fx:click=1 Screen@Channel=1
+  wardrobe          5  +Sound.Playing=5 Fx:rustle=5 LockerDoor.CFrame=1 Move:=1 UsePrompt.Enabled=1
+  bed               4  RESTING=4 Show:sleep=4
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

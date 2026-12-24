@@ -1,0 +1,20 @@
+deferred RoseHall: tried 25, rays 2851, seconds 3959
+  photo             1  Show:photo=1
+  disco F           1  +MirrorBall@Disco=1 +SpotLight.Color=1 +SpotLight.Enabled=1
+  cake              1  +Holder_confetti.CFrame=1 +Holder_sparkle.CFrame=1 +Particles_confetti.Color=1 +Particles_confetti.Size=1 +Particles_confetti.Transparency=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=2 TOOL Party cake=1 Toast=1
+  order             3  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Show:choose=3
+  tv                1  +Sound.Playing=1 Fx:click=1 Screen@Channel=1
+  fountain          2  +Holder_splash.CFrame=2 +Particles_splash.Color=2 +Particles_splash.Size=2 +Particles_splash.Transparency=2 +Sound.Playing=2 Fx:splash=2 Toast=2
+  switch F          2  +Downlight@GlowColour=1 +Downlight@Off=1 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=2 +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=1 Downlight.Color=1 Downlight.Material=1 Fx:click=2 PendantLamp.Color=1 PendantLamp.Material=1
+  dance             1  Fx:flash=1 Show:choose=1
+  take             10  +Holder_sparkle.CFrame=10 +Particles_sparkle.Color=10 +Particles_sparkle.Size=10 +Particles_sparkle.Transparency=10 +Sound.Playing=10 Fx:sparkle=10 TOOL Flowers=10 Toast=10
+  music             1  +Loop_music.Playing=1 +Mixer@Track=1 UsePrompt.ActionText=1
+  Platform          1  +Holder_petals.CFrame=1 +Particles_petals.Color=1 +Particles_petals.Size=1 +Particles_petals.Transparency=1 +Sound.Playing=1 Fx:sparkle=1
+  style             1  Show:choose=1 Toast=1
+NOT REACHABLE 1
+   Platform | Workspace.DreamCity.RoseHall.RoseHall.HallGarden.Platform | 291, 0.44999695, 0 | no floor near it
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

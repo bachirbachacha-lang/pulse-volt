@@ -1,0 +1,13 @@
+deferred StoryNook: tried 19, rays 2812, seconds 4066
+  switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
+  read             12  Show:book=12
+  hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
+  order             1  Show:choose=1
+  globe             1  +Sound.Playing=1 Fx:spin=1
+  lamp F            3  +PointLight.Enabled=3 +Shade@GlowColour=3 +Shade@Off=3 +Sound.Playing=3 Fx:click=3 Shade.Color=3 Shade.Material=3 Toast=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

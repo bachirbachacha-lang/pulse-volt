@@ -1,0 +1,41 @@
+DreamTower 2/8: tried 165, rays 36404, seconds 4655
+  arcade            1  Show:arcade=1
+  order             2  Move:=2 Show:choose=2
+  slide             6  +Sound.Playing=6 Door_Handle.CFrame=6 Door_Leaf.CFrame=6 Door_Leaf.CanCollide=6 Fx:bell=1 Fx:door=6 Move:=6 UsePrompt.ActionText=6
+  belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 Move:=2 UsePrompt.ActionText=1
+  BathSeat          4  PRESS FAILED: switched off=4
+  fridge            3  +FridgeInside.CFrame=3 +FridgeInside.CanCollide=3 +FridgeInside.Color=3 +FridgeInside.Material=3 +FridgeInside.Size=3 +FridgeInside.Transparency=3 +Sound.Playing=3 Fridge.CFrame=3 FridgeHandle.CFrame=3 Fx:door=3 Move:=6 Show:choose=3
+  hinge            17  +Sound.Playing=17 Door_Handle.CFrame=17 Door_Leaf.CFrame=17 Door_Leaf.CanCollide=17 Fx:ding=1 Fx:door=17 Move:=23 UsePrompt.ActionText=17
+  fire F            1  +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame.Transparency=1 Flame@On=1 Fx:hiss=1 UsePrompt.ActionText=1
+  note*             3  +Sound.Playing=3 Move:=2
+  washer            1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:wash=1
+  toilet            8  +Sound.Playing=8 Fx:flush=8 Move:=8
+  wardrobe          5  Show:choose=5
+  tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
+  button*          25  +Sound.Playing=2 Fx:ding=11 LiftDoor.CFrame=5 LiftDoor.CanCollide=5 Move:=66 Toast=1
+  sit               1  +Holder_sparkle.CFrame=1 +MatSeat.Occupant=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 SEATED=1 Toast=1
+  tv                8  +Sound.Playing=8 Fx:click=8 Move:=2 Screen@Channel=8
+  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 Fx:rustle=2 Move:=4 UsePrompt.ActionText=2
+  bath              4  +Loop_water.Playing=4 +UsePrompt.Enabled=4 Move:=4 Stream.Transparency=4 Water.Transparency=4
+  shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 Move:=8 UsePrompt.ActionText=6
+  read              2  Show:book=2
+  switch F         30  +Downlight@GlowColour=3 +Downlight@Off=3 +PointLight.Enabled=3 +Sound.Playing=30 Downlight.Color=3 Downlight.Material=3 Fx:click=30 Fx:ding=1 Move:=10 Toast=1
+  tap              10  +Holder_drops.CFrame=10 +Loop_water.Playing=10 +Particles_drops.Color=10 +Particles_drops.Enabled=10 +Particles_drops.Size=10 +Particles_drops.Transparency=10 +Tap@On=10 Move:=2 Stream.Transparency=10 UsePrompt.ActionText=10
+  lamp F           12  +PointLight.Enabled=10 +Shade@GlowColour=12 +Shade@Off=12 +Sound.Playing=12 Fx:click=12 Shade.Color=12 Shade.Material=12
+  cook              2  Show:choose=2
+  call              3  +Sound.Playing=3 Fx:ding=5 LiftDoor.CFrame=3 LiftDoor.CanCollide=3 Move:=12
+  bed               7  Move:=2 RESTING=7 Show:sleep=7
+NOT REACHABLE 0
+NO EFFECT 4
+   BathSeat | Workspace.DreamCity.DreamTower.Level_03.Apartment_302.Bathtub.BathSeat | 52.600006, 28.559998, -6.850006
+   BathSeat | Workspace.DreamCity.DreamTower.Level_03.Apartment_303.Bathtub.BathSeat | -25.199997, 28.559998, 33.050003
+   BathSeat | Workspace.DreamCity.DreamTower.Level_06.Apartment_604.Bathtub.BathSeat | 25.199997, 70.56, 33.050003
+   BathSeat | Workspace.DreamCity.DreamTower.Level_07.Apartment_704.Bathtub.BathSeat | 25.199997, 84.56, 33.050003
+    press failed BathSeat Workspace.DreamCity.DreamTower.Level_03.Apartment_302.Bathtub.BathSeat 52.600006, 28.559998, -6.850006 switched off
+    press failed BathSeat Workspace.DreamCity.DreamTower.Level_03.Apartment_303.Bathtub.BathSeat -25.199997, 28.559998, 33.050003 switched off
+    press failed BathSeat Workspace.DreamCity.DreamTower.Level_06.Apartment_604.Bathtub.BathSeat 25.199997, 70.56, 33.050003 switched off
+    press failed BathSeat Workspace.DreamCity.DreamTower.Level_07.Apartment_704.Bathtub.BathSeat 25.199997, 84.56, 33.050003 switched off
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

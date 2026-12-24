@@ -1,0 +1,341 @@
+-- lune run build : out/city.json -> the Roblox place, one model for every building, and the scripts on their own
+local fs, serde, rb = require("@lune/fs"), require("@lune/serde"), require("@lune/roblox")
+local d = serde.decode("json", fs.readFile("out/city.json"))
+local map = serde.decode("json", fs.readFile("out/map.json"))
+local I, V, CF, C, E = rb.Instance, rb.Vector3, rb.CFrame, rb.Color3, rb.Enum
+local OUT = "../"
+local problems = {}
+local function try(o, k, v)
+	local ok, e = pcall(function()
+		o[k] = v
+	end)
+	if not ok then
+		problems[k .. ": " .. tostring(e)] = (problems[k .. ": " .. tostring(e)] or 0) + 1
+	end
+end
+local GLOW = { neon_blue = C.fromRGB(130, 200, 255), neon_pink = C.fromRGB(255, 150, 205), neon_amber = C.fromRGB(255, 200, 110), neon_green = C.fromRGB(140, 255, 170), neon_purple = C.fromRGB(190, 150, 255), neon_red = C.fromRGB(255, 120, 100), neon_white = C.fromRGB(255, 244, 226), water_deep = C.fromRGB(130, 200, 255) }
+local WARM = C.fromRGB(255, 226, 186)
+local col = {}
+for k, s in d.styles do
+	col[k] = C.fromHex(s.hex)
+end
+
+-- which glass doors open by themselves: the ones of shops and other public buildings
+local HOMES = { PalmVilla = true, CourtyardHouse = true, FamilyHouse = true, GardenCottage = true, GardenVilla = true, PineCabin = true, TownHouses = true, BrickHouse = true }
+-- things that the players' devices move or draw: all their parts must arrive together
+local TOGETHER = { belt = 1, weights = 1, wheel = 1, carousel = 1, train = 1, swing = 1, seesaw = 1, spin = 1, duck = 1, pool = 1, globe = 1, washer = 1, drums = 1, song = 1, note = 1, clock = 1, hottub = 1, bath = 1, arcade = 1, bed = 1, fridge = 1, map = 1 }
+local GROUND = { Roads = 1, Pavements = 1, Squares = 1, Grass = 1, Terraces = 1, Desert = 1, Edge = 1, RoadLines = 1 }
+
+local root = I.new("Folder")
+root.Name = "DreamCity"
+local folders, uses, size = {}, {}, {}
+local function folder(path)
+	if folders[path] then
+		return folders[path]
+	end
+	local up, name = path:match("^(.*)/([^/]+)$")
+	local m = I.new("Model")
+	m.Name = (name or path):gsub("#%d+$", "")
+	m.Parent = if up then folder(up) else root
+	if not up then
+		m:SetAttribute("Building", m.Name)
+	end
+	folders[path] = m
+	return m
+end
+-- a part that is longer than Roblox allows becomes two parts
+local parts = {}
+for _, p in d.parts do
+	local long = 0
+	for i = 1, 3 do
+		if p.s[i] > 2000 then
+			long = i
+		end
+	end
+	if long == 0 then
+		table.insert(parts, p)
+	else
+		for _, side in { -1, 1 } do
+			local q = table.clone(p)
+			q.s, q.c = table.clone(p.s), table.clone(p.c)
+			q.s[long] = p.s[long] / 2
+			for i = 1, 3 do
+				q.c[i] = p.c[i] + p.R[i][long] * side * p.s[long] / 4
+			end
+			table.insert(parts, q)
+		end
+	end
+end
+
+local leaf, count, spawnPart = {}, 0, nil
+local tally = {}
+local function add(k)
+	tally[k] = (tally[k] or 0) + 1
+end
+for _, p in parts do
+	local s = d.styles[p.st]
+	local class = if p.spawn then "SpawnLocation" elseif p.seat == "drive" then "VehicleSeat" elseif p.seat then "Seat" elseif p.sh == "Wedge" then "WedgePart" elseif p.sh == "Truss" then "TrussPart" else "Part"
+	local x = I.new(class)
+	x.Name = p.n
+	x.Size = V.new(p.s[1], p.s[2], p.s[3])
+	local r = p.R
+	x.CFrame = CF.new(p.c[1], p.c[2], p.c[3], r[1][1], r[1][2], r[1][3], r[2][1], r[2][2], r[2][3], r[3][1], r[3][2], r[3][3])
+	if class == "Part" then
+		x.Shape = if p.sh == "Ball" then E.PartType.Ball elseif p.sh == "Cylinder" then E.PartType.Cylinder else E.PartType.Block
+	end
+	x.Color = col[p.st]
+	x.Material = (E.Material :: any)[s.mat]
+	x.Transparency = p.tr or s.tr
+	x.Reflectance = s.refl
+	x.TopSurface = E.SurfaceType.Smooth
+	x.BottomSurface = E.SurfaceType.Smooth
+	x.Anchored = not p.weld
+	x.Massless = p.weld == 1
+	x.CanCollide = p.nc ~= 1
+	x.CanTouch = p.seat ~= nil and p.notouch ~= 1 or p.spawn ~= nil
+	x.CanQuery = p.noq ~= 1
+	x.CastShadow = not (p.nc == 1 or s.tr > 0 or math.max(p.s[1], p.s[2], p.s[3]) < 1.2 or p.tr == 1)
+	if p.light then
+		local l = I.new("PointLight")
+		l.Range = math.min(60, p.light[1])
+		l.Brightness = p.light[2]
+		l.Color = GLOW[p.st] or WARM
+		l.Shadows = false
+		l.Parent = x
+		add("lights")
+	end
+	if p.text then
+		local lines = select(2, p.text:gsub("\n", "")) + 1
+		-- letters can be 100 pixels high at most, so a big sign needs fewer pixels for every stud
+		local wide, high = p.s[1], p.s[2]
+		local needed = 100 * lines * 1.15 / high
+		local g = I.new("SurfaceGui")
+		g.Name = "Label"
+		g.Face = E.NormalId.Front
+		g.SizingMode = E.SurfaceGuiSizingMode.PixelsPerStud
+		g.PixelsPerStud = math.clamp(math.floor(needed), 16, if math.max(wide, high) < 2 then 90 else 50)
+		g.LightInfluence = 0.3
+		g.ClipsDescendants = true
+		local t = I.new("TextLabel")
+		t.Size = rb.UDim2.fromScale(1, 1)
+		t.BackgroundTransparency = 1
+		t.Text = p.text
+		t.TextColor3 = C.fromHex(p.tc)
+		t.TextScaled = true
+		t.TextWrapped = true
+		t.FontFace = rb.Font.new("rbxasset://fonts/families/GothamSSm.json", E.FontWeight.Bold, E.FontStyle.Normal)
+		t.Parent = g
+		g.Parent = x
+		add("signs")
+	end
+	if p.door then
+		x:SetAttribute("Door", p.door)
+		if p.door ~= "lift" then
+			x:AddTag("DreamDoor")
+			add("doors")
+		end
+		if p.door == "hinge" and p.st == "glass" and not HOMES[p.b] then
+			x:SetAttribute("Auto", true)
+		end
+	end
+	if p.hinge then
+		x:SetAttribute("Hinge", p.hinge)
+		x:SetAttribute("Swing", p.swing)
+	end
+	if p.slide then
+		x:SetAttribute("Slide", p.slide)
+	end
+	local at, role = p.lift or p.zone or p.call or p.button, if p.lift then "door" elseif p.zone then "zone" elseif p.call then "call" elseif p.button then "button" else nil
+	if at then
+		x:AddTag("DreamLift")
+		x:SetAttribute("Lift", role)
+		x:SetAttribute("Bank", p.bank)
+		x:SetAttribute("Shaft", at[1])
+		x:SetAttribute("Level", at[2])
+		if at[3] then
+			x:SetAttribute("GoTo", at[3])
+		end
+		add("lift parts")
+	end
+	if p.room then
+		x:SetAttribute("Room", p.room)
+	end
+	if p.light and p.room then
+		x:AddTag("DreamLight")
+	end
+	if p.tag then
+		x:AddTag(p.tag)
+	end
+	if p.n == "HoopZone" then
+		x:AddTag("DreamHoop")
+		add("hoops")
+	end
+	if p.ua then
+		for k, v in p.ua do
+			x:SetAttribute(k, v)
+		end
+		if p.ua.Kind then
+			x:AddTag("DreamScreen")
+			-- the thinnest side is the front of a screen; a drawing table looks up
+			if p.s[2] < p.s[3] and p.s[2] < p.s[1] then
+				x:SetAttribute("Face", "Top")
+			elseif p.s[1] < p.s[3] and p.s[1] < p.s[2] then
+				x:SetAttribute("Face", "Left")
+			else
+				x:SetAttribute("Face", "Front")
+			end
+			add("screens")
+		end
+	end
+	if p.use then
+		x:AddTag("DreamUse")
+		x:SetAttribute("Use", p.use)
+		add("usable")
+		if TOGETHER[p.use] then
+			uses[p.path] = true
+		end
+	end
+	if p.spawn then
+		spawnPart = x
+		x.CFrame = CF.new(p.c[1], p.c[2], p.c[3]) * CF.Angles(0, math.pi, 0)
+		x.Neutral = true
+		x.Duration = 0
+		continue
+	end
+	x.Parent = folder(p.path)
+	size[p.path] = (size[p.path] or 0) + 1
+	count += 1
+	if p.root then
+		leaf[p.path] = x
+	end
+	if p.weld then
+		local w = I.new("Weld")
+		w.Name = "HandleWeld"
+		local a = leaf[p.path]
+		w.Part0 = a
+		w.Part1 = x
+		w.C0 = a.CFrame:ToObjectSpace(x.CFrame)
+		w.C1 = CF.new()
+		w.Parent = x
+	end
+end
+print("parts", count)
+for k, v in tally do
+	print("  ", k, v)
+end
+
+-- Streaming: the ground is always there, moving things arrive in one piece, buildings are drawn simply from far away
+local atomic = 0
+for path in uses do
+	local top = path
+	-- the whole ride, not only the part with the button
+	for _, ride in { "BigWheel", "Carousel", "FairTrain", "Playground", "GameTent" } do
+		local found = path:match("^(.*/" .. ride .. ")")
+		if found then
+			top = found
+		end
+	end
+	if (size[path] or 0) < 160 then
+		try(folders[top], "ModelStreamingMode", E.ModelStreamingMode.Atomic)
+		atomic += 1
+	end
+end
+for path, m in folders do
+	local group = path:match("^Streets/([^/#]+)$")
+	if group and GROUND[group] then
+		try(m, "ModelStreamingMode", E.ModelStreamingMode.Persistent)
+	elseif path:match("^Streets/Cars/[^/]+$") then
+		try(m, "ModelStreamingMode", E.ModelStreamingMode.Atomic)
+	elseif not path:find("/") and path ~= "Streets" or path:match("/BigWheel$") then
+		try(m, "LevelOfDetail", E.ModelLevelOfDetail.StreamingMesh)
+	end
+end
+print("arrive together", atomic)
+
+-- Scripts --------------------------------------------------------------------------------------------
+local function module(class, name, file)
+	local m = I.new(class)
+	m.Name = name
+	m.Source = fs.readFile(file)
+	return m
+end
+local shared = I.new("Folder")
+shared.Name = "DreamCity"
+for _, f in fs.readDir("src/shared") do
+	module("ModuleScript", f:gsub("%.luau$", ""), "src/shared/" .. f).Parent = shared
+end
+local remotes = I.new("Folder")
+remotes.Name = "Remotes"
+for _, name in { "Move", "Toast", "Show", "Fx", "PoolPlay", "Answer", "GetUp", "PoolShot", "Ask", "Car" } do
+	local r = I.new("RemoteEvent")
+	r.Name = name
+	r.Parent = remotes
+end
+remotes.Parent = shared
+local server = module("Script", "DreamCityServer", "src/server/Main.server.luau")
+for _, f in fs.readDir("src/server") do
+	if f ~= "Main.server.luau" then
+		module("ModuleScript", f:gsub("%.luau$", ""), "src/server/" .. f).Parent = server
+	end
+end
+local client = module("LocalScript", "DreamCityClient", "src/client/Main.client.luau")
+for _, f in fs.readDir("src/client") do
+	if f ~= "Main.client.luau" then
+		module("ModuleScript", f:gsub("%.luau$", ""), "src/client/" .. f).Parent = client
+	end
+end
+
+-- One file for every building, and one with the scripts --------------------------------------------------
+if fs.isDir(OUT .. "models") then
+	fs.removeDir(OUT .. "models")
+end
+fs.writeDir(OUT .. "models")
+for _, b in map do
+	fs.writeFile(OUT .. "models/" .. b.id .. ".rbxm", rb.serializeModel({ folders[b.id] }))
+end
+local kit = I.new("Folder")
+kit.Name = "DreamCity_Scripts"
+for _, one in { { shared, "ReplicatedStorage" }, { server, "ServerScriptService" }, { client, "StarterPlayerScripts" } } do
+	local f = I.new("Folder")
+	f.Name = "Put into " .. one[2]
+	one[1]:Clone().Parent = f
+	f.Parent = kit
+end
+fs.writeFile(OUT .. "models/DreamCity_Scripts.rbxm", rb.serializeModel({ kit }))
+
+-- The place ---------------------------------------------------------------------------------------------------
+local g = I.new("DataModel")
+local ws = g:GetService("Workspace")
+for k, v in { StreamingEnabled = true, StreamingMinRadius = 256, StreamingTargetRadius = 768, FallenPartsDestroyHeight = -200, Gravity = 196.2 } do
+	try(ws, k, v)
+end
+root.Parent = ws
+spawnPart.Parent = ws
+shared.Parent = g:GetService("ReplicatedStorage")
+server.Parent = g:GetService("ServerScriptService")
+local starter = g:GetService("StarterPlayer")
+local playerScripts = I.new("StarterPlayerScripts")
+playerScripts.Parent = starter
+client.Parent = playerScripts
+for k, v in { CameraMaxZoomDistance = 80, CharacterWalkSpeed = 16 } do
+	try(starter, k, v)
+end
+local L = g:GetService("Lighting")
+for k, v in { Brightness = 2.6, ClockTime = 9.6, GeographicLatitude = 30, Ambient = C.fromRGB(92, 88, 84), OutdoorAmbient = C.fromRGB(138, 140, 146), EnvironmentDiffuseScale = 0.8, EnvironmentSpecularScale = 1, ShadowSoftness = 0.15, ExposureCompensation = 0.05, GlobalShadows = true, Technology = E.Technology.ShadowMap } do
+	try(L, k, v)
+end
+local a = I.new("Atmosphere")
+a.Density, a.Offset, a.Color, a.Decay, a.Glare, a.Haze = 0.28, 0.2, C.fromRGB(205, 220, 236), C.fromRGB(120, 140, 168), 0.1, 1.2
+a.Parent = L
+local bl = I.new("BloomEffect")
+bl.Intensity, bl.Size, bl.Threshold = 0.35, 20, 1.6
+bl.Parent = L
+local cc = I.new("ColorCorrectionEffect")
+cc.Contrast, cc.Saturation = 0.06, 0.05
+cc.Parent = L
+I.new("Sky").Parent = L
+fs.writeFile(OUT .. "DreamBuilders_TEST_City.rbxl", rb.serializePlace(g))
+for k, n in problems do
+	print("NOT SET", n, k)
+end
+print("done")

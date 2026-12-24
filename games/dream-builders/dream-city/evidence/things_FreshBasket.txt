@@ -1,0 +1,13 @@
+deferred FreshBasket: tried 29, rays 3419, seconds 4029
+  switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
+  hinge             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 Toast=1 UsePrompt.ActionText=2
+  tap               1  +Holder_drops.CFrame=1 +Loop_water.Playing=1 +Particles_drops.Color=1 +Particles_drops.Enabled=1 +Particles_drops.Size=1 +Particles_drops.Transparency=1 +Tap@On=1 Stream.Transparency=1 UsePrompt.ActionText=1
+  take             20  +Holder_sparkle.CFrame=20 +Particles_sparkle.Color=20 +Particles_sparkle.Size=20 +Particles_sparkle.Transparency=20 +Sound.Playing=20 Fx:sparkle=20 TOOL Apple=1 TOOL Banana=1 TOOL Bread=2 TOOL Cereal=2 TOOL Cheese=1 TOOL Green apple=1 TOOL Ice cream=1 TOOL Juice box=2 TOOL Milk=1 TOOL Orange juice=1 TOOL Orange=1 TOOL Plum=1 TOOL Snack=2 TOOL Water=1 TOOL Watermelon=1 TOOL Yogurt=1 Toast=20
+  order             4  Show:choose=4
+  cook              1  Show:choose=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

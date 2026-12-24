@@ -1,0 +1,11 @@
+== school
+  questions: 40, right: 32
+  basketball: 24 of 30 throws went in, 6 hoops
+== party
+  Birthday Party: Joud (0.6 above the floor), Badr (0.6 above the floor)
+  Graduation Party: Wafa (0.6 above the floor), Teacher Adel (0.6 above the floor)
+  Wedding Party: Grandma Mariam (0.6 above the floor), Amal (0.6 above the floor), Sultan (0.6 above the floor)
+  Garden Party: 
+PASSED 287  FAILED 0
+ERRORS 0
+WARNINGS 0

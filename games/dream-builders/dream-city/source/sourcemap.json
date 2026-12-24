@@ -1,0 +1,366 @@
+{
+ "name": "DreamCity",
+ "className": "DataModel",
+ "children": [
+  {
+   "name": "ReplicatedStorage",
+   "className": "ReplicatedStorage",
+   "children": [
+    {
+     "name": "DreamCity",
+     "className": "Folder",
+     "children": [
+      {
+       "name": "Clock",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Clock.luau"
+       ]
+      },
+      {
+       "name": "Config",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Config.luau"
+       ]
+      },
+      {
+       "name": "Particles",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Particles.luau"
+       ]
+      },
+      {
+       "name": "Places",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Places.luau"
+       ]
+      },
+      {
+       "name": "PoolSim",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/PoolSim.luau"
+       ]
+      },
+      {
+       "name": "RideMath",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/RideMath.luau"
+       ]
+      },
+      {
+       "name": "Songs",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Songs.luau"
+       ]
+      },
+      {
+       "name": "Sounds",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Sounds.luau"
+       ]
+      },
+      {
+       "name": "Stories",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Stories.luau"
+       ]
+      },
+      {
+       "name": "Remotes",
+       "className": "Folder",
+       "children": [
+        {
+         "name": "Move",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "Toast",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "Show",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "Fx",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "PoolPlay",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "Answer",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "GetUp",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "PoolShot",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "Ask",
+         "className": "RemoteEvent"
+        },
+        {
+         "name": "Car",
+         "className": "RemoteEvent"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerScriptService",
+   "className": "ServerScriptService",
+   "children": [
+    {
+     "name": "DreamCityServer",
+     "className": "Script",
+     "filePaths": [
+      "src/server/Main.server.luau"
+     ],
+     "children": [
+      {
+       "name": "Cars",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Cars.luau"
+       ]
+      },
+      {
+       "name": "Doors",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Doors.luau"
+       ]
+      },
+      {
+       "name": "Food",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Food.luau"
+       ]
+      },
+      {
+       "name": "Fun",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Fun.luau"
+       ]
+      },
+      {
+       "name": "Home",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Home.luau"
+       ]
+      },
+      {
+       "name": "Items",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Items.luau"
+       ]
+      },
+      {
+       "name": "Kit",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Kit.luau"
+       ]
+      },
+      {
+       "name": "Looks",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Looks.luau"
+       ]
+      },
+      {
+       "name": "Party",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Party.luau"
+       ]
+      },
+      {
+       "name": "People",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/People.luau"
+       ]
+      },
+      {
+       "name": "Rest",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Rest.luau"
+       ]
+      },
+      {
+       "name": "School",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/School.luau"
+       ]
+      },
+      {
+       "name": "Town",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Town.luau"
+       ]
+      },
+      {
+       "name": "Water",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Water.luau"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "StarterPlayer",
+   "className": "StarterPlayer",
+   "children": [
+    {
+     "name": "StarterPlayerScripts",
+     "className": "StarterPlayerScripts",
+     "children": [
+      {
+       "name": "DreamCityClient",
+       "className": "LocalScript",
+       "filePaths": [
+        "src/client/Main.client.luau"
+       ],
+       "children": [
+        {
+         "name": "Apps",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Apps.luau"
+         ]
+        },
+        {
+         "name": "Arcade",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Arcade.luau"
+         ]
+        },
+        {
+         "name": "Body",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Body.luau"
+         ]
+        },
+        {
+         "name": "Channels",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Channels.luau"
+         ]
+        },
+        {
+         "name": "Drive",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Drive.luau"
+         ]
+        },
+        {
+         "name": "Films",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Films.luau"
+         ]
+        },
+        {
+         "name": "Fx",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Fx.luau"
+         ]
+        },
+        {
+         "name": "Move",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Move.luau"
+         ]
+        },
+        {
+         "name": "Night",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Night.luau"
+         ]
+        },
+        {
+         "name": "Paint",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Paint.luau"
+         ]
+        },
+        {
+         "name": "PoolView",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/PoolView.luau"
+         ]
+        },
+        {
+         "name": "Prompts",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Prompts.luau"
+         ]
+        },
+        {
+         "name": "Rides",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Rides.luau"
+         ]
+        },
+        {
+         "name": "Screens",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Screens.luau"
+         ]
+        },
+        {
+         "name": "Ui",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Ui.luau"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

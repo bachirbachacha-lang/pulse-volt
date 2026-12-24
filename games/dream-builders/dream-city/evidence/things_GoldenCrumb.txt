@@ -1,0 +1,17 @@
+deferred GoldenCrumb: tried 16, rays 2460, seconds 4052
+  cake              1  +Holder_confetti.CFrame=1 +Holder_sparkle.CFrame=1 +Particles_confetti.Color=1 +Particles_confetti.Size=1 +Particles_confetti.Transparency=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=2 TOOL Party cake=1 Toast=1
+  order             2  Show:choose=2 Toast=1
+  switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  tap               2  +Holder_drops.CFrame=2 +Loop_water.Playing=2 +Particles_drops.Color=2 +Particles_drops.Enabled=2 +Particles_drops.Size=2 +Particles_drops.Transparency=2 +Tap@On=2 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=2 UsePrompt.ActionText=2
+  lamp F            3  +PointLight.Enabled=2 +Shade@GlowColour=3 +Shade@Off=3 +Sound.Playing=3 Fx:click=3 Shade.Color=3 Shade.Material=3
+  wardrobe          1  Show:choose=1
+  cook              2  Show:choose=2
+  bed               1  RESTING=1 Show:sleep=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

@@ -1,0 +1,7 @@
+== pool
+  DreamTower: cleared after 24 shots
+  DreamTower: cleared after 22 shots
+  SkylineOffices: cleared after 18 shots
+PASSED 1493  FAILED 0
+ERRORS 0
+WARNINGS 0

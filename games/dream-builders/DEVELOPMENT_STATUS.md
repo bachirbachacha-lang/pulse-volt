@@ -434,3 +434,13 @@ Report: `VILLA10_REV3_REPORT.md`. Evidence: `evidence/2026-11-09_villa10_rev3_re
 - **Still open:** owner decisions D-1, D-2, D-3; Codex's review; the post-save file check has not been rehearsed.
 
 **Next session starting point:** wait for the owner. No live edits. Villa 6 is untouched.
+
+## Cloud session (22 and 24 Dec 2026): Dream City, a new separate test place; no live edits
+Folder: `dream-city/`. Start with `dream-city/READ_ME_FIRST.md`; it has the checklist for the first Studio test. Test numbers: `dream-city/TEST_RESULTS.md`.
+- **Owner's request:** everything in the tower usable (hot tub, pool, TVs with anything on them), and more places: a school, cities, marriages, houses, offices, coffee shops.
+- **Built:** `DreamBuilders_TEST_City.rbxl`, one `.rbxm` per building, and all scripts. Nothing in `DreamBuilders.rbxl` was opened or changed.
+- **Decision, bars:** Roblox makes a place with bars or wine bottles 18+. The tower now has juice bars, and the wine cellar is an arcade room.
+- **Decision, marriages:** Roblox does not allow dating or romance between players. There is a party hall instead (Rose Hall). One of its four party styles is the wedding party of two story people. `Config.WeddingParty = false` removes it.
+- **Tested:** only in a test copy of Roblox written for this (`dream-city/source/test/`). **Not tested in Studio:** real driving, speed on a phone, looks, sounds, two real players.
+
+**Next step:** open `DreamBuilders_TEST_City.rbxl` in Studio, press Play, and go through the checklist in `dream-city/READ_ME_FIRST.md`.

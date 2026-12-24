@@ -1,0 +1,27 @@
+GardenCottage: tried 28, rays 4664, seconds 4738
+  swing             1  +SwingSeat.Occupant=1 +SwingSeat@Moving=1 +SwingSeat@Since=1 SEATED=1 Toast=1
+  BathSeat          1  PRESS FAILED: switched off=1
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge             4  +Sound.Playing=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
+  toilet            1  +Sound.Playing=1 Fx:flush=1
+  switch F          3  +Downlight@GlowColour=3 +Downlight@Off=3 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=3 +Sound.Playing=3 Downlight.Color=3 Downlight.Material=3 Fx:click=3 PendantLamp.Color=1 PendantLamp.Material=1
+  cook              1  Show:choose=1
+  tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
+  curtain F         1  +Sound.Playing=1 CurtainL.CFrame=1 CurtainL.Size=1 CurtainR.CFrame=1 CurtainR.Size=1 Fx:rustle=1 Move:=2 UsePrompt.ActionText=1
+  bath              1  +Loop_water.Playing=1 +UsePrompt.Enabled=1 Move:=1 Stream.Transparency=1 Water.Transparency=1
+  tv                1  +Sound.Playing=1 Fx:click=1 Screen@Channel=1
+  read              1  Show:book=1
+  lamp F            2  +PointLight.Enabled=2 +Shade@GlowColour=2 +Shade@Off=2 +Sound.Playing=2 Fx:click=2 Shade.Color=2 Shade.Material=2
+  tap               2  +Holder_drops.CFrame=2 +Loop_water.Playing=2 +Particles_drops.Color=2 +Particles_drops.Enabled=2 +Particles_drops.Size=2 +Particles_drops.Transparency=2 +Tap@On=2 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=2 UsePrompt.ActionText=2
+  mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1
+  wardrobe          1  Show:choose=1
+  take              4  +Holder_sparkle.CFrame=4 +Particles_sparkle.Color=4 +Particles_sparkle.Size=4 +Particles_sparkle.Transparency=4 +Sound.Playing=4 Fx:sparkle=4 TOOL Carrot=1 TOOL Corn=1 TOOL Grapes=1 TOOL Tomato=1 Toast=4
+  bed               1  RESTING=1 Show:sleep=1
+NOT REACHABLE 0
+NO EFFECT 1
+   BathSeat | Workspace.DreamCity.GardenCottage.LittleCottage.Bathtub.BathSeat | -81.65001, 0.55999756, -541
+    press failed BathSeat Workspace.DreamCity.GardenCottage.LittleCottage.Bathtub.BathSeat -81.65001, 0.55999756, -541 switched off
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

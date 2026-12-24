@@ -1,0 +1,20 @@
+deferred PineCabin: tried 20, rays 4250, seconds 4085
+  toilet            1  +Sound.Playing=1 Fx:flush=1
+  cook              1  Show:choose=1
+  slide             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
+  curtain F         1  +Sound.Playing=1 CurtainL.CFrame=1 CurtainL.Size=1 CurtainR.CFrame=1 CurtainR.Size=1 Fx:rustle=1 Move:=2 UsePrompt.ActionText=1
+  switch F          3  +Downlight@GlowColour=3 +Downlight@Off=3 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=3 +Sound.Playing=3 Downlight.Color=3 Downlight.Material=3 Fx:click=3 PendantLamp.Color=1 PendantLamp.Material=1
+  shower            1  +Holder_mist.CFrame=1 +Holder_shower.CFrame=1 +Loop_water.Playing=1 +Particles_mist.Color=1 +Particles_mist.Enabled=1 +Particles_mist.Size=1 +Particles_mist.Transparency=1 +Particles_shower.Color=1 +Particles_shower.Enabled=1 +Particles_shower.Size=1 +Particles_shower.Transparency=1 +ShowerHead@On=1 UsePrompt.ActionText=1
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:door=3 Move:=3 UsePrompt.ActionText=3
+  tap               2  +Holder_drops.CFrame=2 +Loop_water.Playing=2 +Particles_drops.Color=2 +Particles_drops.Enabled=2 +Particles_drops.Size=2 +Particles_drops.Transparency=2 +Tap@On=2 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=2 UsePrompt.ActionText=2
+  lamp F            2  +PointLight.Enabled=2 +Shade@GlowColour=2 +Shade@Off=2 +Sound.Playing=2 Fx:click=2 Shade.Color=2 Shade.Material=2
+  bed               1  RESTING=1 Show:sleep=1
+  mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1 Toast=1
+  fire F            2  +Holder_steam.CFrame=2 +Particles_flame.Enabled=2 +Particles_steam.Color=2 +Particles_steam.Size=2 +Particles_steam.Transparency=2 +PointLight.Enabled=2 Flame.Transparency=2 Flame@On=2 Fx:hiss=2 UsePrompt.ActionText=2
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

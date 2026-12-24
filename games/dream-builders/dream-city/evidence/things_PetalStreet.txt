@@ -1,0 +1,16 @@
+deferred PetalStreet: tried 37, rays 8546, seconds 4082
+  order             1  Show:choose=1
+  tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
+  switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
+  hinge             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  wardrobe          1  Show:choose=1
+  lamp F            2  +PointLight.Enabled=1 +Shade@GlowColour=2 +Shade@Off=2 +Sound.Playing=2 Fx:click=2 Shade.Color=2 Shade.Material=2
+  take             27  +Holder_sparkle.CFrame=27 +Particles_sparkle.Color=27 +Particles_sparkle.Size=27 +Particles_sparkle.Transparency=27 +Sound.Playing=27 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Fx:sparkle=27 TOOL Flowers=27 Toast=28
+  tv                1  +Sound.Playing=1 Fx:click=1 Screen@Channel=1
+  bed               1  RESTING=1 Show:sleep=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

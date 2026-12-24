@@ -1,0 +1,5 @@
+== lifts
+  lift trips: 68 in 34 cabins
+PASSED 414  FAILED 0
+ERRORS 0
+WARNINGS 0

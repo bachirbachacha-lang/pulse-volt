@@ -1,0 +1,5 @@
+== cheat
+  nonsense messages sent: 2600
+PASSED 15  FAILED 0
+ERRORS 0
+WARNINGS 0

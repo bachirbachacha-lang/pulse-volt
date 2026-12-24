@@ -1,0 +1,69 @@
+Streets: tried 95, rays 8948, seconds 4753
+  swing             4  +SwingSeat.Occupant=4 +SwingSeat@Moving=4 +SwingSeat@Since=4 SEATED=4
+  carousel          1  +HorseSaddle.Occupant=1 SEATED=1 Toast=1
+  order             5  Show:choose=5
+  Chassis          21  +Attachment.CFrame=21 +Car@Lights=21 +DriverSeat.Occupant=21 +Rush.Playing=21 +UsePrompt.Enabled=21 Fx:bell=1 SEATED=21 Toast=21
+  Chassis F        21  +Seat.Occupant=21 SEATED=21
+  map               1  Show:map=1
+  cook              1  Show:choose=1
+  ride              2  +CabinSeat.Occupant=1 SEATED=1 Toast=2
+  fountain          1  +Holder_splash.CFrame=1 +Particles_splash.Color=1 +Particles_splash.Size=1 +Particles_splash.Transparency=1 +Sound.Playing=1 Fx:splash=1 Toast=1
+  spin              1  Disc@Since=1 Disc@Speed=1
+  duck              5  +Holder_splash.CFrame=5 +Particles_splash.Color=5 +Particles_splash.Size=5 +Particles_splash.Transparency=5 +Sound.Playing=5 Fx:quack=5
+  arcade            6  Show:arcade=6
+  take             15  +Holder_sparkle.CFrame=15 +Particles_sparkle.Color=15 +Particles_sparkle.Size=15 +Particles_sparkle.Transparency=15 +Sound.Playing=15 Fx:sparkle=15 TOOL Apple=1 TOOL Banana=1 TOOL Basketball=3 TOOL Bracelet=1 TOOL Candy=1 TOOL Chocolate=1 TOOL Cookie=1 TOOL Daisy=1 TOOL Orange=1 TOOL Rose=1 TOOL Sunflower=1 TOOL Toy star=1 TOOL Wooden toy=1 Toast=16
+  drums             1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:drums=1
+  music             1  +Loop_music.Playing=1 +MusicButton@Track=1 UsePrompt.ActionText=1
+  note*             8  +Sound.Playing=8
+  seesaw            1  +Plank@Moving=1 +Plank@Since=1 +SawSeat.Occupant=1 SEATED=1
+NOT REACHABLE 45
+   duck | Workspace.DreamCity.Streets.SunsetPark.Pond.Duck.DuckBody | -240, 0.25, 190 | no floor near it
+   duck | Workspace.DreamCity.Streets.SunsetPark.Pond.Duck.DuckBody | -236, 0.25, 196 | no floor near it
+   duck | Workspace.DreamCity.Streets.SunsetPark.Pond.Duck.DuckBody | -206, 0.25, 188 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 34, 1.5375061, -79.5 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 34, 1.5375061, -79.5 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -34, 1.5375061, -79.5 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -34, 1.5375061, -79.5 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -50, 2.037506, -451 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -50, 2.037506, -451 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 101, 2.0937042, -450 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 101, 2.0937042, -450 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -98, 2.037506, -509 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -98, 2.037506, -509 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -22, 2.037506, -505 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -22, 2.037506, -505 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 46.5, 2.0937042, -506 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 46.5, 2.0937042, -506 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 158, 2.037506, -441 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 158, 2.037506, -441 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -195, 1.5937042, -170.7 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -195, 1.5937042, -170.7 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -195, 1.5375061, -147.1 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -195, 1.5375061, -147.1 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -232, 2.25, -192 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -232, 2.25, -192 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -224, 1.5375061, -247 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -224, 1.5375061, -247 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5375061, -163.4 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5375061, -163.4 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5375061, -141.4 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5375061, -141.4 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5937042, -308.6 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5937042, -308.6 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5375061, -286.6 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 152.4, 1.5375061, -286.6 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 30, 0.8500061, 87.5 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 30, 0.8500061, 87.5 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -120, 0.8500061, -20 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -120, 0.8500061, -20 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -172.5, 1.5937042, 92 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -172.5, 1.5937042, 92 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | -150.5, 1.5375061, 92 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | -150.5, 1.5375061, 92 | no floor near it
+   Chassis | Workspace.DreamCity.Streets.Cars.Car.Chassis | 196, 2.5, -202 | no floor near it
+   Chassis F | Workspace.DreamCity.Streets.Cars.Car.Chassis | 196, 0.53799987, -202 | no floor near it
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Humanoid.SeatPart

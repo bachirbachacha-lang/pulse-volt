@@ -1,0 +1,5 @@
+== day
+  street lights at night: 109, in the day: 4
+PASSED 3  FAILED 0
+ERRORS 0
+WARNINGS 0

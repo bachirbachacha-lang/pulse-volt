@@ -1,0 +1,11 @@
+rooms 278 problem rooms 0
+flicker kinds 9 total 29
+12 ('Wall:wall', 'Wall:wall_warm', 'y-') ('Level_02_Amenities/Core', [np.float64(-17.8), 14.0, np.float64(4.2)], np.float64(0.09))
+8 ('Wall:marble', 'Wall:wall', 'y-') ('Level_01_Lobby/Core', [np.float64(-17.8), -0.0, np.float64(4.2)], np.float64(0.09))
+2 ('Part:stone', 'Part:stone_dark', 'y-') ('Site/Planter', [np.float64(-26.4), -0.0, np.float64(-54.0)], np.float64(0.64))
+2 ('DoorPost:bronze', 'Slab:ceiling', 'z-') ('Level_02_Amenities', [np.float64(-5.9), np.float64(13.4), -36.0], np.float64(0.36))
+1 ('Part:black', 'Rug:cream', 'z+') ('Level_10/GrandPenthouse_Upper', [np.float64(48.2), np.float64(126.0), -4.5], np.float64(0.08))
+1 ('Frame:bronze', 'Window:glass_ext', 'z-') ('Level_10/TerraceWall', [np.float64(-22.5), np.float64(135.2), -6.0], np.float64(0.08))
+1 ('East passage floor:walnut_floor', 'Rail:glass_rail', 'z+') ('Level_10/GrandPenthouse_Upper', [np.float64(21.4), np.float64(126.0), 8.0], np.float64(0.63))
+1 ('Frame:bronze', 'Window:glass_ext', 'y-') ('Level_10/TerraceWall', [np.float64(-22.5), 135.0, np.float64(-3.0)], np.float64(1.5))
+1 ('Frame:bronze', 'Window:glass_ext', 'z+') ('Level_10/TerraceWall', [np.float64(-22.5), np.float64(135.2), 0.0], np.float64(0.08))
