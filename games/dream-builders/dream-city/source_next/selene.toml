@@ -1,0 +1,3 @@
+std = "rbx"
+[lints]
+mixed_table="allow"
