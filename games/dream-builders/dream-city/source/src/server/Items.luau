@@ -5,11 +5,16 @@ local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Config = require(ReplicatedStorage:WaitForChild("DreamCity").Config)
+local city = ReplicatedStorage:WaitForChild("DreamCity")
+local Clock = require(city.Clock)
+local Config = require(city.Config)
+local RideMath = require(city.RideMath)
 local Kit = require(script.Parent.Kit)
 local Looks = require(script.Parent.Looks)
+local Trips = require(script.Parent.Trips)
 
 local Items = {}
+Items.surf = nil :: ((player: Player) -> ())? -- set by Bay
 
 type Bit = { any } -- shape, x, y, z, width, height, depth, colour, extra { mat, see, rx, ry, rz }
 type Item = { kind: string, bits: { Bit }, note: string? }
@@ -214,6 +219,21 @@ local list: { [string]: Item } = {
 	["Cap"] = { kind = "wear", bits = { ball(0, 0.15, -0.45, 0.72, "#2f7fd6", 0.56), box(0, 0.05, -0.95, 0.5, 0.05, 0.4, "#2f7fd6") }, note = "cap" },
 	["T-shirt"] = { kind = "wear", bits = { box(0, 0.1, -0.42, 0.7, 0.8, 0.12, "#4fae5b"), box(-0.42, 0.36, -0.42, 0.3, 0.26, 0.12, "#4fae5b"), box(0.42, 0.36, -0.42, 0.3, 0.26, 0.12, "#4fae5b") }, note = "shirt" },
 	["Basketball"] = { kind = "ball", bits = { ball(0, 0.35, -0.7, 1.2, "#e0742c"), box(0, 0.35, -0.7, 0.04, 1.21, 0.5, "#2a1a10"), box(0, 0.35, -0.7, 1.21, 0.04, 0.5, "#2a1a10") } },
+	["Coconut juice"] = { kind = "drink", bits = { ball(0, 0.18, -0.48, 0.86, "#7a5238"), can(0, 0.55, -0.48, 0.5, 0.1, "#fffaf0"), box(0.1, 0.8, -0.48, 0.07, 0.8, 0.07, "#ff5e7a", { rz = -14 }), box(-0.2, 0.72, -0.42, 0.34, 0.03, 0.2, "#ff9fc0", { rz = 24 }) } },
+	["Cloud cake"] = { kind = "food", bits = plate(box(0, 0.24, -0.72, 0.42, 0.4, 0.72, "#a9dcf5"), ball(0, 0.52, -0.72, 0.4, "#ffffff"), ball(-0.16, 0.5, -0.56, 0.32, "#ffffff"), ball(0.15, 0.5, -0.88, 0.34, "#ffffff"), ball(0.02, 0.72, -0.72, 0.12, "#ffd75e")) },
+	["Leaves"] = { kind = "food", bits = { box(0, 0.15, -0.4, 0.06, 0.9, 0.06, "#7a5238"), box(-0.24, 0.3, -0.4, 0.5, 0.04, 0.26, LEAF, { rz = 30 }), box(0.24, 0.42, -0.4, 0.5, 0.04, 0.26, "#69b35a", { rz = -30 }), box(-0.2, 0.6, -0.4, 0.44, 0.04, 0.24, "#69b35a", { rz = 40 }), box(0.18, 0.72, -0.4, 0.4, 0.04, 0.22, LEAF, { rz = -44 }) } },
+	["Meatballs"] = { kind = "food", bits = bowl("#a8442f", ball(-0.18, 0.3, -0.62, 0.34, "#7a4630"), ball(0.18, 0.3, -0.7, 0.34, "#7a4630"), ball(0.02, 0.3, -0.42, 0.34, "#86503a"), ball(0, 0.5, -0.6, 0.32, "#86503a")) },
+	["Surfboard"] = { kind = "surf", bits = { box(0.55, 0.3, -0.2, 0.16, 1.5, 5, "#5ed0c8"), box(0.55, 0.3, -2.95, 0.15, 1.1, 0.6, "#5ed0c8"), box(0.55, 0.3, 2.5, 0.15, 1.2, 0.5, "#5ed0c8"), box(0.55, 0.3, -0.2, 0.18, 0.24, 5.6, "#fff4d6"), box(0.55, 0.3, 1.2, 0.18, 1.5, 0.3, "#ff7a6b"), box(0.75, 0.3, 2.2, 0.4, 0.1, 0.4, "#2f3237") } },
+	["Suitcase"] = { kind = "case", bits = { box(0, -1.25, 0, 0.62, 1.6, 2.1, "#e0745c"), box(0, -1.25, 0, 0.66, 1.62, 0.12, "#c25c46"), box(0, -0.12, 0, 0.12, 0.14, 0.7, "#2f3237"), box(0, -0.3, -0.32, 0.1, 0.36, 0.1, "#2f3237"), box(0, -0.3, 0.32, 0.1, 0.36, 0.1, "#2f3237"), box(0.33, -1.1, 0.55, 0.04, 0.4, 0.4, "#ffd75e"), box(0.33, -1.5, -0.5, 0.04, 0.3, 0.5, "#5ed0ff") } },
+	["Toy plane"] = { kind = "plane", bits = { box(0, 0.25, -0.7, 0.3, 0.3, 1.7, "#fafafa"), box(0, 0.26, -0.75, 2, 0.07, 0.42, "#f0806a"), box(0, 0.28, 0, 0.8, 0.06, 0.26, "#f0806a"), box(0, 0.5, 0, 0.07, 0.42, 0.28, "#5ed0c8"), box(0, 0.42, -1.2, 0.24, 0.1, 0.24, "#3a4a66") } },
+	["Neck pillow"] = { kind = "wear", bits = { ball(0, 0.15, -0.75, 0.42, "#9a86d6", 0.4), ball(-0.35, 0.15, -0.55, 0.44, "#9a86d6", 0.4), ball(0.35, 0.15, -0.55, 0.44, "#9a86d6", 0.4), ball(-0.38, 0.15, -0.2, 0.4, "#9a86d6", 0.38), ball(0.38, 0.15, -0.2, 0.4, "#9a86d6", 0.38) }, note = "pillow" },
+	["Headphones"] = { kind = "wear", bits = { box(0, 0.62, -0.4, 0.9, 0.09, 0.14, "#2f3237"), box(-0.46, 0.38, -0.4, 0.09, 0.5, 0.14, "#2f3237"), box(0.46, 0.38, -0.4, 0.09, 0.5, 0.14, "#2f3237"), can(-0.44, 0.1, -0.4, 0.44, 0.2, "#5ed0ff", { rz = 90 }), can(0.44, 0.1, -0.4, 0.44, 0.2, "#5ed0ff", { rz = 90 }) }, note = "phones" },
+	["Cushion"] = { kind = "toy", bits = { box(0, 0.2, -0.7, 1.3, 1.2, 0.36, "#f2a65a"), box(0, 0.2, -0.7, 1, 0.9, 0.5, "#f2a65a"), box(0, 0.2, -0.96, 0.4, 0.4, 0.04, "#fff4d6", { rz = 45 }) } },
+	["Helmet"] = { kind = "wear", bits = { ball(0, 0.35, -0.7, 1.2, "#e0453a", 1.1), box(0, 0.38, -1.2, 0.8, 0.34, 0.26, "#26303f"), box(0, 0.86, -0.7, 0.22, 0.14, 0.9, "#ffffff") }, note = "racer" },
+	["Football"] = { kind = "kick", bits = { ball(0, 0.35, -0.7, 1.2, "#fafafa"), ball(0, 0.35, -1.06, 0.52, "#26303f"), ball(0.42, 0.6, -0.6, 0.5, "#26303f"), ball(-0.42, 0.6, -0.6, 0.5, "#26303f"), ball(0, -0.05, -0.5, 0.5, "#26303f") } },
+	["Gold coin"] = { kind = "coin", bits = { can(0, 0.3, -0.45, 0.8, 0.1, "#f0b93a", { rx = 90, mat = Enum.Material.Metal }), can(0, 0.3, -0.45, 0.56, 0.13, "#ffd75e", { rx = 90, mat = Enum.Material.Metal }) } },
+	["Room key"] = { kind = "key", bits = { box(0, 0.15, -0.45, 0.6, 0.86, 0.05, "#223a5e"), box(0, 0.38, -0.48, 0.44, 0.14, 0.03, "#ffd75e"), box(-0.1, -0.08, -0.48, 0.24, 0.1, 0.03, "#fafafa") } },
+	["Boarding pass"] = { kind = "pass", bits = { box(0, 0.2, -0.45, 1, 0.5, 0.03, "#fafafa"), box(0, 0.4, -0.47, 1, 0.12, 0.02, "#2f7fd6"), box(0.28, 0.14, -0.47, 0.02, 0.36, 0.02, "#b9c2d3"), box(-0.16, 0.16, -0.47, 0.5, 0.08, 0.02, "#3a4a66") } },
 	["Dumbbell"] = { kind = "weight", bits = { box(0, 0, 0, 1.1, 0.14, 0.14, "#b9bec6", { mat = Enum.Material.Metal }), can(-0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }), can(0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }) } },
 }
 
@@ -329,6 +349,110 @@ function acts.weight(player, tool)
 		end
 	end
 end
+local SUITCASE = { "sunglasses, two T-shirts and a rubber duck", "a beach towel and nine left socks", "sun cream, a book and a sandwich from yesterday", "a tiny umbrella for a drink", "a letter from grandma: wear a jacket!", "one flip-flop. Only one." }
+function acts.case(player, tool)
+	local handle = handleOf(tool)
+	if handle and Kit.ready(player, "case", 1.5) then
+		Kit.fx("rustle", handle, nil, 40)
+		Kit.toast(player, "In your suitcase: " .. SUITCASE[math.random(#SUITCASE)] .. ".")
+	end
+end
+function acts.coin(player, tool)
+	local handle = handleOf(tool)
+	if handle and Kit.ready(player, "coin", 1) then
+		Kit.fx("ding", handle, 12, 40)
+		Kit.toast(player, "You flip the coin: " .. (if math.random(2) == 1 then "the palm tree!" else "the wave!"))
+	end
+end
+function acts.key(player, tool)
+	if Kit.ready(player, "key", 1) then
+		Kit.toast(player, "Sea Breeze Hotel, room " .. (tool:GetAttribute("Room") or "?") .. ".")
+	end
+end
+function acts.pass(player)
+	local trip = Trips.find("DreamPlane")
+	if trip and Kit.ready(player, "pass", 1) then
+		local due = math.ceil(RideMath.tripDue(trip, 1, Clock.now()))
+		Kit.toast(player, if due == 0 then "Gate 1. The plane is here now. Hurry!" else "Gate 1. The plane lands in " .. due .. " seconds.")
+	end
+end
+
+-- a small copy of the thing in your hand that really flies away
+local function throwCopy(tool: Tool, velocity: Vector3, float: number): BasePart?
+	local handle = handleOf(tool)
+	if not handle then
+		return nil
+	end
+	local model = Instance.new("Model")
+	model.Name = "Thrown"
+	local body = Instance.new("Part")
+	body.Name = "Body"
+	body.Size = Vector3.new(0.9, 0.4, 1.4)
+	body.Transparency = 1
+	body.CFrame = handle.CFrame * CFrame.new(0, 0.3, -0.7)
+	body.CanQuery = false
+	body.Parent = model
+	for _, bit in tool:GetChildren() do
+		if bit.Name == "Bit" and bit:IsA("BasePart") then
+			local copy = bit:Clone()
+			for _, inside in copy:GetChildren() do
+				if inside:IsA("Weld") then
+					inside:Destroy()
+				end
+			end
+			local weld = Instance.new("Weld")
+			weld.Part0, weld.Part1, weld.C0 = body, copy, body.CFrame:ToObjectSpace(bit.CFrame)
+			weld.Parent = copy
+			copy.Parent = model
+		end
+	end
+	if float > 0 then
+		local hook = Instance.new("Attachment")
+		hook.Parent = body
+		local lift = Instance.new("VectorForce")
+		lift.Attachment0, lift.RelativeTo, lift.ApplyAtCenterOfMass = hook, Enum.ActuatorRelativeTo.World, true
+		lift.Force = Vector3.new(0, body.AssemblyMass * Workspace.Gravity * float, 0)
+		lift.Parent = body
+	end
+	model.Parent = Workspace
+	body.AssemblyLinearVelocity = velocity
+	body:SetNetworkOwner(nil)
+	Debris:AddItem(model, 6)
+	return body
+end
+
+function acts.plane(player, tool)
+	local root = Kit.root(player)
+	if root and Kit.ready(player, "throw", 2) then
+		local body = throwCopy(tool, root.CFrame.LookVector * 44 + Vector3.new(0, 7, 0), 0.93)
+		if body then
+			body.CFrame = CFrame.lookAlong(root.Position + root.CFrame.LookVector * 2.5 + Vector3.new(0, 1.6, 0), root.CFrame.LookVector)
+			body.CanCollide = false
+			Kit.fx("hop", body, nil, 60)
+		end
+	end
+end
+
+function acts.kick(player, tool)
+	local root = Kit.root(player)
+	if root and Kit.ready(player, "throw", 1) then
+		local body = throwCopy(tool, root.CFrame.LookVector * 46 + Vector3.new(0, 20, 0), 0)
+		if body then
+			body.Size = Vector3.new(1.2, 1.2, 1.2);
+			(body :: Part).Shape = Enum.PartType.Ball
+			body.CustomPhysicalProperties = PhysicalProperties.new(0.3, 0.4, 0.75)
+			Kit.fx("thud", body, nil, 60)
+		end
+	end
+end
+
+-- on the sea you can stand on the board (see Bay)
+function acts.surf(player)
+	if Items.surf then
+		Items.surf(player)
+	end
+end
+
 function acts.wear(player, tool, item)
 	local character = player.Character
 	if not character then
@@ -338,6 +462,8 @@ function acts.wear(player, tool, item)
 	local colour = colours[math.random(#colours)]
 	if item.note == "cap" then
 		Looks.add(character, "cap", colour)
+	elseif item.note == "pillow" or item.note == "phones" or item.note == "racer" then
+		Looks.add(character, item.note, colour)
 	elseif item.note == "scarf" then
 		Looks.scarf(character, colour)
 	else
@@ -433,7 +559,17 @@ local function carried(player: Player): { Tool }
 	return found
 end
 
-function Items.give(player: Player, name: string): boolean
+-- takes something back, like the key of a hotel room
+function Items.lose(player: Player, name: string)
+	for _, tool in carried(player) do
+		if tool.Name == name then
+			tool:Destroy()
+		end
+	end
+end
+
+-- marks: extra facts that the thing remembers, like the number of a hotel room
+function Items.give(player: Player, name: string, marks: { [string]: any }?): boolean
 	local item = list[name]
 	local backpack, humanoid = player:FindFirstChildOfClass("Backpack"), Kit.humanoid(player)
 	if not item or not backpack or not humanoid then
@@ -451,6 +587,11 @@ function Items.give(player: Player, name: string): boolean
 		mine[i]:Destroy()
 	end
 	local tool = build(name, item)
+	if marks then
+		for mark, value in marks do
+			tool:SetAttribute(mark, value)
+		end
+	end
 	tool.Activated:Connect(function()
 		if tool.Parent == player.Character then
 			acts[item.kind](player, tool, item)

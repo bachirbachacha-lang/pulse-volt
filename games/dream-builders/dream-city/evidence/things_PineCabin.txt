@@ -1,4 +1,4 @@
-PineCabin: tried 20, rays 4250, seconds 6912
+PineCabin: tried 20, rays 4724, seconds 5754
   toilet            1  +Sound.Playing=1 Fx:flush=1
   cook              1  Show:choose=1
   slide             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
@@ -17,4 +17,3 @@ NO EFFECT 0
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

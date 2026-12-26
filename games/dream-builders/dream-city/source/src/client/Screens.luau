@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Clock = require(city.Clock)
 local Apps = require(script.Parent.Apps)
+local Boards = require(script.Parent.Boards)
 local Channels = require(script.Parent.Channels)
 local Films = require(script.Parent.Films)
 local Paint = require(script.Parent.Paint)
@@ -21,6 +22,8 @@ local screens: { [BasePart]: Screen } = {}
 local playing: { Screen } = {}
 local folder: Folder
 
+-- every kind of screen there is. Animals and water jets have a kind too, but nothing to draw.
+local KINDS = { tv = true, pc = true, gym = true, board = true, arcade = true, canvas = true, fish = true, cinema = true, trips = true, flights = true, radar = true, bowl = true, laps = true, match = true }
 local SHAPE = { tv = 16 / 9, pc = 1.5, gym = 2.2, board = 2, arcade = 1, cinema = 2.19 }
 
 local function faceOf(part: BasePart): Enum.NormalId
@@ -65,7 +68,7 @@ local function draw(screen: Screen)
 		return
 	end
 	local wide, high = measure(part)
-	local pixels = if screen.kind == "cinema" then 1000 elseif screen.kind == "tv" or screen.kind == "board" then 560 else 420
+	local pixels = if screen.kind == "cinema" or screen.kind == "match" then 1000 elseif screen.kind == "flights" or screen.kind == "trips" then 760 elseif screen.kind == "tv" or screen.kind == "board" then 560 else 420
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = part.Name
 	gui.Adornee = part
@@ -77,7 +80,10 @@ local function draw(screen: Screen)
 	gui.ResetOnSpawn = false
 	screen.gui = gui
 	local pad = Paint.pad(gui, SHAPE[screen.kind] or wide / high, "#000000")
-	if screen.kind == "tv" then
+	local board = Boards[screen.kind]
+	if board then
+		screen.update = board(pad, part)
+	elseif screen.kind == "tv" then
 		local channel = Channels.list[part:GetAttribute("Channel") or 1] or Channels.list[1]
 		screen.update = channel.make(pad)
 		-- the name of the programme, for a moment, when somebody has changed the channel
@@ -116,7 +122,7 @@ local function draw(screen: Screen)
 end
 
 -- paintings and boards tell the time themselves, everything else counts from the moment the server started
-local ABSOLUTE = { gym = true, canvas = true, fish = true, cinema = true }
+local ABSOLUTE = { gym = true, canvas = true, fish = true, cinema = true, trips = true, flights = true, radar = true, bowl = true, laps = true, match = true }
 local function refresh(screen: Screen)
 	local update = screen.update
 	if update then
@@ -177,9 +183,9 @@ local function choose()
 end
 
 local function add(part: Instance)
-	if part:IsA("BasePart") and part:GetAttribute("Kind") and not screens[part] then
+	if part:IsA("BasePart") and KINDS[part:GetAttribute("Kind")] and not screens[part] then
 		local wide, high = measure(part)
-		screens[part] = { part = part, kind = part:GetAttribute("Kind"), reach = math.clamp(math.max(wide, high) * 9, 34, 150), gui = nil, look = "", update = nil, banner = nil, changed = 0, clock = nil }
+		screens[part] = { part = part, kind = part:GetAttribute("Kind"), reach = math.clamp(math.max(wide, high) * 9, 34, if part:GetAttribute("Kind") == "match" then 260 else 150), gui = nil, look = "", update = nil, banner = nil, changed = 0, clock = nil }
 	end
 end
 local function remove(part: Instance)

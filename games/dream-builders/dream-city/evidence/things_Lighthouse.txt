@@ -1,0 +1,9 @@
+Lighthouse: tried 4, rays 1853, seconds 5784
+  telescope         2  Show:telescope=2 Toast=1
+  hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
+  slide             1  +Sound.Playing=1 Fx:hop=1 SLID=1 Show:slide=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

@@ -8,7 +8,7 @@ local Move = {}
 local going: { [BasePart]: Tween } = {}
 
 function Move.start()
-	Remotes.Move.OnClientEvent:Connect(function(part: BasePart?, goal: CFrame, seconds: number, size: Vector3?)
+	Remotes.Move.OnClientEvent:Connect(function(part: BasePart?, goal: CFrame, seconds: number, size: Vector3?, even: boolean?)
 		-- the part can be missing when it is too far away to be loaded
 		if not part then
 			return
@@ -21,7 +21,7 @@ function Move.start()
 		if size then
 			change.Size = size
 		end
-		local tween = TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), change)
+		local tween = TweenService:Create(part, TweenInfo.new(seconds, if even then Enum.EasingStyle.Linear else Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), change)
 		going[part] = tween
 		tween:Play()
 		tween.Completed:Once(function()

@@ -7,12 +7,19 @@ PL=[ # file, name on the map, x, z, way the front looks
  ('coffeeshop','Bean and Dream',-60,-128,'R'),('bakery','Golden Crumb',-60,-162,'R'),('pizzeria','Slice of the Moon',-60,-195,'R'),('bookshop','Story Nook',-60,-228,'R'),
  ('clothes','Thread and Thimble',60,-127,'L'),('toyshop','Toy Rocket',60,-160,'L'),('florist','Petal Street',60,-192,'L'),('icecream','Scoops',60,-224,'L'),
  ('villa','Palm Villa',-72,-464,'F'),('courtyard','Courtyard House',0,-464,'F'),('family','Family House',72,-464,'F'),('cottage','Garden Cottage',-72,-492,'B'),('villa2','Garden Villa',0,-492,'B'),('cabin','Pine Cabin',72,-492,'B'),
- ('townrow','Town Houses',-144,-412,'R'),('family2','Brick House',144,-412,'L'),('streets','Streets',0,0,'F')]
+ ('townrow','Town Houses',-144,-412,'R'),('family2','Brick House',144,-412,'L'),('streets','Streets',0,0,'F'),
+ # the second city by the sea
+ ('bay','Dream Bay',0,0,'F'),('train','Sky Train Line',0,0,'F'),('bayrides','Bay Rides',0,0,'F'),('pier','The Pier',0,0,'F'),('lighthouse','Lighthouse',1216,-92,'L'),('island','Treasure Island',1420,-560,'F'),
+ ('airport','Dream Bay Airport',600,178,'F'),('mall','Bay Mall',632,-162,'B'),('hotel','Sea Breeze Hotel',804,-256,'L'),('stadium','Dream Bay Stadium',632,-442,'F'),('karts','Bay Karts',402,-240,'F'),('waterpark','Splash Bay',840,36,'F'),('animalpark','Happy Paws',400,44,'F'),
+ ('needle','Sky Needle',560,-25,'F'),('showroom','Dream Drive',706,-25,'F'),('beachhouse','Blue Beach House',790,-420,'L'),('beachhouse2','Yellow Beach House',790,-500,'L'),('bayvilla','Bay Villa',552,120,'B'),('baycourt','Bay Courtyard',632,120,'B'),('bayfamily','Bay Family House',713,120,'B')]
+OUTSIDE=('Streets','DreamBay')                       # ground and street things, not buildings
+NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides')   # nothing you travel to
+UP={'island':-4}                                     # stands at sea level
 SKIP=('TestGround',)
 def main():
     st={}; P=[]; R=[]; M=[]; sw=0
     for f,n,x,z,w in PL:
-        d=json.load(open(f'out/{f}.json')); st.update(d['styles']); Q=yaw(FACE[w]); t=(x,0,z); g=n.replace(' ','')
+        d=json.load(open(f'out/{f}.json')); st.update(d['styles']); Q=yaw(FACE[w]); t=(x,UP.get(f,0),z); g=n.replace(' ','')
         go=[a+b for a,b in zip(mv(Q,[d['start'][0],0,d['start'][1]]),t)]; k=0
         for p in d['parts']:
             if p['n'] in SKIP: continue
@@ -21,7 +28,7 @@ def main():
             P.append(q)
         sw=max(sw,k)
         for r in d['rooms']:
-            a=mv(Q,[r['x'][0],0,r['z'][0]]); c=mv(Q,[r['x'][1],0,r['z'][1]]); R.append(dict(r,n=g+'/'+r['n'],x=sorted((a[0]+x,c[0]+x)),z=sorted((a[2]+z,c[2]+z))))
+            a=mv(Q,[r['x'][0],0,r['z'][0]]); c=mv(Q,[r['x'][1],0,r['z'][1]]); R.append(dict(r,n=g+'/'+r['n'],y=r['y']+t[1],x=sorted((a[0]+x,c[0]+x)),z=sorted((a[2]+z,c[2]+z))))
         M.append(dict(file=f,name=n,id=g,x=x,z=z,way=w,door=[round(go[0],2),round(go[2],2)],parts=sum(p['n'] not in SKIP for p in d['parts'])))
     json.dump(dict(styles=st,parts=P,rooms=R,start=[0,-60]),open('out/city.json','w')); json.dump(M,open('out/map.json','w'),indent=0)
     print('parts',len(P),'rooms',len(R),'seats',sum('seat' in p for p in P),'doors',sum('root' in p for p in P),'usable',sum('use' in p for p in P),'lamps',sum('light' in p for p in P)); return P

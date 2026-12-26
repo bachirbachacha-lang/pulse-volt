@@ -15,8 +15,8 @@ def lights(b,w,zf,zr,yf,yr,s=.55):
     for q in(-1,1): b.box(q*w/2-q*.31,q*w/2-q*1.75,yf-s/2,yf+s/2,zf-.07,zf+.1,'neon_white','HeadLight',nc=1); b.box(q*w/2-q*.2,q*w/2-q*1.7,yr-s/2,yr+s/2,zr-.1,zr+.07,'neon_red','TailLight',nc=1)
     b.box(-.9,.9,yf-1.35,yf-.85,zf-.09,zf+.05,'whiteboard','Plate',nc=1); b.box(-.9,.9,yr-1.2,yr-.7,zr-.05,zr+.09,'whiteboard','Plate',nc=1)
 CARS=dict(   # length, width, bonnet height, roof height, windscreen foot/top z, back glass top/foot z, seats rows, top speed, title
- saloon=(17,7.4,3.95,6.35,-3.2,-.9,3.6,6.0,(-.3,3.0),85,'City Saloon'), suv=(16.6,7.8,4.5,7.2,-3.9,-2.2,6.9,7.7,(-1,2.4),78,'Family Explorer'),
- sports=(16.6,7.6,3.45,5.75,-2.7,.1,2.9,6.4,(.9,),120,'Falcon Sport'), hatch=(13.6,7,3.95,6.4,-3.1,-1.4,4.6,6.0,(-.5,2.6),76,'Little Sparrow'), pickup=(18.4,7.8,4.4,7.0,-3.9,-2.1,2.6,3.0,(-.6,),80,'Desert Pickup'))
+ saloon=(17,7.4,3.95,6.35,-3.2,-.9,3.6,6.0,(-.3,3.0),85,'City Saloon'), suv=(16.6,7.8,4.5,7.2,-3.9,-2.2,6.9,7.7,(-1,2.4),78,'Family Camel'),
+ sports=(16.6,7.6,3.45,5.75,-2.7,.1,2.9,6.4,(.9,),120,'Sandfox Sport'), hatch=(13.6,7,3.95,6.4,-3.1,-1.4,4.6,6.0,(-.5,2.6),76,'Little Sparrow'), pickup=(18.4,7.8,4.4,7.0,-3.9,-2.1,2.6,3.0,(-.6,),80,'Desert Pickup'))
 def car(b,kind='saloon',paint='paint_blue',seats='cognac',extra=None):
     L,W,HB,HR,wf,wt,gt,gf,rows,top,title=CARS[kind]; h=W/2; l=L/2; r=1.45 if kind in('suv','pickup') else 1.3; zf,zr=-l+2.9,l-3.0; a=r+.32; y0=r*.75; ym=2*r+.28; name={'taxi':'City Taxi','patrol':'Patrol Car','doctor':'Clinic Car'}.get(extra,title)
     with b.group('Car'):

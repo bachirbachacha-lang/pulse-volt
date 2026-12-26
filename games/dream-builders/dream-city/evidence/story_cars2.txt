@@ -1,0 +1,13 @@
+== cars2
+  1 x Family Camel
+  1 x Speed Boat
+  1 x Little Sparrow
+  2 x Bay Kart
+  1 x School Bus
+  2 x City Taxi
+  1 x Fishing Boat
+  1 x Desert Pickup
+  1 x City Saloon
+PASSED 188  FAILED 0
+ERRORS 0
+WARNINGS 0

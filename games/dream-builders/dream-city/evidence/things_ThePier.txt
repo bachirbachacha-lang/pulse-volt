@@ -1,0 +1,14 @@
+ThePier: tried 32, rays 5230, seconds 5789
+  Chassis F        10  +Seat.Occupant=10 SEATED=10
+  telescope         2  Show:telescope=2 Toast=1
+  carousel          1  +HorseSaddle.Occupant=1 Move:=1 SEATED=1 Toast=2
+  board             1  Show:waiting=1
+  fishing           4  +Holder_splash.CFrame=4 +Particles_splash.Color=4 +Particles_splash.Size=4 +Particles_splash.Transparency=4 +Sound.Playing=4 Fx:quack=1 Fx:splash=4 Move:=1 Toast=5 UsePrompt.ActionText=4
+  order             1  Show:choose=1
+  arcade            3  Move:=3 Show:arcade=3 Toast=3
+  Chassis          10  +Attachment.CFrame=10 +Boat@Lights=10 +DriverSeat.Occupant=10 +Rush.Playing=10 +UsePrompt.Enabled=10 SEATED=10 Toast=10
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

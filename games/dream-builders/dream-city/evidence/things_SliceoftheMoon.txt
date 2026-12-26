@@ -1,4 +1,4 @@
-SliceoftheMoon: tried 4, rays 1262, seconds 6925
+SliceoftheMoon: tried 4, rays 1739, seconds 5720
   cook              1  Show:choose=1 Toast=1
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
   hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
@@ -8,4 +8,3 @@ NO EFFECT 0
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

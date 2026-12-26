@@ -1,0 +1,11 @@
+== cars5
+  1 x Patrol Car
+  1 x Wave Rider
+  2 x Sandfox Sport
+  1 x City Taxi
+  3 x Little Sparrow
+  1 x Bay Kart
+  1 x Speed Boat
+PASSED 175  FAILED 0
+ERRORS 0
+WARNINGS 0

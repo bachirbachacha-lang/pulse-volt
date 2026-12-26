@@ -1,0 +1,5 @@
+== rideCamelRide
+  CamelRide: waited 3 s, up to 9 studs a second, 57 studs away, height 9 to 9, hardest push 30
+PASSED 12  FAILED 0
+ERRORS 0
+WARNINGS 0

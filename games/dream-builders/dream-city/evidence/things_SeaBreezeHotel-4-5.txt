@@ -1,0 +1,24 @@
+SeaBreezeHotel 4/5: tried 118, rays 28663, seconds 5557
+  order             7  Move:=2 Show:choose=7
+  slide             4  +Sound.Playing=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
+  switch F          9  +Downlight@GlowColour=3 +Downlight@Off=3 +PointLight.Enabled=3 +Sound.Playing=9 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Downlight.Color=3 Downlight.Material=3 Fx:click=9 Fx:ding=1 Move:=2
+  hinge            14  +Sound.Playing=14 Door_Handle.CFrame=14 Door_Leaf.CFrame=14 Door_Leaf.CanCollide=14 Fx:door=14 Move:=16 UsePrompt.ActionText=14
+  TubSeat           1  +TubSeat.Occupant=1 SEATED=1
+  toilet            7  +Sound.Playing=7 Fx:flush=7 Move:=2
+  song              1  Show:choose=1
+  button*          15  +Sound.Playing=1 Fx:ding=8 LiftDoor.CFrame=3 LiftDoor.CanCollide=3 Move:=38 Toast=1
+  tv F              6  +Screen@Off=6 +Sound.Playing=6 Fx:click=6
+  curtain F         6  +Sound.Playing=6 CurtainL.CFrame=6 CurtainL.Size=6 CurtainR.CFrame=6 CurtainR.Size=6 Fx:rustle=6 Move:=12 UsePrompt.ActionText=6
+  shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 Move:=2 UsePrompt.ActionText=6
+  call              2  +Sound.Playing=2 Fx:ding=3 LiftDoor.CFrame=2 LiftDoor.CanCollide=2 Move:=6
+  tv                9  +Screen@Fed=1 +Sound.Playing=9 Fx:click=9 Screen@Channel=8
+  wardrobe          6  Move:=2 Show:choose=6
+  lamp F            6  +PointLight.Enabled=6 +Shade@GlowColour=6 +Shade@Off=6 +Sound.Playing=6 Fx:click=6 Move:=2 Shade.Color=6 Shade.Material=6
+  note*             5  +Sound.Playing=5 Move:=4
+  tap               7  +Holder_drops.CFrame=7 +Loop_water.Playing=7 +Particles_drops.Color=7 +Particles_drops.Enabled=7 +Particles_drops.Size=7 +Particles_drops.Transparency=7 +Tap@On=7 Move:=2 Stream.Transparency=7 UsePrompt.ActionText=7
+  bed               7  RESTING=7 Show:sleep=7
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

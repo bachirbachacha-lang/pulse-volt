@@ -435,10 +435,12 @@ Report: `VILLA10_REV3_REPORT.md`. Evidence: `evidence/2026-11-09_villa10_rev3_re
 
 **Next session starting point:** wait for the owner. No live edits. Villa 6 is untouched.
 
-## Cloud session (22 and 24 Dec 2026): Dream City, a new separate test place; no live edits
+## Cloud session (22, 24 and 25 Dec 2026): Dream City and Dream Bay, a new separate test place; no live edits
 Folder: `dream-city/`. Start with `dream-city/READ_ME_FIRST.md`; it has the checklist for the first Studio test. Test numbers: `dream-city/TEST_RESULTS.md`.
 - **Owner's request:** everything in the tower usable (hot tub, pool, TVs with anything on them), and more places: a school, cities, marriages, houses, offices, coffee shops.
 - **Built:** `DreamBuilders_TEST_City.rbxl`, one `.rbxm` per building, and all scripts. Nothing in `DreamBuilders.rbxl` was opened or changed.
+- **Added on 25 Dec:** Dream Bay, a second city by the sea, in the same file. A road and a sky train join the two. Beach with real water, pier, boats, lighthouse, island, airport (plane and helicopter rides), mall (rink, bowling, arcade), hotel, stadium, kart track, water park, animal park, view tower with a giant slide, car show room, 5 homes.
+- **Decision, claw machines:** free, no money, and the player steers the claw, so it is a game of skill and not of luck.
 - **Decision, bars:** Roblox makes a place with bars or wine bottles 18+. The tower now has juice bars, and the wine cellar is an arcade room.
 - **Decision, marriages:** Roblox does not allow dating or romance between players. There is a party hall instead (Rose Hall). One of its four party styles is the wedding party of two story people. `Config.WeddingParty = false` removes it.
 - **Tested:** only in a test copy of Roblox written for this (`dream-city/source/test/`). **Not tested in Studio:** real driving, speed on a phone, looks, sounds, two real players.

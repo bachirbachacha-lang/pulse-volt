@@ -1,0 +1,29 @@
+SeaBreezeHotel 3/5: tried 119, rays 29517, seconds 5554
+  order             9  Move:=4 Show:choose=9
+  slide             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:door=3 Move:=3 UsePrompt.ActionText=3
+  call              3  +Sound.Playing=3 Fx:ding=4 LiftDoor.CFrame=3 LiftDoor.CanCollide=3 Move:=8
+  hinge            16  +Sound.Playing=16 Door_Handle.CFrame=16 Door_Leaf.CFrame=16 Door_Leaf.CanCollide=16 Fx:door=16 Move:=24 UsePrompt.ActionText=16
+  TubSeat           1  +TubSeat.Occupant=1 SEATED=1
+  toilet            6  +Sound.Playing=6 Fx:flush=6 Move:=2
+  wardrobe          6  Show:choose=6
+  BathSeat          1  PRESS FAILED: switched off=1
+  button*          14  +Sound.Playing=3 Fx:ding=7 LiftDoor.CFrame=5 LiftDoor.CanCollide=5 Move:=34 Toast=1
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Suitcase=1 Toast=1
+  tv F              6  +Screen@Off=6 +Sound.Playing=6 Fx:click=6
+  curtain F         6  +Sound.Playing=6 CurtainL.CFrame=6 CurtainL.Size=6 CurtainR.CFrame=6 CurtainR.Size=6 Fx:rustle=6 Move:=12 UsePrompt.ActionText=6
+  fire F            1  +Holder_steam.CFrame=1 +Particles_incense.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Fx:hiss=1 HotStone.Transparency=1 HotStone@On=1 UsePrompt.ActionText=1
+  shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 UsePrompt.ActionText=6
+  telescope         1  Show:telescope=1
+  tv                6  +Sound.Playing=6 Fx:click=6 Screen@Channel=6
+  tap               7  +Holder_drops.CFrame=7 +Loop_water.Playing=7 +Particles_drops.Color=7 +Particles_drops.Enabled=7 +Particles_drops.Size=7 +Particles_drops.Transparency=7 +Tap@On=7 Move:=4 Stream.Transparency=7 UsePrompt.ActionText=7
+  lamp F            7  +PointLight.Enabled=7 +Shade@GlowColour=7 +Shade@Off=7 +Sound.Playing=7 Fx:click=7 Move:=4 Shade.Color=7 Shade.Material=7
+  note*             5  +Sound.Playing=5 Move:=4
+  switch F          8  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=8 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=8 Move:=2
+  bed               6  RESTING=6 Show:sleep=6
+NOT REACHABLE 0
+NO EFFECT 1
+   BathSeat | Workspace.DreamCity.SeaBreezeHotel.SeaBreezeHotel.L5_Spa.RoyalSuite.Bathtub.BathSeat | 844, 56.559998, -306.25
+    press failed BathSeat Workspace.DreamCity.SeaBreezeHotel.SeaBreezeHotel.L5_Spa.RoyalSuite.Bathtub.BathSeat 844, 56.559998, -306.25 switched off
+ERRORS 0
+WARNINGS 0
+NOTES

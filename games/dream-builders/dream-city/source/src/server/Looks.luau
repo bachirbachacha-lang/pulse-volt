@@ -156,6 +156,26 @@ function hats.glasses(t)
 	t.head(0.24, 0.06, -0.55, 0.26, 0.2, 0.04, "#bfe3ff", M.SmoothPlastic)
 end
 
+function hats.racer(t, c)
+	t.head(0, 0.12, 0.06, 1.5, 1.45, 1.55, c, M.SmoothPlastic, "Ball")
+	t.head(0, 0.12, -0.6, 1.02, 0.42, 0.34, "#26303f", M.SmoothPlastic)
+	t.head(0, 0.78, 0.1, 0.24, 0.14, 1.1, "#ffffff", M.SmoothPlastic)
+end
+function hats.phones(t, c)
+	t.head(0, 0.68, 0.02, 1.2, 0.12, 0.2, "#2f3237", M.SmoothPlastic)
+	t.head(-0.64, 0.38, 0.02, 0.12, 0.62, 0.2, "#2f3237", M.SmoothPlastic)
+	t.head(0.64, 0.38, 0.02, 0.12, 0.62, 0.2, "#2f3237", M.SmoothPlastic)
+	t.head(-0.66, 0, 0.02, 0.28, 0.6, 0.6, c, M.SmoothPlastic, "Ball")
+	t.head(0.66, 0, 0.02, 0.28, 0.6, 0.6, c, M.SmoothPlastic, "Ball")
+end
+function hats.pillow(t, c)
+	for i = 0, 6 do
+		-- a half ring that is open at the front
+		local a = math.rad(-120 + 40 * i)
+		t.head(0.62 * math.sin(a), -0.62, 0.05 + 0.55 * math.cos(a), 0.56, 0.46, 0.56, c, M.Fabric, "Ball")
+	end
+end
+
 -- Whole outfits ------------------------------------------------------------------------
 local outfits: { [string]: (t: Tailor) -> () } = {}
 outfits["Business suit"] = function(t)
@@ -307,6 +327,20 @@ function Looks.scarf(character: Model, colour: string)
 	local t = tailor(character, fresh(character, "DreamHat_scarf"))
 	t.on(TOP[1], 0, 0.78, 0, 1.45, 0.32, 1.25, colour, M.Fabric, "Cylinder")
 	t.on(TOP[1], 0.35, 0.15, -0.6, 0.34, 1.2, 0.12, colour)
+end
+
+-- white boots with a blade under each foot
+function Looks.skates(character: Model, on: boolean)
+	local folder = fresh(character, "DreamHat_skates")
+	if not on then
+		folder:Destroy()
+		return
+	end
+	local t = tailor(character, folder)
+	t.shell(SHOES, 1.16, "#fafafa", M.Leather)
+	for _, foot in SHOES do
+		t.on(foot, 0, -0.22, 0, 0.12, 0.2, 1.5, "#c6ccd4", M.Metal)
+	end
 end
 
 function Looks.shirt(character: Model, colour: string)

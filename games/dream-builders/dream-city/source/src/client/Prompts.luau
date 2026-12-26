@@ -46,6 +46,7 @@ function Prompts.clear(from: Vector3, thing: Instance, character: Instance?): bo
 	-- stop a little earlier: a light switch sits inside the wall it belongs to
 	local goal = from + way * ((long - 0.9) / long)
 	local rays = RaycastParams.new()
+	rays.IgnoreWater = true
 	local skip: { Instance } = { if thing:IsA("Attachment") and thing.Parent then thing.Parent else thing }
 	if character then
 		table.insert(skip, character)

@@ -1,5 +1,5 @@
 == travel
-  trips: 29
-PASSED 201  FAILED 0
+  trips: 51
+PASSED 397  FAILED 0
 ERRORS 0
 WARNINGS 0

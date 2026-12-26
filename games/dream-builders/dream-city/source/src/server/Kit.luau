@@ -111,7 +111,8 @@ local lastToken = 0
 -- opens a window with choices. Only a whole number from 1 to count, for the newest question, from somebody who is still close, is accepted.
 function Kit.ask(player: Player, window: string, data: { [string]: any }, count: number, part: BasePart?, answer: (choice: number) -> (), stay: boolean?)
 	lastToken += 1
-	questions[player] = { token = lastToken, count = count, part = part, distance = Config.UseDistance + 6, stay = stay == true, answer = answer }
+	local reach = if part then part:GetAttribute("Reach") or 0 else 0
+	questions[player] = { token = lastToken, count = count, part = part, distance = math.max(Config.UseDistance, reach) + 6, stay = stay == true, answer = answer }
 	data.token = lastToken
 	Remotes.Show:FireClient(player, window, data)
 end
@@ -208,7 +209,7 @@ function Kit.begin(part: BasePart)
 	end
 	local run = use.run
 	if run then
-		Kit.prompt(if use.high then Kit.sign(part) else part, use.action or "Use", part:GetAttribute("What") or use.object, function(player, prompt)
+		Kit.prompt(if use.high then Kit.sign(part) else part, part:GetAttribute("Do") or use.action or "Use", part:GetAttribute("What") or use.object, function(player, prompt)
 			run(player, part, prompt)
 		end, { key = use.key, distance = part:GetAttribute("Reach") or use.distance, hold = use.hold, wait = use.wait })
 	end
@@ -259,11 +260,12 @@ end
 -- Moving parts ----------------------------------------------------------------------
 -- Every device draws the smooth movement by itself. The server puts the part in its new place at the end.
 local moves: { [BasePart]: number } = setmetatable({}, { __mode = "k" }) :: any
-function Kit.move(part: BasePart, goal: CFrame, seconds: number, size: Vector3?)
+-- even: always the same speed, like a rolling ball. Without it the movement starts and stops softly, like a door.
+function Kit.move(part: BasePart, goal: CFrame, seconds: number, size: Vector3?, even: boolean?)
 	local this = (moves[part] or 0) + 1
 	moves[part] = this
 	for _, player in Kit.around(part.Position, 260) do
-		Remotes.Move:FireClient(player, part, goal, seconds, size)
+		Remotes.Move:FireClient(player, part, goal, seconds, size, even)
 	end
 	task.delay(seconds, function()
 		if moves[part] == this and part.Parent then

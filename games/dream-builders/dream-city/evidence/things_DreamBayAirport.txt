@@ -1,0 +1,18 @@
+DreamBayAirport: tried 59, rays 6485, seconds 5814
+  toilet            4  +Sound.Playing=4 Fx:flush=4
+  locker            1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:door=1 LockerDoor.CFrame=1 Move:=1 TOOL Adventure book=1 Toast=1
+  board             3  Show:waiting=3
+  order             9  Move:=1 Show:choose=9
+  switch F          9  +Downlight@GlowColour=8 +Downlight@Off=8 +PointLight.Enabled=8 +Sound.Playing=9 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=2 Downlight.Color=8 Downlight.Material=8 Fx:click=9 Loop_water.Playing=2 Particles_drops.Enabled=2 Stream.Transparency=2 Tap@On=2 UsePrompt.ActionText=2
+  telescope         2  Show:telescope=2
+  hinge             5  +Sound.Playing=5 Door_Handle.CFrame=5 Door_Leaf.CFrame=5 Door_Leaf.CanCollide=5 Fx:door=5 Move:=5 Toast=1 UsePrompt.ActionText=5
+  tap               4  +Holder_drops.CFrame=4 +Loop_water.Playing=4 +Particles_drops.Color=4 +Particles_drops.Enabled=4 +Particles_drops.Size=4 +Particles_drops.Transparency=4 +Tap@On=4 Stream.Transparency=4 UsePrompt.ActionText=4
+  button*           4  +Sound.Playing=1 Fx:ding=2 LiftDoor.CFrame=1 LiftDoor.CanCollide=2 Move:=8
+  call              2  +Sound.Playing=2 Fx:ding=3 LiftDoor.CFrame=1 LiftDoor.CanCollide=2 Move:=6
+  checkin           4  +Sound.Playing=4 Case.CFrame=4 CaseHandle.CFrame=4 CaseWheel.CFrame=4 Fx:thud=4 Move:=16 TOOL Boarding pass=4 Toast=4
+  take             12  +Holder_sparkle.CFrame=12 +Particles_sparkle.Color=12 +Particles_sparkle.Size=12 +Particles_sparkle.Transparency=12 +Sound.Playing=12 Fx:sparkle=12 TOOL Neck pillow=2 TOOL Snack bar=2 TOOL Suitcase=4 TOOL Teddy bear=2 TOOL Toy plane=2 Toast=12
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

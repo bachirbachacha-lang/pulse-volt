@@ -1,0 +1,12 @@
+HappyPaws: tried 18, rays 3211, seconds 5840
+  switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
+  hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
+  board             1  Show:waiting=1
+  take              7  +Holder_sparkle.CFrame=7 +Particles_sparkle.Color=7 +Particles_sparkle.Size=7 +Particles_sparkle.Transparency=7 +Sound.Playing=7 Fx:sparkle=7 TOOL Arabic coffee=1 TOOL Dates=1 TOOL Milk=1 TOOL Snack=4 Toast=7
+  fountain          1  +Holder_splash.CFrame=1 +Particles_splash.Color=1 +Particles_splash.Size=1 +Particles_splash.Transparency=1 +Sound.Playing=1 Fx:splash=1 Toast=1
+  order             7  +Holder_sparkle.CFrame=3 +Particles_sparkle.Color=3 +Particles_sparkle.Size=3 +Particles_sparkle.Transparency=3 +Sound.Playing=3 Fx:click=3 Fx:sparkle=3 Show:choose=4 TOOL Banana=1 TOOL Fresh fish=1 TOOL Meatballs=1 Toast=4
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

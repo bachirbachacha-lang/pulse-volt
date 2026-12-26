@@ -1,4 +1,4 @@
-SunnyClinic: tried 22, rays 3348, seconds 6944
+SunnyClinic: tried 22, rays 3825, seconds 5707
   switch F          5  +Downlight@GlowColour=5 +Downlight@Off=5 +PointLight.Enabled=5 +Sound.Playing=5 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=1 Downlight.Color=5 Downlight.Material=5 Fx:click=5
   hinge             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:door=3 Move:=3 Toast=1 UsePrompt.ActionText=3
   wardrobe          1  Show:choose=1
@@ -11,4 +11,3 @@ NO EFFECT 0
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

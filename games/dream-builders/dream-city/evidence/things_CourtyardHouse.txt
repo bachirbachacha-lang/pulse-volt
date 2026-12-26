@@ -1,4 +1,4 @@
-CourtyardHouse: tried 47, rays 7477, seconds 4736
+CourtyardHouse: tried 47, rays 7954, seconds 5662
   order             3  Show:choose=3
   BathSeat          1  PRESS FAILED: switched off=1
   fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
@@ -23,4 +23,3 @@ NO EFFECT 1
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

@@ -198,6 +198,7 @@ local function list(parent: Instance, columns: number, height: number, place: UD
 		ScrollBarThickness = 5,
 		ScrollBarImageColor3 = LOOK.gold,
 		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ClipsDescendants = true,
 	}, parent)
 	make("UIGridLayout", { CellSize = UDim2.new(1 / columns, -10, 0, height), CellPadding = UDim2.fromOffset(8, 8), SortOrder = Enum.SortOrder.LayoutOrder }, frame)
 	return frame
@@ -281,17 +282,53 @@ function windows.certificate(data)
 	words(paper, "Dream City", UDim2.fromScale(0.1, 0.8), UDim2.fromScale(0.8, 0.1), 16, { Font = SERIF, TextColor3 = Color3.fromRGB(160, 112, 34) })
 end
 
--- The map -------------------------------------------------------------------------------------------
-function windows.map(data)
-	local window = Ui.window("Where do you want to go?", 980, 620, nil)
-	local edge = Places.edge
-	local wide, tall = edge.z1 - edge.z0, edge.x1 - edge.x0
-	local function go(i: number)
-		Remotes.Answer:FireServer(data.token, i)
-		Ui.close()
+-- "Sky Train: 23": counts down while you wait for a ride. It does not stop you from walking around.
+local ticket: Frame?
+function windows.waiting(data)
+	if ticket then
+		ticket:Destroy()
+		ticket = nil
 	end
-	-- the map lies on its side, so it fits a wide screen: the park is on the right, the homes are on the left
-	local holder = make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(0.7, -8, 1, 0) }, window.body)
+	if not data.till then
+		return
+	end
+	local card = make("Frame", { Name = "Waiting", BackgroundColor3 = LOOK.card, BackgroundTransparency = 0.06, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -84), Size = UDim2.fromOffset(330, 74) }, screen)
+	Ui.round(card, 14)
+	make("UIStroke", { Color = LOOK.gold, Transparency = 0.45, Thickness = 1.5 }, card)
+	local count = words(card, "", UDim2.fromScale(0.03, 0.12), UDim2.fromScale(0.2, 0.76), 36, { Font = BOLD, TextColor3 = LOOK.gold })
+	words(card, data.title, UDim2.fromScale(0.26, 0.12), UDim2.fromScale(0.7, 0.36), 20, { Font = BOLD, TextXAlignment = Enum.TextXAlignment.Left })
+	words(card, "Wait here. You get on by yourself.", UDim2.fromScale(0.26, 0.52), UDim2.fromScale(0.7, 0.32), 15, { TextColor3 = LOOK.dim, TextXAlignment = Enum.TextXAlignment.Left })
+	ticket = card
+	task.spawn(function()
+		while card.Parent and workspace:GetServerTimeNow() < data.till + 15 do
+			count.Text = tostring(math.max(0, math.ceil(data.till - workspace:GetServerTimeNow())))
+			task.wait(0.2)
+		end
+		card:Destroy()
+	end)
+end
+
+-- The map -------------------------------------------------------------------------------------------
+-- One page for every city. It opens on the page of the city where you are.
+local function cityAt(place: Vector3?): number
+	if place then
+		for i, one in Places.cities do
+			local e = one.edge
+			if place.X >= e.x0 and place.X <= e.x1 and place.Z >= e.z0 - 40 and place.Z <= e.z1 + 40 then
+				return i
+			end
+		end
+		return if place.X > Places.cities[1].edge.x1 then 2 else 1
+	end
+	return 1
+end
+
+-- draws the page of one city. The map lies on its side, so it fits a wide screen: x goes up, z goes to the right.
+local function mapPage(body: Frame, which: number, go: (i: number) -> ()): Frame
+	local page = make("Frame", { Name = "Page", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, body)
+	local edge = Places.cities[which].edge
+	local wide, tall = edge.z1 - edge.z0, edge.x1 - edge.x0
+	local holder = make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(0.7, -8, 1, 0) }, page)
 	local map = make("Frame", { BackgroundColor3 = Color3.fromRGB(196, 214, 170), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ClipsDescendants = true }, holder)
 	make("UIAspectRatioConstraint", { AspectRatio = wide / tall }, map)
 	Ui.round(map, 10)
@@ -299,40 +336,123 @@ function windows.map(data)
 		return UDim2.fromScale((z0 - edge.z0) / wide, (edge.x1 - x1) / tall), UDim2.fromScale((z1 - z0) / wide, (x1 - x0) / tall)
 	end
 	for _, one in Places.ground do
-		local place, size = area(one.x0, one.x1, one.z0, one.z1)
-		local patch = make("Frame", { BackgroundColor3 = Color3.fromHex(one.colour), Position = place, Size = size }, map)
-		if one.round then
-			make("UICorner", { CornerRadius = UDim.new(0.2, 0) }, patch)
+		if one.city == which then
+			local place, size = area(one.x0, one.x1, one.z0, one.z1)
+			local patch = make("Frame", { BackgroundColor3 = Color3.fromHex(one.colour), Position = place, Size = size }, map)
+			if one.round then
+				make("UICorner", { CornerRadius = UDim.new(0.2, 0) }, patch)
+			end
 		end
 	end
+	local frame = list(page, 1, 40, UDim2.new(0.7, 8, 0, 46), UDim2.new(0.3, -8, 1, -46))
+	local dark = Color3.fromRGB(26, 32, 48)
+	local count = 0
 	for i, one in Places.list do
-		local place, size = area(one.x0, one.x1, one.z0, one.z1)
-		local spot = make("TextButton", { BackgroundColor3 = Color3.fromHex(one.colour), Position = place, Size = size, Text = "", AutoButtonColor = true, ZIndex = 3 }, map)
-		make("UICorner", { CornerRadius = UDim.new(0.12, 0) }, spot)
-		make("UIStroke", { Color = Color3.fromRGB(40, 48, 66), Transparency = 0.5 }, spot)
-		words(spot, one.short, UDim2.fromScale(0.03, 0.14), UDim2.fromScale(0.94, 0.72), 15, { Font = BOLD, TextColor3 = Color3.fromRGB(26, 32, 48), ZIndex = 4 })
-		spot.Activated:Connect(function()
-			go(i)
-		end)
+		if one.city == which then
+			count += 1
+			local number, turn = tostring(count), 0
+			for _, other in Places.list do
+				if other ~= one and other.city == which and math.abs(other.x - one.x) < 14 and math.abs(other.z - one.z) < 40 then
+					turn = if count % 2 == 0 then 5 else -5
+				end
+			end
+			local colour = Color3.fromHex(one.colour)
+			local place, size = area(one.x0, one.x1, one.z0, one.z1)
+			local spot = make("TextButton", { BackgroundColor3 = colour, Position = place, Size = size, Text = "", AutoButtonColor = true, ZIndex = 3 }, map)
+			make("UICorner", { CornerRadius = UDim.new(0.12, 0) }, spot)
+			make("UIStroke", { Color = Color3.fromRGB(40, 48, 66), Transparency = 0.5 }, spot)
+			spot.Activated:Connect(function()
+				go(i)
+			end)
+			-- A small place has no room for its name, so it shows a number. The same number stands in the list.
+			local label = words(spot, number, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.94, 0.8), 15, { AnchorPoint = Vector2.new(0.5, 0.5), Font = BOLD, TextColor3 = dark, ZIndex = 4 })
+			local lines = one.short:split(" ")
+			local longest = 0
+			for _, line in lines do
+				longest = math.max(longest, #line)
+			end
+			local function write()
+				local wideBox, tallBox = spot.AbsoluteSize.X, spot.AbsoluteSize.Y
+				local fits = longest * 7.5 <= wideBox * 0.94 and #lines * 11 <= tallBox * 0.8
+				label.Text = if fits then one.short else number
+				label.Size = if fits then UDim2.fromScale(0.94, 0.8) else UDim2.fromOffset(math.max(17, wideBox * 0.94), math.max(13, tallBox * 0.8))
+				-- in a row of very narrow shops the numbers stand higher and lower in turns
+				label.Position = UDim2.new(0.5, 0, 0.5, if wideBox >= 14 then 0 else turn)
+			end
+			write()
+			spot:GetPropertyChangedSignal("AbsoluteSize"):Connect(write)
+			local button = Ui.button(frame, one.name, UDim2.new(), UDim2.new(), function()
+				go(i)
+			end, { LayoutOrder = i })
+			local name = button:FindFirstChildOfClass("TextLabel")
+			if name then
+				name.Position, name.Size = UDim2.new(0, 42, 0.12, 0), UDim2.new(1, -50, 0.76, 0)
+			end
+			local badge = make("Frame", { Name = "Number", BackgroundColor3 = colour, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 7, 0.5, 0), Size = UDim2.fromOffset(30, 24) }, button)
+			Ui.round(badge, 6)
+			words(badge, number, UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.8), 15, { Font = BOLD, TextColor3 = dark })
+		end
 	end
-	local you = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), BackgroundColor3 = Color3.fromRGB(230, 57, 70), ZIndex = 6 }, map)
+	local you = make("Frame", { Name = "You", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), BackgroundColor3 = Color3.fromRGB(230, 57, 70), ZIndex = 6, Visible = false }, map)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, you)
 	make("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 2 }, you)
 	task.spawn(function()
 		while map:IsDescendantOf(game) do
 			local here = rootPlace()
+			you.Visible = here ~= nil and cityAt(here) == which
 			if here then
 				you.Position = UDim2.fromScale(math.clamp((here.Z - edge.z0) / wide, 0, 1), math.clamp((edge.x1 - here.X) / tall, 0, 1))
 			end
 			task.wait(0.2)
 		end
 	end)
-	local frame = list(window.body, 1, 40, UDim2.new(0.7, 8, 0, 0), UDim2.new(0.3, -8, 1, 0))
-	for i, one in Places.list do
-		Ui.button(frame, one.name, UDim2.new(), UDim2.new(), function()
-			go(i)
-		end, { LayoutOrder = i })
+	return page
+end
+
+function windows.map(data)
+	local window = Ui.window("Where do you want to go?", 980, 640, nil)
+	local function go(i: number)
+		Remotes.Answer:FireServer(data.token, i)
+		Ui.close()
 	end
+	local tabs: { TextButton } = {}
+	local page: Frame?
+	local function turnTo(which: number)
+		if page then
+			page:Destroy()
+		end
+		for i, tab in tabs do
+			tab.BackgroundColor3 = if i == which then Color3.fromRGB(74, 96, 150) else LOOK.soft
+		end
+		page = mapPage(window.body, which, go)
+	end
+	for i, one in Places.cities do
+		-- the buttons for the cities stand above the list, so the map can use the whole height
+		local share = 0.3 / #Places.cities
+		tabs[i] = Ui.button(window.body, one.name, UDim2.new(0.7 + (i - 1) * share, 8, 0, 0), UDim2.new(share, -13, 0, 38), function()
+			turnTo(i)
+		end, { Name = "City" .. i, ZIndex = 5 })
+	end
+	turnTo(cityAt(rootPlace()))
+end
+
+-- The claw machine ------------------------------------------------------------------------------------
+-- Small, at the bottom of the screen, so you can see the claw while you steer it.
+function windows.claw(data)
+	local window = Ui.window("Grab a toy!", 400, 206, 13)
+	window.card.AnchorPoint = Vector2.new(0.5, 1)
+	window.card.Position = UDim2.new(0.5, 0, 1, -12)
+	local body = window.body
+	local function press(text: string, x: number, y: number, w: number, h: number, choice: number, settings: { [string]: any }?)
+		Ui.button(body, text, UDim2.fromScale(x, y), UDim2.fromScale(w, h), function()
+			Remotes.Answer:FireServer(data.token, choice)
+		end, settings)
+	end
+	press("Left", 0, 0.26, 0.21, 0.48, 1)
+	press("Right", 0.46, 0.26, 0.21, 0.48, 2)
+	press("Away", 0.23, 0, 0.21, 0.47, 3)
+	press("To me", 0.23, 0.53, 0.21, 0.47, 4)
+	press("GRAB", 0.71, 0.06, 0.29, 0.88, 5, { BackgroundColor3 = Color3.fromRGB(198, 74, 74) })
 end
 
 -- Sleeping and photos -----------------------------------------------------------------------------------

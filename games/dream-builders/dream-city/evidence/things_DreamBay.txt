@@ -1,0 +1,16 @@
+DreamBay: tried 39, rays 4442, seconds 5763
+  map               1  Show:map=1
+  order             3  Show:choose=3 Toast=1
+  fountain          2  +Holder_splash.CFrame=2 +Particles_splash.Color=2 +Particles_splash.Size=2 +Particles_splash.Transparency=2 +Sound.Playing=2 Fx:splash=2 Toast=2
+  Chassis          10  +Attachment.CFrame=10 +Car@Lights=10 +DriverSeat.Occupant=10 +Rush.Playing=10 +UsePrompt.Enabled=10 SEATED=10 Toast=10
+  shower            3  +Holder_mist.CFrame=3 +Holder_shower.CFrame=3 +Loop_water.Playing=3 +Particles_mist.Color=3 +Particles_mist.Enabled=3 +Particles_mist.Size=3 +Particles_mist.Transparency=3 +Particles_shower.Color=3 +Particles_shower.Enabled=3 +Particles_shower.Size=3 +Particles_shower.Transparency=3 +ShowerHead@On=3 UsePrompt.ActionText=3
+  telescope         4  Show:telescope=4
+  wardrobe          4  Show:choose=4
+  football          1  +BeachBall@Kicker=1 +Sound.Playing=1 Fx:thud=1
+  Chassis F        10  +Seat.Occupant=10 SEATED=10
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Surfboard=1 Toast=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

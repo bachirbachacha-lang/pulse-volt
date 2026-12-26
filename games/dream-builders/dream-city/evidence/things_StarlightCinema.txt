@@ -1,4 +1,4 @@
-StarlightCinema: tried 15, rays 1961, seconds 6929
+StarlightCinema: tried 15, rays 2437, seconds 5637
   switch F          3  +Downlight@GlowColour=3 +Downlight@Off=3 +PointLight.Enabled=3 +Sound.Playing=3 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=1 Downlight.Color=3 Downlight.Material=3 Fx:click=3
   arcade            3  Show:arcade=3
   order             3  Show:choose=3
@@ -10,4 +10,3 @@ NO EFFECT 0
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

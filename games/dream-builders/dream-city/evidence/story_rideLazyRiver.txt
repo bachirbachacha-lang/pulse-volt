@@ -1,0 +1,5 @@
+== rideLazyRiver
+  LazyRiver: waited 0 s, up to 6 studs a second, 46 studs away, height 0 to 0, hardest push 12
+PASSED 11  FAILED 0
+ERRORS 0
+WARNINGS 0

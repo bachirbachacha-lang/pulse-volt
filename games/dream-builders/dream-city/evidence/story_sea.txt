@@ -1,0 +1,7 @@
+== sea
+  caught: 1 Toy star, 4 Fresh fish, 1 Cap, 3 Gold coin, 1 Adventure book
+  surfing: 170 studs in 6 s, up to 34 studs a second, height -0.8
+  telescopes: 19
+PASSED 296  FAILED 0
+ERRORS 0
+WARNINGS 0

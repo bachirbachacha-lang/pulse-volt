@@ -1,0 +1,32 @@
+BayVilla: tried 64, rays 12456, seconds 5885
+  hottub            1  +Particles_bubbles.Enabled=1 +Particles_mist.Enabled=1 +PointLight.Enabled=1 +Sound.Playing=1 +TubPanel@Look=1 Fx:click=1 PointLight.Color=1 UsePrompt.ActionText=1
+  slide             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  BathSeat          2  PRESS FAILED: switched off=2
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge            10  +Sound.Playing=10 Door_Handle.CFrame=10 Door_Leaf.CFrame=10 Door_Leaf.CanCollide=10 Fx:ding=2 Fx:door=10 Move:=10 Toast=2 UsePrompt.ActionText=10
+  TubSeat           4  +TubSeat.Occupant=4 SEATED=4
+  washer            2  +Sound.Playing=2 +UsePrompt.Enabled=2 Fx:wash=2
+  toilet            3  +Sound.Playing=3 Fx:flush=3
+  switch F          7  +Downlight@GlowColour=7 +Downlight@Off=7 +PendantLamp@GlowColour=3 +PendantLamp@Off=3 +PointLight.Enabled=7 +Sound.Playing=7 Downlight.Color=7 Downlight.Material=7 Fx:click=7 Loop_water.Playing=1 Particles_drops.Enabled=1 PendantLamp.Color=3 PendantLamp.Material=3 Stream.Transparency=1 Tap@On=1 UsePrompt.ActionText=1
+  read              2  Show:book=2
+  cook              2  Show:choose=2 Toast=1
+  tv                2  +Sound.Playing=2 Fx:click=2 Screen@Channel=2
+  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 Fx:rustle=2 Move:=4 UsePrompt.ActionText=2
+  bath              2  +Loop_water.Playing=2 +UsePrompt.Enabled=2 Move:=2 Stream.Transparency=2 Water.Transparency=2
+  shower            2  +Holder_mist.CFrame=2 +Holder_shower.CFrame=2 +Loop_water.Playing=2 +Particles_mist.Color=2 +Particles_mist.Enabled=2 +Particles_mist.Size=2 +Particles_mist.Transparency=2 +Particles_shower.Color=2 +Particles_shower.Enabled=2 +Particles_shower.Size=2 +Particles_shower.Transparency=2 +ShowerHead@On=2 UsePrompt.ActionText=2
+  roller            1  +Sound.Playing=1 Fx:roller=1 GarageDoor.CanCollide=1 Move:=1
+  tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
+  tap               5  +Holder_drops.CFrame=5 +Loop_water.Playing=5 +Particles_drops.Color=5 +Particles_drops.Enabled=5 +Particles_drops.Size=5 +Particles_drops.Transparency=5 +Tap@On=5 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=5 UsePrompt.ActionText=5
+  mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1
+  wardrobe          3  Show:choose=3
+  lamp F            6  +PointLight.Enabled=5 +Shade@GlowColour=6 +Shade@Off=6 +Sound.Playing=6 Fx:click=6 Shade.Color=6 Shade.Material=6
+  bed               3  RESTING=3 Show:sleep=3
+NOT REACHABLE 0
+NO EFFECT 2
+   BathSeat | Workspace.DreamCity.BayVilla.PalmVilla.Upstairs.Bathtub.BathSeat | 556.8, 12.559998, 93.350006
+   BathSeat | Workspace.DreamCity.BayVilla.PalmVilla.Upstairs.Bathtub.BathSeat | 545.35, 12.559998, 63
+    press failed BathSeat Workspace.DreamCity.BayVilla.PalmVilla.Upstairs.Bathtub.BathSeat 556.8, 12.559998, 93.350006 switched off
+    press failed BathSeat Workspace.DreamCity.BayVilla.PalmVilla.Upstairs.Bathtub.BathSeat 545.35, 12.559998, 63 switched off
+ERRORS 0
+WARNINGS 0
+NOTES

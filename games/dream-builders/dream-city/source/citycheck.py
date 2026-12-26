@@ -1,12 +1,19 @@
 """City check: ground has no holes or doubled surfaces, no building stands in another, every door and every street thing can be walked to."""
 import json, numpy as np, collections, sys
-from streets import X0,X1,Z0,Z1
+from streets import X0,X1,Z0,Z1,BAY
+from city import OUTSIDE
+X1,Z0,Z1=1240,min(Z0,BAY[2]),max(Z1,BAY[3])        # both cities and the pier
 D=json.load(open('out/city.json')); P=D['parts']; M=json.load(open('out/map.json'))
 C=np.array([p['c'] for p in P]); S=np.array([p['s'] for p in P]); R=np.abs(np.array([p['R'] for p in P])); E=np.einsum('nij,nj->ni',R,S)/2; LO=C-E; HI=C+E
 B=[p['b'] for p in P]; nc=np.array([bool(p.get('nc')) for p in P]); door=np.array(['door' in p for p in P]); rot=np.array([not np.allclose(np.sort(r,axis=None)[-3:],1,atol=1e-3) for r in R]); sh=[p['sh'] for p in P]
 W,H=int(X1-X0),int(Z1-Z0); gx=X0+.5+np.arange(W); gz=Z0+.5+np.arange(H)
 def cell(i,g=-1e-6):
     a=max(0,int(np.ceil(LO[i,0]-g-X0-.5))); b=max(0,min(W,int(np.floor(HI[i,0]+g-X0-.5))+1)); c=max(0,int(np.ceil(LO[i,2]-g-Z0-.5))); d=max(0,min(H,int(np.floor(HI[i,2]+g-Z0-.5))+1)); return slice(a,b),slice(c,d)
+# 0 a lift only goes up and down in its own shaft
+shaft=collections.defaultdict(set)
+for i,p in enumerate(P):
+    if 'zone' in p: shaft[(p.get('bank'),p['zone'][0])].add((p['b'],round(C[i,0]),round(C[i,2])))
+twice={k:v for k,v in shaft.items() if len(v)>1}; print('lifts',len(shaft),'with the same name in two places',len(twice),twice or '')
 # 1 ground
 cnt=np.zeros((W,H),int); top=np.full((W,H),-9.); same=collections.Counter(); owner=np.full((W,H),-1)
 G=[i for i in range(len(P)) if not nc[i] and not door[i] and sh[i]=='Block' and not rot[i] and -.7<HI[i,1]<-.05 and S[i,1]>=.9]
@@ -15,13 +22,14 @@ for i in G:
     if dup.any(): same[(P[i]['b']+':'+P[i]['n']+':'+P[i]['st'],P[o[dup][0]]['b']+':'+P[o[dup][0]]['n']+':'+P[o[dup][0]]['st'],tuple(np.round(C[i],0)))]+=int(dup.sum())
     cnt[s]+=1; top[s]=np.maximum(top[s],HI[i,1]); owner[s]=np.where(HI[i,1]>=top[s]-1e-9,i,o)
 hole=cnt==0
-for i in range(len(P)):
-    if not nc[i] and hole[cell(i)].any() and LO[i,1]<.2 and HI[i,1]>-9.5: hole[cell(i)]&=False
+for i in range(len(P)):                                              # .02 more, because many edges lie exactly in the middle of a cell
+    if not nc[i] and LO[i,1]<.2 and HI[i,1]>-17 and hole[cell(i,.02)].any(): hole[cell(i,.02)]&=False
+SEAX=1026; hole[int(SEAX-X0):]=False                                 # out at sea there is only the sea floor
 print('ground cells without a floor',int(hole.sum()),[ (int(gx[a]),int(gz[b])) for a,b in list(zip(*np.nonzero(hole)))[:6]]); print('doubled surfaces',len(same)); [print('   ',k,v) for k,v in same.most_common(12)]
 # 2 buildings inside each other
 grid=collections.defaultdict(list); hits=collections.Counter(); ex={}
 for i in range(len(P)):
-    if P[i]['n'] in('Sand','Dune','FarWall') or P[i].get('tr')==1 or HI[i,1]<=.05: continue
+    if P[i]['n'] in('Sand','Dune','FarWall','BeachSand','BeachSlope','SeaFloor','FarSea') or P[i].get('use')=='water' or P[i].get('tr')==1 or HI[i,1]<=.05: continue
     for a in range(int(LO[i,0]//16),int(HI[i,0]//16)+1):
         for b in range(int(LO[i,2]//16),int(HI[i,2]//16)+1): grid[(a,b)].append(i)
 for L in grid.values():
@@ -58,12 +66,12 @@ for m in M:
     if d>2.5: print('   cannot walk to',m['name'],m['door'],round(float(d),1))
 far=[]; n=0
 for i,p in enumerate(P):
-    if p['b']=='Streets' and ('use' in p or 'seat' in p) and p.get('use') not in('water','npc','clock','screen','wheel','carousel','train','duck') and 'Car' not in p['path'].split('/')[1:2] and '/Cars/' not in p['path'] and 'Cabin' not in p['path'] and 'Horse' not in p['path'] and 'TrainCar' not in p['path']:
+    if p['b'] in OUTSIDE and ('use' in p or 'seat' in p) and p.get('use') not in('water','npc','clock','screen','wheel','carousel','train','duck') and 'Car' not in p['path'].split('/')[1:2] and '/Cars/' not in p['path'] and 'Cabin' not in p['path'] and 'Horse' not in p['path'] and 'TrainCar' not in p['path']:
         n+=1; d,j=T.query([C[i,0],C[i,2]]); y=g[pts[j][0],pts[j][1]]+3; dd=(d*d+(C[i,1]-y)**2)**.5
         if dd>9: far.append((p.get('use','seat'),p['path'],[round(float(v),1) for v in C[i]],round(float(dd),1)))
     if p.get('use')=='npc':
         d,_=T.query([C[i,0],C[i,2]])
-        if d>1.6 and p['b']=='Streets': far.append(('npc',p['ua']['Name'],[round(float(v),1) for v in C[i]],round(float(d),1)))
+        if d>1.6 and p['b'] in OUTSIDE: far.append(('npc',p['ua']['Name'],[round(float(v),1) for v in C[i]],round(float(d),1)))
         if 'Path' in p['ua']:
             q=[tuple(map(float,v.split(','))) for v in p['ua']['Path'].split('|')]
             for u,v in zip(q,q[1:]+q[:1]):

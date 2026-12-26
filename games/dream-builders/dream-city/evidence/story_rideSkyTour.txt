@@ -1,0 +1,5 @@
+== rideSkyTour
+  SkyTour: waited 37 s, up to 40 studs a second, 839 studs away, height 4 to 118, hardest push 43
+PASSED 12  FAILED 0
+ERRORS 0
+WARNINGS 0

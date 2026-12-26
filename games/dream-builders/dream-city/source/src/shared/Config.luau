@@ -27,5 +27,5 @@ return {
 	SetWaterLook = true,
 
 	-- small hello message when somebody joins
-	Welcome = "Welcome to Dream City! Walk up to anything and press E to use it.",
+	Welcome = "Welcome to Dream City! Walk up to anything and press the button that pops up.",
 }

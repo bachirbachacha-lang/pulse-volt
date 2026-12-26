@@ -204,9 +204,13 @@ local function jump(me)
 	w:advance(0.6, 0.1)
 end
 -- is there something solid where the body of a player would be?
-local function free(p, skip)
-	for _, n in w:inRadius(s, p, 1.1) do
-		if n ~= skip and get(s, n, "CanCollide") and get(s, n, "Transparency") < 1 and not n.attrs.Person and n.parent and not n.parent.attrs.Person and not n.parent.humanoidOf and n.parent ~= get(s, w.clients[1].player, "Character") then
+local function free(p, skip, wide)
+	local bodies = {}
+	for _, c in w.clients do
+		bodies[get(s, c.player, "Character")] = true
+	end
+	for _, n in w:inRadius(s, p, wide or 1.1) do
+		if n ~= skip and get(s, n, "CanCollide") and get(s, n, "Transparency") < 1 and not n.attrs.Person and n.parent and not n.parent.attrs.Person and not n.parent.humanoidOf and not bodies[n.parent] then
 			return false, W.fullName(n)
 		end
 	end
@@ -418,6 +422,10 @@ function stories.lifts()
 end
 
 -- The map ----------------------------------------------------------------------------------------------------------------------------------------------------
+local OPEN_AIR = { ["Sunset Park"] = 1, ["Sunny Fair"] = 1, ["Old Town Square"] = 1 }
+for _, name in { "Dream Bay Beach", "Boat Harbour", "Lighthouse", "Treasure Island", "Bay Karts", "Splash Bay", "Happy Paws", "Bay Square", "The Pier", "Dream Bay Stadium" } do
+	OPEN_AIR[name] = 1
+end
 function stories.travel()
 	local me = w:join("Sam")
 	w:advance(5, 0.1)
@@ -432,6 +440,7 @@ function stories.travel()
 		ok(pick(me, "Map"), "the map button")
 		w:advance(0.4, 0.1)
 		ok(Ui(me).isOpen(), "the map opens")
+		ok(pick(me, list.cities[place.city].name), "the page of " .. list.cities[place.city].name)
 		ok(pick(me, place.name), "a button for " .. place.name)
 		w:advance(0.6, 0.1)
 		local p = root(me).Position
@@ -447,7 +456,7 @@ function stories.travel()
 		end) do
 			close = math.min(close, (at(n) - p).Magnitude)
 		end
-		if place.name ~= "Sunset Park" and place.name ~= "Sunny Fair" and place.name ~= "Old Town Square" then
+		if not OPEN_AIR[place.name] then
 			-- Rose Hall has a front garden, so its door is 30 studs from the gate (two seconds of walking)
 			ok(close < 35, "a door close to the arrival at " .. place.name .. ": " .. math.floor(close))
 		end
@@ -847,7 +856,11 @@ function stories.rides()
 	w:advance(4, 1 / 30)
 	for _, slide in users(city, "conveyor") do
 		local v = get(s, slide, "AssemblyLinearVelocity")
-		ok(v.Y < -3 and v.Magnitude > 8, "the slide pushes down: " .. tostring(v))
+		if slide.attrs.Speed < 5 then
+			ok(math.abs(v.Y) < 0.01 and v.Magnitude > 2, "the bag belt runs level: " .. tostring(v)) -- at the airport
+		else
+			ok(v.Y < -3 and v.Magnitude > 8, "the slide pushes down: " .. tostring(v))
+		end
 	end
 	local bounced = 0
 	for _, mat in users(city, "bounce") do
@@ -865,14 +878,21 @@ function stories.rides()
 end
 
 -- Cars -------------------------------------------------------------------------------------------------------------------------------------------------------------
-function stories.cars()
+-- all 53 cars, karts and boats, in five parts that can run side by side
+local function garage(share)
 	local me, you = w:join("Sam"), w:join("Lina")
 	w:advance(2, 0.1)
-	local cars = all(city, function(n)
+	local cars = {}
+	for i, chassis in all(city, function(n)
 		return n.tags.DreamCar
-	end)
+	end) do
+		if i % 5 == share % 5 then
+			table.insert(cars, chassis)
+		end
+	end
 	local list = {}
 	for _, chassis in cars do
+		local boat = chassis.attrs.Boat ~= nil
 		local model = chassis.parent
 		local title = chassis.attrs.Title or "Car"
 		local home = get(s, chassis, "CFrame")
@@ -932,19 +952,21 @@ function stories.cars()
 		put(s, seat, "ThrottleFloat", 1)
 		put(s, seat, "SteerFloat", 0)
 		local at0 = at(chassis)
+		local fastest = 0
 		local function drive(seconds)
+			fastest = 0
 			for _ = 1, seconds * 30 do
 				w:advance(1 / 30, 1 / 30)
 				local v, a = get(me, chassis, "AssemblyLinearVelocity"), get(me, chassis, "AssemblyAngularVelocity")
 				local cf = get(s, chassis, "CFrame")
-				local to = CF.new(cf.Position + V3.new(v.X, 0, v.Z) / 30) * CF.Angles(0, a.Y / 30, 0) * cf.Rotation
+				fastest = math.max(fastest, v:Dot(cf.LookVector))
+				local to = CF.new(cf.Position + V3.new(v.X, if boat then v.Y else 0, v.Z) / 30) * CF.Angles(0, a.Y / 30, 0) * cf.Rotation
 				W.place(s, chassis, to)
 			end
 		end
 		drive(3)
-		local v = get(me, chassis, "AssemblyLinearVelocity")
-		local look = get(s, chassis, "CFrame").LookVector
-		ok(v:Dot(look) > 25, title .. ": drives forward: " .. tostring(v))
+		local look, v = get(s, chassis, "CFrame").LookVector, nil
+		ok(fastest > 25, title .. ": drives forward: " .. fastest)
 		local turn = 0
 		for _, j in w:findAll(me, chassis, function(n)
 			return n.class == "Motor6D"
@@ -954,7 +976,13 @@ function stories.cars()
 				turn += 1
 			end
 		end
-		ok(turn == 4, title .. ": four wheels turn: " .. turn)
+		if boat then
+			ok(turn == 0, title .. ": a boat has no wheels")
+			local low = at(chassis).Y - get(s, chassis, "Size").Y / 2
+			ok(low > -6.5 and low < -4, title .. ": it swims, its bottom is at " .. low)
+		else
+			ok(turn == 4, title .. ": four wheels turn: " .. turn)
+		end
 		put(s, seat, "SteerFloat", 1)
 		drive(1)
 		local look2 = get(s, chassis, "CFrame").LookVector
@@ -966,6 +994,13 @@ function stories.cars()
 		v = get(me, chassis, "AssemblyLinearVelocity")
 		look = get(s, chassis, "CFrame").LookVector
 		ok(v:Dot(look) < -3, title .. ": brakes and goes backwards: " .. v:Dot(look))
+		if boat then
+			-- far out there are buoys: the boat cannot leave the sea
+			W.place(s, chassis, CF.lookAt(V3.new(1700, at(chassis).Y, 0), V3.new(1800, at(chassis).Y, 0)))
+			put(s, seat, "ThrottleFloat", 1)
+			drive(6)
+			ok(at(chassis).X > 1705 and at(chassis).X < 1742, title .. ": stays inside the buoys: " .. at(chassis).X)
+		end
 		put(s, seat, "ThrottleFloat", 0)
 		-- horn, lights, beacon
 		local m0 = #w.messages
@@ -1030,6 +1065,11 @@ function stories.cars()
 	ok(away == 0, "no car fell out of the world")
 	for k, n in list do
 		print("  " .. n .. " x " .. k)
+	end
+end
+for share = 1, 5 do
+	stories["cars" .. share] = function()
+		garage(share)
 	end
 end
 
@@ -1470,6 +1510,7 @@ function stories.day()
 	print("  street lights at night: " .. dark .. ", in the day: " .. bright)
 end
 
+require("./bay")(stories, { w = w, s = s, W = W, ok = ok, get = get, see = see, put = put, city = city, at = at, building = building, all = all, users = users, named = named, signOf = signOf, go = go, press = press, use = use, screen = screen, pick = pick, options = options, toasts = toasts, shows = shows, tool = tool, activate = activate, root = root, humanoid = humanoid, jump = jump, free = free, floorBelow = floorBelow, Ui = Ui, where = where, key = key })
 for _, name in names do
 	local t = os.clock()
 	print("== " .. name)

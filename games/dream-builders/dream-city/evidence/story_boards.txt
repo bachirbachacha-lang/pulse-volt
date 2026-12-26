@@ -1,0 +1,5 @@
+== boards
+  boards: 1 laps, 1 match, 3 flights, 3 radar, 4 trips, 6 bowl
+PASSED 40  FAILED 0
+ERRORS 0
+WARNINGS 0

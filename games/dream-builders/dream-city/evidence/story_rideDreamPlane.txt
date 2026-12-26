@@ -1,0 +1,5 @@
+== rideDreamPlane
+  DreamPlane: waited 35 s, up to 105 studs a second, 1133 studs away, height 7 to 230, hardest push 95
+PASSED 12  FAILED 0
+ERRORS 0
+WARNINGS 0

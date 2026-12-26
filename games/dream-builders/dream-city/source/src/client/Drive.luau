@@ -1,12 +1,16 @@
 --!strict
 -- DREAM CITY: driving. The same way of driving as the cars that are already in Dream Builders:
 -- W and S for gas and brake, A and D to steer, Shift to drift. On a phone the thumbstick does all of it.
+-- Boats work the same way, but they glide: they need time to get going and time to stop.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
+local Clock = require(city.Clock)
+local Particles = require(city.Particles)
+local Places = require(city.Places)
 local Sounds = require(city.Sounds)
 local Remotes = city.Remotes
 local Ui = require(script.Parent.Ui)
@@ -18,6 +22,7 @@ local steer, upside = 0, 0
 local controls: Frame?
 local rush: Sound?
 local speedLabel: TextLabel?
+local lapLabel: TextLabel?
 
 local function level(v: Vector3): Vector3
 	return Vector3.new(v.X, 0, v.Z)
@@ -39,10 +44,77 @@ local function myCar(): (Model?, BasePart?, VehicleSeat?)
 	return nil, nil, nil
 end
 
+local SEA = -4 -- the top of the sea
+local rock = 0
+local function sail(chassis: BasePart, seat: VehicleSeat, dt: number): number
+	local cf, v = chassis.CFrame, chassis.AssemblyLinearVelocity
+	local ahead = level(cf.LookVector)
+	if ahead.Magnitude < 0.05 then
+		ahead = Vector3.zAxis
+	end
+	ahead = ahead.Unit
+	local right = ahead:Cross(Vector3.yAxis)
+	local forward, sideways = v:Dot(ahead), v:Dot(right)
+	local gas = if math.abs(seat.ThrottleFloat) < 0.3 then 0 else seat.ThrottleFloat
+	local turn = if math.abs(seat.SteerFloat) < 0.15 then 0 else seat.SteerFloat
+	local top = chassis:GetAttribute("TopSpeed") or 60
+	if gas > 0 then
+		forward = math.min(forward + top * 0.45 * gas * dt, top)
+	elseif gas < 0 then
+		forward = math.max(forward + top * (if forward > 0 then 0.6 else 0.25) * gas * dt, -top * 0.25)
+	else
+		forward -= forward * 0.35 * dt
+	end
+	sideways -= sideways * math.min(1, 1.9 * dt)
+	-- a boat only turns while it moves
+	local quick = math.clamp(math.abs(forward) / top, 0, 1)
+	steer += (turn - steer) * math.min(1, 4 * dt)
+	local yaw = -steer * (0.35 + 0.65 * math.min(1, quick * 3)) * (1.35 - 0.6 * quick) * (if forward < -1 then -1 else 1) * math.min(1, math.abs(forward) / 6)
+	rock += dt
+	local wave = 0.14 * math.sin(rock * 1.6) + 0.35 * quick * math.sin(rock * 5.3)
+	local height = SEA + chassis.Size.Y / 2 - (chassis:GetAttribute("Low") or 1.2) + wave
+	local flow = ahead * forward + right * sideways
+	-- the buoys: here the open sea begins
+	local sea, at = Places.sea, chassis.Position
+	local x = (if at.X < sea.x0 then sea.x0 - at.X elseif at.X > sea.x1 then sea.x1 - at.X else 0)
+	local z = (if at.Z < sea.z0 then sea.z0 - at.Z elseif at.Z > sea.z1 then sea.z1 - at.Z else 0)
+	if x ~= 0 and flow.X * x < 0 then
+		flow = Vector3.new(x * 1.5, 0, flow.Z)
+	end
+	if z ~= 0 and flow.Z * z < 0 then
+		flow = Vector3.new(flow.X, 0, z * 1.5)
+	end
+	chassis.AssemblyLinearVelocity = flow + Vector3.new(0, math.clamp((height - at.Y) * 6, -40, 24), 0)
+	-- the bow comes up when it goes fast, and it leans into the bend
+	local want = CFrame.lookAlong(at, ahead) * CFrame.Angles(0.13 * quick * math.sign(forward) + 0.02 * math.sin(rock * 1.3), 0, -0.3 * steer * quick + 0.02 * math.sin(rock * 1.1))
+	local axis, angle = (want.Rotation * cf.Rotation:Inverse()):ToAxisAngle()
+	if angle > math.pi then
+		angle -= 2 * math.pi
+	end
+	local tilt = if angle == angle and math.abs(angle) > 1e-4 then axis * angle * 5 else Vector3.zero
+	chassis.AssemblyAngularVelocity = Vector3.new(tilt.X, yaw, tilt.Z)
+	return forward
+end
+
+local function dials(forward: number, top: number)
+	if speedLabel then
+		speedLabel.Text = tostring(math.floor(math.abs(forward) + 0.5))
+	end
+	if rush then
+		local u = math.clamp(math.abs(forward) / top, 0, 1)
+		rush.Volume = 0.05 + 0.3 * u
+		rush.PlaybackSpeed = 0.5 + 0.9 * u
+	end
+end
+
 local function step(dt: number)
 	local model, chassis, seat = myCar()
 	if not model or not chassis or not seat or chassis.Anchored then
 		steer = 0
+		return
+	end
+	if chassis:GetAttribute("Boat") then
+		dials(sail(chassis, seat, dt), chassis:GetAttribute("TopSpeed") or 60)
 		return
 	end
 	local cf = chassis.CFrame
@@ -67,6 +139,7 @@ local function step(dt: number)
 	steer += (turn * most - steer) * math.min(1, 7 * dt)
 	local rays = RaycastParams.new()
 	rays.FilterDescendantsInstances = { model, me.Character :: any }
+	rays.IgnoreWater = true -- wheels do not work in the sea
 	if workspace:Raycast(chassis.Position, Vector3.new(0, -(chassis.Size.Y + 6), 0), rays) then
 		local push = math.max(25, top * 0.5)
 		if gas > 0 then
@@ -96,13 +169,25 @@ local function step(dt: number)
 		chassis.CFrame = CFrame.lookAt(at, at + ahead)
 		chassis.AssemblyLinearVelocity, chassis.AssemblyAngularVelocity = Vector3.zero, Vector3.zero
 	end
-	if speedLabel then
-		speedLabel.Text = tostring(math.floor(math.abs(forward) + 0.5))
-	end
-	if rush then
-		local u = math.clamp(math.abs(forward) / top, 0, 1)
-		rush.Volume = 0.05 + 0.3 * u
-		rush.PlaybackSpeed = 0.5 + 0.9 * u
+	dials(forward, top)
+end
+
+-- white water behind every boat that moves
+local wakes: { [BasePart]: ParticleEmitter } = setmetatable({}, { __mode = "k" }) :: any
+local function foam()
+	local camera = workspace.CurrentCamera
+	for _, chassis in CollectionService:GetTagged("DreamCar") do
+		if chassis:IsA("BasePart") and chassis:GetAttribute("Boat") then
+			local speed = if chassis.Anchored or not camera or (chassis.Position - camera.CFrame.Position).Magnitude > 420 then 0 else level(chassis.AssemblyLinearVelocity).Magnitude
+			local wake = wakes[chassis]
+			if not wake and speed > 3 then
+				wake = Particles.at(chassis, "foam", chassis.CFrame.LookVector * (-chassis.Size.Z / 2 - 1) - Vector3.new(0, chassis.Size.Y / 2 - 1.2, 0))
+				wakes[chassis] = wake
+			end
+			if wake then
+				wake.Rate = math.clamp(speed * 0.9, 0, 50)
+			end
+		end
 	end
 end
 
@@ -182,6 +267,12 @@ local function showControls(chassis: BasePart?)
 			Remotes.Car:FireServer(one[2])
 		end, { BackgroundColor3 = Ui.look.card })
 	end
+	lapLabel = nil
+	if chassis:GetAttribute("Kart") then
+		local card = Ui.make("Frame", { BackgroundColor3 = Ui.look.card, BackgroundTransparency = 0.1, Position = UDim2.fromOffset(0, -50), Size = UDim2.fromOffset(318, 42) }, frame)
+		Ui.round(card, 12)
+		lapLabel = Ui.words(card, "", UDim2.fromScale(0.04, 0.12), UDim2.fromScale(0.92, 0.76), 20, { Font = Enum.Font.GothamBold })
+	end
 	controls = frame
 	local sound = Instance.new("Sound")
 	sound.Name = "Rush"
@@ -204,6 +295,12 @@ function Drive.start()
 				before = chassis
 				showControls(chassis)
 			end
+			if chassis and lapLabel then
+				-- the server measures the time, this only shows it
+				local from, best, last = chassis:GetAttribute("LapFrom"), chassis:GetAttribute("LapBest"), chassis:GetAttribute("LapLast")
+				lapLabel.Text = if from then string.format("Lap %.1f", math.max(0, Clock.now() - from)) .. (if last then string.format("   Last %.1f", last) else "") .. (if best then string.format("   Best %.1f", best) else "") else "Drive over the start line"
+			end
+			foam()
 			beacons(workspace:GetServerTimeNow())
 			task.wait(0.1)
 		end

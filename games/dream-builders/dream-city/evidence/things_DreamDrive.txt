@@ -1,0 +1,15 @@
+DreamDrive: tried 22, rays 4589, seconds 5841
+  arcade            2  Show:arcade=2
+  order             1  Show:choose=1
+  tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
+  Chassis           4  +Attachment.CFrame=4 +Car@Lights=4 +DriverSeat.Occupant=4 +Rush.Playing=4 +UsePrompt.Enabled=4 SEATED=4 Toast=4
+  switch F          2  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=2 Downlight.Color=1 Downlight.Material=1 Fx:click=2
+  roller            5  +Sound.Playing=5 Fx:roller=5 GarageDoor.CanCollide=5 Move:=5 Toast=1
+  Chassis F         4  +Seat.Occupant=4 SEATED=4
+  paintcar          1  Toast=1
+  tv                2  +Sound.Playing=2 Fx:click=2 Screen@Channel=2
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

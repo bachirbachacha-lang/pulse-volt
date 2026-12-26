@@ -98,10 +98,14 @@ Remotes.PoolShot.OnServerEvent:Connect(function(player: Player, felt: unknown, d
 			end
 		end
 	end
+	local cleared = down == #game_.balls - 1
 	if white.down then
 		white.down, white.x, white.z = false, -2.2, 0
-		Kit.toast(player, "Oops, the white ball went in!")
-	elseif down > 0 and down == #game_.balls - 1 then
+		if not cleared then
+			Kit.toast(player, "Oops, the white ball went in!")
+		end
+	end
+	if cleared then
 		Kit.toast(player, "Table cleared! New game.")
 		Kit.fx("sparkle", table_, "confetti", 80)
 		game_.balls = PoolSim.rack()
@@ -415,6 +419,7 @@ uses.football = {
 		if root then
 			local look = root.CFrame.LookVector
 			ball.AssemblyLinearVelocity = Vector3.new(look.X, 0, look.Z).Unit * 48 + Vector3.new(0, 17, 0)
+			ball:SetAttribute("Kicker", player.DisplayName)
 			Kit.fx("thud", ball, nil, 60)
 		end
 	end,
@@ -431,6 +436,8 @@ uses.goal = {
 						local half = goal.Size / 2
 						if math.abs(p.X) < half.X and math.abs(p.Y) < half.Y and math.abs(p.Z) < half.Z + 0.6 then
 							scored += 1
+							goal:SetAttribute("Scorer", ball:GetAttribute("Kicker"))
+							goal:SetAttribute("Scored", scored)
 							Kit.fx("sparkle", goal, "confetti", 150)
 							Kit.fx("ding", goal, 9, 150)
 							for _, player in Kit.around(goal.Position, 110) do

@@ -1,5 +1,5 @@
 == home
-  different things to eat, drink, hold and wear: 98
-PASSED 343  FAILED 0
+  different things to eat, drink, hold and wear: 110
+PASSED 382  FAILED 0
 ERRORS 0
 WARNINGS 0

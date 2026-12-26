@@ -37,7 +37,7 @@ local D = {
 	Instance = { Archivable = true },
 	BasePart = { Anchored = false, CanCollide = true, CanTouch = true, CanQuery = true, CastShadow = true, Massless = false, Transparency = 0, Reflectance = 0, Size = V3.new(4, 1.2, 2), CFrame = CF.new(), Color = C3.fromRGB(163, 162, 165), Material = E.Material.Plastic, LocalTransparencyModifier = 0, AssemblyLinearVelocity = V3.zero, AssemblyAngularVelocity = V3.zero, CollisionGroup = "Default" },
 	Part = { Shape = E.PartType.Block },
-	Humanoid = { Health = 100, MaxHealth = 100, WalkSpeed = 16, JumpPower = 50, JumpHeight = 7.2, HipHeight = 2, Sit = false, PlatformStand = false, Jump = false, AutoRotate = true, MoveDirection = V3.zero, RigType = E.HumanoidRigType.R15, UseJumpPower = true, DisplayDistanceType = E.HumanoidDisplayDistanceType.Viewer, FloorMaterial = E.Material.Plastic, NameDisplayDistance = 100, HealthDisplayDistance = 100, DisplayName = "", EvaluateStateMachine = true, BreakJointsOnDeath = true, RequiresNeck = true },
+	Humanoid = { SeatPart = NIL, Health = 100, MaxHealth = 100, WalkSpeed = 16, JumpPower = 50, JumpHeight = 7.2, HipHeight = 2, Sit = false, PlatformStand = false, Jump = false, AutoRotate = true, MoveDirection = V3.zero, RigType = E.HumanoidRigType.R15, UseJumpPower = true, DisplayDistanceType = E.HumanoidDisplayDistanceType.Viewer, FloorMaterial = E.Material.Plastic, NameDisplayDistance = 100, HealthDisplayDistance = 100, DisplayName = "", EvaluateStateMachine = true, BreakJointsOnDeath = true, RequiresNeck = true },
 	Light = { Enabled = true, Brightness = 1, Shadows = false, Color = C3.new(1, 1, 1) },
 	PointLight = { Range = 8 },
 	SpotLight = { Range = 16, Angle = 90, Face = E.NormalId.Front },
@@ -49,7 +49,7 @@ local D = {
 	TextLabel = { Text = "Label", TextColor3 = C3.new(0, 0, 0), TextTransparency = 0, TextScaled = false, TextWrapped = false, TextSize = 8, TextXAlignment = E.TextXAlignment.Center, TextYAlignment = E.TextYAlignment.Center, RichText = false, TextStrokeTransparency = 1, MaxVisibleGraphemes = -1, LineHeight = 1 },
 	TextButton = { Text = "Button", TextColor3 = C3.new(0, 0, 0), TextTransparency = 0, TextScaled = false, TextWrapped = false, TextSize = 8, AutoButtonColor = true, TextXAlignment = E.TextXAlignment.Center, TextYAlignment = E.TextYAlignment.Center, Modal = false, RichText = false, LineHeight = 1 },
 	ImageLabel = { Image = "", ImageColor3 = C3.new(1, 1, 1), ImageTransparency = 0 },
-	ScrollingFrame = { CanvasPosition = rb.Vector2.zero, CanvasSize = rb.UDim2.new(0, 0, 2, 0) },
+	ScrollingFrame = { CanvasPosition = rb.Vector2.zero, CanvasSize = rb.UDim2.new(0, 0, 2, 0), ClipsDescendants = true },
 	ScreenGui = { Enabled = true, IgnoreGuiInset = false, DisplayOrder = 0, ResetOnSpawn = true, ZIndexBehavior = E.ZIndexBehavior.Sibling },
 	SurfaceGui = { Enabled = true, Face = E.NormalId.Front, PixelsPerStud = 50, SizingMode = E.SurfaceGuiSizingMode.FixedSize, CanvasSize = rb.Vector2.new(800, 600), LightInfluence = 0, ZIndexBehavior = E.ZIndexBehavior.Sibling, ClipsDescendants = true, AlwaysOnTop = false },
 	BillboardGui = { Enabled = true, Size = rb.UDim2.new(), StudsOffset = V3.zero, MaxDistance = math.huge, AlwaysOnTop = false },
@@ -71,6 +71,7 @@ local D = {
 	Workspace = { Gravity = 196.2, DistributedGameTime = 0 },
 	IKControl = { Enabled = true, Weight = 1, SmoothTime = 0.05, Priority = 0 },
 	SpecialMesh = { Scale = V3.one, Offset = V3.zero },
+	Player = { ReplicationFocus = NIL },
 	AnimationTrack = { Looped = false, Priority = E.AnimationPriority.Action, IsPlaying = false, Speed = 1, Length = 1 },
 	UserInputService = { TouchEnabled = false, KeyboardEnabled = true, MouseEnabled = true, GamepadEnabled = false },
 	GuiService = { MenuIsOpen = false, SelectedObject = NIL },
@@ -128,6 +129,15 @@ local function isA(node, name)
 	return classes[node.class].is[name] == true
 end
 W.isA = isA
+-- for the tests: a new thing on the server
+function W.make(world, cls, parent, props)
+	local node = newNode(cls, nil)
+	for k, v in props or {} do
+		node.props[k] = v
+	end
+	W.setParent(world, node, parent)
+	return node
+end
 local function visible(realm, node)
 	if realm.isServer then
 		return node.home == nil
@@ -961,8 +971,23 @@ function W:raycast(realm, origin, direction, params)
 			end
 		end
 	end
+	-- water counts too, unless the script says that it does not
+	if not (params and params.IgnoreWater) and not include then
+		for _, w in self.water do
+			local c, h = (w.low + w.high) / 2, (w.high - w.low) / 2
+			local t, n = hitBox({ c.X, c.Y, c.Z, 1, 0, 0, 0, 1, 0, 0, 0, 1, h.X, h.Y, h.Z }, ox, oy, oz, dx, dy, dz)
+			if t and t < bestT then
+				bestT, bestN, best = t, n, "water"
+			end
+		end
+	end
 	if not best then
 		return nil
+	end
+	if best == "water" then
+		local result = { Instance = see(realm, self.terrain), Position = origin + direction * bestT, Distance = direction.Magnitude * bestT, Normal = bestN, Material = E.Material.Water }
+		other[result] = "RaycastResult"
+		return result
 	end
 	local result = { Instance = see(realm, best), Position = origin + direction * bestT, Distance = direction.Magnitude * bestT, Normal = bestN, Material = get(realm, best, "Material") }
 	other[result] = "RaycastResult"
@@ -976,8 +1001,11 @@ function W:inRadius(realm, centre, radius)
 			return
 		end
 		seen[node] = true
-		local ex, ey, ez = reach(b)
-		local x, y, z = math.max(0, math.abs(centre.X - b[1]) - ex), math.max(0, math.abs(centre.Y - b[2]) - ey), math.max(0, math.abs(centre.Z - b[3]) - ez)
+		-- how far the point is outside the (turned) box, along each of its three edges
+		local px, py, pz = centre.X - b[1], centre.Y - b[2], centre.Z - b[3]
+		local x = math.max(0, math.abs(px * b[4] + py * b[7] + pz * b[10]) - b[13])
+		local y = math.max(0, math.abs(px * b[5] + py * b[8] + pz * b[11]) - b[14])
+		local z = math.max(0, math.abs(px * b[6] + py * b[9] + pz * b[12]) - b[15])
 		if b[16] then
 			local far = math.max(0, (centre - V3.new(b[1], b[2], b[3])).Magnitude - b[13])
 			x, y, z = far, 0, 0
@@ -1006,13 +1034,14 @@ function W:inRadius(realm, centre, radius)
 end
 
 -- Sizes on the screen ----------------------------------------------------------------------------------------------------------
+local view = { 1280, 720 } -- the player's screen
 local function layout(realm, node)
 	-- returns the corner and size in pixels
 	if node.class == "ScreenGui" then
 		if get(realm, node, "IgnoreGuiInset") then
-			return 0, -58, 1280, 720
+			return 0, -58, view[1], view[2]
 		end
-		return 0, 0, 1280, 662
+		return 0, 0, view[1], view[2] - 58
 	elseif node.class == "SurfaceGui" then
 		if get(realm, node, "SizingMode") == E.SurfaceGuiSizingMode.FixedSize then
 			local c = get(realm, node, "CanvasSize")
@@ -1104,6 +1133,7 @@ local function layout(realm, node)
 	return px + p.X.Scale * pw + p.X.Offset - a.X * w, py + p.Y.Scale * ph + p.Y.Offset - a.Y * h, w, h
 end
 W.layout = layout
+W.view = view
 
 -- Functions of every class ------------------------------------------------------------------------------------------------------------
 local M = {}
@@ -1505,7 +1535,7 @@ function M.ChangeState(realm, node, state)
 	end
 end
 function M.GetState(_, node)
-	return if node.seat then E.HumanoidStateType.Seated else E.HumanoidStateType.Running
+	return if node.seat then E.HumanoidStateType.Seated elseif node.swims then E.HumanoidStateType.Swimming else E.HumanoidStateType.Running
 end
 function M.LoadAnimation(realm, node, animation)
 	if not node.live then
@@ -2504,6 +2534,19 @@ function W:step(dt)
 	self.time += dt
 	local run = self.services.RunService
 	for _, r in table.clone(self.clients) do
+		-- the normal camera of Roblox stays behind the player
+		local root = r.player.root
+		if root and root.live then
+			local here = get(r, root, "CFrame").Position
+			local by = here - (r.lastSeen or here)
+			r.lastSeen = here
+			if get(r, r.camera, "CameraType") ~= E.CameraType.Scriptable then
+				if by.Magnitude > 1e-4 then
+					put(r, r.camera, "CFrame", get(r, r.camera, "CFrame") + by)
+				end
+				put(r, r.camera, "Focus", CF.new(here + V3.new(0, 1.5, 0)))
+			end
+		end
 		local list = {}
 		for _, b in r.bound do
 			table.insert(list, b)
@@ -2652,6 +2695,7 @@ function W:put(realm, cf)
 		self:leave(p.humanoid)
 	end
 	place(self.server, p.root, cf)
+	realm.lastSeen = cf.Position
 	put(realm, realm.camera, "CFrame", CF.lookAt((cf * CF.new(0, 3.5, 9)).Position, cf.Position + V3.new(0, 1.5, 0)))
 end
 function W:where(realm)

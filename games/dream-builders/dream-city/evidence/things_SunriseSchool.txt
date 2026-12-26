@@ -1,11 +1,11 @@
-SunriseSchool: tried 169, rays 16803, seconds 6976
+SunriseSchool: tried 169, rays 17280, seconds 5652
   spin              1  Disc@Since=1 Disc@Speed=1
-  locker           17  +Sound.Playing=17 +UsePrompt.Enabled=17 Fx:door=17 LockerDoor.CFrame=17 Move:=32 TOOL Apple=3 TOOL Basketball=3 TOOL Cap=2 TOOL Comic=1 TOOL Juice box=3 TOOL Scarf=1 TOOL Snack bar=1 TOOL Teddy bear=3 Toast=17 UsePrompt.Enabled=9
+  locker           17  +Sound.Playing=17 +UsePrompt.Enabled=17 Fx:door=17 LockerDoor.CFrame=17 Move:=32 TOOL Adventure book=1 TOOL Apple=1 TOOL Basketball=2 TOOL Comic=3 TOOL Juice box=4 TOOL Scarf=1 TOOL Snack bar=3 TOOL Teddy bear=2 Toast=17 UsePrompt.Enabled=9
   order             3  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:click=1 Fx:sparkle=1 Move:=1 Show:choose=2 TOOL Water=1 Toast=1
   switch F         10  +Downlight@GlowColour=10 +Downlight@Off=10 +PointLight.Enabled=10 +Sound.Playing=10 ClockHand.CFrame=10 Downlight.Color=10 Downlight.Material=10 Fx:click=10 Loop_water.Playing=5 Particles_drops.Enabled=5 Stream.Transparency=5 Tap@On=5 UsePrompt.ActionText=5
   fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
   hinge            16  +Sound.Playing=16 Door_Handle.CFrame=16 Door_Leaf.CFrame=16 Door_Leaf.CanCollide=16 Fx:door=16 Move:=16 UsePrompt.ActionText=16
-  football          1  +Sound.Playing=1 Football.CFrame=1 Fx:thud=1
+  football          1  +Football@Kicker=1 +Sound.Playing=1 Football.CFrame=1 Fx:thud=1
   bell              1  +Bell@Ringing=1 +Sound.Playing=1 Fx:bell=1 Toast=1
   tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
   toilet            4  +Sound.Playing=4 Fx:flush=4
@@ -29,4 +29,3 @@ NO EFFECT 0
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

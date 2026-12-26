@@ -1,0 +1,18 @@
+DreamBayStadium: tried 42, rays 6323, seconds 5813
+  toilet            4  +Sound.Playing=4 Fx:flush=4
+  locker            6  +Sound.Playing=6 +UsePrompt.Enabled=6 Fx:door=6 LockerDoor.CFrame=6 Move:=11 TOOL Adventure book=1 TOOL Apple=1 TOOL Basketball=1 TOOL Cap=1 TOOL Juice box=1 TOOL Scarf=1 Toast=6 UsePrompt.Enabled=4
+  take              5  +Holder_sparkle.CFrame=5 +Particles_sparkle.Color=5 +Particles_sparkle.Size=5 +Particles_sparkle.Transparency=5 +Sound.Playing=5 Fx:sparkle=5 TOOL Basketball=1 TOOL Cap=2 TOOL Scarf=2 Toast=5
+  quiz              1  Move:=1 Screen@Question=1 Show:quiz=1
+  shower            2  +Holder_mist.CFrame=2 +Holder_shower.CFrame=2 +Loop_water.Playing=2 +Particles_mist.Color=2 +Particles_mist.Enabled=2 +Particles_mist.Size=2 +Particles_mist.Transparency=2 +Particles_shower.Color=2 +Particles_shower.Enabled=2 +Particles_shower.Size=2 +Particles_shower.Transparency=2 +ShowerHead@On=2 UsePrompt.ActionText=2
+  read              1  Show:book=1
+  hinge             5  +Sound.Playing=5 Door_Handle.CFrame=5 Door_Leaf.CFrame=5 Door_Leaf.CanCollide=5 Fx:door=5 Move:=5 UsePrompt.ActionText=5
+  tap               4  +Holder_drops.CFrame=4 +Loop_water.Playing=4 +Particles_drops.Color=4 +Particles_drops.Enabled=4 +Particles_drops.Size=4 +Particles_drops.Transparency=4 +Tap@On=4 Stream.Transparency=4 UsePrompt.ActionText=4
+  football          2  +Football@Kicker=2 +Sound.Playing=2 Football.CFrame=2 Fx:thud=2 Toast=1
+  switch F          6  +Downlight@GlowColour=6 +Downlight@Off=6 +PointLight.Enabled=6 +Sound.Playing=6 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=1 Downlight.Color=6 Downlight.Material=6 Fx:click=6
+  order             5  Show:choose=5
+  wardrobe          1  Show:choose=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

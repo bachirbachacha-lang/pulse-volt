@@ -1,0 +1,12 @@
+SplashBay: tried 14, rays 2888, seconds 5814
+  locker            3  +Sound.Playing=3 +UsePrompt.Enabled=3 Fx:door=3 LockerDoor.CFrame=3 Move:=5 TOOL Comic=2 TOOL Snack bar=1 Toast=3 UsePrompt.Enabled=2
+  board             1  SEATED=1 Toast=1
+  order             2  Move:=1 Show:choose=2
+  slide             5  +Sound.Playing=5 Fx:hop=5 SLID=5 Show:slide=5
+  wardrobe          3  Show:choose=3
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
+GUESSED Player.ReplicationFocus

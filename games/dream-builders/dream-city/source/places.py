@@ -5,8 +5,32 @@ for _n in('rosehall','cinema','supermarket','drivethrough','clinic','firestation
 P['vehicles']=('vehicles','show')
 P['tower']=('tower','tower')
 P['streets']=('streets','streets')
+P['bay']=('bay','bay')
+P['train']=('train','train')
+P['bayrides']=('bayrides','rides')
+P['lighthouse']=('pier','lighthouse')
+P['pier']=('pier','thepier')
+P['island']=('pier','island')
+P['airport']=('airport','airport')
+P['mall']=('mall','mall')
+P['hotel']=('hotel','hotel')
+P['stadium']=('sport','stadium')
+P['karts']=('sport','karts')
+P['waterpark']=('waterpark','waterpark')
+P['animalpark']=('animals','animalpark')
+P['needle']=('skyneedle','needle')
+P['showroom']=('showroom','showroom')
+P['beachhouse']=('beachhouse','beachhouse'); P['beachhouse2']=('places','beachhouse2'); P['bayvilla']=('places','bayvilla'); P['bayfamily']=('places','bayfamily'); P['baycourt']=('places','baycourt')
 P['villa2']=('places','villa2'); P['family2']=('places','family2')
 def villa2(b):
     import houses; houses.villa(b,houses.VP[1],8)
 def family2(b):
     import houses; houses.family(b,houses.FP[1],14)
+def beachhouse2(b):
+    import beachhouse as h; h.beachhouse(b,h.BP[1],21)
+def bayvilla(b):
+    import houses; houses.villa(b,dict(floor='ash',sofa='linen',acc='coral',wood='oakw',feat='sky',rug='sand',kit='white',bed='aqua',out='plaster_white',base='sandstone',slat='aqua',door='coral',car='paint_white'),31)
+def bayfamily(b):
+    import houses; houses.family(b,houses.FP[2],33)
+def baycourt(b):
+    import houses; houses.courtyard(b,dict(bed='teal',acc='mustard',wood='walnut',rug='cream',sofa='sand'),35)

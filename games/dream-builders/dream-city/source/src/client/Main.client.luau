@@ -12,7 +12,7 @@ local function try(what: string, run: () -> ())
 		warn("Dream City: " .. what .. " did not start. " .. tostring(problem))
 	end
 end
-local NAMES = { "Ui", "Move", "Fx", "Body", "Night", "Prompts", "Rides", "Drive", "PoolView", "Arcade", "Screens" }
+local NAMES = { "Ui", "Move", "Fx", "Body", "Play", "Night", "Prompts", "Rides", "Trips", "Machines", "Animals", "Drive", "PoolView", "Arcade", "Screens" }
 for _, name in NAMES do
 	try(name, function()
 		parts[name] = require(script:WaitForChild(name)) :: any

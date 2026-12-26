@@ -107,6 +107,18 @@ for _, id in names do
 		local part = if sign.class == "Attachment" then sign.parent else sign
 		local at = W.placeOf(s, sign)
 		local o = where[key(get(s, part, "CFrame").Position)]
+		if not o and part.props.Name == "Chassis" then
+			-- a car or a boat: the places next to its seats
+			o = { spots = {} }
+			for _, seat in w:findAll(s, part.parent, function(q)
+				return q.class == "Seat" or q.class == "VehicleSeat"
+			end) do
+				local there = where[key(get(s, seat, "CFrame").Position)]
+				for _, p in if there then there.spots else {} do
+					table.insert(o.spots, p)
+				end
+			end
+		end
 		local use = (part.attrs.Use or part.attrs.Door or part.attrs.Lift or part.props.Name) .. (if prompt.class == "ClickDetector" then "*" else "") .. (if get(s, prompt, "KeyboardKeyCode") and prompt.class == "ProximityPrompt" and get(s, prompt, "KeyboardKeyCode").Name == "F" then " F" else "")
 		if part.attrs.Name then
 			continue
@@ -214,6 +226,15 @@ for _, id in names do
 			-- a ride puts you back at its sign a moment after you get off
 			w:leave(me.player.humanoid)
 			w:advance(0.6, 0.1)
+		end
+		local slid = 0
+		while me.player.attrs.Pose and slid < 60 do
+			w:advance(1, 0.1)
+			slid += 1
+		end
+		if slid > 0 then
+			note(use, "SLID")
+			w:advance(1, 0.1)
 		end
 		if me.player.attrs.Resting then
 			local r = w:find(me, w.services.ReplicatedStorage, function(q) return q.props.Name == "GetUp" end)

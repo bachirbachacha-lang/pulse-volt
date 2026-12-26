@@ -1,0 +1,12 @@
+== cars4
+  2 x Family Camel
+  1 x City Saloon
+  2 x Bay Kart
+  1 x Wave Rider
+  1 x Fishing Boat
+  1 x Little Sparrow
+  1 x Desert Pickup
+  1 x Bay Bus
+PASSED 171  FAILED 0
+ERRORS 0
+WARNINGS 0

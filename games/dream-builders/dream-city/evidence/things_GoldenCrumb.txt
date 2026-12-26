@@ -1,4 +1,4 @@
-GoldenCrumb: tried 16, rays 2462, seconds 6900
+GoldenCrumb: tried 16, rays 2939, seconds 5723
   cake              1  +Holder_confetti.CFrame=1 +Holder_sparkle.CFrame=1 +Particles_confetti.Color=1 +Particles_confetti.Size=1 +Particles_confetti.Transparency=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=2 TOOL Party cake=1 Toast=1
   order             2  Show:choose=2 Toast=1
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
@@ -14,4 +14,3 @@ NO EFFECT 0
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

@@ -1,0 +1,9 @@
+TreasureIsland: tried 3, rays 1648, seconds 5786
+  chest             1  +Holder_confetti.CFrame=1 +Particles_confetti.Color=1 +Particles_confetti.Size=1 +Particles_confetti.Transparency=1 +Sound.Playing=1 ChestLid.CFrame=1 Fx:door=1 Fx:sparkle=1 Move:=1 TOOL Gold coin=1 Toast=1
+  bed               1  RESTING=1 Show:sleep=1 Toast=1
+  fire F            1  +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame.Transparency=1 Flame@On=1 Fx:hiss=1 UsePrompt.ActionText=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

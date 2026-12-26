@@ -1,0 +1,25 @@
+BayMall 2/3: tried 72, rays 8838, seconds 5580
+  arcade            8  Show:arcade=8
+  order            11  Move:=2 Show:choose=11 Toast=1
+  belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 UsePrompt.ActionText=1
+  switch F          4  +Downlight@GlowColour=4 +Downlight@Off=4 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=4 +Sound.Playing=4 Downlight.Color=4 Downlight.Material=4 Fx:click=4 PendantLamp.Color=1 PendantLamp.Material=1
+  toilet            2  +Sound.Playing=2 Fx:ding=1 Fx:flush=2 Move:=2
+  song              1  Show:choose=1
+  button*           4  +Sound.Playing=2 Fx:ding=2 LiftDoor.CFrame=2 LiftDoor.CanCollide=2 Move:=10
+  take              9  +Holder_sparkle.CFrame=9 +Particles_sparkle.Color=9 +Particles_sparkle.Size=9 +Particles_sparkle.Transparency=9 +Sound.Playing=9 Fx:sparkle=9 TOOL Basketball=1 TOOL Candy=4 TOOL Comic=1 TOOL Teddy bear=1 TOOL Toy plane=1 TOOL Wooden toy=1 Toast=9
+  tv F              2  +Screen@Off=2 +Sound.Playing=2 Fx:click=2
+  wardrobe          1  Show:choose=1
+  bowl              2  Move:=40 Show:bowl=2
+  note*            11  +Sound.Playing=11
+  read              1  Show:book=1
+  tv                7  +Sound.Playing=7 Fx:click=7 Screen@Channel=7
+  tap               2  +Holder_drops.CFrame=2 +Loop_water.Playing=2 +Particles_drops.Color=2 +Particles_drops.Enabled=2 +Particles_drops.Size=2 +Particles_drops.Transparency=2 +Tap@On=2 Stream.Transparency=2 UsePrompt.ActionText=2
+  hair              3  Show:choose=3
+  claw              1  Show:claw=1
+  weights           1  +Attachment.CFrame=1 +Pad@Busy=1 +UsePrompt.Enabled=1 Fx:lift=1 RESTING=1
+  bed               1  Move:=2 RESTING=1 Show:sleep=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

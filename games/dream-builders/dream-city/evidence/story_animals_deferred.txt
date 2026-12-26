@@ -1,0 +1,5 @@
+== animals
+  animals: 39 (1 Cow, 1 Pony, 2 Elephant, 2 Giraffe, 2 Goat, 2 Tortoise, 2 Zebra, 3 Bunny, 3 Chicken, 3 Sheep, 4 Flamingo, 4 Lion, 4 Monkey, 6 Penguin)
+PASSED 356  FAILED 0
+ERRORS 0
+WARNINGS 0

@@ -1,0 +1,6 @@
+== mall
+  escalators: 5 up, 2 down
+  skating: 0.26, then 0.98, let go 0.74, later 0.00, speed 27
+PASSED 354  FAILED 0
+ERRORS 0
+WARNINGS 0

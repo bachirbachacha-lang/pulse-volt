@@ -114,6 +114,17 @@ function effects.roller(part)
 	play(part, "wind", 2.4, 1.6, 2.1)
 	task.delay(2.1, play, part, "thud", 0.8, 0.8)
 end
+-- a cloud of paint, in the colour that was chosen
+function effects.spray(part, colour)
+	local emitter = Particles.at(part, "paint")
+	emitter.Color = ColorSequence.new(Color3.fromHex(if type(colour) == "string" then colour else "#ffffff"))
+	-- towards the middle of the paint box
+	emitter:Emit(9)
+	play(part, "bubbles", 2.6, 0.5, 0.9)
+	if emitter.Parent then
+		Debris:AddItem(emitter.Parent, 4)
+	end
+end
 function effects.ding(part, n)
 	local first = if type(n) == "number" then n else 5
 	tune(part, { first, first + 5 }, 0.14, 0.8)
@@ -371,6 +382,27 @@ function effects.flash(spot)
 	light.Parent = spot
 	Debris:AddItem(light, 0.14)
 	play(spot, "click", 1, 2)
+end
+
+-- a splash or some sparkles at a place where there is no part, for example on the sea
+function Fx.at(place: Vector3, kind: string, count: number)
+	local spot = Instance.new("Part")
+	spot.Name = "EffectSpot"
+	spot.Anchored, spot.CanCollide, spot.CanQuery, spot.CanTouch = true, false, false, false
+	spot.Transparency = 1
+	spot.Size = Vector3.new(0.4, 0.4, 0.4)
+	spot.CFrame = CFrame.new(place)
+	spot.Parent = workspace
+	if kind == "splash" then
+		play(spot, "splash", 0.9 + math.random() * 0.3)
+	end
+	burst(spot, kind, count)
+	Debris:AddItem(spot, 5)
+end
+
+-- plays one of the sounds of the list at a part, for the other modules on this device
+function Fx.sound(part: BasePart, name: string, speed: number?, volume: number?)
+	play(part, name, speed, volume)
 end
 
 -- Start ---------------------------------------------------------------------------------------------------------

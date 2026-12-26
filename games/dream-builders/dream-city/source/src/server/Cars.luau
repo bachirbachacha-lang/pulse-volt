@@ -1,5 +1,5 @@
 --!strict
--- DREAM CITY: cars, the van, the buses and the fire engine.
+-- DREAM CITY: cars, the van, the buses, the fire engine, the karts and the boats.
 -- The same idea as the cars already in Dream Builders: parked cars stand completely still, the driver's own device drives,
 -- and when the driver gets out the car brakes and parks itself.
 local CollectionService = game:GetService("CollectionService")
@@ -8,12 +8,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Clock = require(city.Clock)
+local Places = require(city.Places)
 local Kit = require(script.Parent.Kit)
 local Remotes = city.Remotes
 
 local Cars = {}
+local SEA = -4 -- the top of the sea
 
-type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, trip: number, left: number, parts: { BasePart } }
+type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, trip: number, left: number, parts: { BasePart }, boat: boolean }
 local cars: { Car } = {}
 
 local function weld(a: BasePart, b: BasePart)
@@ -53,7 +55,9 @@ local function rig(chassis: BasePart): Car?
 		return nil
 	end
 	model.PrimaryPart = chassis
-	chassis.CustomPhysicalProperties = PhysicalProperties.new(2, 0.2, 0.1)
+	local boat = chassis:GetAttribute("Boat") == true
+	-- a boat is light, so the water carries it at the right height: the lowest part is under water
+	chassis.CustomPhysicalProperties = PhysicalProperties.new(if boat then math.clamp((chassis:GetAttribute("Low") or 1.2) / chassis.Size.Y, 0.2, 0.9) else 2, 0.2, 0.1)
 	chassis.CanCollide = true
 	seat.MaxSpeed, seat.Torque, seat.TurnSpeed, seat.HeadsUpDisplay = 0, 0, 0, false
 	for _, part in model:GetDescendants() do
@@ -99,7 +103,12 @@ local function rig(chassis: BasePart): Car?
 			table.insert(parts, part)
 		end
 	end
-	return { model = model, chassis = chassis, seat = seat, home = model:GetPivot(), trip = 0, left = 0, parts = parts }
+	return { model = model, chassis = chassis, seat = seat, home = model:GetPivot(), trip = 0, left = 0, parts = parts, boat = boat }
+end
+
+-- the height of the middle of a boat when it floats
+local function floats(chassis: BasePart): number
+	return SEA + chassis.Size.Y / 2 - (chassis:GetAttribute("Low") or 1.2)
 end
 
 -- brakes a car that nobody drives any more, then parks it
@@ -117,11 +126,12 @@ local function rollOut(car: Car, trip: number)
 		local v = chassis.AssemblyLinearVelocity
 		local flat = Vector3.new(v.X, 0, v.Z)
 		local speed = flat.Magnitude
-		local slower = math.max(0, speed - 70 * dt)
-		chassis.AssemblyLinearVelocity = (if speed > 0 then flat.Unit * slower else Vector3.zero) + Vector3.new(0, v.Y, 0)
+		local slower = math.max(0, speed - (if car.boat then 36 else 70) * dt)
+		local up = if car.boat then math.clamp((floats(chassis) - chassis.Position.Y) * 6, -30, 20) else v.Y
+		chassis.AssemblyLinearVelocity = (if speed > 0 then flat.Unit * slower else Vector3.zero) + Vector3.new(0, up, 0)
 		local turn = chassis.AssemblyAngularVelocity
 		chassis.AssemblyAngularVelocity = Vector3.new(turn.X * 0.9, turn.Y * 0.8, turn.Z * 0.9)
-		if slower < 0.5 and math.abs(v.Y) < 1 then
+		if slower < 0.5 and math.abs(up) < 1 then
 			break
 		end
 	end
@@ -137,6 +147,13 @@ local function rollOut(car: Car, trip: number)
 		local at = car.model:GetPivot().Position + Vector3.new(0, 3, 0)
 		car.model:PivotTo(CFrame.lookAt(at, at + (if flat.Magnitude > 0.01 then flat.Unit else Vector3.zAxis)))
 	end
+	if car.boat then
+		-- quiet and level on the water
+		local look = chassis.CFrame.LookVector * Vector3.new(1, 0, 1)
+		local at = Vector3.new(chassis.Position.X, floats(chassis), chassis.Position.Z)
+		local level = CFrame.lookAt(at, at + (if look.Magnitude > 0.01 then look.Unit else Vector3.zAxis))
+		car.model:PivotTo(level * chassis.CFrame:ToObjectSpace(car.model:GetPivot()))
+	end
 end
 
 local function setUp(chassis: BasePart)
@@ -147,7 +164,7 @@ local function setUp(chassis: BasePart)
 	table.insert(cars, car)
 	local title = chassis:GetAttribute("Title") or "Car"
 	local reach = math.max(chassis.Size.X, chassis.Size.Z) * 0.5 + 8
-	local drive = Kit.prompt(chassis, "Drive", title, function(player)
+	local drive = Kit.prompt(chassis, if car.boat then "Drive the boat" else "Drive", title, function(player)
 		Kit.sit(player, car.seat)
 	end, { distance = reach })
 	local others = Kit.freeSeat(car.model, "Seat")
@@ -197,7 +214,7 @@ local function setUp(chassis: BasePart)
 					end
 				end
 			end
-			Kit.toast(player, "W A S D to drive, Shift to drift, H for the horn, L for the lights. Jump to get out.")
+			Kit.toast(player, if car.boat then "W A S D to steer, H for the horn, L for the lights. Jump to get off." else "W A S D to drive, Shift to drift, H for the horn, L for the lights. Jump to get out.")
 		elseif not humanoid then
 			task.spawn(rollOut, car, car.trip)
 		end
@@ -236,7 +253,9 @@ function Cars.start()
 			for _, car in cars do
 				local at = car.chassis.Position
 				local away = (at - car.home.Position).Magnitude > 12
-				local lost = at.Y < -30
+				local sea = Places.sea
+				-- a boat on dry land, or a car that fell into the sea
+				local lost = at.Y < -30 or car.boat and (at.X < sea.x0 - 30 or at.X > sea.x1 + 30 or at.Z < sea.z0 - 30 or at.Z > sea.z1 + 30 or at.Y > 6) or not car.boat and at.Y < -3
 				if away and not car.seat.Occupant and (lost or os.clock() - car.left > 150 and #Kit.around(at, 120) == 0 and #Kit.around(car.home.Position, 60) == 0) then
 					car.trip += 1
 					park(car, true)

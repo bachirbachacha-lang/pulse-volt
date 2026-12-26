@@ -1,0 +1,25 @@
+SeaBreezeHotel 1/5: tried 118, rays 28131, seconds 5528
+  note*             5  +Sound.Playing=5 Move:=4
+  slide             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  call              3  +Sound.Playing=3 Fx:ding=3 LiftDoor.CFrame=3 LiftDoor.CanCollide=3 Move:=8
+  hinge            14  +Sound.Playing=14 Door_Handle.CFrame=14 Door_Leaf.CFrame=14 Door_Leaf.CanCollide=14 Fx:ding=1 Fx:door=14 Move:=18 Toast=1 UsePrompt.ActionText=14
+  TubSeat           1  +TubSeat.Occupant=1 SEATED=1
+  washer            1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:wash=1
+  toilet            8  +Sound.Playing=8 Fx:ding=1 Fx:flush=8 Move:=2
+  button*          14  +Sound.Playing=2 Fx:ding=6 LiftDoor.CFrame=4 LiftDoor.CanCollide=4 Move:=36 Toast=1
+  tv                7  +Sound.Playing=7 Fx:click=7 Screen@Channel=7
+  curtain F         6  +Sound.Playing=6 CurtainL.CFrame=6 CurtainL.Size=6 CurtainR.CFrame=6 CurtainR.Size=6 Fx:rustle=6 Move:=14 UsePrompt.ActionText=6
+  wardrobe          7  Move:=2 Show:choose=7
+  shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 UsePrompt.ActionText=6
+  telescope         1  Fx:ding=1 Move:=2 Show:telescope=1
+  tv F              6  +Screen@Off=6 +Sound.Playing=6 Fx:click=6
+  tap               8  +Holder_drops.CFrame=8 +Loop_water.Playing=8 +Particles_drops.Color=8 +Particles_drops.Enabled=8 +Particles_drops.Size=8 +Particles_drops.Transparency=8 +Tap@On=8 Stream.Transparency=8 UsePrompt.ActionText=8
+  lamp F            6  +PointLight.Enabled=6 +Shade@GlowColour=6 +Shade@Off=6 +Sound.Playing=6 Fx:click=6 Move:=2 Shade.Color=6 Shade.Material=6
+  order             7  Move:=2 Show:choose=7
+  switch F          8  +Sound.Playing=8 Fx:click=8 Fx:ding=1 Move:=4
+  bed               8  Move:=4 RESTING=8 Show:sleep=8
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

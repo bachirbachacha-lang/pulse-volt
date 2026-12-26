@@ -12,11 +12,14 @@ solid=[p for p in P if not p.get('nc') and 'door' not in p and p['sh']!='Truss']
 for p in solid:
     c=np.array(p['c']); e=ext(p); 
     i0=max(0,int(np.ceil((c[0]-e[0]-HW-X0)/RES))); i1=min(nx-1,int(np.floor((c[0]+e[0]+HW-X0)/RES))); j0=max(0,int(np.ceil((c[2]-e[2]-HW-Z0)/RES))); j1=min(nz-1,int(np.floor((c[2]+e[2]+HW-Z0)/RES)))
-    iv=(c[1]-e[1],c[1]+e[1]); R=np.array(p['R']); W=p['sh']=='Wedge' and R[1][1]>.9; T=p['sh']=='Block' and .05<abs(R[1][2])<.95
+    iv=(c[1]-e[1],c[1]+e[1]); R=np.array(p['R']); W=p['sh']=='Wedge' and R[1][1]>.9; T=p['sh']=='Block' and .05<abs(R[1][2])<.95; Y=p['sh']=='Block' and R[1][1]>.999 and .02<abs(R[0][0])<.98
     for i in range(i0,i1+1):
         row=cols[i]
         for j in range(j0,j1+1):
-            if W:                                                     # sloping top
+            if Y:                                                     # turned on the spot: its real outline
+                u=abs((X0+i*RES-c[0])*R[0][0]+(Z0+j*RES-c[2])*R[2][0]); w=abs((X0+i*RES-c[0])*R[0][2]+(Z0+j*RES-c[2])*R[2][2])
+                if u<p['s'][0]/2+HW and w<p['s'][2]/2+HW: row[j].append(iv)
+            elif W:                                                     # sloping top
                 v=R.T@np.array([X0+i*RES-c[0],0,Z0+j*RES-c[2]]); f=min(1,max(0,(v[2]+HW*.5)/p['s'][2]+.5)); row[j].append((iv[0],iv[0]+f*(iv[1]-iv[0])))
             elif T:
                 n=R[:,1]; y=c[1]-(n[0]*(X0+i*RES-c[0])+n[2]*(Z0+j*RES-c[2]))/n[1]; h=p['s'][1]/2/abs(n[1]); row[j].append((max(iv[0],y-h-.3),min(iv[1],y+h+.3)))
@@ -39,6 +42,11 @@ q=collections.deque([(*start,max(g))]); seen={q[0]}
 Z=collections.defaultdict(list)
 for p in P:
     if 'zone' in p: Z[(p.get('bank'),p['zone'][0])].append(p)
+LIFTS=set()
+for L in Z.values():
+    for p in L:
+        e=ext(p)
+        LIFTS|={(i,j) for i in range(int((p['c'][0]-e[0]-X0)/RES)-1,int((p['c'][0]+e[0]-X0)/RES)+2) for j in range(int((p['c'][2]-e[2]-Z0)/RES)-1,int((p['c'][2]+e[2]-Z0)/RES)+2)}
 while q:
     i,j,y=q.popleft()
     for a,b in((1,0),(-1,0),(0,1),(0,-1)):
@@ -48,10 +56,13 @@ while q:
         for h in levels(u,v):
             if h<=y+STEP and (best is None or h>best): best=h
         if best is None or y-best>4: continue
-        # headroom while stepping
-        if any(lo<max(y,best)+TALL-.1 and hi>max(y,best)+.02 for lo,hi in cols[u][v]): continue
         k=(u,v,best)
-        if k not in seen: seen.add(k); q.append(k)
+        if k in seen: continue
+        # headroom while stepping
+        t=y if y>best else best; C=cols[u][v]
+        if len(C)>1 and any(lo<t+TALL-.1 and hi>t+.02 for lo,hi in C): continue
+        seen.add(k); q.append(k)
+    if (i,j) not in LIFTS: continue
     for L in Z.values():
         for p in L:
             e=ext(p)
@@ -61,7 +72,11 @@ while q:
                     if m and (i,j,m[0]) not in seen: seen.add((i,j,m[0])); q.append((i,j,m[0]))
                 L.clear()
 at=collections.defaultdict(set)
-for i,j,y in seen: at[(i,j)].add(round(y,1))
+INROOM=np.zeros((nx+2,nz+2),bool)
+for r in d['rooms']: INROOM[max(0,int((r['x'][0]-X0)/RES)-1):int((r['x'][1]-X0)/RES)+3,max(0,int((r['z'][0]-Z0)/RES)-1):int((r['z'][1]-Z0)/RES)+3]=True
+INROOM=INROOM.tolist()
+for i,j,y in seen:
+    if INROOM[i][j]: at[(i,j)].add(round(float(y),1))
 bad=[];tot=0
 for r in d['rooms']:
     free=hit=0
@@ -87,12 +102,13 @@ far=[]; nu=0
 C8=collections.defaultdict(list)
 for i,j,y in seen: C8[(int((X0+i*RES)//4),int((Z0+j*RES)//4))].append((X0+i*RES,y+3,Z0+j*RES))
 for p in P:
-    if 'use' in p and p['use'] not in('water','npc','clock','light','screen','disco','houselight','train','score'):
+    if 'use' in p and p['use'] not in('water','npc','clock','light','screen','disco','houselight','train','score','radar','jet','bucket','trip','bagbelt','beam','escalator','airstairs'):
+        lim=max(9.5 if p['use'] in('switch','pool','cook') else 9,p.get('ua',{}).get('Reach',0)); nb=max(4,int(lim//4)+2)
         nu+=1; x,y,z=p['c']; m=99; e=ext(p); a,b=int(x//4),int(z//4)
-        for i in range(a-4,a+5):
-            for j in range(b-4,b+5):
+        for i in range(a-nb,a+nb+1):
+            for j in range(b-nb,b+nb+1):
                 for q in C8.get((i,j),()): m=min(m,((q[0]-x)**2+(q[1]-y)**2+(q[2]-z)**2)**.5)
-        if m>(9.5 if p['use'] in('switch','pool','cook') else 9): far.append((p['use'],p['path'],[round(v,1) for v in p['c']],round(m,1)))
+        if m>lim: far.append((p['use'],p['path'],[round(v,1) for v in p['c']],round(m,1)))
 print('   usable things',nu,'out of reach',len(far))
 for f in far[:25]: print('     ',f)
 # ---- grid check for swimming water

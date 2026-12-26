@@ -1,5 +1,5 @@
 --!strict
--- DREAM CITY: real water. Swimming pools and the pond are filled when the game starts.
+-- DREAM CITY: real water. Swimming pools, the pond and the sea are filled when the game starts.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 local Config = require(ReplicatedStorage:WaitForChild("DreamCity").Config)
@@ -8,6 +8,7 @@ local Kit = require(script.Parent.Kit)
 local Water = {}
 
 local GRID = 4 -- Roblox keeps water in cubes of 4 studs
+local PIECE = 256 -- the sea is filled in squares of this many studs
 
 -- the corners of a part, measured in the world
 local function corners(part: BasePart): (Vector3, Vector3)
@@ -49,7 +50,16 @@ Kit.uses.water = {
 	start = function(part)
 		local low, high = Water.cubes(corners(part))
 		if high.X > low.X and high.Y > low.Y and high.Z > low.Z then
-			fill(low, high)
+			local pieces = 0
+			for x = low.X, high.X - 1, PIECE do
+				for z = low.Z, high.Z - 1, PIECE do
+					fill(Vector3.new(x, low.Y, z), Vector3.new(math.min(x + PIECE, high.X), high.Y, math.min(z + PIECE, high.Z)))
+					pieces += 1
+					if pieces % 4 == 0 then
+						task.wait() -- a little rest, so the server never stands still
+					end
+				end
+			end
 			part.Transparency = 1
 		else
 			warn("Dream City: " .. part:GetFullName() .. " is too small for real water.")

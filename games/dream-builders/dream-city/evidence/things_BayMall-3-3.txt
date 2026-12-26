@@ -1,0 +1,30 @@
+BayMall 3/3: tried 71, rays 8452, seconds 5589
+  photo             1  Show:photo=1
+  arcade            6  Show:arcade=6
+  order             5  Move:=2 Show:choose=5
+  belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 UsePrompt.ActionText=1
+  switch F          4  +Downlight@GlowColour=4 +Downlight@Off=4 +PointLight.Enabled=4 +Sound.Playing=4 Downlight.Color=4 Downlight.Material=4 Fx:click=4
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
+  dance             1  Show:choose=1
+  toilet            1  +Sound.Playing=1 Fx:flush=1
+  drums             1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:drums=1
+  bowl              2  Move:=40 Show:bowl=2
+  button*           4  +Sound.Playing=2 Fx:ding=2 LiftDoor.CFrame=2 Move:=12
+  take             11  +Holder_sparkle.CFrame=11 +Particles_sparkle.Color=11 +Particles_sparkle.Size=11 +Particles_sparkle.Transparency=11 +Sound.Playing=11 Fx:sparkle=11 TOOL Basketball=1 TOOL Candy=4 TOOL Cap=1 TOOL Chocolate=1 TOOL Teddy bear=1 TOOL Toy car=1 TOOL Toy plane=1 TOOL Toy star=1 Toast=11
+  tv F              3  +Screen@Off=3 +Sound.Playing=3 Fx:click=3
+  wardrobe          2  Show:choose=2
+  tv                4  +Sound.Playing=4 Fx:click=4 Screen@Channel=4
+  hair              4  Show:choose=4
+  read              1  Show:book=1
+  note*            12  +Sound.Playing=12
+  tap               1  +Holder_drops.CFrame=1 +Loop_water.Playing=1 +Particles_drops.Color=1 +Particles_drops.Enabled=1 +Particles_drops.Size=1 +Particles_drops.Transparency=1 +Tap@On=1 Stream.Transparency=1 UsePrompt.ActionText=1
+  lamp F            1  +PointLight.Enabled=1 +Shade@GlowColour=1 +Shade@Off=1 +Sound.Playing=1 Fx:click=1 Shade.Color=1 Shade.Material=1
+  claw              1  Show:claw=1
+  map               2  Show:map=2 Toast=1
+  bed               1  RESTING=1 Show:sleep=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

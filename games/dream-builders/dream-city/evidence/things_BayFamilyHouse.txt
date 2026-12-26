@@ -1,0 +1,30 @@
+BayFamilyHouse: tried 63, rays 12185, seconds 5889
+  swing             2  +SwingSeat.Occupant=2 +SwingSeat@Moving=2 +SwingSeat@Since=2 SEATED=2 Toast=1
+  slide             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
+  BathSeat          1  PRESS FAILED: switched off=1
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge            11  +Sound.Playing=11 Door_Handle.CFrame=11 Door_Leaf.CFrame=11 Door_Leaf.CanCollide=11 Fx:ding=2 Fx:door=11 Move:=11 Toast=2 UsePrompt.ActionText=11
+  washer            2  +Sound.Playing=2 +UsePrompt.Enabled=2 Fx:wash=2
+  toilet            2  +Sound.Playing=2 Fx:flush=2
+  switch F          9  +Downlight@GlowColour=9 +Downlight@Off=9 +PendantLamp@GlowColour=2 +PendantLamp@Off=2 +PointLight.Enabled=9 +Sound.Playing=9 Downlight.Color=9 Downlight.Material=9 Fx:click=9 Loop_water.Playing=1 Particles_drops.Enabled=1 PendantLamp.Color=2 PendantLamp.Material=2 Stream.Transparency=1 Tap@On=1 UsePrompt.ActionText=1
+  bed               4  RESTING=4 Show:sleep=4
+  read              1  Show:book=1
+  cook              2  Show:choose=2
+  tv                4  +Sound.Playing=4 Fx:click=4 Screen@Channel=4
+  curtain F         3  +Sound.Playing=3 CurtainL.CFrame=3 CurtainL.Size=3 CurtainR.CFrame=3 CurtainR.Size=3 Fx:rustle=3 Move:=6 UsePrompt.ActionText=3
+  bath              1  +Loop_water.Playing=1 +UsePrompt.Enabled=1 Move:=1 Stream.Transparency=1 Water.Transparency=1
+  shower            1  +Holder_mist.CFrame=1 +Holder_shower.CFrame=1 +Loop_water.Playing=1 +Particles_mist.Color=1 +Particles_mist.Enabled=1 +Particles_mist.Size=1 +Particles_mist.Transparency=1 +Particles_shower.Color=1 +Particles_shower.Enabled=1 +Particles_shower.Size=1 +Particles_shower.Transparency=1 +ShowerHead@On=1 UsePrompt.ActionText=1
+  roller            1  +Sound.Playing=1 Fx:roller=1 GarageDoor.CanCollide=1 Move:=1
+  wardrobe          4  Show:choose=4
+  tap               3  +Holder_drops.CFrame=3 +Loop_water.Playing=3 +Particles_drops.Color=3 +Particles_drops.Enabled=3 +Particles_drops.Size=3 +Particles_drops.Transparency=3 +Tap@On=3 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=3 UsePrompt.ActionText=3
+  mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1
+  tv F              2  +Screen@Off=2 +Sound.Playing=2 Fx:click=2
+  lamp F            6  +PointLight.Enabled=5 +Shade@GlowColour=6 +Shade@Off=6 +Sound.Playing=6 Fx:click=6 Shade.Color=6 Shade.Material=6
+  fire F            1  +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame.Transparency=1 Flame@On=1 Fx:hiss=1 UsePrompt.ActionText=1
+NOT REACHABLE 0
+NO EFFECT 1
+   BathSeat | Workspace.DreamCity.BayFamilyHouse.MapleHouse.Upstairs.Bathtub.BathSeat | 714.35, 12.559998, 63
+    press failed BathSeat Workspace.DreamCity.BayFamilyHouse.MapleHouse.Upstairs.Bathtub.BathSeat 714.35, 12.559998, 63 switched off
+ERRORS 0
+WARNINGS 0
+NOTES

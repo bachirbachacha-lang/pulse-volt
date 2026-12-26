@@ -1,0 +1,5 @@
+== rideSkyTrain
+  SkyTrain: waited 80 s, up to 40 studs a second, 529 studs away, height 18 to 18, hardest push 11
+PASSED 12  FAILED 0
+ERRORS 0
+WARNINGS 0

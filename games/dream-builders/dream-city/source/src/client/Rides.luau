@@ -2,6 +2,7 @@
 -- DREAM CITY: everything that swings, turns and rolls. Every device works out the same place from the same clock,
 -- so the big wheel turns smoothly and nothing has to be sent over the internet.
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
@@ -11,8 +12,9 @@ local RideMath = require(city.RideMath)
 local Rides = {}
 
 -- the parts of one moving thing and where they belong when it stands still
-type Piece = { parts: { BasePart }, homes: { CFrame }, seats: { BasePart }, seatHomes: { CFrame } }
-type Ride = { part: BasePart, reach: number, move: (t: number) -> (), still: (() -> boolean)? }
+export type Piece = { parts: { BasePart }, homes: { CFrame }, seats: { BasePart }, seatHomes: { CFrame } }
+-- reach: from how far away it moves. close: how near it must be to move on every single picture. where: only for rides that travel.
+export type Ride = { part: BasePart, reach: number, move: (t: number) -> (), still: (() -> boolean)?, close: number?, where: ((t: number) -> Vector3)? }
 local rides: { [BasePart]: Ride } = {}
 
 -- a ride remembers where its parts belong, even when the ride has already moved them
@@ -59,7 +61,18 @@ local function about(centre: CFrame, turn: CFrame): CFrame
 	return centre * turn * centre:Inverse()
 end
 
+-- one maker for every kind of use. Other modules add their own (see Trips, Animals and Machines).
 local makers: { [string]: (part: BasePart, group: Instance) -> Ride? } = {}
+Rides.makers = makers
+Rides.homeOf, Rides.piece, Rides.carry, Rides.about = homeOf, piece, carry, about
+
+-- am I sitting on something in this group?
+function Rides.mine(group: Instance): boolean
+	local character = Players.LocalPlayer.Character
+	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
+	local seat = if humanoid then humanoid.SeatPart else nil
+	return seat ~= nil and seat:IsDescendantOf(group)
+end
 
 function makers.wheel(part, group)
 	local centre = part.CFrame
@@ -228,10 +241,9 @@ function makers.duck(part, group)
 	}
 end
 
-local NAMES = { wheel = true, carousel = true, train = true, swing = true, seesaw = true, spin = true, duck = true }
 local function add(part: Instance)
 	local use = part:GetAttribute("Use")
-	if not part:IsA("BasePart") or not NAMES[use] or rides[part] then
+	if not part:IsA("BasePart") or not makers[use] or rides[part] then
 		return
 	end
 	-- wait a moment, so all parts of the ride have arrived
@@ -266,9 +278,9 @@ function Rides.start()
 		frame += 1
 		local eye, t = camera.CFrame.Position, Clock.now()
 		for part, ride in rides do
-			local distance = (part.Position - eye).Magnitude
+			local distance = ((if ride.where then ride.where(t) else part.Position) - eye).Magnitude
 			-- far away things move less often, and things that stand still are left alone
-			if distance < ride.reach and (distance < 170 or frame % 3 == 0) and not (ride.still and ride.still()) then
+			if distance < ride.reach and (distance < (ride.close or 170) or frame % 3 == 0) and not (ride.still and ride.still()) then
 				ride.move(t)
 			end
 		end

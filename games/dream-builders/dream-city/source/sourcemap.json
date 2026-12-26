@@ -11,6 +11,13 @@
      "className": "Folder",
      "children": [
       {
+       "name": "BowlMath",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/BowlMath.luau"
+       ]
+      },
+      {
        "name": "Clock",
        "className": "ModuleScript",
        "filePaths": [
@@ -135,6 +142,27 @@
      ],
      "children": [
       {
+       "name": "Airport",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Airport.luau"
+       ]
+      },
+      {
+       "name": "Animals",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Animals.luau"
+       ]
+      },
+      {
+       "name": "Bay",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Bay.luau"
+       ]
+      },
+      {
        "name": "Cars",
        "className": "ModuleScript",
        "filePaths": [
@@ -191,6 +219,13 @@
        ]
       },
       {
+       "name": "Mall",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Mall.luau"
+       ]
+      },
+      {
        "name": "Party",
        "className": "ModuleScript",
        "filePaths": [
@@ -219,10 +254,24 @@
        ]
       },
       {
+       "name": "Sport",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Sport.luau"
+       ]
+      },
+      {
        "name": "Town",
        "className": "ModuleScript",
        "filePaths": [
         "src/server/Town.luau"
+       ]
+      },
+      {
+       "name": "Trips",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Trips.luau"
        ]
       },
       {
@@ -252,6 +301,13 @@
        ],
        "children": [
         {
+         "name": "Animals",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Animals.luau"
+         ]
+        },
+        {
          "name": "Apps",
          "className": "ModuleScript",
          "filePaths": [
@@ -263,6 +319,13 @@
          "className": "ModuleScript",
          "filePaths": [
           "src/client/Arcade.luau"
+         ]
+        },
+        {
+         "name": "Boards",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Boards.luau"
          ]
         },
         {
@@ -301,6 +364,13 @@
          ]
         },
         {
+         "name": "Machines",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Machines.luau"
+         ]
+        },
+        {
          "name": "Move",
          "className": "ModuleScript",
          "filePaths": [
@@ -319,6 +389,13 @@
          "className": "ModuleScript",
          "filePaths": [
           "src/client/Paint.luau"
+         ]
+        },
+        {
+         "name": "Play",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Play.luau"
          ]
         },
         {
@@ -347,6 +424,13 @@
          "className": "ModuleScript",
          "filePaths": [
           "src/client/Screens.luau"
+         ]
+        },
+        {
+         "name": "Trips",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Trips.luau"
          ]
         },
         {

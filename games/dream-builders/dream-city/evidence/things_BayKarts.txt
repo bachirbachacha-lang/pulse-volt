@@ -1,0 +1,11 @@
+BayKarts: tried 14, rays 2838, seconds 5810
+  switch F          2  +Downlight@GlowColour=2 +Downlight@Off=2 +PointLight.Enabled=2 +Sound.Playing=2 Downlight.Color=2 Downlight.Material=2 Fx:click=2
+  arcade            2  Show:arcade=2
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Helmet=1 Toast=1
+  order             1  Show:choose=1
+  Chassis           8  +Attachment.CFrame=8 +Car@Lights=8 +DriverSeat.Occupant=8 +Rush.Playing=8 +UsePrompt.Enabled=8 SEATED=8 Toast=8
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

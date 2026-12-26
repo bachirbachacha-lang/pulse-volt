@@ -1,0 +1,25 @@
+BlueBeachHouse: tried 40, rays 6797, seconds 5844
+  hottub            1  +Particles_bubbles.Enabled=1 +Particles_mist.Enabled=1 +PointLight.Enabled=1 +Sound.Playing=1 +TubPanel@Look=1 Fx:click=1 PointLight.Color=1 UsePrompt.ActionText=1
+  slide             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  switch F          5  +Downlight@GlowColour=5 +Downlight@Off=5 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=5 +Sound.Playing=5 Downlight.Color=5 Downlight.Material=5 Fx:click=5 Loop_water.Playing=1 Particles_mist.Enabled=1 Particles_shower.Enabled=1 PendantLamp.Color=1 PendantLamp.Material=1 ShowerHead@On=1 UsePrompt.ActionText=1
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge             4  +Sound.Playing=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
+  TubSeat           4  +TubSeat.Occupant=4 SEATED=4
+  toilet            1  +Sound.Playing=1 Fx:flush=1
+  cook              2  Show:choose=2
+  tv                2  +Sound.Playing=2 Fx:click=2 Screen@Channel=2
+  curtain F         1  +Sound.Playing=1 CurtainL.CFrame=1 CurtainL.Size=1 CurtainR.CFrame=1 CurtainR.Size=1 Fx:rustle=1 Move:=2 UsePrompt.ActionText=1
+  bed               2  RESTING=2 Show:sleep=2
+  shower            2  +Holder_mist.CFrame=2 +Holder_shower.CFrame=2 +Loop_water.Playing=2 +Particles_mist.Color=2 +Particles_mist.Enabled=2 +Particles_mist.Size=2 +Particles_mist.Transparency=2 +Particles_shower.Color=2 +Particles_shower.Enabled=2 +Particles_shower.Size=2 +Particles_shower.Transparency=2 +ShowerHead@On=2 UsePrompt.ActionText=2
+  wardrobe          1  Show:choose=1
+  lamp F            6  +PointLight.Enabled=5 +Shade@GlowColour=6 +Shade@Off=6 +Sound.Playing=6 Fx:click=6 Shade.Color=6 Shade.Material=6
+  tap               2  +Holder_drops.CFrame=2 +Loop_water.Playing=2 +Particles_drops.Color=2 +Particles_drops.Enabled=2 +Particles_drops.Size=2 +Particles_drops.Transparency=2 +Tap@On=2 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=2 UsePrompt.ActionText=2
+  mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Surfboard=1 Toast=1
+  tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
+  fire F            1  +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame.Transparency=1 Flame@On=1 Fx:hiss=1 Toast=1 UsePrompt.ActionText=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

@@ -1,4 +1,4 @@
-TownHouses: tried 87, rays 17166, seconds 4757
+TownHouses: tried 87, rays 17643, seconds 5696
   swing             1  +SwingSeat.Occupant=1 +SwingSeat@Moving=1 +SwingSeat@Since=1 SEATED=1
   slide             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:door=3 Move:=3 UsePrompt.ActionText=3
   BathSeat          3  PRESS FAILED: switched off=3
@@ -29,4 +29,3 @@ NO EFFECT 3
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

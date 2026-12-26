@@ -46,7 +46,7 @@ def rosehall(b):
             for x in(-20,20):
                 for z in(26,42): b.cyl(x,16.6,z,.12,2.8,'gold',name='Rod',nc=1); b.cyl(x,15,z,5,.25,'gold',name='Ring',nc=1); [b.ball(x+2.3*math.cos(a*math.pi/4),15.5,z+2.3*math.sin(a*math.pi/4),.55,'neon',name='PendantLamp',nc=1,**(dict(light=[24,.7]) if a%4==0 else {})) for a in range(8)]; b.ball(x,14.4,z,1,'glass',name='Crystal',nc=1)
         for x in(-34,34): P(b,x,17,'F',balloon,('petal_pink','petal_white','gold'),7,5)
-        npc(b,-26,22-3.8,'B','Uncle Sam','Guest',['What a lovely party!','Have you tried the cake?'],'#2f3237','#2f3237','sit',1.45); npc(b,6,31,'F','Tala','Guest',['Come and dance!','I love this song.'],'#8465b5','#2c3e5c','dance'); npc(b,-5,35,'B','Rayan','Guest',['Watch my moves!'],'#3f7fc4','#2f3237','dance')
+        npc(b,-26,22-3.8,'B','Uncle Samir','Guest',['What a lovely party!','Have you tried the cake?'],'#2f3237','#2f3237','sit',1.45); npc(b,6,31,'F','Tala','Guest',['Come and dance!','I love this song.'],'#8465b5','#2c3e5c','dance'); npc(b,-5,35,'B','Rayan','Guest',['Watch my moves!'],'#3f7fc4','#2f3237','dance')
         # garden
         with b.group('HallGarden'):
             lot(b,-48,48,56.5,140,'grass',[(-4,4,56.5,124),(-14,14,112,130)]); lot(b,-4,4,56.5,112,'paving'); lot(b,-14,14,112,130,'paving'); b.box(-3,3,-.1,.04,62,120,'petal_white','AisleCarpet',nc=1); P(b,0,121,'F',lambda k:(k.box(-8,8,-.1,1,-3,7,'oakw','Platform'),k.box(-5,5,-.1,.5,-4.4,-3,'oakw','Step'))); P(b,0,124,'F',flowerarch,10,12,y=1)

@@ -1,0 +1,6 @@
+BayRides: tried 0, rays 1512, seconds 5767
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

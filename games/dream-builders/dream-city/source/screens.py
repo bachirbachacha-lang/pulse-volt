@@ -12,4 +12,5 @@ if __name__=='__main__':
     go('film',0,lambda n:(lambda m:f'film_{m[1]}_{m[2]}' if m and m[2] in('12','17','22','37','42') else None)(re.match(r'(\d+) .* (\d+)s$',n)))
     go('pc',0,lambda n:n.strip().replace(' ','_'))
     go('game',0,lambda n:(lambda m:f'game_{m[1]}' if m else None)(re.match(r'game (\d) 5$',n)))
+    go('bay',0,lambda n:n.replace(' ','_') if n.split()[0] in('trips','flights','radar','bowl','match','laps') else None)
     print(len(os.listdir('out/screens')),sorted(os.listdir('out/screens')))

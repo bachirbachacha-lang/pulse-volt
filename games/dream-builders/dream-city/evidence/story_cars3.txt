@@ -1,0 +1,12 @@
+== cars3
+  2 x Family Camel
+  2 x City Saloon
+  1 x City Bus
+  1 x Little Sparrow
+  2 x Bay Kart
+  1 x Wave Rider
+  1 x Clinic Car
+  1 x Speed Boat
+PASSED 190  FAILED 0
+ERRORS 0
+WARNINGS 0

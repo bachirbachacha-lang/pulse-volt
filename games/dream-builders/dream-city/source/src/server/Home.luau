@@ -401,7 +401,9 @@ uses.tv = {
 	start = function(part)
 		local kind = part:GetAttribute("Kind") or "tv"
 		if kind == "tv" or kind == "pc" then
-			part:SetAttribute("Channel", place(part) % (if kind == "tv" then Home.channels else Home.apps) + 1)
+			if not part:GetAttribute("Channel") then
+				part:SetAttribute("Channel", place(part) % (if kind == "tv" then Home.channels else Home.apps) + 1)
+			end
 		end
 		local words = { tv = "Next channel", pc = "Use computer", fish = "Feed the fish", cinema = "Start the film again" }
 		local names = { tv = "TV", pc = "Computer", fish = "Aquarium", cinema = "Cinema" }

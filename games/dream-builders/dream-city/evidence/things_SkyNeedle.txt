@@ -1,0 +1,13 @@
+SkyNeedle: tried 39, rays 5001, seconds 5846
+  switch F          2  +Downlight@GlowColour=2 +Downlight@Off=2 +PointLight.Enabled=2 +Sound.Playing=2 Downlight.Color=2 Downlight.Material=2 Fx:click=2
+  telescope         6  Move:=4 Show:telescope=6
+  button*          18  +Sound.Playing=4 Fx:ding=10 LiftDoor.CFrame=8 LiftDoor.CanCollide=8 Move:=42 Toast=1
+  order             5  Fx:ding=1 Move:=6 Show:choose=5
+  tv                1  +Sound.Playing=1 Fx:click=1 Move:=2 Screen@Channel=1
+  slide             1  +Sound.Playing=1 Fx:hop=1 SLID=1 Show:slide=1
+  call              6  +Sound.Playing=6 Fx:ding=7 LiftDoor.CFrame=6 LiftDoor.CanCollide=6 Move:=14
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

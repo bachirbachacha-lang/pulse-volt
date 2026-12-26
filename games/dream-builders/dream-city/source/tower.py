@@ -339,7 +339,7 @@ def terrace():
 def level1():
     with b.group('Level_01_Lobby'):
         b.box(-55.5,55.5,-1,-.1,-35.5,35.5,'concrete','Slab'); corners(27); core(1)
-        b.room('Lobby',-55,55,-35,-4,'marble'); b.room('Lift hall',-18,18,-4,4,'marble'); b.room('West lounge',-55,-18,-4,4,'marble'); b.room('East lounge',18,55,-4,4,'marble')
+        b.room('Lobby',-55,55,-35,-4,'marble'); b.room('Lift hall',-18,18,-4,4,'marble'); [b.downlight(x,0) for x in(-12,0,12)]; b.room('West lounge',-55,-18,-4,4,'marble'); b.room('East lounge',18,55,-4,4,'marble')
         b.room('Mail and parcel room',-55,-36,4,24,'terrazzo'); b.room('Management office',-36,-18,4,24,'carpet_grey'); baths((18,36,4,24,'Womens restroom'),(36,55,4,24,'Mens restroom')); b.room('Bike store',-55,-18,24,35,'rubber'); b.room('Service hall',-18,18,24,35,'concrete'); b.room('Storage',18,55,24,35,'concrete')
         W=dict(st='walnut')
         b.wall('x',4,-55,-18,[(-45,5,9),(-27,4.4,8.5,'glass')],st='wall_warm'); b.wall('x',4,18,55,[(27,4.4,8.5,'door',W),(45,4.4,8.5,'door',W)],st='wall_warm')
@@ -413,7 +413,7 @@ def level2():
     void=(-40,40,-35.5,-9)
     with b.group('Level_02_Amenities'), b.at(0,H,0):
         slab([STAIR,void]); core(2)
-        b.room('Lift hall',-18,18,-4,4,'walnut_floor'); b.room('Gallery',-40,40,-9,-4,'walnut_floor'); b.room('Library',-55,-40,-35,4,'walnut_floor'); b.room('Kids club',40,55,-35,4,'carpet_cream'); b.room('West gallery',-40,-18,-4,4,'walnut_floor'); b.room('East gallery',18,40,-4,4,'walnut_floor')
+        b.room('Lift hall',-18,18,-4,4,'walnut_floor'); [b.downlight(x,0) for x in(-12,0,12)]; b.room('Gallery',-40,40,-9,-4,'walnut_floor'); b.room('Library',-55,-40,-35,4,'walnut_floor'); b.room('Kids club',40,55,-35,4,'carpet_cream'); b.room('West gallery',-40,-18,-4,4,'walnut_floor'); b.room('East gallery',18,40,-4,4,'walnut_floor')
         b.room('Gym',-55,-18,4,35,'rubber'); b.room('Residents lounge',18,55,4,35,'walnut_floor'); baths((-18,0,24,35,'Gym changing room'),(0,18,24,35,'Lounge restroom'))
         b.box(-40,40,-.1,3.4,-9.1,-8.9,'glass_rail','Rail'); b.box(-40,40,3.4,3.6,-9.2,-8.8,'brass','Handrail')
         for s in(-1,1): b.box(s*40-.1,s*40+.1,-.1,3.4,-35,-9.1,'glass_rail','Rail'); b.box(s*40-.2,s*40+.2,3.4,3.6,-35,-9.2,'brass','Handrail')

@@ -10,7 +10,7 @@ local Fx = require(script.Parent.Fx)
 local me = Players.LocalPlayer
 local Body = {}
 
-local function parts(): (Humanoid?, BasePart?)
+function Body.parts(): (Humanoid?, BasePart?)
 	local character = me.Character
 	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
 	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
@@ -20,17 +20,20 @@ local function parts(): (Humanoid?, BasePart?)
 	return nil, nil
 end
 
+local parts = Body.parts
+
 -- the usable part right under your feet
 local function under(root: BasePart, reach: number): BasePart?
 	local rays = RaycastParams.new()
 	rays.FilterDescendantsInstances = { me.Character :: any }
+	rays.RespectCanCollide = true -- only what you can stand on, not the painted lines on the ice
 	local hit = workspace:Raycast(root.Position, Vector3.new(0, -reach, 0), rays)
-	return if hit and hit.Instance:IsA("BasePart") and hit.Instance:GetAttribute("Use") then hit.Instance else nil
+	return if hit and hit.Instance:IsA("BasePart") and (hit.Instance:GetAttribute("Use") or hit.Instance:HasTag("DreamIce")) then hit.Instance else nil
 end
 
 -- what the player is pressing, from the normal Roblox controls
 local stick: any
-local function pushing(): boolean
+function Body.push(): Vector3?
 	if stick == nil then
 		local ok, found = pcall(function()
 			local playerScripts = me:FindFirstChild("PlayerScripts")
@@ -40,15 +43,23 @@ local function pushing(): boolean
 		stick = if ok and found then found else false
 	end
 	if not stick then
-		return false
+		return nil
 	end
 	local ok, move = pcall(function()
 		return stick:GetMoveVector()
 	end)
-	return ok and move.Magnitude > 0.2
+	return if ok then move else nil
+end
+local function pushing(): boolean
+	local move = Body.push()
+	return move ~= nil and move.Magnitude > 0.2
 end
 
 local floor: BasePart?
+-- the part under your feet that has something special: a treadmill, a trampoline, the ice
+function Body.floor(): BasePart?
+	return floor
+end
 local lastBounce = 0
 
 function Body.start()

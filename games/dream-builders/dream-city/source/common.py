@@ -12,11 +12,17 @@ def switchback(b,x0,x1,z0,H=14,run=1.4,land=5.5,st='terrazzo'):
     b.box(x0,x1,n-1,n,zb,zb+land,st,'HalfLanding')
     with b.at(x1,n,zb,'B'): b.stairs(w,n,run,1,st,'R')
     b.rail('x',z0,x0,x0+w+.35,y=H); return (x0,x1,z0,zb+land)
-def flatroof(b,x0,x1,z0,z1,y,wall='stone',deck='concrete',h=1.8,cope='stone',holes=()):
+def flatroof(b,x0,x1,z0,z1,y,wall='stone',deck='concrete',h=1.8,cope='stone',holes=(),gaps=()):
+    """gaps: (x0,x1,z0,z1) places where the low wall is left open, for stairs"""
     with b.group('Roof'):
         for r in b.cut([x0+.6,x1-.6,z0+.6,z1-.6],list(holes)): b.box(r[0],r[1],y-1,y,r[2],r[3],deck,'RoofDeck')
-        for a in((x0,x1,z0,z0+.6),(x0,x1,z1-.6,z1),(x0,x0+.6,z0+.6,z1-.6),(x1-.6,x1,z0+.6,z1-.6)): b.box(a[0],a[1],y-1,y+h,a[2],a[3],wall,'Parapet')
-        for a in((x0-.2,x1+.2,z0-.2,z0+.8),(x0-.2,x1+.2,z1-.8,z1+.2),(x0-.2,x0+.8,z0+.8,z1-.8),(x1-.8,x1+.2,z0+.8,z1-.8)): b.box(a[0],a[1],y+h,y+h+.3,a[2],a[3],cope,'Coping')
+        for a in((x0,x1,z0,z0+.6),(x0,x1,z1-.6,z1),(x0,x0+.6,z0+.6,z1-.6),(x1-.6,x1,z0+.6,z1-.6)):
+            for r in b.cut(list(a),list(gaps)): b.box(r[0],r[1],y-1,y+h,r[2],r[3],wall,'Parapet')
+            for g in gaps:
+                q=[max(a[0],g[0]),min(a[1],g[1]),max(a[2],g[2]),min(a[3],g[3])]
+                if q[0]<q[1] and q[2]<q[3]: b.box(q[0],q[1],y-1,y,q[2],q[3],deck,'RoofDeck')
+        for a in((x0-.2,x1+.2,z0-.2,z0+.8),(x0-.2,x1+.2,z1-.8,z1+.2),(x0-.2,x0+.8,z0+.8,z1-.8),(x1-.8,x1+.2,z0+.8,z1-.8)):
+            for r in b.cut(list(a),list(gaps)): b.box(r[0],r[1],y+h,y+h+.3,r[2],r[3],cope,'Coping')
 def awning(b,w,y=9.6,d=3.6,c=('red','whiteboard'),drop=1.5):
     """striped awning, back edge on the wall"""
     with b.group('Awning'):

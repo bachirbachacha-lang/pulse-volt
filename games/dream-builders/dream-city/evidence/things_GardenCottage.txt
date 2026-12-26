@@ -1,4 +1,4 @@
-GardenCottage: tried 28, rays 4664, seconds 4738
+GardenCottage: tried 28, rays 5141, seconds 5747
   swing             1  +SwingSeat.Occupant=1 +SwingSeat@Moving=1 +SwingSeat@Since=1 SEATED=1 Toast=1
   BathSeat          1  PRESS FAILED: switched off=1
   fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
@@ -24,4 +24,3 @@ NO EFFECT 1
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

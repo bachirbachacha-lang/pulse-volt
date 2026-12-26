@@ -13,7 +13,7 @@ local function try(o, k, v)
 		problems[k .. ": " .. tostring(e)] = (problems[k .. ": " .. tostring(e)] or 0) + 1
 	end
 end
-local GLOW = { neon_blue = C.fromRGB(130, 200, 255), neon_pink = C.fromRGB(255, 150, 205), neon_amber = C.fromRGB(255, 200, 110), neon_green = C.fromRGB(140, 255, 170), neon_purple = C.fromRGB(190, 150, 255), neon_red = C.fromRGB(255, 120, 100), neon_white = C.fromRGB(255, 244, 226), water_deep = C.fromRGB(130, 200, 255) }
+local GLOW = { neon_blue = C.fromRGB(130, 200, 255), neon_pink = C.fromRGB(255, 150, 205), neon_amber = C.fromRGB(255, 200, 110), neon_green = C.fromRGB(140, 255, 170), neon_purple = C.fromRGB(190, 150, 255), neon_red = C.fromRGB(255, 120, 100), neon_white = C.fromRGB(255, 244, 226), neon_teal = C.fromRGB(110, 245, 230), water_deep = C.fromRGB(130, 200, 255) }
 local WARM = C.fromRGB(255, 226, 186)
 local col = {}
 for k, s in d.styles do
@@ -21,14 +21,19 @@ for k, s in d.styles do
 end
 
 -- which glass doors open by themselves: the ones of shops and other public buildings
-local HOMES = { PalmVilla = true, CourtyardHouse = true, FamilyHouse = true, GardenCottage = true, GardenVilla = true, PineCabin = true, TownHouses = true, BrickHouse = true }
+local HOMES = { PalmVilla = true, CourtyardHouse = true, FamilyHouse = true, GardenCottage = true, GardenVilla = true, PineCabin = true, TownHouses = true, BrickHouse = true, BayVilla = true, BayCourtyard = true, BayFamilyHouse = true, BlueBeachHouse = true, YellowBeachHouse = true }
 -- things that the players' devices move or draw: all their parts must arrive together
-local TOGETHER = { belt = 1, weights = 1, wheel = 1, carousel = 1, train = 1, swing = 1, seesaw = 1, spin = 1, duck = 1, pool = 1, globe = 1, washer = 1, drums = 1, song = 1, note = 1, clock = 1, hottub = 1, bath = 1, arcade = 1, bed = 1, fridge = 1, map = 1 }
-local GROUND = { Roads = 1, Pavements = 1, Squares = 1, Grass = 1, Terraces = 1, Desert = 1, Edge = 1, RoadLines = 1 }
+local TOGETHER = { belt = 1, weights = 1, wheel = 1, carousel = 1, train = 1, swing = 1, seesaw = 1, spin = 1, duck = 1, pool = 1, globe = 1, washer = 1, drums = 1, song = 1, note = 1, clock = 1, hottub = 1, bath = 1, arcade = 1, bed = 1, fridge = 1, map = 1,
+	trip = 1, escalator = 1, bagbelt = 1, bucket = 1, jet = 1, beam = 1, radar = 1, airstairs = 1, animal = 1, pet = 1, slide = 1, bowl = 1, claw = 1, checkin = 1, chest = 1, fishing = 1, telescope = 1, scanner = 1, paintcar = 1, hair = 1 }
+local GROUND = { Roads = 1, Pavements = 1, Squares = 1, Grass = 1, Terraces = 1, Desert = 1, Edge = 1, RoadLines = 1, Beach = 1, Sea = 1, SeaRocks = 1 }
+-- the pictures that the players' devices draw
+local SCREENS = { tv = 1, pc = 1, gym = 1, board = 1, arcade = 1, canvas = 1, fish = 1, cinema = 1, trips = 1, flights = 1, radar = 1, bowl = 1, laps = 1, match = 1 }
+-- vehicles drive away from here, so only the parts that stand still may get a simple picture for far away
+local VEHICLES = { ThePier = 1, BayKarts = 1, DreamDrive = 1 }
 
 local root = I.new("Folder")
 root.Name = "DreamCity"
-local folders, uses, size = {}, {}, {}
+local folders, uses, size, vehicles = {}, {}, {}, {}
 local function folder(path)
 	if folders[path] then
 		return folders[path]
@@ -46,6 +51,8 @@ end
 -- a part that is longer than Roblox allows becomes two parts
 local parts = {}
 for _, p in d.parts do
+	-- the cars in the show room stand next to the building, not in it
+	p.path = p.path:gsub("^DreamDrive/(%a+)/(Car#?%d*)", "DreamDrive/%1Cars/%2")
 	local long = 0
 	for i = 1, 3 do
 		if p.s[i] > 2000 then
@@ -165,6 +172,9 @@ for _, p in parts do
 	end
 	if p.tag then
 		x:AddTag(p.tag)
+		if p.tag == "DreamCar" then
+			vehicles[p.path] = true
+		end
 	end
 	if p.n == "HoopZone" then
 		x:AddTag("DreamHoop")
@@ -174,10 +184,12 @@ for _, p in parts do
 		for k, v in p.ua do
 			x:SetAttribute(k, v)
 		end
-		if p.ua.Kind then
+		if SCREENS[p.ua.Kind] then
 			x:AddTag("DreamScreen")
 			-- the thinnest side is the front of a screen; a drawing table looks up
-			if p.s[2] < p.s[3] and p.s[2] < p.s[1] then
+			if p.ua.Face then
+				x:SetAttribute("Face", p.ua.Face)
+			elseif p.s[2] < p.s[3] and p.s[2] < p.s[1] then
 				x:SetAttribute("Face", "Top")
 			elseif p.s[1] < p.s[3] and p.s[1] < p.s[2] then
 				x:SetAttribute("Face", "Left")
@@ -229,7 +241,7 @@ local atomic = 0
 for path in uses do
 	local top = path
 	-- the whole ride, not only the part with the button
-	for _, ride in { "BigWheel", "Carousel", "FairTrain", "Playground", "GameTent" } do
+	for _, ride in { "BigWheel", "Carousel", "FairTrain", "Playground", "GameTent", "BowlLane#?%d*", "LazyRiver", "CamelRide", "PenguinSwim" } do
 		local found = path:match("^(.*/" .. ride .. ")")
 		if found then
 			top = found
@@ -240,13 +252,19 @@ for path in uses do
 		atomic += 1
 	end
 end
+for path in vehicles do
+	try(folders[path], "ModelStreamingMode", E.ModelStreamingMode.Atomic)
+	atomic += 1
+end
 for path, m in folders do
-	local group = path:match("^Streets/([^/#]+)$")
-	if group and GROUND[group] then
+	local group = path:match("^Streets/([^/#]+)$") or path:match("^DreamBay/([^/#]+)$")
+	local top, part = path:match("^([^/]+)/([^/#]+)$")
+	if group and GROUND[group] or path == "BayRides" then
+		-- the ground, the sea and the trains, planes and boats that follow a route
 		try(m, "ModelStreamingMode", E.ModelStreamingMode.Persistent)
-	elseif path:match("^Streets/Cars/[^/]+$") then
-		try(m, "ModelStreamingMode", E.ModelStreamingMode.Atomic)
-	elseif not path:find("/") and path ~= "Streets" or path:match("/BigWheel$") then
+	elseif top and VEHICLES[top] and not part:find("Cars$") and part ~= "Boats" and part ~= "KartTrack" then
+		try(m, "LevelOfDetail", E.ModelLevelOfDetail.StreamingMesh)
+	elseif not path:find("/") and path ~= "Streets" and path ~= "DreamBay" and not VEHICLES[path] or path:match("/BigWheel$") then
 		try(m, "LevelOfDetail", E.ModelLevelOfDetail.StreamingMesh)
 	end
 end

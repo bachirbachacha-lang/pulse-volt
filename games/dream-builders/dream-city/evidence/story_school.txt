@@ -1,6 +1,6 @@
 == school
-  questions: 40, right: 32
-  basketball: 28 of 30 throws went in, 6 hoops
-PASSED 272  FAILED 0
+  questions: 45, right: 36
+  basketball: 31 of 35 throws went in, 7 hoops
+PASSED 307  FAILED 0
 ERRORS 0
 WARNINGS 0

@@ -1,38 +1,36 @@
-DreamTower 8/8: tried 164, rays 36136, seconds 4725
-  arcade            1  Show:arcade=1
+DreamTower 8/8: tried 164, rays 35999, seconds 5493
   note*             3  +Sound.Playing=3 Move:=2
-  slide             4  +Sound.Playing=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
-  belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 Move:=2 UsePrompt.ActionText=1
-  switch F         26  +Downlight@GlowColour=1 +Downlight@Off=1 +Holder_steam.CFrame=1 +Particles_steam.Color=1 +Particles_steam.Enabled=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=2 +Sound.Playing=26 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Foam.Transparency=1 Fx:click=26 Loop_water.Playing=1 Move:=4 PendantLamp.Color=1 PendantLamp.Material=1 Stream.Transparency=1 Toast=1 UsePrompt.ActionText=1 UsePrompt.Enabled=1 Water.CFrame=1 Water.Size=1
-  fridge            2  +FridgeInside.CFrame=2 +FridgeInside.CanCollide=2 +FridgeInside.Color=2 +FridgeInside.Material=2 +FridgeInside.Size=2 +FridgeInside.Transparency=2 +Sound.Playing=2 Fridge.CFrame=2 FridgeHandle.CFrame=2 Fx:door=2 Move:=4 Show:choose=2
-  hinge            20  +Sound.Playing=20 Door_Handle.CFrame=20 Door_Leaf.CFrame=20 Door_Leaf.CanCollide=20 Fx:ding=3 Fx:door=20 Move:=36 UsePrompt.ActionText=20
-  TubSeat           1  +TubSeat.Occupant=1 SEATED=1
-  washer            1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:wash=1 Move:=2
-  toilet            9  +Sound.Playing=9 Fx:flush=9 Move:=2
-  BathSeat          3  PRESS FAILED: switched off=3
-  cook              3  Show:choose=3
-  button*          26  +Sound.Playing=3 Fx:ding=11 LiftDoor.CFrame=6 LiftDoor.CanCollide=6 Move:=62 Toast=1
-  sit               2  +Holder_sparkle.CFrame=2 +MatSeat.Occupant=2 +Particles_sparkle.Color=2 +Particles_sparkle.Size=2 +Particles_sparkle.Transparency=2 +Sound.Playing=2 Fx:sparkle=2 Move:=2 SEATED=2 Toast=2
+  slide             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:door=3 Move:=3 UsePrompt.ActionText=3
+  switch F         24  +Downlight@GlowColour=1 +Downlight@Off=1 +PendantLamp@GlowColour=2 +PendantLamp@Off=2 +PointLight.Enabled=3 +Sound.Playing=24 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=24 Move:=10 PendantLamp.Color=2 PendantLamp.Material=2 Toast=1
+  fridge            3  +FridgeInside.CFrame=3 +FridgeInside.CanCollide=3 +FridgeInside.Color=3 +FridgeInside.Material=3 +FridgeInside.Size=3 +FridgeInside.Transparency=3 +Sound.Playing=3 Fridge.CFrame=3 FridgeHandle.CFrame=3 Fx:door=3 Move:=6 Show:choose=3
+  hinge            23  +Sound.Playing=23 Door_Handle.CFrame=23 Door_Leaf.CFrame=23 Door_Leaf.CanCollide=23 Fx:bell=1 Fx:ding=7 Fx:door=23 Move:=47 UsePrompt.ActionText=23
+  TubSeat           1  +TubSeat.Occupant=1 Move:=2 SEATED=1
+  sit               1  +Holder_sparkle.CFrame=1 +MatSeat.Occupant=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 SEATED=1 Toast=1
+  washer            2  +Sound.Playing=2 +UsePrompt.Enabled=2 Fx:wash=2 Move:=2
+  toilet            9  +Sound.Playing=9 Fx:flush=9 Move:=4
+  tap               9  +Holder_drops.CFrame=9 +Loop_water.Playing=9 +Particles_drops.Color=9 +Particles_drops.Enabled=9 +Particles_drops.Size=9 +Particles_drops.Transparency=9 +Tap@On=9 Move:=2 Stream.Transparency=9 UsePrompt.ActionText=9
   tv F              2  +Screen@Off=2 +Sound.Playing=2 Fx:click=2
-  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 Fx:rustle=2 Move:=4 UsePrompt.ActionText=2
-  bath              2  +Loop_water.Playing=2 +UsePrompt.Enabled=2 Move:=2 Stream.Transparency=2 Water.Transparency=2
-  shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 Move:=8 UsePrompt.ActionText=6
-  read              3  Move:=2 Show:book=3
-  call              4  +Sound.Playing=4 Fx:bell=1 Fx:ding=5 LiftDoor.CFrame=4 LiftDoor.CanCollide=4 Move:=14
-  wardrobe          8  Move:=4 Show:choose=8
-  lamp F            7  +PointLight.Enabled=6 +Shade@GlowColour=7 +Shade@Off=7 +Sound.Playing=7 Fx:click=7 Shade.Color=7 Shade.Material=7
-  tv                8  +Sound.Playing=8 Fx:click=8 Move:=2 Screen@Channel=8
-  tap              14  +Holder_drops.CFrame=14 +Loop_water.Playing=14 +Particles_drops.Color=14 +Particles_drops.Enabled=14 +Particles_drops.Size=14 +Particles_drops.Transparency=14 +Tap@On=14 Move:=2 Stream.Transparency=14 UsePrompt.ActionText=14
+  button*          25  +Sound.Playing=3 Fx:ding=10 LiftDoor.CFrame=8 LiftDoor.CanCollide=8 Move:=62 Toast=1
+  cook              6  Show:choose=6
+  weights           1  +Attachment.CFrame=1 +Pad@Busy=1 +UsePrompt.Enabled=1 Fx:lift=1 RESTING=1
+  curtain F         4  +Sound.Playing=4 CurtainL.CFrame=4 CurtainL.Size=4 CurtainR.CFrame=4 CurtainR.Size=4 Fx:rustle=4 Move:=8 UsePrompt.ActionText=4
+  bath              3  +Loop_water.Playing=3 +UsePrompt.Enabled=3 Move:=3 Stream.Transparency=3 Water.Transparency=3
+  shower            7  +Holder_mist.CFrame=7 +Holder_shower.CFrame=7 +Loop_water.Playing=7 +Particles_mist.Color=7 +Particles_mist.Enabled=7 +Particles_mist.Size=7 +Particles_mist.Transparency=7 +Particles_shower.Color=7 +Particles_shower.Enabled=7 +Particles_shower.Size=7 +Particles_shower.Transparency=7 +ShowerHead@On=7 Move:=6 UsePrompt.ActionText=7
+  read              5  Show:book=5
+  tv                4  +Sound.Playing=4 Fx:click=4 Move:=2 Screen@Channel=4
+  wardrobe          9  Show:choose=9 Toast=1
+  lamp F            7  +PointLight.Enabled=6 +Shade@GlowColour=7 +Shade@Off=7 +Sound.Playing=7 Fx:click=7 Move:=2 Shade.Color=7 Shade.Material=7
+  BathSeat          3  PRESS FAILED: switched off=3
+  call              4  +Sound.Playing=4 Fx:ding=4 LiftDoor.CFrame=4 LiftDoor.CanCollide=4 Move:=8
   bed               6  RESTING=6 Show:sleep=6
 NOT REACHABLE 0
 NO EFFECT 3
-   BathSeat | Workspace.DreamCity.DreamTower.Level_04.Apartment_404.Bathtub.BathSeat | 25.199997, 42.559998, 33.050003
-   BathSeat | Workspace.DreamCity.DreamTower.Level_07.Apartment_703.Bathtub.BathSeat | -25.199997, 84.56, 33.050003
-   BathSeat | Workspace.DreamCity.DreamTower.Level_10.GrandPenthouse_Upper.Bathtub.BathSeat | 48.40001, 126.56, 5.949997
-    press failed BathSeat Workspace.DreamCity.DreamTower.Level_04.Apartment_404.Bathtub.BathSeat 25.199997, 42.559998, 33.050003 switched off
-    press failed BathSeat Workspace.DreamCity.DreamTower.Level_07.Apartment_703.Bathtub.BathSeat -25.199997, 84.56, 33.050003 switched off
-    press failed BathSeat Workspace.DreamCity.DreamTower.Level_10.GrandPenthouse_Upper.Bathtub.BathSeat 48.40001, 126.56, 5.949997 switched off
+   BathSeat | Workspace.DreamCity.DreamTower.Level_03.Apartment_304.Bathtub.BathSeat | 25.199997, 28.559998, 33.050003
+   BathSeat | Workspace.DreamCity.DreamTower.Level_07.Apartment_701.Bathtub.BathSeat | -52.600006, 84.56, -6.850006
+   BathSeat | Workspace.DreamCity.DreamTower.Level_08.SkyPenthouse_1.Bathtub.BathSeat | -15.649994, 98.56, 30.199997
+    press failed BathSeat Workspace.DreamCity.DreamTower.Level_03.Apartment_304.Bathtub.BathSeat 25.199997, 28.559998, 33.050003 switched off
+    press failed BathSeat Workspace.DreamCity.DreamTower.Level_07.Apartment_701.Bathtub.BathSeat -52.600006, 84.56, -6.850006 switched off
+    press failed BathSeat Workspace.DreamCity.DreamTower.Level_08.SkyPenthouse_1.Bathtub.BathSeat -15.649994, 98.56, 30.199997 switched off
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

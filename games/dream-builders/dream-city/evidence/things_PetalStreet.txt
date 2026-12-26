@@ -1,4 +1,4 @@
-PetalStreet: tried 37, rays 8548, seconds 6919
+PetalStreet: tried 37, rays 9025, seconds 5748
   order             1  Show:choose=1
   tv F              1  +Screen@Off=1 +Sound.Playing=1 Fx:click=1
   switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
@@ -13,4 +13,3 @@ NO EFFECT 0
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

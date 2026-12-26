@@ -1,4 +1,4 @@
-FamilyHouse: tried 63, rays 11791, seconds 6896
+FamilyHouse: tried 63, rays 12268, seconds 5672
   swing             2  +SwingSeat.Occupant=2 +SwingSeat@Moving=2 +SwingSeat@Since=2 SEATED=2 Toast=1
   slide             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
   BathSeat          1  PRESS FAILED: switched off=1
@@ -28,4 +28,3 @@ NO EFFECT 1
 ERRORS 0
 WARNINGS 0
 NOTES
-GUESSED Humanoid.SeatPart

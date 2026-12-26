@@ -1,0 +1,5 @@
+== rideTourBoat
+  TourBoat: waited 122 s, up to 32 studs a second, 764 studs away, height -2 to -1, hardest push 28
+PASSED 12  FAILED 0
+ERRORS 0
+WARNINGS 0

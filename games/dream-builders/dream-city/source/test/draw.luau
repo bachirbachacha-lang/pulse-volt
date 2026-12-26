@@ -5,6 +5,9 @@ local W = require("./roblox")
 local get, see, nodeOf = W.get, W.see, W.nodeOf
 local E = rb.Enum
 local what = process.args[1]
+if what == "phone" then -- the same windows on a small phone
+	W.view[1], W.view[2] = 844, 390
+end
 local w = W.new("../DreamBuilders_TEST_City.rbxl")
 for _, s in w.services.ServerScriptService.children do
 	w:run(w.server, s)
@@ -218,7 +221,95 @@ elseif what == "game" then
 		pcall(Ui.close)
 		w:advance(0.5, 0.1)
 	end
-elseif what == "ui" then
+elseif what == "bay" then
+	-- the boards of Dream Bay
+	local Boards = w:module(me, "Boards")
+	local done = {}
+	for _, n in w:findAll(me, w.workspace, function(q)
+		return ({ trips = 1, flights = 1, radar = 1, bowl = 1, laps = 1, match = 1 })[q.attrs.Kind or ""] ~= nil
+	end) do
+		local kind = n.attrs.Kind
+		done[kind] = (done[kind] or 0) + 1
+		if done[kind] <= (if kind == "trips" then 6 elseif kind == "flights" then 3 else 1) then
+			local size = get(me, n, "Size")
+			local wide = if n.attrs.Face == "Left" or n.attrs.Face == "Right" then size.Z else size.X
+			local shape = wide / size.Y
+			local part = see(me, n)
+			if kind == "bowl" then
+				part:SetAttribute("Player", "Sam")
+				part:SetAttribute("Throws", "7,3,10,9,0,4")
+			elseif kind == "laps" then
+				for i, row in { { "Sam", 21.4 }, { "Lina", 22.9 }, { "Omar", 24.1 } } do
+					part:SetAttribute("Name" .. i, row[1])
+					part:SetAttribute("Time" .. i, row[2])
+				end
+			elseif kind == "match" then
+				part:SetAttribute("Left", 3)
+				part:SetAttribute("Right", 2)
+			end
+			local g = screen(420, math.floor(420 / shape))
+			local ok, e = pcall(function()
+				local pad = Paint.pad(g, shape, "#000000")
+				local update = Boards[kind](pad, part)
+				for k = 0, 20 do
+					update(w.time + 1.75e9 + k * 0.05)
+				end
+				save(kind .. " " .. done[kind], nodeOf[g])
+			end)
+			if not ok then
+				fail(kind, e)
+			end
+			g:Destroy()
+		end
+	end
+	-- both pages of the map
+	pcall(Ui.show, "map", { token = 1 })
+	w:advance(0.6, 0.05)
+	save("map 1", nodeOf[Ui.screen])
+	for _, b in w:findAll(me, nodeOf[Ui.screen], function(n)
+		return n.class == "TextButton"
+	end) do
+		for _, l in b.children do
+			if l.class == "TextLabel" and get(me, l, "Text") == "Dream Bay" then
+				w:tap(me, b)
+			end
+		end
+	end
+	w:advance(0.6, 0.05)
+	save("map 2", nodeOf[Ui.screen])
+	pcall(Ui.close)
+	w:advance(0.4, 0.1)
+	-- the windows of the bowling lane, the claw machine and the telescope
+	local city = w:find(w.server, w.workspace, function(n)
+		return n.props.Name == "DreamCity"
+	end)
+	local function first(use)
+		return w:find(w.server, city, function(n)
+			return n.attrs.Use == use
+		end)
+	end
+	for _, use in { "bowl", "claw", "telescope" } do
+		local node = first(use)
+		local cf = get(w.server, node, "CFrame")
+		for _, out in { rb.Vector3.new(4, 0, 0), rb.Vector3.new(-4, 0, 0), rb.Vector3.new(0, 0, 4), rb.Vector3.new(0, 0, -4) } do
+			w:put(me, rb.CFrame.new(cf.Position + out))
+			w:advance(1, 0.1)
+			local prompt = w:find(w.server, node, function(n)
+				return n.class == "ProximityPrompt"
+			end)
+			if prompt and w:press(me, prompt) then
+				w:advance(1.4, 0.05)
+				if #w:findAll(me, nodeOf[Ui.screen], function(n)
+					return ({ Bowling = 1, Telescope = 1 })[n.props.Name or ""] ~= nil or (n.class == "TextLabel" and n.props.Text == "Grab a toy!")
+				end) > 0 then
+					save("window " .. use, nodeOf[Ui.screen])
+					break
+				end
+			end
+		end
+		w:advance(4, 0.1)
+	end
+elseif what == "ui" or what == "phone" then
 	local Stories = w:module(me, "Stories")
 	local function show(name, data, label)
 		local ok, e = pcall(Ui.show, name, data)
@@ -230,7 +321,7 @@ elseif what == "ui" then
 		pcall(Ui.close)
 		w:advance(0.4, 0.1)
 	end
-	Ui.toast("Welcome to Dream City! Walk up to anything and press E to use it.")
+	Ui.toast("Welcome to Dream City! Walk up to anything and press the button that pops up.")
 	w:advance(0.6, 0.05)
 	save("ui start", nodeOf[Ui.screen])
 	show("choose", { token = 1, title = "What would you like to drink?", options = { "Orange juice", "Mango juice", "Lemonade", "Hot chocolate", "Water", "Tea with mint" } })
@@ -241,7 +332,46 @@ elseif what == "ui" then
 		end
 	end
 	show("map", { token = 1 })
+	-- the page of the other city
+	pcall(Ui.show, "map", { token = 1 })
+	w:advance(0.5, 0.05)
+	for _, b in w:findAll(me, nodeOf[Ui.screen], function(n)
+		return n.class == "TextButton" and n.props.Name == "City2"
+	end) do
+		w:tap(me, b)
+	end
+	w:advance(0.5, 0.05)
+	save("ui map 2", nodeOf[Ui.screen])
+	pcall(Ui.close)
+	w:advance(0.4, 0.1)
+	show("claw", { token = 1 })
 	show("sleep", {})
+	if what == "phone" then
+		local longest = 1
+		for i, book in Stories.books do
+			for _, text in book.pages do
+				if #text > #Stories.books[longest].pages[1] and text == book.pages[1] then
+					longest = i
+				end
+			end
+		end
+		show("book", { index = longest })
+		show("letter", { index = 1 })
+		show("quiz", { token = 1, title = "Science", question = "Which planet is the closest one to the Sun?", options = { "Mercury", "The planet Venus", "Mars", "Jupiter" } })
+		show("certificate", { text = "for being kind to everybody in the office" })
+		show("waiting", { title = "Sky Train", till = w.time + 1.75e9 + 23 })
+		for which = 1, 3 do
+			pcall(Arcade.open, which)
+			w:advance(0.9, 1 / 30)
+			save("game " .. which, nodeOf[Ui.screen])
+			w:key(me, "Space", true)
+			w:key(me, "Space", false)
+			w:advance(1.2, 1 / 30)
+			save("game " .. which .. " play", nodeOf[Ui.screen])
+			pcall(Ui.close)
+			w:advance(0.5, 0.1)
+		end
+	end
 end
 fs.writeFile("out/test/draw_" .. what .. ".json", serde.encode("json", pictures))
 print("pictures", #pictures, "errors", #w.errors)

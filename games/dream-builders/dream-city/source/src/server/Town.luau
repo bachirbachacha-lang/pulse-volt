@@ -125,12 +125,12 @@ uses.carousel = {
 		-- get off outside the carousel, on the side where you got on
 		local away = (root.Position - centre.Position) * Vector3.new(1, 0, 1)
 		local out = if away.Magnitude > 1 then away.Unit else Vector3.new(0, 0, -1)
-		local spot = Vector3.new(centre.Position.X, centre.Position.Y + 2.5, centre.Position.Z) + out * 18
+		local spot = Vector3.new(centre.Position.X, centre.Position.Y + 2.5, centre.Position.Z) + out * (centre:GetAttribute("Out") or 18)
 		local seat = Kit.freeSeat(centre.Parent, "HorseSaddle")
 		if seat and board(player, seat, CFrame.lookAt(spot, spot + out)) then
-			Kit.toast(player, "Giddy up! Jump to get off.")
+			Kit.toast(player, centre:GetAttribute("Cheer") or "Giddy up! Jump to get off.")
 		else
-			Kit.toast(player, "All the horses are taken.")
+			Kit.toast(player, "All the seats are taken.")
 		end
 	end,
 }
@@ -150,7 +150,7 @@ function Town.travel(player: Player, index: number)
 		humanoid.Sit = false
 		task.wait(0.25)
 	end
-	local spot = Vector3.new(place.doorX, 3.4, place.doorZ)
+	local spot = Vector3.new(place.doorX, place.doorY + 3.4, place.doorZ)
 	pcall(function()
 		player:RequestStreamAroundAsync(spot, 4)
 	end)

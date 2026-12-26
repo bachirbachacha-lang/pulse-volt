@@ -1,0 +1,5 @@
+== tickets
+  ticket machines: 15
+PASSED 40  FAILED 0
+ERRORS 0
+WARNINGS 0

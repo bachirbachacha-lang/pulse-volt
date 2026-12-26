@@ -102,9 +102,9 @@ def run(name,W,H,SA):
             g=lambda v:Vector((v[0],-v[2],v[1])); X=g(right);Z=g(n);Y=Z.cross(X); M=Matrix((X,Y,Z)).transposed().to_4x4(); M.translation=g(pos); ob.matrix_world=M
     # screens that are switched on: the picture the game really draws there (see screens.py)
     import glob, os
-    PIC={k:sorted(glob.glob(f'/home/user/dream-city/source/out/screens/{v}')) for k,v in dict(tv='tv_*.png',pc='pc_*.png',fish='fish_*.png',arcade='arcade_*.png',quiz='board_*.png',film1='film_1_*.png',film2='film_2_*.png').items()}; seen={}
+    PIC={k:sorted(glob.glob(f'/home/user/dream-city/source/out/screens/{v}')) for k,v in dict(tv='tv_*.png',pc='pc_*.png',fish='fish_*.png',arcade='arcade_*.png',quiz='board_*.png',film1='film_1_*.png',film2='film_2_*.png',trips='trips_*.png',flights='flights_*.png',radar='radar_*.png',bowl='bowl_*.png',match='match_*.png',laps='laps_*.png').items()}; seen={}
     for p in d['parts']:
-        u=p.get('use'); kind=(p.get('ua') or {}).get('Kind','tv') if u=='tv' else u
+        u=p.get('use'); kind=(p.get('ua') or {}).get('Kind','tv') if u in('tv','screen') else None if u in('trips','flights','radar','bowl','match','laps') else u
         if kind=='cinema': kind='film%d'%(p['ua'].get('Film') or 1)
         if mode=='cut' or not PIC.get(kind) or p['n']=='Cabinet': continue
         c=np.array(p['c'])
@@ -113,6 +113,7 @@ def run(name,W,H,SA):
         R=np.array(p['R']); k=seen[kind]=seen.get(kind,int(abs(c[0]*3+c[2]))%7)+1; f=PIC[kind][(k*7)%len(PIC[kind])]
         if kind=='arcade': f=[q for q in PIC[kind] if q.endswith('_%d.png'%p['ua']['Game'])][0]
         if 'NewsStudio' in p['path']: f='/home/user/dream-city/source/out/screens/tv_1_21.png'  # the studio's own show (E changes the show)
+        if kind in('trips','flights'): f=[q for q in PIC[kind] if q.endswith({'trips':'_4.png','flights':'_3.png'}[kind])==(p['s'][0]/p['s'][1]<2.4)][0]
         if kind=='quiz': f=PIC[kind][dict(English=1,Science=2,History=3,Music=4).get((p.get('ua') or {}).get('Subject'),0)]
         n=R@np.array([0,0,-1.]); right=-(R@np.array([1.,0,0])); up=R@np.array([0,1.,0]); pos=c+n*(p['s'][2]/2+.02); a,b=p['s'][0]/2,p['s'][1]/2
         V=[pos-right*a-up*b,pos+right*a-up*b,pos+right*a+up*b,pos-right*a+up*b]; me=bpy.data.meshes.new('screen'); me.from_pydata([(v[0],-v[2],v[1]) for v in V],[],[(0,1,2,3)]); uv=me.uv_layers.new(); 

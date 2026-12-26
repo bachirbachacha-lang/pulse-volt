@@ -118,7 +118,7 @@ def office(b):
             level(3,'News floor','walnut_floor','navyp'); lights((14,-24),(30,-24),(14,-8),(30,-8),(-6,-2))
             with b.group('NewsStudio'),b.at(0,0,-4):
                 b.box(-35.4,-9,0,.5,-10,3.6,'charwood','Stage'); b.box(-35.4,-9,.5,11.4,2.6,3.2,'navyp','Backdrop'); 
-                for i,x in enumerate((-31,-22.2,-13.4)): b.box(x-3.9,x+3.9,4,9.4,2.45,2.6,'screen','Screen',use='tv',ua=dict(Kind='tv')) if i==1 else b.box(x-3.6,x+3.6,3.4,10,2.5,2.6,('blue','teal')[i//2],'MapPanel',nc=1)
+                for i,x in enumerate((-31,-22.2,-13.4)): b.box(x-3.9,x+3.9,4,9.4,2.45,2.6,'screen','Screen',use='tv',ua=dict(Kind='tv',Channel=1)) if i==1 else b.box(x-3.6,x+3.6,3.4,10,2.5,2.6,('blue','teal')[i//2],'MapPanel',nc=1)
                 b.sign(-22.2,10.6,2.4,14,1.5,'CITY NEWS',st='red',color='#ffffff')
                 for x,a in((-26.4,20),(-22.2,0),(-18,-20)):
                     with b.at(x,.5,-4+abs(x+22.2)*.18,turn=a): b.box(-2.3,2.3,0,2.6,-.9,.9,'blue','NewsDesk'); b.box(-2.4,2.4,2.6,2.8,-1.2,1,'white','NewsDeskTop'); b.box(-2.1,2.1,.9,1.1,-.96,-.9,'neon_blue','Glow',nc=1)
@@ -129,7 +129,7 @@ def office(b):
                 for i in range(6): P(b,-30+i*3.2,-26,'B',schair,'blue')
                 b.sign(-13.6,10.6,7.66,5,1.3,'ON AIR',st='red',color='#ffffff',name='OnAirSign')
             P(b,22,-18,'F',pod,4,'white','navy'); P(b,35.6,-26,'L',noticeboard,8); P(b,9,-29,'F',cooler); P(b,33,-29,'F',plant,6); npc(b,24.7,-22.4,'B','Sami','Reporter',['I need a big story by six o\'clock.','Do you have any news?'],'#5aa469','#2f3237','sit',1.4)
-            b.room('Control room',18,36,4,24,'carpet_grey'); b.wall('x',4,18.3,35.8,[(27,4.4,9,'door',dict(st='navyp'))]); b.room('Make-up room',-36,-18,4,24,'carpet_red'); b.wall('x',4,-35.8,-18.3,[(-27,4.4,9,'door',dict(st='red',swing=-1))])
+            b.room('Control room',18,36,4,24,'carpet_grey'); b.wall('x',4,18.3,35.8,[(27,4.4,9,'door',dict(st='navyp'))]); b.room('Make-up room',-36,-18,4,24,'carpet_red'); b.downlight(-27,9.5); b.downlight(-27,18.5); b.wall('x',4,-35.8,-18.3,[(-27,4.4,9,'door',dict(st='red',swing=-1))])
             P(b,27,23.6,'F',lambda k:(k.box(-7.6,7.6,2.6,11.4,-.4,0,'dark','ScreenWall'),[k.box(-7.2+3.65*i,-3.8+3.65*i,3+2.1*j,4.9+2.1*j,-.5,-.4,'screen','Screen',nc=1,use='tv',ua=dict(Kind=('tv','cinema','fish','tv')[(i+j)%4])) for i in range(4) for j in range(4) if (i+j)%2==0],[k.box(-7.2+3.65*i,-3.8+3.65*i,3+2.1*j,4.9+2.1*j,-.44,-.4,('blue','teal','navyp')[(i+j)%3],'ColourScreen',nc=1) for i in range(4) for j in range(4) if (i+j)%2],k.box(-6,6,0,2.6,-6,-4,'grey','ControlDesk'),[k.box(-5.5+.8*i,-5.1+.8*i,2.6,2.72,-5.6,-4.6,('neon_green','neon_red','neon_amber','neon_blue')[i%4],'Button',nc=1) for i in range(14)])); [P(b,x,14.4,'B',chair,'navy','dark') for x in(24,30)]; b.downlight(27,10)
         # ------------------------------------------------ 4 architects
         with b.at(0,fl(4),0),b.group('L4_Architects'):

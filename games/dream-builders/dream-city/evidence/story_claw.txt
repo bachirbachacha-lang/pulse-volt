@@ -1,0 +1,5 @@
+== claw
+  toys won: 6 of 6
+PASSED 86  FAILED 0
+ERRORS 0
+WARNINGS 0

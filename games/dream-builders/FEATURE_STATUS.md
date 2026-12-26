@@ -1,5 +1,5 @@
 # Dream Builders – feature status (honest)
-Updated 24 Dec 2026 by Claude (three new rows under "Partly done": Dream City, Dream Tower, sofa set). Before that: 9 Nov 2026 (Villa 10 row: Revision 3 rehearsal; the 00:59 live-file change).
+Updated 25 Dec 2026 by Claude (Dream City row: the second city, Dream Bay, is in the same test place). Before that: 24 Dec 2026 (three new rows under "Partly done": Dream City, Dream Tower, sofa set) and 9 Nov 2026 (Villa 10 row: Revision 3 rehearsal; the 00:59 live-file change).
 
 Four labels:
 - **Fully working:** tested in Roblox Studio Play mode, and the result was checked (money changed, item arrived, and so on).
@@ -75,7 +75,7 @@ Still open (found 8 Nov, not fixed, waiting for the owner's OK):
 | Saving business + villa between sessions | Code written (DataStores DreamBusiness_v1 / DreamProperty_v1). **Can't be tested until the place is published.** Publishing is the owner's/Dad's decision. |
 | Money saving | Same as above: needs publishing + API Services on. |
 | Cars look | Size and driving are correct, but the bodies look toy-like. Needs pro car models (owner + Dad decision). |
-| Dream City (separate test place, `dream-city/`) | Built and scripted in the cloud on 22 and 24 Dec: the tower, a school, offices, shops, homes, a party hall, a cinema, a park, a fair and streets. Every usable thing was tried by computer tests outside Roblox (`dream-city/TEST_RESULTS.md`). **Not opened or played in Roblox Studio yet. Not part of the real game.** |
+| Dream City and Dream Bay (one separate test place, `dream-city/`) | Built and scripted in the cloud on 22, 24 and 25 Dec. Dream City: the tower, a school, offices, shops, homes, a party hall, a cinema, a park, a fair and streets. Dream Bay, by the sea: a beach, a pier with boats, a sky train, an airport with a plane to ride, a mall, a hotel, a stadium, a kart track, a water park, an animal park, a view tower, a car show room and homes. Every usable thing was tried by computer tests outside Roblox (`dream-city/TEST_RESULTS.md`). **Not opened or played in Roblox Studio yet. Not part of the real game.** |
 | Dream Tower (separate test place, `dream-tower/`) | First version of the tower, 22 Dec. Built and checked by computer only, not played in Studio. The tower inside Dream City is newer: there everything can be used. |
 | Penthouse sofa set (`sofa-set/`) | 3D files and a Studio setup script, 22 Dec. Not imported into Studio yet. |
 

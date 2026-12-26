@@ -1,0 +1,25 @@
+BayCourtyard: tried 47, rays 7946, seconds 5876
+  order             3  Show:choose=3
+  BathSeat          1  PRESS FAILED: switched off=1
+  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
+  hinge             4  +Sound.Playing=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
+  toilet            1  +Sound.Playing=1 Fx:flush=1
+  cook              1  Show:choose=1
+  tv F              2  +Screen@Off=2 +Sound.Playing=2 Fx:click=2
+  fountain          1  +Holder_splash.CFrame=1 +Particles_splash.Color=1 +Particles_splash.Size=1 +Particles_splash.Transparency=1 +Sound.Playing=1 Fx:splash=1 Toast=1
+  bath              1  +Loop_water.Playing=1 +UsePrompt.Enabled=1 Move:=1 Stream.Transparency=1 Water.Transparency=1
+  switch F         10  +Downlight@GlowColour=10 +Downlight@Off=10 +PendantLamp@GlowColour=3 +PendantLamp@Off=3 +PointLight.Enabled=10 +Sound.Playing=10 Downlight.Color=10 Downlight.Material=10 Fx:click=10 PendantLamp.Color=3 PendantLamp.Material=3
+  read              1  Show:book=1
+  bed               2  RESTING=2 Show:sleep=2
+  tap               3  +Holder_drops.CFrame=3 +Loop_water.Playing=3 +Particles_drops.Color=3 +Particles_drops.Enabled=3 +Particles_drops.Size=3 +Particles_drops.Transparency=3 +Tap@On=3 Fridge.CFrame=1 FridgeHandle.CFrame=1 Move:=2 Stream.Transparency=3 UsePrompt.ActionText=3
+  lamp F            9  +PointLight.Enabled=8 +Shade@GlowColour=9 +Shade@Off=9 +Sound.Playing=9 Fx:click=9 Shade.Color=9 Shade.Material=9 Toast=1
+  wardrobe          2  Show:choose=2
+  tv                3  +Sound.Playing=3 Fx:click=3 Screen@Channel=3
+  fire F            2  +Holder_steam.CFrame=2 +Particles_flame.Enabled=1 +Particles_incense.Enabled=1 +Particles_steam.Color=2 +Particles_steam.Size=2 +Particles_steam.Transparency=2 +PointLight.Enabled=1 Ember.Transparency=1 Ember@On=1 Flame.Transparency=1 Flame@On=1 Fx:hiss=2 UsePrompt.ActionText=2
+NOT REACHABLE 0
+NO EFFECT 1
+   BathSeat | Workspace.DreamCity.BayCourtyard.CourtyardHouse.Bathtub.BathSeat | 638.15, 0.55999756, 46.600006
+    press failed BathSeat Workspace.DreamCity.BayCourtyard.CourtyardHouse.Bathtub.BathSeat 638.15, 0.55999756, 46.600006 switched off
+ERRORS 0
+WARNINGS 0
+NOTES

@@ -1,0 +1,26 @@
+SeaBreezeHotel 2/5: tried 119, rays 29160, seconds 5533
+  hottub            1  +Particles_bubbles.Enabled=1 +Particles_mist.Enabled=1 +PointLight.Enabled=1 +Sound.Playing=1 +TubPanel@Look=1 Fx:click=1 PointLight.Color=1 UsePrompt.ActionText=1
+  note*             5  +Sound.Playing=5 Move:=4
+  slide             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  call              2  +Sound.Playing=2 Fx:ding=3 LiftDoor.CFrame=2 LiftDoor.CanCollide=2 Move:=6
+  hinge            13  +Sound.Playing=13 Door_Handle.CFrame=13 Door_Leaf.CFrame=13 Door_Leaf.CanCollide=13 Fx:door=13 Move:=17 UsePrompt.ActionText=13
+  toilet            6  +Sound.Playing=6 Fx:flush=6
+  tv F              6  +Screen@Off=6 +Sound.Playing=6 Fx:click=6
+  button*          15  +Sound.Playing=2 Fx:ding=7 LiftDoor.CFrame=4 LiftDoor.CanCollide=4 Move:=34 Toast=1
+  bath              1  +Loop_water.Playing=1 +UsePrompt.Enabled=1 Move:=1 Stream.Transparency=1 Water.Transparency=1
+  tv                7  +Sound.Playing=7 Fx:click=7 Fx:ding=1 Move:=2 Screen@Channel=7
+  curtain F         6  +Sound.Playing=6 CurtainL.CFrame=6 CurtainL.Size=6 CurtainR.CFrame=6 CurtainR.Size=6 Fx:rustle=6 Move:=14 UsePrompt.ActionText=6
+  hotel             1  +Sound.Playing=1 Fx:ding=1 Show:choose=1 TOOL Room key=1
+  shower            8  +Holder_mist.CFrame=8 +Holder_shower.CFrame=8 +Loop_water.Playing=8 +Particles_mist.Color=8 +Particles_mist.Enabled=8 +Particles_mist.Size=8 +Particles_mist.Transparency=8 +Particles_shower.Color=8 +Particles_shower.Enabled=8 +Particles_shower.Size=8 +Particles_shower.Transparency=8 +ShowerHead@On=8 Move:=2 UsePrompt.ActionText=8
+  telescope         1  Show:telescope=1
+  wardrobe          6  Show:choose=6
+  tap               8  +Holder_drops.CFrame=8 +Loop_water.Playing=8 +Particles_drops.Color=8 +Particles_drops.Enabled=8 +Particles_drops.Size=8 +Particles_drops.Transparency=8 +Tap@On=8 Move:=4 Stream.Transparency=8 UsePrompt.ActionText=8
+  lamp F            7  +PointLight.Enabled=7 +Shade@GlowColour=7 +Shade@Off=7 +Sound.Playing=7 Fx:click=7 Move:=2 Shade.Color=7 Shade.Material=7
+  order             9  Move:=2 Show:choose=9
+  switch F          9  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=9 Downlight.Color=1 Downlight.Material=1 Fx:click=9 Fx:ding=1 Move:=2
+  bed               6  RESTING=6 Show:sleep=6
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES
