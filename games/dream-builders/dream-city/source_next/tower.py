@@ -81,12 +81,12 @@ def core(l,label=True):
             with b.group(f'Lift{i+1}_L{l:02d}'):
                 b.room('Lift cabin',x-4.1,x+4.1,4,12.2,'marble_dark',rec=False)
                 b.box(x-4.2,x+4.2,9.2,9.5,4.3,12.2,'white','CabinCeiling'); b.box(x-3,x+3,9.1,9.2,6,10.5,'neon_white','CabinLight',nc=1,light=[14,.9])
-                b.box(x-4.1,x+4.1,0,9.2,12,12.2,'walnut','CabinBack'); b.box(x-3.2,x+3.2,3,8.4,11.93,12,'mirror','CabinMirror',nc=1); b.box(x-3.6,x+3.6,2.8,2.95,11.6,11.8,'brass','CabinRail',nc=1)
+                b.box(x-4.1,x+4.1,0,9.2,12,12.2,'walnut','CabinBack'); b.box(x-3.2,x+3.2,3.4,8.4,11.93,12,'mirror','CabinMirror',nc=1); P(x,4,'F',cabintrim,NL,'walnut','#7d5a41','#b8923f')
                 for q in(-1,1): b.box(x+q*4,x+q*4.2,0,9.2,4.3,12,'walnut','CabinSide')
                 b.box(x-3.8,x+3.8,.02,4,5,11.5,'white','CabinZone',tr=1,nc=1,zone=[i+1,l],noq=1,bank='Tower')
-                for q in(-1,1): b.box(x+(0 if q>0 else -2.55),x+(2.55 if q>0 else 0),.03,8.45,4.36,4.5,'brass','LiftDoor',door='lift',slide=q*2.4,lift=[i+1,l],nc=0,bank='Tower')
+                for q in(-1,1): b.box(x+(.015 if q>0 else -2.55),x+(2.55 if q>0 else -.015),.03,8.45,4.36,4.5,'brass','LiftDoor',door='lift',slide=q*2.4,lift=[i+1,l],nc=0,bank='Tower')
                 b.sign(x,9.3,3.7,2.4,.9,'L' if l==1 else str(l),d=.12)
-                b.box(x+3,x+3.5,3.6,4.6,3.55,3.7,'brass','CallButton',nc=1,call=[i+1,l],bank='Tower')
+                b.box(x+3,x+3.5,3.6,4.6,3.55,3.64,'brass','CallButton',nc=1,call=[i+1,l],bank='Tower')
                 for k in range(NL):
                     with b.at(x+3.98,0,6.1+.95*(k%2),'L'): b.box(-.36,.36,2.6+.85*(k//2),3.3+.85*(k//2),-.1,0,'brass','FloorButton',nc=1,button=[i+1,l,k+1],bank='Tower',text='L' if k==0 else str(k+1),tc='#1d1a17')
 def lifthall(l,st='marble',rug=True):

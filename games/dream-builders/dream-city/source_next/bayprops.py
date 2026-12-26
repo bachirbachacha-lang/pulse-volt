@@ -19,22 +19,17 @@ def escalator(b,w=5,H=16,up=True,run=None,glass='glass_rail'):
     return L
 def lift(b,l,NL,bank,names=None,shaft=1,H=14,wall='wall',door='steel',frame=True):
     """one lift cabin on floor l of NL. origin: middle of its door, the cabin is behind (+Z), 8.4 wide and 8.4 deep"""
-    nm=names or ['L']+[str(k) for k in range(2,NL+1)]; N=dict(nc=1)
+    nm=names or ['L']+[str(k) for k in range(2,NL+1)]
     with b.group(f'Lift{shaft}_L{l:02d}'):
         if frame:
             b.wall('x',0,-4.5,4.5,[(0,5,8.5)],st=wall,y1=H-1)
             for q in(-1,1): b.wall('z',q*4.4,.3,8.6,st=wall,y1=H-1,t=.4)
             b.box(-4.6,4.6,0,H-1,8.3,8.7,wall,'Wall')
-        b.room('Lift cabin',-4.1,4.1,0,8.3,'marble_dark',rec=False); b.box(-4.2,4.2,9.2,9.5,.3,8.3,'white','CabinCeiling'); b.box(-3,3,9.12,9.2,2,6.5,'neon_white','CabinLight',light=[14,.9],**N); [b.box(x0,x1,9.05,9.2,z0,z1,'steel','LightFrame',**N) for x0,x1,z0,z1 in((-3.15,3.15,1.85,2),(-3.15,3.15,6.5,6.65),(-3.15,-3,2,6.5),(3,3.15,2,6.5))]
-        b.box(-4.1,4.1,0,9.2,8,8.2,'steel','CabinBack'); b.box(-3.2,3.2,3.4,8.4,7.93,8,'mirror','CabinMirror',**N); [b.box(x0,x1,y0,y1,7.88,8,'steel','MirrorEdge',hx='#8d949b',**N) for x0,x1,y0,y1 in((-3.3,3.3,8.4,8.5),(-3.3,3.3,3.3,3.4),(-3.3,-3.2,3.4,8.4),(3.2,3.3,3.4,8.4))]; b.box(-3.9,3.9,0,.4,7.94,8,'dark','CabinSkirting',**N)
-        b.cyl(0,2.9,7.72,.16,7.6,'steel','x','HandRail',**N); [b.box(x-.05,x+.05,2.82,2.98,7.72,8,'steel','HandRail',**N) for x in(-3.3,0,3.3)]; b.cyl(-3.76,2.9,4.4,.16,6.0,'steel','z','HandRail',**N); [b.box(-4,-3.76,2.82,2.98,z-.05,z+.05,'steel','HandRail',**N) for z in(1.8,4.4,7)]
-        for q in(-1,1):
-            b.box(q*4,q*4.2,0,9.2,.3,8,'steel','CabinSide'); b.box((0 if q>0 else -2.55),(2.55 if q>0 else 0),.03,8.45,.36,.5,door,'LiftDoor',door='lift',slide=q*2.4,lift=[shaft,l],nc=0,bank=bank)
-            [b.box(q*3.97,q*4,y0,y1,z0,z0+2.2,'steel','CabinPanel',hx='#a9b0b6',**N) for z0 in(.75,3.15,5.55) for y0,y1 in((.5,2.6),(3.2,8.8)) if q<0 or z0>4]
-        b.box(-3.8,3.8,.02,4,1,7.5,'white','CabinZone',tr=1,nc=1,zone=[shaft,l],noq=1,bank=bank); b.box(-2.55,2.55,.0,.03,-.1,.55,'steel','DoorTrack',**N)
-        b.sign(0,9.3,-.3,2.4,.9,nm[l-1],d=.12); [b.box(x0,x1,y0,y1,-.36,-.28,'brass','LiftSignFrame',**N) for x0,x1,y0,y1 in((-1.28,1.28,9.75,9.83),(-1.28,1.28,8.77,8.85),(-1.28,-1.2,8.85,9.75),(1.2,1.28,8.85,9.75))]
-        b.box(2.92,3.58,3.4,4.8,-.36,-.3,'steel','CallPlate',**N); b.box(3,3.5,3.6,4.6,-.45,-.36,'brass','CallButton',nc=1,call=[shaft,l],bank=bank); b.cyl(3.25,4.1,-.46,.26,.03,'neon_white','z','CallLight',**N)
-        r=(NL-1)//2; b.box(3.95,4,2.3,3.55+.85*r,1.6,3.55,'dark','ButtonPlate',**N)
+        b.room('Lift cabin',-4.1,4.1,0,8.3,'marble_dark',rec=False); b.box(-4.2,4.2,9.2,9.5,.3,8.3,'white','CabinCeiling'); b.box(-3,3,9.12,9.2,2,6.5,'neon_white','CabinLight',nc=1,light=[14,.9])
+        b.box(-4.1,4.1,0,9.2,8,8.2,'steel','CabinBack'); b.box(-3.2,3.2,3.4,8.4,7.93,8,'mirror','CabinMirror',nc=1); cabintrim(b,NL)
+        for q in(-1,1): b.box(q*4,q*4.2,0,9.2,.3,8,'steel','CabinSide'); b.box((.015 if q>0 else -2.55),(2.55 if q>0 else -.015),.03,8.45,.36,.5,door,'LiftDoor',door='lift',slide=q*2.4,lift=[shaft,l],nc=0,bank=bank)
+        b.box(-3.8,3.8,.02,4,1,7.5,'white','CabinZone',tr=1,nc=1,zone=[shaft,l],noq=1,bank=bank)
+        b.sign(0,9.3,-.3,2.4,.9,nm[l-1],d=.12); b.box(3,3.5,3.6,4.6,-.45,-.36,'brass','CallButton',nc=1,call=[shaft,l],bank=bank)
         for k in range(NL):
             with b.at(3.98,0,2.1+.95*(k%2),'L'): b.box(-.36,.36,2.6+.85*(k//2),3.3+.85*(k//2),-.1,0,'brass','FloorButton',nc=1,button=[shaft,l,k+1],bank=bank,text=nm[k],tc='#1d1a17')
 def telescope(b,what='The sea'):

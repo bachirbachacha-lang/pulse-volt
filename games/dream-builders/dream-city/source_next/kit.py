@@ -53,7 +53,7 @@ S=[[-1,0,0],[0,1,0],[0,0,1]]
 
 KEEP={'use','ua','light','seat','tag','text','door','hinge','slide','weld'}
 class Kit:
-    def __init__(s): s.parts=[]; s.rooms=[]; s.M=I3; s.t=[0,0,0]; s.path=[]; s.ndoor=0; s.used={}; s.ceil=13; s.opens=[]; s.bank='Main'; s.start=(0,-60); s.warn=[]; s.trim='trim'; s.fine=True; s.lite=0; s.cornice=True; s.course=True
+    def __init__(s): s.parts=[]; s.rooms=[]; s.M=I3; s.t=[0,0,0]; s.path=[]; s.ndoor=0; s.used={}; s.ceil=13; s.opens=[]; s.bank='Main'; s.start=(0,-60); s.warn=[]; s.trim='trim'; s.fine=True; s.lite=0; s.cornice=True; s.course=True; s.windows=[]
     @contextmanager
     def at(s,x=0,y=0,z=0,face='F',mirror=False,turn=None):
         o=(s.M,s.t); s.t=[a+b for a,b in zip(s.t,mv(s.M,[x,y,z]))]
@@ -180,7 +180,7 @@ class Kit:
         """ops: (centre,width,height[,kind[,opts]]) ; kind: arch | door | glass"""
         y1=s.ceil if y1 is None else y1
         hs=[(o[0]-o[1]/2,o[0]+o[1]/2,-1,o[2]) for o in ops]
-        for o in ops: s.open(ax,p,o[0],o[1],t)
+        for o in ops: s.open(ax,p,o[0],o[1],t,o[2])
         for r in s.cut([a0,a1,y0,y1],hs):
             if ax=='x': s.box(r[0],r[1],r[2],r[3],p-t/2,p+t/2,st,name)
             else: s.box(p-t/2,p+t/2,r[2],r[3],r[0],r[1],st,name)
@@ -227,8 +227,8 @@ class Kit:
         k=dict(light=[r,b]) if lit else {}
         s.cyl(x,y-.06,z,1.15,.12,'neon_white',name='Downlight',nc=1,**k); s.cyl(x,y-.045,z,1.55,.09,'trim',name='LightRing',nc=1,noq=1) if s.fine else None
     def pt(s,x,y,z): return [a+b for a,b in zip(s.t,mv(s.M,[x,y,z]))]
-    def open(s,ax,p,c,w,t=.6):
-        a=s.pt(c,0,p) if ax=='x' else s.pt(p,0,c); d=mv(s.M,[1,0,0] if ax=='x' else [0,0,1]); s.opens.append(dict(c=a,along=d,w=w,t=t))
+    def open(s,ax,p,c,w,t=.6,h=9):
+        a=s.pt(c,0,p) if ax=='x' else s.pt(p,0,c); d=mv(s.M,[1,0,0] if ax=='x' else [0,0,1]); s.opens.append(dict(c=a,along=d,w=w,t=t,h=h))
     def wedge(s,x0,x1,y0,y1,z0,z1,st,up='B',name='Part',inv=False,**k):
         """slope that climbs towards up (B +Z, F -Z, R +X, L -X). inv: hangs from the top instead"""
         q={'B':0,'F':180,'R':90,'L':-90}[up]; sz=[abs(x1-x0),abs(y1-y0),abs(z1-z0)]
@@ -261,6 +261,7 @@ class Kit:
     def win(s,ax,p,c,w,y0,y1,out=-1,div=2,fr='white',gl='glass_ext',t=.9,sill=True,head=None):
         """head: 'stone' a lintel above it, 'round' a painted frame all around it, None: nothing on the outside"""
         with (s.at(c,0,p) if ax=='x' else s.at(p,0,c,'L')):
+            s.windows.append(dict(M=s.M,t=list(s.t),w=w,y0=y0,y1=y1,o=out,f=t/2,n0=len(s.parts),path=list(s.path)))
             o=out; f=t/2; h=y1-y0; bar=.72 if h>4.6 else 0; yb=y0+h*bar
             s.box(-w/2+.2,w/2-.2,y0+.2,y1-.2,-.06,.06,gl,'Window')
             s.box(-w/2,w/2,y0,y0+.25,-.28,.28,fr,'Frame'); s.box(-w/2,w/2,y1-.25,y1,-.28,.28,fr,'Frame')
@@ -283,7 +284,7 @@ class Kit:
         for o in ops:
             k=o[3] if len(o)>3 else 'arch'; q=dict(o[4]) if len(o)>4 else {}
             hs.append((o[0]-o[1]/2,o[0]+o[1]/2,q.get('sill',2.6) if k=='win' else -1,o[2]))
-            if k!='win': s.open(ax,p,o[0],o[1],t)
+            if k!='win': s.open(ax,p,o[0],o[1],t,o[2])
         for lo,hi,st in((p+out*t/2,p+out*(ti-t/2),sto),(p+out*(ti-t/2),p-out*t/2,sti)):
             for r in s.cut([a0,a1,y0,y1],hs):
                 if ax=='x': s.box(r[0],r[1],r[2],r[3],lo,hi,st,'OuterWall')
@@ -299,7 +300,7 @@ class Kit:
         for o in ops:
             k=o[3] if len(o)>3 else 'arch'; q=dict(o[4]) if len(o)>4 else {}
             if k!='win' and k!='arch' or k=='arch' and o[1]<14: s.casing(ax,p,o[0],o[1],o[2],p-t/2-(.12 if out<0 else .1),p+t/2+(.12 if out>0 else .1),fr,'DoorFrame')
-            if k=='win': s.win(ax,p,o[0],o[1],q.pop('sill',2.6),o[2],out,q.get('div',max(1,round(o[1]/3))),q.get('fr',fr),q.get('gl','glass_ext'),t,head=q.get('head',head))
+            if k=='win': s.win(ax,p,o[0],o[1],q.pop('sill',2.6),o[2],out,q.get('div',max(1,round(o[1]/3))),q.get('fr',fr),q.get('gl','glass_ext'),t,head=q.get('head',head)); s.windows[-1].update(n1=len(s.parts),sti=sti)
             elif k!='arch':
                 s.door(ax,p,o[0],o[1],o[2],k,**q)
     def shell(s,x0,x1,z0,z1,F=(),B=(),L=(),R=(),t=.9,**k):

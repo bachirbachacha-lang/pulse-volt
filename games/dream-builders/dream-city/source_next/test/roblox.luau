@@ -1696,6 +1696,17 @@ end
 M["GuiService.GetGuiInset"] = function()
 	return rb.Vector2.new(0, 58), rb.Vector2.zero
 end
+-- where the sun stands: it rises in the east at 6 and sets in the west at 18 (a simple circle, good enough for the rainbow)
+M["Lighting.GetSunDirection"] = function(_, node)
+	local clock = node.props.ClockTime or 14
+	local a = (clock - 6) / 12 * math.pi
+	return rb.Vector3.new(math.cos(a), math.sin(a), 0.25).Unit
+end
+M["Lighting.GetMoonDirection"] = function(_, node)
+	local clock = node.props.ClockTime or 14
+	local a = (clock - 18) / 12 * math.pi
+	return rb.Vector3.new(math.cos(a), math.sin(a), 0.25).Unit
+end
 M["Workspace.GetServerTimeNow"] = function(realm)
 	return 1.75e9 + realm.world.time
 end

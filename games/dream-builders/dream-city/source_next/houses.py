@@ -15,7 +15,7 @@ VP=[dict(floor='oak',sofa='cream',acc='teal',wood='walnut',feat='wall_sage',rug=
     dict(floor='walnut_floor',sofa='char',acc='mustard',wood='oakw',feat='wall_navy',rug='cream',kit='wall_navy',bed='navy',out='plaster_sand',base='sandstone',slat='oakw',door='teal',car='paint_black')]
 def villa(b,p=VP[0],num=1):
     """modern flat-roof villa with a real pool"""
-    b.start=(-3,4); b.ceil=11; w=p['wood']; f=p['floor']
+    b.start=(-3,4); b.course=False; b.ceil=11; w=p['wood']; f=p['floor']
     with b.group('PalmVilla'):
         with b.group('Garden'):
             hole=groundpool(b,-24,-4,72,88)
@@ -76,7 +76,7 @@ FP=[dict(floor='oak',sofa='cream',acc='clay',wood='oakw',feat='wall_warm',rug='s
     dict(floor='ash',sofa='char',acc='blush',wood='oakw',feat='wall_dark',rug='cream',kit='wall_navy',bed='blush',out='brick_white',trim='black',roof='roof_blue',door='teal')]
 def family(b,p=FP[0],num=2):
     """brick family house, pitched roof, porch, garage, trampoline"""
-    b.start=(1,4); b.ceil=11; w=p['wood']; f=p['floor']; t=p['trim']
+    b.start=(1,4); b.course=False; b.ceil=11; w=p['wood']; f=p['floor']; t=p['trim']
     with b.group('MapleHouse'):
         with b.group('Garden'):
             garden(b,drive=(23,35,0,30),path=(-2,4,0,17),terrace=(-20,20,60.4,72))
@@ -277,7 +277,7 @@ def townhouse(b,i,c,door,num,bedc,k):
         b.cyl(0,28,15.62,2.2,.2,'white','z','RoundWindow',nc=1); b.cyl(0,28,15.5,1.7,.2,'glass_ext','z','RoundWindow',nc=1)
 def townrow(b,p=None,num=5):
     """three joined town houses"""
-    b.start=(-13,4); b.ceil=11
+    b.start=(-13,4); b.course=False; b.ceil=11
     with b.group('TownHouses'):
         H=[('plaster_pink','teal','blush'),('plaster_yellow','navyp','navy'),('plaster_blue','red','sage')]
         paths=[(-15.5,-11,0,15.5),(4.5,9,0,15.5),(24.5,29,0,15.5)]

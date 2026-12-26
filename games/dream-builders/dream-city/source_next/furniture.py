@@ -252,11 +252,15 @@ def console(b,w=4,wood='walnut'):
         b.cyl(0,6,-.05,3.24,.1,'brass','z','MirrorFrame',nc=1); b.cyl(0,6,-.08,3,.12,'mirror','z','Mirror',nc=1); b.box(-.1,.95,2.7,2.76,-.8,-.25,'cognac','KeyTray',nc=1); b.cyl(.3,2.79,-.5,.2,.03,'gold',name='Keys',nc=1)
         with b.at(-w/2+.75,2.7,-.5): b.cyl(0,.3,0,.42,.6,'marble',name='Vase',nc=1); r=luck(b,22); [(b.rod((0,.5,0),(math.cos(i*1.26)*.36,1.35+.2*(i%2),math.sin(i*1.26)*.3),.04,'green','Stem',nc=1),bloom(b,r,math.cos(i*1.26)*.38,1.4+.2*(i%2),math.sin(i*1.26)*.32,.38,'petal_white',eye=i%2==0)) for i in range(5)]
 def flame(b,x,y,z,w,h,use=True,light=(18,1)):
-    """a fire: tongues of light. The scripts light them and put them out"""
-    r=luck(b,24); n=max(3,round(w/.62)); b.box(x-w/2,x+w/2,y,y+h*.7,z-.1,z+.1,'neon_amber','Flame',nc=1,noq=1,tr=1,light=list(light),ua=dict(Look='tongues'),**(dict(use='fire') if use else {}))
+    """a fire: pointed tongues of light over glowing coals. The scripts light them, put them out and let them flicker"""
+    r=luck(b,24); n=max(3,round(w/.7)); b.box(x-w/2,x+w/2,y,y+h*.7,z-.1,z+.1,'neon_amber','Flame',nc=1,noq=1,tr=1,light=list(light),ua=dict(Look='tongues'),**(dict(use='fire') if use else {}))
     for i in range(n):
-        u=x-w/2+w*(i+.5)/n; q=h*r.uniform(.55,1.)*(1.1-.5*abs(2*(i+.5)/n-1)); d=min(.62,w/n*1.5)
-        for k,(c,f) in enumerate((('neon_red',1.),('neon_amber',.72),('neon',.42))): b.oval(u+r.uniform(-.05,.05),y+q*f/2-.04,z+r.uniform(-.12,.12)-.03*k,d*(1-.2*k),q*f,d*(.8-.16*k),c,'FlameTongue',R=turn3(r.uniform(-7,7),0,r.uniform(-9,9)),noq=1)
+        u=x-w/2+w*(i+.5)/n; q=h*r.uniform(.6,1.05)*(1.12-.55*abs(2*(i+.5)/n-1)); d=min(.66,w/n*1.35); dz=r.uniform(-.16,.16); lean=r.uniform(-8,8)
+        for k,(c,hx,f,g,tr) in enumerate((('neon_amber','#ff6a14',1.,1.,.3),('neon_amber','#ffa526',.66,.68,.12),('neon','#ffe6a0',.32,.42,0))):        # outside, middle, heart
+            H=q*f; R=turn3(r.uniform(-5,5),0,lean); up=[R[j][1] for j in range(3)]
+            for m,hh,ww in(((.27,.54,1.),(.47,.62,.66),(.74,.52,.27)),((.3,.6,1.),(.62,.7,.42)),((.5,1.,1.),))[k]:                                      # wide at the foot, a thin point at the top
+                b.oval(u+up[0]*H*m,y-.06+H*m,z+dz-.035*k+up[2]*H*m,d*g*ww,H*hh,d*.78*g*ww,c,'FlameTongue',R=R,noq=1,hx=hx,**(dict(tr=tr) if tr else {}))
+    for i in range(max(4,n)): b.ball(x-w/2+w*(i+.5)/max(4,n)+r.uniform(-.1,.1),y-.08,z+r.uniform(-.3,.3),r.uniform(.2,.34),('dark','neon_red','dark')[i%3],name='Coal',nc=1,noq=1,**(dict(hx='#ff5a1f') if i%3==1 else {}))
 def fireplace(b,w=9,h=13):
     with b.group('Fireplace'):
         b.box(-w/2,w/2,0,1.2,-2,0,'marble_dark'); b.box(-w/2,w/2,3.6,h,-2,0,'marble')
@@ -387,3 +391,12 @@ def hottub(k):
             with k.at(q[0],0,q[1],f): k.box(-1.7,1.7,.3,1.1,-.9,1.1,'ctile_blue','Bench'); k.seat(-.9,.9,1.1,1.2,-.9,.9,'ctile_blue','TubSeat',notouch=1)
         k.box(-4.2,4.2,.32,2.55,-4.2,4.2,'water','HotTubWater',nc=1,light=[16,1]); k.box(-.9,.9,3.2,3.4,4.3,4.9,'steel','TubPanel',nc=1,use='hottub')
         for i in range(2): k.box(5,6.2+1.2*(1-i),1*i,1*(i+1),-2,2,'oakw','Step')
+def cabintrim(b,NL,st='steel',hx='#a9b0b6',edge='#8d949b'):
+    """everything in a lift cabin that is only for the eye; origin the middle of the door, the cabin is behind it (z .3 to 8.2)"""
+    N=dict(nc=1); F=lambda x0,x1,y0,y1,z0,z1,s,n,t=.1,**k:[b.box(a,c,d,e,z0,z1,s,n,**N,**k) for a,c,d,e in((x0-t,x1+t,y1,y1+t),(x0-t,x1+t,y0-t,y0),(x0-t,x0,y0,y1),(x1,x1+t,y0,y1))]
+    [b.box(x0,x1,9.05,9.2,z0,z1,'steel','LightFrame',**N) for x0,x1,z0,z1 in((-3.15,3.15,1.85,2),(-3.15,3.15,6.5,6.65),(-3.15,-3,2,6.5),(3,3.15,2,6.5))]
+    F(-3.2,3.2,3.4,8.4,7.86,8,st,'MirrorEdge',hx=edge); b.box(-3.9,3.9,0,.4,7.94,8,'dark','CabinSkirting',**N)
+    b.cyl(0,2.9,7.72,.16,7.6,'steel','x','HandRail',**N); [b.box(x-.05,x+.05,2.82,2.98,7.72,8,'steel','HandRail',**N) for x in(-3.3,0,3.3)]; b.cyl(-3.76,2.9,4.4,.16,6.0,'steel','z','HandRail',**N); [b.box(-4,-3.76,2.82,2.98,z-.05,z+.05,'steel','HandRail',**N) for z in(1.8,4.4,7)]
+    [b.box(min(q*3.97,q*4),max(q*3.97,q*4),y0,y1,z0,z0+2.2,st,'CabinPanel',hx=hx,**N) for q in(-1,1) for z0 in(.75,3.15,5.55) for y0,y1 in((.5,2.6),(3.2,8.8)) if q<0 or z0>4]
+    b.box(-2.55,2.55,.0,.03,-.1,.55,'steel','DoorTrack',**N); F(-1.2,1.2,8.85,9.75,-.36,-.28,'brass','LiftSignFrame',.08); b.box(2.92,3.58,3.4,4.8,-.36,-.3,'steel','CallPlate',**N); b.cyl(3.25,4.1,-.46,.26,.03,'neon_white','z','CallLight',**N)
+    b.box(3.95,4,2.3,3.55+.85*((NL-1)//2),1.6,3.55,'dark','ButtonPlate',**N)

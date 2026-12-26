@@ -123,9 +123,11 @@ class Free:
             L=max(1e-6,(x1-x0)**2+(z1-z0)**2); t=max(0,min(1,((x-x0)*(x1-x0)+(z-z0)*(z1-z0))/L)); dx,dz=abs(x-x0-t*(x1-x0)),abs(z-z0-t*(z1-z0))
             if dx<w/2+way and dz<d/2+way: return False
         s.solid.append((x-w/2,x+w/2,z-d/2,z+d/2)); return True
-def sides(b,lines,own,r):
+def sides(b,lines,own,r,roads=()):
     """things on the pavement next to the kerb. lines: (axis, place, from, to, way the front looks)"""
-    f=Free(b,own); K=[('speed',roadsign,('speed',),1.4,1.4),('hydrant',hydrant,(),1.6,1.6),('post',postbox,(),2.4,2.4),('bikes',bikerack,(('blue','red'),),8,5),('cross',roadsign,('cross',),1.4,1.4),('bollards',bollards,(3,),1.4,8),('power',cabinet,(),3.6,1.8),('park',roadsign,('park',),1.4,1.4),('bikes',bikerack,(('green','cream'),),8,5),('hydrant',hydrant,(),1.6,1.6)]; k=0; done=0
+    f=Free(b,own); f.solid+=[(x0+2,x1-2,z0+2,z1-2) for x0,x1,z0,z1 in roads]      # nothing on a road, and the corners stay open for cars that turn
+    f.solid+=[(max(p[0],q[0])-11,min(p[1],q[1])+11,max(p[2],q[2])-11,min(p[3],q[3])+11) for i,p in enumerate(roads) for q in roads[i+1:] if p[0]<=q[1] and p[1]>=q[0] and p[2]<=q[3] and p[3]>=q[2]]
+    K=[('speed',roadsign,('speed',),1.4,1.4),('hydrant',hydrant,(),1.6,1.6),('post',postbox,(),2.4,2.4),('bikes',bikerack,(('blue','red'),),8,5),('cross',roadsign,('cross',),1.4,1.4),('bollards',bollards,(3,),1.4,8),('power',cabinet,(),3.6,1.8),('park',roadsign,('park',),1.4,1.4),('bikes',bikerack,(('green','cream'),),8,5),('hydrant',hydrant,(),1.6,1.6)]; k=0; done=0
     for ax,p,a,c,face in lines:
         u=a+r.uniform(6,16)
         while u<c-4:

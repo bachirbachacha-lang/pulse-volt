@@ -144,7 +144,7 @@ local function acting(animal: Animal, t: number): (string?, number)
 	return animal.body:GetAttribute("Act"), t - at
 end
 
-local GRAZE: { [string]: number } = { Cow = 0.55, Sheep = 0.6, Goat = 0.6, Zebra = 0.75, Pony = 0.75, Giraffe = 0.3, Flamingo = 0.8, Tortoise = 0.15, Elephant = 0.2 }
+local GRAZE: { [string]: number } = { Cow = 0.55, Sheep = 0.6, Goat = 0.6, Zebra = 0.75, Pony = 0.75, Giraffe = 0.3, Flamingo = 0.8, Tortoise = 0.15, Elephant = 0.2, Camel = 0.35 }
 
 function Rides.makers.animal(body, group)
 	local animal = animalOf(body, group)

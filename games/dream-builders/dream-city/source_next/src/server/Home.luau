@@ -379,7 +379,12 @@ uses.fire = {
 		if flame:GetAttribute("Look") == "tongues" then
 			for _, tongue in (flame.Parent :: Instance):GetChildren() do
 				if tongue:IsA("BasePart") and tongue.Name == "FlameTongue" then
-					tongue.Transparency = if on then 0 else 1
+					local look = tongue:GetAttribute("Clear")
+					if type(look) ~= "number" then
+						look = tongue.Transparency
+						tongue:SetAttribute("Clear", look)
+					end
+					tongue.Transparency = if on then look else 1
 				end
 			end
 		else

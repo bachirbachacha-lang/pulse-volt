@@ -3,7 +3,9 @@ import sys, importlib, inspect
 from collections import Counter
 import kit
 def make(name):
-    m,f=NAMES[name]; b=kit.Kit(); getattr(importlib.import_module(m),f)(b); b.finish(); return b
+    m,f=NAMES[name]; b=kit.Kit(); getattr(importlib.import_module(m),f)(b); b.finish()
+    if not name.startswith(('props','vehicles','bayrides','streets','bay')) or name in('bayvilla','bayfamily','baycourt'): import dress; q=dress.dress(b,name); b.warn.append(', '.join(f'{k} {v}' for k,v in q.items()))
+    return b
 NAMES={'school':('school','school'),'props':('demo','demo')}
 import places; NAMES.update(places.P)
 if __name__=='__main__':

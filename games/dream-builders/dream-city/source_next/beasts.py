@@ -177,7 +177,7 @@ def swimmer(b,i):
 def petcamel(b,name='Sahra',c='carpet_teal',tone=1.,roam=0):
     """a camel without a saddle, to pet and feed. The same camel as the one to ride on"""
     with b.group('Animal'):
-        n=len(b.parts); base='/'.join(b.path) if hasattr(b,'path') and isinstance(b.path,list) else None; camel(b,c,'cream'); keep=[]
+        n=len(b.parts); camel(b,c,'cream'); keep=[]
         for p in b.parts[n:]:
             if p['n'] in('TripBase','TripSeat','Saddle','SaddleHorn','Rein','Blanket','BlanketEdge','Tassel','Hump'): continue
             p['n']={'CamelNeck':HD,'CamelHead':HD,'Eye':HD,'Halter':HD,'CamelTail':TL}.get(p['n'],p['n']); p['path']=p['path'].rsplit('/TripCar',1)[0]
@@ -193,5 +193,5 @@ def falcon(b,name='Saqr'):
         a.o(0,.86,.08,.72,1.35,.8,R=(-14,0,0)); a.o(0,.84,-.16,.56,1.12,.56,'Belly','fur_white',.96,(-14,0,0)); [a.o(u,.5+.22*j,-.43+.05*j,.07,.12,.05,'Belly','fur_brown',.8) for j in range(4) for u in(-.16,0,.16)]
         a.o(0,1.66,-.1,.58,.56,.62,HD); a.o(0,1.56,-.27,.4,.34,.36,HD,'fur_white'); a.two(.17,1.60,-.36,.1,.26,.08,HD,'fur_black'); a.o(0,1.6,-.42,.13,.13,.22,HD,'petal_yellow'); a.o(0,1.53,-.51,.09,.17,.11,HD,'dark'); a.eyes(.19,1.73,-.33,.13)
         for q in(-1,1):
-            m='LegA' if q<0 else 'LegB'; a.o(q*.37,.92,.16,.2,1.15,.66,m,None,.9,(-16,0,q*5)); a.o(q*.38,.5,.38,.13,.85,.36,m,None,.66,(-24,0,q*4)); a.o(q*.17,.26,-.02,.26,.42,.3,'Foot','fur_white'); a.r((q*.17,.12,-.04),(q*.17,.0,-.06),.1,'Foot','petal_yellow'); [a.r((q*.17,.02,-.05),(q*.17+u,.0,-.27),.06,'Foot','petal_yellow') for u in(-.09,0,.09)]; a.r((q*.17,.1,-.04),(q*.15,-.35,-.14),.04,'Foot','cognac')
+            m='Flipper'; a.o(q*.37,.92,.16,.2,1.15,.66,m,None,.9,(-16,0,q*5)); a.o(q*.38,.5,.38,.13,.85,.36,m,None,.66,(-24,0,q*4)); a.o(q*.17,.26,-.02,.26,.42,.3,'Foot','fur_white'); a.r((q*.17,.12,-.04),(q*.17,.0,-.06),.1,'Foot','petal_yellow'); [a.r((q*.17,.02,-.05),(q*.17+u,.0,-.27),.06,'Foot','petal_yellow') for u in(-.09,0,.09)]; a.r((q*.17,.1,-.04),(q*.15,-.35,-.14),.04,'Foot','cognac')
         [a.o(.08*q,.16,.62+.03*abs(q),.18,1.0,.07,TL,None,(.8,.95,.8)[q+1],(-34,0,q*4)) for q in(-1,0,1)]
