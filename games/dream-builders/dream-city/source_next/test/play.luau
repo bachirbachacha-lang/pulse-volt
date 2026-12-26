@@ -1510,8 +1510,9 @@ function stories.day()
 	print("  street lights at night: " .. dark .. ", in the day: " .. bright)
 end
 
-require("./bay")(stories, { w = w, s = s, W = W, ok = ok, get = get, see = see, put = put, city = city, at = at, building = building, all = all, users = users, named = named, signOf = signOf, go = go, press = press, use = use, screen = screen, pick = pick, options = options, toasts = toasts, shows = shows, tool = tool, activate = activate, root = root, humanoid = humanoid, jump = jump, free = free, floorBelow = floorBelow, Ui = Ui, where = where, key = key })
-require("./world")(stories, { w = w, s = s, W = W, ok = ok, get = get, see = see, put = put, city = city, at = at, all = all, users = users, named = named, use = use, options = options, pick = pick, root = root })
+local tools = { w = w, s = s, W = W, ok = ok, get = get, see = see, put = put, city = city, at = at, building = building, all = all, users = users, named = named, signOf = signOf, go = go, press = press, use = use, screen = screen, pick = pick, options = options, toasts = toasts, shows = shows, tool = tool, activate = activate, root = root, humanoid = humanoid, jump = jump, free = free, floorBelow = floorBelow, Ui = Ui, where = where, key = key }
+require("./bay")(stories, tools)
+require("./world")(stories, tools)
 for _, name in names do
 	local t = os.clock()
 	print("== " .. name)

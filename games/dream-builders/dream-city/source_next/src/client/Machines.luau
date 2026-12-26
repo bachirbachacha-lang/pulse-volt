@@ -164,7 +164,6 @@ function makers.airstairs(landing, group)
 	}
 end
 
--- The suitcases go round and round until somebody takes them.
 -- A fire never stands still: every tongue leans and stretches a little, and its light trembles.
 function makers.fire(flame, group)
 	if flame:GetAttribute("Look") ~= "tongues" then
@@ -186,6 +185,7 @@ function makers.fire(flame, group)
 	end
 	local light = flame:FindFirstChildWhichIsA("Light")
 	local bright = if light then light.Brightness else 0
+	local seed = flame.Position.X + flame.Position.Z
 	return {
 		part = flame,
 		reach = 70,
@@ -202,12 +202,13 @@ function makers.fire(flame, group)
 			end
 			workspace:BulkMoveTo(parts, places, Enum.BulkMoveMode.FireCFrameChanged)
 			if light then
-				light.Brightness = bright * (0.9 + 0.1 * math.noise(t * 5, flame.Position.X, flame.Position.Z) * 2)
+				light.Brightness = bright * (0.92 + 0.07 * math.sin(t * 11.3 + seed) + 0.05 * math.sin(t * 23.9 + seed * 2))
 			end
 		end,
 	}
 end
 
+-- The suitcases go round and round until somebody takes them.
 function makers.bagbelt(middle, group)
 	-- the belt has two straight sides and two round ends. A bag that goes round an end turns with it.
 	local hx, hz = middle:GetAttribute("HX"), middle:GetAttribute("HZ")

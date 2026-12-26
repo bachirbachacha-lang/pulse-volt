@@ -456,9 +456,215 @@ return function(stories, H)
 		local n, parts = dressed()
 		print("  people with clothes and faces near the square: " .. n .. ", pieces " .. parts)
 		ok(n >= 4 and n <= 28, "people near me are dressed: " .. n)
+		-- it starts to rain: the people under the open sky open an umbrella, the others do not
+		local function umbrellas()
+			return w:findAll(me, w.workspace, function(q)
+				return q.props.Name == "Umbrella" and q.class == "Folder"
+			end)
+		end
+		ok(#umbrellas() == 0, "no umbrellas while it is dry")
+		server("Weather").set("rain", 1000)
+		w:advance(5, 0.1)
+		local open = umbrellas()
+		local pieces, high = 0, 0
+		for _, f in open do
+			local head = w:findAll(me, f.parent, function(q)
+				return q.props.Name == "Head"
+			end)[1]
+			local top = -math.huge
+			for _, q in w:findAll(me, f, function(q)
+				return q.class == "WedgePart"
+			end) do
+				pieces += 1
+				top = math.max(top, get(me, q, "CFrame").Position.Y)
+			end
+			local over = top - get(me, head, "CFrame").Position.Y
+			high += if over > 1 and over < 3 then 1 else 0
+			-- nothing above them but the sky
+			local from = get(me, head, "CFrame").Position
+			ok(f.parent.attrs.Pose == "stand" or f.parent.attrs.Pose == "walk", f.parent.props.Name .. " has a free hand at " .. tostring(from))
+		end
+		print("  umbrellas near the square: " .. #open .. " of " .. n .. " people, pieces of cloth " .. pieces)
+		ok(#open >= 2 and #open <= 12, "umbrellas in the rain: " .. #open)
+		ok(#open < n, "not everybody needs one: " .. #open .. " of " .. n)
+		ok(high == #open, "the cloth is above the head: " .. high .. " of " .. #open)
+		server("Weather").set("clear", 1000)
+		w:advance(5, 0.1)
+		ok(#umbrellas() == 0, "and they close them again")
+		-- the umbrella that you can take along
+		local stand
+		for _, q in users(city, "take") do
+			if q.attrs.Item == "Umbrella" then
+				stand = stand or q
+			end
+		end
+		ok(stand ~= nil, "there is an umbrella stand")
+		for round = 1, 2 do
+			use(me, stand, nil, 2)
+			local n = 0
+			for _, c in get(s, me.player, "Character").children do
+				n += if c.class == "Tool" and c.props.Name == "Umbrella" then 1 else 0
+			end
+			ok(n == 1, "I carry one umbrella, round " .. round .. ": " .. n)
+			if round == 2 then
+				H.activate(me, H.tool(me))
+				-- nobody lifts the arm in this pretend world, so look from the hand: with the arm forward the head is at -1.5, 1, 1.8
+				local handle = w:findAll(s, H.tool(me), function(q)
+					return q.props.Name == "Handle"
+				end)[1]
+				local hand = get(s, handle, "CFrame")
+				local cloth, middle = 0, V3.zero
+				for _, q in H.tool(me).children do
+					if q.class == "WedgePart" then
+						cloth += 1
+						middle += hand:PointToObjectSpace(get(s, q, "CFrame").Position)
+					end
+				end
+				middle /= math.max(cloth, 1)
+				print(string.format("  my umbrella: %d pieces of cloth, middle %.1f %.1f %.1f from the hand", cloth, middle.X, middle.Y, middle.Z))
+				ok(cloth >= 40 and middle.Y > 2.4 and near(middle.X, -1.5, 1.2) and near(middle.Z, 1.8, 1.3), "it is over my head")
+			end
+		end
 		w:put(me, CF.new(-500, 6, -800))
 		w:advance(8, 0.1)
 		n = dressed()
 		ok(n == 0, "and nobody far away: " .. n)
+	end
+
+	-- every fire flickers on the screen of who is near, goes out and comes back
+	function stories.fire()
+		local fires = {}
+		for _, f in users(city, "fire") do
+			if f.attrs.Look == "tongues" then
+				table.insert(fires, f)
+			end
+		end
+		local me = w:join("Sam")
+		w:advance(2, 0.1)
+		print("  fires with tongues: " .. #fires)
+		ok(#fires >= 6, "there are fires: " .. #fires)
+		for i, fire in fires do
+			H.go(me, fire)
+			w:advance(1.4, 0.1)
+			local tongues = {}
+			for _, t in named(fire.parent, "FlameTongue") do
+				if (at(t) - at(fire)).Magnitude < get(s, fire, "Size").Magnitude + 1.5 then
+					table.insert(tongues, t)
+				end
+			end
+			ok(#tongues >= 9, "fire " .. i .. " has tongues: " .. #tongues)
+			local homes, clear = {}, {}
+			for k, t in tongues do
+				homes[k], clear[k] = get(s, t, "CFrame"), get(s, t, "Transparency")
+			end
+			local light = w:findAll(me, fire, function(n)
+				return n.class == "PointLight"
+			end)[1]
+			local bright = light and get(s, light, "Brightness") or 0
+			local far, moved, low, high = 0, 0, math.huge, 0
+			for _ = 1, 30 do
+				w:advance(0.1, 0.05)
+				for k, t in tongues do
+					local d = (get(me, t, "CFrame").Position - homes[k].Position).Magnitude
+					far = math.max(far, d)
+					moved += if d > 0.004 then 1 else 0
+				end
+				if light then
+					local b = get(me, light, "Brightness")
+					low, high = math.min(low, b), math.max(high, b)
+				end
+			end
+			ok(moved > #tongues * 15, "fire " .. i .. ": the tongues move " .. moved)
+			ok(far < 0.6, "fire " .. i .. ": they stay in the fire " .. far)
+			ok(light == nil or (low < high and low > bright * 0.55 and high < bright * 1.35), string.format("fire %d: the light trembles a little %.2f to %.2f of %.2f", i, low, high, bright))
+			-- out
+			local good, why = H.press(me, fire, "F")
+			if ok(good, "fire " .. i .. ": put it out: " .. tostring(why)) then
+				w:advance(0.6, 0.1)
+				local dark = 0
+				for _, t in tongues do
+					dark += if get(me, t, "Transparency") > 0.99 then 1 else 0
+				end
+				ok(dark == #tongues, "fire " .. i .. ": all tongues are gone " .. dark)
+				ok(light == nil or get(me, light, "Enabled") == false, "fire " .. i .. ": the light is off")
+				w:advance(1.2, 0.1)
+				good, why = H.press(me, fire, "F")
+				ok(good, "fire " .. i .. ": light it again: " .. tostring(why))
+				w:advance(0.6, 0.1)
+				local back = 0
+				for k, t in tongues do
+					back += if near(get(me, t, "Transparency"), clear[k], 0.01) then 1 else 0
+				end
+				ok(back == #tongues, "fire " .. i .. ": it looks as before " .. back)
+			end
+		end
+	end
+
+	-- the desert camp: the camels, the falcon, the pond, the buggies
+	function stories.camp()
+		local camp
+		for _, b in city.children do
+			if b.props.Name == "DesertCamp" then
+				camp = b
+			end
+		end
+		if not ok(camp ~= nil, "the camp is there") then
+			return
+		end
+		local me = w:join("Sam")
+		w:advance(16, 0.1)
+		local list = {}
+		for _, body in users(camp, "animal") do
+			local name, kind, likes = body.attrs.Name, body.attrs.Kind, body.attrs.Likes
+			table.insert(list, name .. " (" .. tostring(kind) .. ", " .. tostring(likes) .. ")")
+			H.go(me, body)
+			local m0 = #w.messages
+			local good, why = H.press(me, body)
+			ok(good, name .. ": say hello: " .. tostring(why))
+			w:advance(0.5, 0.1)
+			ok(#H.toasts(m0, me) > 0, name .. " answers: " .. tostring(H.toasts(m0, me)[1]))
+			-- the food it likes is sold in the camp
+			local box
+			for _, o in users(camp, "order") do
+				for _, food in (o.attrs.Items or o.attrs.Dishes or ""):split("|") do
+					box = if food == likes then o else box
+				end
+			end
+			for _, o in users(camp, "take") do
+				box = if o.attrs.Item == likes then o else box
+			end
+			if ok(box ~= nil, "you can get " .. tostring(likes) .. " in the camp") and box then
+				w:advance(1.5, 0.1)
+				H.go(me, box)
+				H.press(me, box)
+				w:advance(0.6, 0.1)
+				if not H.has(me, likes) then
+					pick(me, likes)
+				end
+				w:advance(2, 0.1)
+				ok(H.hold(me, likes) ~= nil, "a " .. likes .. " in the hand")
+				H.go(me, body)
+				m0 = #w.messages
+				H.press(me, body)
+				w:advance(0.5, 0.1)
+				ok(H.said(m0, me, "loves it") ~= nil, name .. " loves it: " .. tostring(H.toasts(m0, me)[1]))
+			end
+			H.drop(me)
+			w:advance(1, 0.1)
+		end
+		print("  animals: " .. table.concat(list, ", "))
+		ok(#list == 4, "three camels and a falcon")
+		-- the pond has water, and its bottom is lower than the water
+		local pond = shared and w:module(s, "Dunes")
+		local PONDS = pond and pond.PONDS or {}
+		for _, one in PONDS do
+			local c = top(one[1], one[2])
+			ok(c ~= nil and c[1] < -5, "the pond is a hollow: " .. tostring(c and c[1]))
+		end
+		-- the buggies stand on the sand and can be driven
+		local cars = w:findAll(s, camp, function(n)
+			return n.props.Name == "DriverSeat"
+		end)
+		ok(#cars == 2, "two buggies: " .. #cars)
 	end
 end

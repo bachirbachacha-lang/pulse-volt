@@ -27,7 +27,7 @@ def checkin(b,n,name):
         # the scale and the belt that takes the case away through the flaps
         b.box(1.4,3.8,0,.94,-2.6,3.4,'steel','BagScale'); b.box(1.62,3.58,.94,1.06,-2.5,3.4,'dark','BagBelt',nc=1); [b.box(*q,.94,1.42,-2.6,3.4,'zinc','BeltSide',**N) for q in((1.4,1.6),(3.6,3.8))]; [b.cyl(2.6,.96,z,.16,1.96,'steel','x','BeltRoller',**NQ) for z in(-2.5,.4)]
         [b.box(1.62,3.58,1.055,1.075,z-.03,z+.03,'zinc_dark','BeltJoint',**NQ) for z in(-1.8,-1.0,-.2,1.2,2.0,2.8)]
-        b.box(1.4,3.8,1.42,1.52,2.7,3.4,'zinc','FlapFrame',**N); [b.box(*q,1.42,4.3,2.7,3.4,'whiteboard','FlapFrame',**N) for q in((1.4,1.62),(3.58,3.8))]; b.box(1.4,3.8,4.3,4.7,2.7,3.4,'whiteboard','FlapFrame',**N); [b.box(1.64+.325*i,1.64+.325*i+.3,1.1,4.3,2.95+.03*(i%2),3.0+.03*(i%2),'dark','BagFlap',**NQ) for i in range(6)]
+        b.box(1.42,3.78,1.41,1.52,2.69,3.41,'zinc','FlapFrame',**N); [b.box(*q,1.42,4.3,2.7,3.4,'whiteboard','FlapFrame',**N) for q in((1.4,1.62),(3.58,3.8))]; b.box(1.4,3.8,4.3,4.7,2.7,3.4,'whiteboard','FlapFrame',**N); [b.box(1.64+.325*i,1.64+.325*i+.3,1.1,4.3,2.95+.03*(i%2),3.0+.03*(i%2),'dark','BagFlap',**NQ) for i in range(6)]
         b.rod((1.5,.94,-2.5),(1.5,3.1,-2.5),.12,'steel','ScalePole',**NQ); b.box(1.2,1.8,3.05,3.5,-2.62,-2.4,'dark','ScaleScreen',**N); b.sign(1.5,3.27,-2.625,.5,.26,'18 kg',st='screen',color='#6dff8f',d=.03)
         # on the desk
         b.box(-2.3,-.5,3.95,5.0,-.72,-.6,'dark','Monitor',nc=1); b.box(-2.2,-.6,4.04,4.92,-.6,-.57,'screen','MonitorScreen',**NQ); b.box(-1.5,-1.3,3.6,4.1,-.74,-.62,'dark','MonitorStand',**NQ); b.box(-1.8,-1.0,3.6,3.65,-.9,-.45,'dark','MonitorFoot',**NQ); b.box(-2.1,-.7,3.6,3.66,-.42,.0,'grey','Keyboard',**NQ)

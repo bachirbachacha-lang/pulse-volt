@@ -194,9 +194,9 @@ function Traffic.start()
 		local auto: Auto = { route = route, kind = kind, colour = Color3.fromHex(tostring(state:GetAttribute("Colour") or "ffffff")), motion = Roads.read(state:GetAttribute("Motion")), coming = {}, slip = 0, body = nil, far = 0, turned = 0, lean = 0 }
 		autos[state] = auto
 		state:GetAttributeChangedSignal("Motion"):Connect(function()
-			local new = Roads.read(state:GetAttribute("Motion"))
-			if new then
-				table.insert(auto.coming, new)
+			local fresh = Roads.read(state:GetAttribute("Motion"))
+			if fresh then
+				table.insert(auto.coming, fresh)
 			end
 		end)
 		-- somebody stands in the way

@@ -92,17 +92,22 @@ def puddle(b,r,x,z,y,d=6.):
     """dry it cannot be seen; the weather script fills it when it rains"""
     a=r.uniform(0,180)
     for i in range(r.choice((1,2,2))): w=d*r.uniform(.6,1.); b.oval(x+r.uniform(-.3,.3)*d*(i>0),y+.012,z+r.uniform(-.3,.3)*d*(i>0),w,.05,w*r.uniform(.45,.75),'mirror','Puddle',R=turn3(0,a+r.uniform(-25,25),0),hx='#5e6a72',tr=1,tag='DreamPuddle',noq=1)
+def weatherface(b,w,y0,y1,z=0,use=True):
+    """the picture of a weather board: sun, cloud, rain. press E on it to choose"""
+    h=y1-y0; y=y0+h*.48; q=min(1,w/9*1.02); b.box(-w/2,w/2,y0,y1,z-.08,z,'navyp','WeatherBoard',nc=1,**(dict(use='weather',ua=dict(Title='Weather')) if use else {})); f=z-.09
+    for i in range(3): x=-w/2+w*(i+.5)/3; b.box(x-w*.145,x+w*.145,y-.95*q,y+1.05*q,f-.02,f,('sky','teal','blue')[i],'DayCard',nc=1)
+    X=-w/3; b.cyl(X,y,f-.04,1.25*q,.05,'petal_yellow','z','WeatherSun',nc=1); [b.beam((X+.76*q*math.cos(a),y+.76*q*math.sin(a),f-.04),(X+1.0*q*math.cos(a),y+1.0*q*math.sin(a),f-.04),.13*q,.04,'petal_yellow','WeatherSun',up=(0,0,1),nc=1) for a in[i*math.pi/4 for i in range(8)]]
+    [b.cyl(x*q,y+u*q,f-.05-.01*i,d*q,.05,'whiteboard','z','WeatherCloud',nc=1) for i,(x,u,d) in enumerate(((-.6,.05,.95),(.02,.3,1.25),(.68,.05,1.0)))]; b.box(-.75*q,.85*q,y-.42*q,y+.02,f-.09,f-.04,'whiteboard','WeatherCloud',nc=1)
+    X=w/3; [b.cyl(X+x*q,y+u*q,f-.05-.01*i,d*q,.05,'lightgrey','z','WeatherCloud',nc=1) for i,(x,u,d) in enumerate(((-.42,.42,.7),(.05,.56,.86),(.5,.42,.7)))]; b.box(X-.55*q,X+.6*q,y+.1*q,y+.42*q,f-.09,f-.04,'lightgrey','WeatherCloud',nc=1)
+    [b.beam((X-.45*q+.3*i*q,y-.02,f-.05),(X-.62*q+.3*i*q,y-.72*q,f-.05),.09,.04,'aqua','WeatherRain',up=(0,0,1),nc=1) for i in range(4)]
+    b.sign(0,y1-.48*q,f,w-1,.74*q,'WEATHER TODAY',st='navyp',color='#ffffff',d=.05); b.sign(0,y0+.42*q,f,w-1.6,.56*q,'Press E to change it',st='navyp',color='#8fd3ff',d=.05)
 def weatherboard(b,w=9,h=5):
     """choose the weather, from both sides. the middle of the foot is the origin"""
     with b.group('WeatherBoard'):
-        for x in(-w/2+.6,w/2-.6): b.box(x-.2,x+.2,0,h+3.2,-.2,.2,'zinc_dark','BoardLeg',nc=1)
-        b.box(-w/2,w/2,3,3+h,-.3,.3,'dark','WeatherFrame',nc=1)
+        for x in(-w/2+.6,w/2-.6): b.box(x-.2,x+.2,0,h+3.2,-.2,.2,'zinc_dark','BoardLeg',nc=1); b.box(x-.6,x+.6,0,.16,-.6,.6,'zinc_dark','BoardFoot',nc=1)
+        b.box(-w/2,w/2,3,3+h,-.3,.3,'dark','WeatherFrame',nc=1); b.box(-w/2-.15,w/2+.15,3+h,3.16+h,-.75,.75,'zinc_dark','BoardRoof',nc=1)
         for f in 'FB':
-            with b.at(0,0,0,face=f):
-                b.box(-w/2+.25,w/2-.25,3.25,2.75+h,-.36,-.28,'navyp','WeatherBoard',nc=1,**(dict(use='weather',ua=dict(Title='Weather')) if f=='F' else {})); y=3+h*.5
-                b.cyl(-w*.31,y,-.38,1.7,.05,'petal_yellow','z','WeatherSun',nc=1); [b.beam((-w*.31+1.05*math.cos(a),y+1.05*math.sin(a),-.38),(-w*.31+1.45*math.cos(a),y+1.45*math.sin(a),-.38),.16,.04,'petal_yellow','WeatherSun',up=(0,0,1),nc=1) for a in[i*math.pi/4 for i in range(8)]]
-                [b.cyl(x,y+q,-.39-.01*i,d,.05,'whiteboard','z','WeatherCloud',nc=1) for i,(x,q,d) in enumerate(((-.7,.1,1.2),(.1,.45,1.6),(.95,.1,1.3)))]; b.box(-1.0,1.3,y-.52,y-.0,-.43,-.38,'whiteboard','WeatherCloud',nc=1)
-                [b.beam((w*.31-.8+.55*i,y+.7,-.39),(w*.31-1.1+.55*i,y-.5,-.39),.1,.04,'aqua','WeatherRain',up=(0,0,1),nc=1) for i in range(4)]; b.sign(0,2.75+h-.55,-.40,w-1,.8,'WEATHER TODAY',st='navyp',color='#ffffff',d=.05); b.sign(0,3.75,-.40,w-2,.6,'Press E to change it',st='navyp',color='#8fd3ff',d=.05)
+            with b.at(0,0,0,face=f): weatherface(b,w-.5,3.25,2.75+h,-.29,f=='F')
 class Free:
     """tells where something small can stand: not in a way where people walk, not on top of something else"""
     def __init__(s,b,own):

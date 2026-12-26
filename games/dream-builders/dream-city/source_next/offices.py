@@ -1,6 +1,8 @@
 """Skyline Offices: six floors of work and a roof garden, two lifts and stairs. Front looks along -Z. 72 wide, 56 deep."""
 from common import *
 from houses import beanbag
+from roadside import weatherface
+from grand import *
 W2=dict(st='charwood')
 def officecore(b,l,NL,bank,st='wall_warm'):
     """two lifts and a staircase. x -18..18, z 4..24, lifts open towards -Z"""
@@ -94,6 +96,10 @@ def office(b):
             for x,z,d in((20,-26,0),(20,-17,1),(20,-8,2),(28.6,-27.6,1)): P(b,x,z,'F',ctable,2 if x>25 else 3,'teal','oakw',2.8,'black',d)
             b.sign(0,10.8,3.66,10,1.2,'LIFTS TO ALL FLOORS',st='black'); P(b,0,-14,'F',rug,10,30,'char','sand')
             with b.at(21.5,0,3.7): b.box(-2.85,2.85,2.4,8.6,-.2,0,'dark','FloorBoard',nc=1); b.box(-2.95,2.95,8.6,8.72,-.24,0,'brass','BoardEdge',nc=1); b.box(-2.95,2.95,2.28,2.4,-.24,0,'brass','BoardEdge',nc=1); b.sign(0,5.5,-.2,5.4,5.8,'7  ROOF GARDEN\n6  BOARDROOM\n5  DREAM BUILDERS HQ\n4  ARCHITECTS\n3  CITY NEWS\n2  PIXEL PALS GAMES\n1  LOBBY CAFE',st='dark',color='#ffe3b5')
+            with b.group('GrandHall'):
+                for x in(-9,9):
+                    for z in(-25.5,-4.5): P(b,x,z,'F',column,13,1.8,'marble_dark')
+                cove(b,-7,7,-24,-6,13); P(b,0,-15,'F',ringlamp); P(b,28,-17,'F',ringlamp,13,((2.6,2.2),(1.8,2.9)),(24,.8)); ropeline(b,[(-10.6,-8.6),(-10.6,-13),(-10.6,-17.4)]); P(b,-21.02,-13,'L',greenwall,12.4,8,1.6); P(b,-24.6,-6,'F',flowertable,('petal_white','petal_yellow','sage'),3.6)
             for x in(-28,-8,8,26):
                 for z in(-25,-12): b.downlight(x,z)
             b.downlight(-10,0); b.downlight(10,0); b.downlight(27,14)
@@ -118,7 +124,7 @@ def office(b):
             level(3,'News floor','walnut_floor','navyp'); lights((14,-24),(30,-24),(14,-8),(30,-8),(-6,-2))
             with b.group('NewsStudio'),b.at(0,0,-4):
                 b.box(-35.4,-9,0,.5,-10,3.6,'charwood','Stage'); b.box(-35.4,-9,.5,11.4,2.6,3.2,'navyp','Backdrop'); 
-                for i,x in enumerate((-31,-22.2,-13.4)): b.box(x-3.9,x+3.9,4,9.4,2.45,2.6,'screen','Screen',use='tv',ua=dict(Kind='tv',Channel=1)) if i==1 else b.box(x-3.6,x+3.6,3.4,10,2.5,2.6,('blue','teal')[i//2],'MapPanel',nc=1)
+                for i,x in enumerate((-31,-22.2,-13.4)): b.box(x-3.9,x+3.9,4,9.4,2.45,2.6,'screen','Screen',use='tv',ua=dict(Kind='tv',Channel=1)) if i==1 else (b.box(x-3.6,x+3.6,3.4,10,2.5,2.6,'blue','MapPanel',nc=1) if i==0 else (b.box(x-3.8,x+3.8,3.2,10.2,2.52,2.6,'steel','MapPanel',nc=1),P(b,x,2.5,'F',weatherface,7.2,3.5,9.9)))
                 b.sign(-22.2,10.6,2.4,14,1.5,'CITY NEWS',st='red',color='#ffffff')
                 for x,a in((-26.4,20),(-22.2,0),(-18,-20)):
                     with b.at(x,.5,-4+abs(x+22.2)*.18,turn=a): b.box(-2.3,2.3,0,2.6,-.9,.9,'blue','NewsDesk'); b.box(-2.4,2.4,2.6,2.8,-1.2,1,'white','NewsDeskTop'); b.box(-2.1,2.1,.9,1.1,-.96,-.9,'neon_blue','Glow',nc=1)

@@ -272,7 +272,7 @@ class Kit:
                 return
             if bar: s.box(-w/2+.25,w/2-.25,yb-.08,yb+.08,-.17,.17,fr,'Transom',nc=1)
             x=(-w/2+w*(div//2)/div) if div>1 else w/2-.13; s.box(x-.06,x+.06,y0+h*.36,y0+h*.36+.55,-o*.18,-o*.40,'steel','WindowHandle',nc=1,noq=1)
-            s.box(-w/2-.22,w/2+.22,y0-.14,y0+.03,-o*.2,-o*(f+.24),s.trim,'WindowBoard',nc=1,noq=1)
+            s.box(-w/2-.22,w/2+.22,y0-.14,y0+.03,-o*.2,-o*(f+.225),s.trim,'WindowBoard',nc=1,noq=1)
             if sill: s.box(-w/2-.3,w/2+.3,y0-.3,y0,o*.1,o*(f+.4),fr if head!='stone' else 'stone','Sill',nc=1)
             if head=='stone': s.box(-w/2-.42,w/2+.42,y1-.02,y1+.78,o*.12,o*(f+.1),'stone','Lintel',nc=1); s.box(-.32,.32,y1-.03,y1+.96,o*.12,o*(f+.17),'stone','KeyStone',nc=1)
             if head=='round':

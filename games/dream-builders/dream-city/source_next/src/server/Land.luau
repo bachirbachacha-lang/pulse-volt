@@ -100,8 +100,11 @@ local KINDS = { [0] = M.Sand, [1] = M.Sandstone, [2] = M.Ground }
 
 -- a pond in the sand. Its lid is a flat piece that is only needed when there is no real ground
 local function pond(one: { number })
-	local r = math.ceil(one[3] / GRID) * GRID + GRID
-	write(Vector3.new(one[1] - r, -16, one[2] - r), Vector3.new(one[1] + r, 0, one[2] + r), function(x, y, z)
+	-- the block has to begin and end on the lines of the 4-stud grid
+	local r = one[3] + GRID
+	local low = Vector3.new(math.floor((one[1] - r) / GRID) * GRID, -16, math.floor((one[2] - r) / GRID) * GRID)
+	local high = Vector3.new(math.ceil((one[1] + r) / GRID) * GRID, 0, math.ceil((one[2] + r) / GRID) * GRID)
+	write(low, high, function(x, y, z)
 		local h, kind = Dunes.height(x + 2, z + 2)
 		local f = full(h, y)
 		return if f > 0 then KINDS[kind] else M.Air, f, if y < -4 and h < -3.2 then 1 else 0

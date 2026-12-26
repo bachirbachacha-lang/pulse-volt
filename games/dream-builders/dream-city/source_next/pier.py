@@ -2,7 +2,7 @@
 The water of the sea stands at y -4. Pontoons for boats are at -2.6, the pier itself is level with the street."""
 from bayprops import *
 from kit import yaw
-import trip
+import trip,gates
 G=-.1; PON=-2.6; SEA_Y=-4
 def rod(b):
     """fishing rod in a holder on the railing. origin on the deck at the railing, water is along -Z"""
@@ -11,18 +11,27 @@ def rod(b):
 def chairswing(b):
     """flying chairs: the scripts turn everything inside 'Turn'"""
     with b.group('Carousel'):
-        b.cyl(0,.15,0,46,.5,'stone',name='SwingBase'); b.spot(-.2,.2,1,1.4,-.2,.2,'CarouselCentre',use='carousel',ua=dict(Period=15,What='Flying chairs',Do='Fly',Cheer='Wheee! Jump to get off.',Out=26,Reach=27))
-        b.cyl(0,9,0,3,18,'petal_white',name='SwingMast')
+        b.cyl(0,.15,0,46,.5,'stone',name='SwingBase'); b.cyl(0,.42,0,38,.04,'aqua',name='SwingRing',nc=1); b.cyl(0,.44,0,24,.05,'petal_white',name='SwingRing',nc=1); b.cyl(0,.46,0,22,.06,'coral',name='SwingRing',nc=1); b.spot(-.2,.2,1,1.4,-.2,.2,'CarouselCentre',use='carousel',ua=dict(Period=15,What='Flying chairs',Do='Fly',Cheer='Wheee! Jump to get off.',Out=26,Reach=27))
+        b.cyl(0,9,0,3,18,'petal_white',name='SwingMast'); b.cyl(0,1.3,0,6.4,1.8,'coral',name='MastFoot'); b.cyl(0,2.3,0,6.7,.24,'gold',name='MastRing',nc=1); b.cyl(0,.6,0,6.9,.4,'gold',name='MastRing',nc=1); b.cyl(0,10.3,0,3.4,.3,'gold',name='MastRing',nc=1)
+        for i in range(8):                                                                   # mirrors and lamps around the mast
+            with b.at(turn=45*i): b.box(-.56,.56,2.8,9.8,-1.62,-1.42,('aqua','petal_yellow')[i%2],'MastPanel',nc=1); b.box(-.4,.4,5.2,9.2,-1.68,-1.6,'mirror','MastMirror',nc=1); b.ball(0,3.9,-1.7,.5,'neon_amber',name='SwingLamp',nc=1,tag='DreamNight'); b.box(-1.05,1.05,.95,2.0,-3.24,-3.1,('petal_yellow','aqua')[i%2],'FootPanel',nc=1)
+        n=22                                                                                 # a low fence with a gap for the steps
+        for i in range(n+1):
+            t=math.radians(-90+17+(360-34)*i/n); x,z=22.5*math.cos(t),22.5*math.sin(t); b.cyl(x,2,z,.3,3.3,'whiteboard',name='FencePost',nc=1); b.ball(x,3.75,z,.42,'gold',name='FenceKnob',nc=1)
+            if i<n:
+                q=math.radians(-90+17+(360-34)*(i+1)/n); b.beam((x,3.4,z),(22.5*math.cos(q),3.4,22.5*math.sin(q)),.3,.22,'coral','FenceRail'); b.beam((x,2.2,z),(22.5*math.cos(q),2.2,22.5*math.sin(q)),.14,1.7,('aqua','petal_white')[i%2],'FencePanel',nc=1)
         with b.group('Turn'):
-            b.cyl(0,17.6,0,30,1.2,'aqua',name='SwingRoof',nc=1); b.cyl(0,18.8,0,22,1.2,'petal_white',name='SwingRoof',nc=1); b.cyl(0,20,0,13,1.2,'coral',name='SwingRoof',nc=1); b.ball(0,21.6,0,2.4,'gold',name='SwingTop',nc=1); b.cyl(0,14,0,4,6,'coral',name='SwingCore',nc=1)
+            b.cyl(0,17.6,0,30,1.2,'aqua',name='SwingRoof',nc=1); b.cyl(0,18.8,0,22,1.2,'petal_white',name='SwingRoof',nc=1); b.cyl(0,20,0,13,1.2,'coral',name='SwingRoof',nc=1); b.ball(0,21.6,0,2.4,'gold',name='SwingTop',nc=1); b.rod((0,22.4,0),(0,24.8,0),.16,'gold','SwingPole',nc=1); b.box(.08,2.2,23.6,24.7,-.05,.05,'petal_yellow','SwingFlag',nc=1); b.cyl(0,14,0,4,6,'coral',name='SwingCore',nc=1); b.cyl(0,11.4,0,5,.4,'gold',name='SwingCoreRing',nc=1); b.cyl(0,16.9,0,26,.2,'petal_yellow',name='SwingUnder',nc=1)
             for i in range(12):
-                with b.at(turn=30*i): b.ball(0,17,-14.9,.8,'neon_amber',name='SwingLamp',nc=1,tag='DreamNight',**(dict(light=[16,.7]) if i%3==0 else {})); b.box(-3.9,3.9,15.9,17,-15,-14.7,('petal_yellow','coral')[i%2],'SwingTrim',nc=1)
+                with b.at(turn=30*i):
+                    b.ball(0,17,-14.9,.8,'neon_amber',name='SwingLamp',nc=1,tag='DreamNight',**(dict(light=[16,.7]) if i%3==0 else {})); b.box(-3.9,3.9,15.9,17,-15,-14.7,('petal_yellow','coral')[i%2],'SwingTrim',nc=1); b.cyl(0,15.9,-14.85,2.6,.28,('coral','petal_yellow')[i%2],'z','SwingScallop',nc=1); b.rod((0,16.7,-2.2),(0,16.7,-14.6),.24,'gold','SwingRib',nc=1,noq=1); b.ball(0,18.3,-14.2,.42,'neon',name='SwingBulb',nc=1,noq=1,tag='DreamNight'); b.ball(0,19.5,-10.4,.4,'neon',name='SwingBulb',nc=1,noq=1,tag='DreamNight')
+                    if i%2: b.box(-.95,.95,11.9,16.2,-2.2,-1.9,('aqua','petal_yellow','petal_white')[i//2%3],'CorePanel',nc=1); b.box(-.7,.7,12.6,15.6,-2.26,-2.18,'mirror','CoreMirror',nc=1)
                 q=18.4 if i%2 else 14.4
                 with b.group('Horse'),b.at(turn=30*i):                             # the carousel script lifts and lowers every chair a little
                     with b.at(0,4.6,-q):
-                        c=('coral','aqua','petal_yellow')[i%3]; tilt=(q-12.6)*.5
+                        c=('coral','aqua','petal_yellow')[i%3]
                         for s in(-1,1): b.slope(s*.95-.04,s*.95+.04,0,1.6,q-12.8,12.4,.08,'steel','Chain',nc=1)
-                        b.box(-1,1,-.2,0,-1,.9,c,'Chair',nc=1); b.slope(-1,1,.9,-.1,1.3,2,.2,c,'ChairBack',nc=1); [b.box(s*1-.08,s*1+.08,.9,1.05,-.9,1.1,c,'ChairArm',nc=1) for s in(-1,1)]; b.box(-.95,.95,1,1.15,-1,-.85,'steel','ChairBar',nc=1)
+                        b.box(-1,1,-.2,0,-1,.9,c,'Chair',nc=1); b.box(-.86,.86,0,.12,-.86,.8,'dark','ChairPad',nc=1); b.slope(-1,1,.9,-.1,1.3,2,.2,c,'ChairBack',nc=1); [b.box(s*1-.08,s*1+.08,.9,1.05,-.9,1.1,c,'ChairArm',nc=1) for s in(-1,1)]; b.box(-.95,.95,1,1.15,-1,-.85,'steel','ChairBar',nc=1); [b.rod((s*.96,0,-.9),(s*.96,1.0,-.92),.1,'steel','ChairFrame',nc=1,noq=1) for s in(-1,1)]
                         with b.at(0,0,-.05): b.box(-.9,.9,0,.16,-.8,.8,'dark','HorseSaddle',seat=1,nc=1,tr=1)
         b.box(-3,3,-.1,.3,-25.5,-22.8,'stone','CarouselStep')
 def pier(b):
@@ -43,9 +52,7 @@ def pier(b):
         for x in(990,1078): P(b,x,-82,'F',parkbench); P(b,x+4,-82.2,'F',bin)
         P(b,1180,-101,'R',telescope,'Treasure Island',y=G); P(b,1180,-83,'R',telescope,'The sea',y=G); P(b,1090,-82.4,'F',lifebuoy,y=G); P(b,1000,-102,'B',lifebuoy,y=G)
         P(b,952,-97.4,'B',hut,12,8,'PIER SNACKS','Popcorn|Slush|Fries|Hot dog','Pier Snacks','coral',('Rico','Snack seller',['The gulls love my fries!','Popcorn for the flying chairs?'],'#f0806a'),y=G)
-        with b.group('PierGate'):
-            for z in(-104,-80): b.box(908,910.4,G,15,z-1.2+(.0),z+1.2,'whiteboard','GatePost'); b.ball(909.2,16,z,2.2,'neon_amber',name='GateLamp',nc=1,light=[20,1],tag='DreamNight')
-            b.box(908.6,910,12,14.6,-103,-81,'aqua','GateBeam',nc=1); [P(b,909.3+s*.7,-92,'L' if s<0 else 'R',lambda k:k.sign(0,13.3,0,16,2.2,'THE  PIER',st='aqua',color='#ffffff',d=.1)) for s in(-1,1)]
+        with b.group('PierGate'),b.at(909.2,G,-92,'L'): gates.seaside(b)
     with b.group('FishingSpots'):
         for x in(1034,1048,1062): P(b,x,-103,'F',rod,y=G)
         P(b,1024,-81,'B',rod,y=G)
@@ -56,7 +63,7 @@ def pier(b):
             b.box(-8,8,8.6,9,-3.4,3.4,'coral','GamesRoof',nc=1); [b.box(x-.15,x+.15,0,8.6,z-.15,z+.15,'whiteboard','GamesPost') for x in(-7.6,7.6) for z in(-3,3)]; b.sign(0,7.6,-3.3,12,1.6,'PIER GAMES',st='aqua',color='#ffffff',d=.2); [P(b,-5.2+3.5*i,2.6,'F',arcade,i+1) for i in range(3)]; b.box(-7.6,7.6,0,8.4,2.9,3.1,'whiteboard','GamesBack')
         npc(b,1108,-72,'L','Pip','Ride helper',['Hold on tight up there!','Tall or small, everybody can fly.'],'#59c3cf',y=G)
     with b.group('TourGate'):
-        [b.box(x-.2,x+.2,G,9,-103.8,-103.4,'coral','GatePost') for x in(1111.2,1128.8)]; b.box(1111,1129,7.4,9.6,-103.9,-103.3,'coral','GateBeam',nc=1); [P(b,1120,-103.6+s*.32,'B' if s>0 else 'F',lambda k:k.sign(0,8.5,0,16,1.8,'ISLAND BOAT TOUR',st='coral',color='#ffffff',d=.08)) for s in(-1,1)]
+        with b.at(1120,G,-103.6): gates.seaside(b,17.6,9.6,'ISLAND BOAT TOUR','coral',wheel=False)
         b.box(1111.4,1128.6,G,3,-103.65,-103.55,'white','FenceBlock',tr=1,noq=1); b.box(1113,1114.4,G,3.4,-102.6,-101.6,'aqua','Post'); b.box(1112.8,1114.6,3.4,4.5,-102.7,-101.5,'whiteboard','TicketButton',use='board',ua=dict(Trip='TourBoat',Stop=1,What='Island boat tour',Do='Get on the boat'))
         P(b,1124,-101.7,'B',lambda k:(k.box(-2.4,2.4,3.6,6.2,-.12,.12,'screen','NextTrain',nc=1,use='screen',ua=dict(Kind='trips',Trip='TourBoat',Stop=1)),k.box(-.15,.15,0,3.6,-.1,.1,'dark','Post',nc=1)),y=G); b.spot(1119,1121,0,.4,-99,-97,'TripExit',tag='DreamExit',ua=dict(Trip='TourBoat',Stop=1,Name='The Pier'))
         npc(b,1117.2,-101.6,'B','Captain Nour','Boat captain',['All aboard for the islands!','Look out for dolphins on the way.'],'#fafafa','#2c3e5c',y=G)
@@ -109,6 +116,27 @@ def lighthouse(b):
                     elif win:
                         a=y0+5; [b.box(s*1.3,s*w/2,y0,y1,lo,hi,c,'OuterWall') for s in(-1,1)]; b.box(-1.3,1.3,y0,a,lo,hi,c,'OuterWall'); b.box(-1.3,1.3,a+4.6,y1,lo,hi,c,'OuterWall'); b.box(-1.3,1.3,a,a+4.6,-R-.06,-R+.06,'glass_ext','Window'); b.box(-1.5,1.5,a-.3,a+.03,-R-.7,-R+.1,'white','Sill')
                     else: b.box(-w/2,w/2,y0,y1,lo,hi,c,'OuterWall')
+        with b.group('TowerTrim'):                                               # mouldings, window frames, a porch, brackets under the balcony
+            out=-R-.42
+            for i in range(8):
+                with b.at(turn=45*i):
+                    q=w/2+.12
+                    if i==0: [b.box(u,v,-.1,1.5,out-.5,out,'stone_dark','BaseStone',nc=1) for u,v in((-q-.2,-2.75),(2.75,q+.2))]; [b.box(u,v,1.5,1.72,out-.62,out,'stone','BaseCap',nc=1) for u,v in((-q-.24,-2.75),(2.75,q+.24))]
+                    else: b.box(-q-.2,q+.2,-.1,1.5,out-.5,out,'stone_dark','BaseStone',nc=1); b.box(-q-.24,q+.24,1.5,1.72,out-.62,out,'stone','BaseCap',nc=1)
+                    for j in(1,2,3,4): b.box(-q,q,12.8*j-.2,12.8*j+.2,out-.2,out,'whiteboard','TowerRing',nc=1)
+                    for j in range(5):
+                        if (i+2*j)%4==2 and not(i==0 and j==0):
+                            y=12.8*j+5; [b.box(u*1.42-.2,u*1.42+.2,y-.1,y+4.8,out-.16,out+.1,'white','WindowTrim',nc=1) for u in(-1,1)]; b.box(-1.75,1.75,y+4.56,y+5.1,out-.28,out+.1,'white','WindowTrim',nc=1); b.box(-.07,.07,y,y+4.6,-R-.14,-R+.1,'white','WindowBar',nc=1); b.box(-1.3,1.3,y+2.2,y+2.36,-R-.14,-R+.1,'white','WindowBar',nc=1)
+                    for u in(-2.6,2.6): b.beam((u,T-4.4,out+.1),(u,T-1.9,-13.4),.5,.6,'whiteboard','BalconyBracket',up=(1,0,0),nc=1); b.box(u-.3,u+.3,T-5,T-1.8,out-.36,out,'whiteboard','BracketFoot',nc=1)
+                    b.box(-q-.05,q+.05,T-2.1,T-1.8,out-.4,out,'red','TowerRing',nc=1)
+                    k=2*8.6*math.tan(math.pi/8)/2
+                    for y in(T+4.6,T+7.8): b.box(-k,k,y-.06,y+.06,-8.74,-8.46,'dark','LampBar',nc=1) if i else None
+                    b.box(-.06,.06,T+1.4,T+11,-8.74,-8.46,'dark','LampBar',nc=1) if i else None
+            for s_ in(-1,1): b.cyl(s_*3.1,4.7,out-2.2,.62,9.2,'whiteboard',name='PorchPost'); b.box(s_*3.1-.5,s_*3.1+.5,-.1,.5,out-2.7,out-1.7,'stone','PorchFoot',nc=1); b.box(s_*3.1-.45,s_*3.1+.45,9.1,9.4,out-2.65,out-1.75,'red','PorchCap',nc=1)
+            b.gable(-3.9,3.9,out-2.9,out,9.4,1.9,'red','whiteboard',.3,.3) if hasattr(b,'gable') else None; b.sign(0,10.1,out-2.98,5,.9,'BAY LIGHT',st='whiteboard',color='#c0392b',d=.08); P(b,0,out-.05,'F',lambda k:(k.box(-.3,.3,8.8,9.3,-.8,-.2,'neon','PorchLamp',nc=1,light=[12,.7],tag='DreamNight')))
+            b.rod((0,T+18.6,0),(0,T+23,0),.2,'dark','VanePole',nc=1); b.beam((-2,T+21.2,0),(2,T+21.2,0),.14,.2,'dark','WindVane',nc=1); b.shape([2.0,T+21.2,0],[1,0,0],[0,1,0],[(0,-.6),(1.1,0)],[(0,.6),(1.1,0)],.12,'gold','WindVane',noq=1); b.oval(-1.8,T+21.9,0,1.5,.8,.2,'gold','WindVane'); b.rod((0,T+20,-1.1),(0,T+20,1.1),.12,'dark','WindVane',nc=1); b.rod((-1.1,T+20,0),(1.1,T+20,0),.12,'dark','WindVane',nc=1)
+            for i in range(9): b.cyl(-7.4,.18+.0*i,-15,2.6-.26*i,.14+.06*i,'rope',name='RopeCoil',nc=1,noq=1) if i%2==0 else None
+            for x,z,c in((9.2,-14.6,'coral'),(10.9,-13.8,'petal_yellow')): b.oval(x,1.0,z,1.6,2.1,1.6,c,'Buoy'); b.cyl(x,1.0,z,1.66,.4,'whiteboard',name='BuoyRing',nc=1); b.rod((x,2,z),(x,3,z),.16,'dark','BuoyPole',nc=1)
         b.cyl(0,T/2,0,2.2,T,'whiteboard',name='StairPost')
         with b.group('Stairs'):
             for i in range(T):

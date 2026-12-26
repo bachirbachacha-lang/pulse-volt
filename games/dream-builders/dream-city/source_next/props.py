@@ -87,7 +87,7 @@ def servery(b,w=14,items='Pasta|Salad bowl|Fruit cup',what='Lunch'):
         b.rod((-w/2+4.4,4.5,-.16),(-w/2+7.4,4.5,-.16),.07,'steel','HookRail',**N); [(b.rod((-w/2+4.7+.5*i,4.5,-.2),(-w/2+4.7+.5*i,3.75,-.2),.06,'steel','Ladle',**N),b.oval(-w/2+4.7+.5*i,3.66,-.24,.28,.2,.2,'steel','Ladle')) for i in range(5)]
         b.box(-w/2,w/2,.2,2.9,-7,-5.4,'teal','Counter'); b.box(-w/2+.1,w/2-.1,0,.2,-6.9,-5.4,'dark','Plinth',**N); m=round(w/2.3); [b.box(-w/2+i*w/m+.1,-w/2+(i+1)*w/m-.1,.45,2.65,-7.06,-7,'teal','CounterPanel',hx=tint(STY['teal']['hex'],1.12),**N) for i in range(m)]
         b.box(-w/2-.1,w/2+.1,2.9,3.05,-7.1,-5.3,'steel','Top'); [b.cyl(0,2.86,-7.25-.24*i,.09,w,'steel','x','TrayRail',**N) for i in range(3)]; [b.box(-w/2+w*(i+.5)/m-.05,-w/2+w*(i+.5)/m+.05,2.7,2.82,-7.8,-7.05,'steel','TrayRail',**N) for i in range(m)]
-        b.box(-w/2,w/2,4.6,4.7,-6.9,-5.6,'glass','Guard',**N); b.box(-w/2,w/2,3.05,4.6,-6.9,-6.84,'glass','Guard',**N); [b.box(x-.05,x+.05,3.05,4.6,-6.92,-6.8,'steel','GuardPost',**N) for x in[-w/2+.05+i*(w-.1)/3 for i in range(4)]]; b.box(-w/2+.2,w/2-.2,4.52,4.6,-6.4,-6.2,'neon_amber','WarmLight',light=[12,.55],hx='#ffcf8a',**N)
+        b.box(-w/2,w/2,4.6,4.7,-6.9,-5.6,'glass','Guard',**N); b.box(-w/2,w/2,3.05,4.6,-6.9,-6.84,'glass','Guard',**N); [b.box(x-.05,x+.05,3.05,4.59,-6.92,-6.8,'steel','GuardPost',**N) for x in[-w/2+.03+i*(w-.06)/3 for i in range(4)]]; b.box(-w/2+.2,w/2-.2,4.52,4.6,-6.4,-6.2,'neon_amber','WarmLight',light=[12,.55],hx='#ffcf8a',**N)
         n=int(w/2.2)
         for i in range(n): x=-w/2+w*(i+.5)/n; b.box(x-.95,x+.95,3.05,3.1,-6.68,-5.6,'steel','DishFrame',**N); b.box(x-.85,x+.85,3.1,3.13,-6.6,-5.7,'whiteboard','Dish',**N); food(b,x-.35,3.1,-6.15,i); food(b,x+.4,3.1,-6.1,i+2); b.box(x-.22,x+.22,4.7,4.98,-6.88,-6.84,'whiteboard','PriceTag',**N)
         b.box(-.8,.8,3.0,3.06,-7.75,-7.15,'orange','Tray',use='order',ua=dict(Items=items,What=what),**N); [b.box(w/2-1.7,w/2-.3,3.05+.07*i,3.1+.07*i,-6.7,-5.8,('orange','petal_yellow')[i%2],'TrayPile',**N) for i in range(6)]
@@ -296,8 +296,8 @@ def till(b,items,what,y=3.45,c='dark'):
     with b.group('Till'): b.box(-.62,.62,y,y+.26,-.95,-.05,c,'TillDrawer',nc=1); b.box(-.18,.18,y+.1,y+.16,-.97,-.95,'steel','TillDrawer',nc=1); b.box(-.6,.6,y+.36,y+1.1,-.55,-.42,c,'Till',nc=1,use='order',ua=dict(Items=items,What=what)); b.box(-.54,.54,y+.42,y+1.04,-.41,-.40,'neon_blue','TillScreen',nc=1,hx='#cfe9ff'); b.box(-.1,.1,y+.2,y+.45,-.5,-.4,c,'TillStand',nc=1); b.box(.8,1.12,y,y+.12,-.9,-.35,c,'CardReader',nc=1); b.box(.84,1.08,y+.12,y+.14,-.62,-.4,'neon_green','CardReader',nc=1)
 def pastrycase(b,w=5,items='Croissant|Donut|Cupcake',what='Fresh from the oven',y=0):
     with b.group('PastryCase'):
-        b.box(-w/2,w/2,.2,1.6,-1.8,0,'walnut','Base'); b.box(-w/2+.1,w/2-.1,0,.2,-1.7,0,'dark','Plinth'); b.box(-w/2,w/2,1.6,3.5,-1.85,-1.78,'glass','Glass'); b.slope(-w/2,w/2,-1.82,3.5,-1.3,4.22,.07,'glass','Glass',nc=1); b.box(-w/2,w/2,4.2,4.35,-1.34,0,'oakw','Top'); b.box(-w/2,w/2,1.6,1.68,-1.88,-1.75,'steel','CaseEdge',nc=1)
-        for s in(-1,1): b.box(s*(w/2-.07),s*w/2,1.6,4.2,-1.4,0,'glass','Glass',nc=1); b.box(s*(w/2-.09),s*(w/2+.02),1.6,3.5,-1.88,-1.78,'steel','CaseEdge',nc=1)
+        b.box(-w/2,w/2,.2,1.6,-1.8,0,'walnut','Base'); b.box(-w/2+.1,w/2-.1,0,.2,-1.7,0,'dark','Plinth'); b.box(-w/2,w/2,1.6,3.5,-1.85,-1.78,'glass','Glass'); b.slope(-w/2,w/2,-1.82,3.5,-1.3,4.22,.07,'glass','Glass',nc=1); b.box(-w/2,w/2,4.2,4.35,-1.34,0,'oakw','Top'); b.box(-w/2,w/2,1.58,1.68,-1.88,-1.75,'steel','CaseEdge',nc=1)
+        for s in(-1,1): b.box(s*(w/2-.07),s*w/2,1.6,4.2,-1.4,0,'glass','Glass',nc=1); b.box(s*(w/2-.09),s*(w/2+.02),1.62,3.5,-1.89,-1.765,'steel','CaseEdge',nc=1)
         b.box(-w/2+.1,w/2-.1,2.85,2.92,-1.5,-.1,'glass','Shelf',nc=1); b.box(-w/2+.1,w/2-.1,4.1,4.2,-1.3,-1.15,'neon','Glow',nc=1); [b.box(-w/2+.1+i*(w-.2)/6+.05,-w/2+.1+(i+1)*(w-.2)/6-.05,.4,1.42,-1.86,-1.8,'walnut','BasePanel',nc=1,hx=tint(STY['walnut']['hex'],1.15)) for i in range(6)]
         n=int(w/1.05)
         for r,yy in enumerate((1.6,2.92)):
@@ -362,7 +362,7 @@ def gondola(b,w=10,k=0,one=False,item='Snack'):
 def crate(b,x,z,c,n=6,y=2.2,item=None,w=2.2):
     r=random.Random(int(x*13+z*7)+n)
     with b.group('Crate'), b.at(x,0,z):
-        b.box(-w/2,w/2,y-.5,y-.3,-1.1,1.1,'oakw','CrateFloor')
+        b.box(-w/2+.02,w/2-.02,y-.49,y-.3,-1.08,1.08,'oakw','CrateFloor')
         for s in(-1,1): [b.box(-w/2,w/2,y-.5+.38*q,y-.2+.38*q,s*1.02,s*1.1,'oakw','CrateSide',nc=1,hx=tint('#c39f70',(.95,1.05)[q])) for q in(0,1)]; [b.box(s*(w/2-.08),s*w/2,y-.5+.38*q,y-.2+.38*q,-1.02,1.02,'oakw','CrateSide',nc=1,hx=tint('#c39f70',(1.02,.92)[q])) for q in(0,1)]
         if not (STY[c]['mat']=='LeafyGrass'):
             for i in range(n): u=-w/2+.45+(i%3)*(w-.9)/2; v=-.5+(i//3)*.75; h=y+.02+.12*(i%2); b.ball(u,h,v,.72,c,name='Fruit',nc=1,hx=tint(STY[c]['hex'],r.uniform(.88,1.12)),**(dict(use='take',ua=dict(Item=item)) if item and i==1 else {})); b.cyl(u+.03,h+.36,v,.05,.14,'trunk',name='FruitStem',nc=1)
@@ -560,16 +560,43 @@ def lantern(b,y=8,c='brass',r=12):
     with b.group('Lantern'):
         b.box(-.32,.32,y+.04,y+1.06,-.87,-.23,'neon',name='Shade',nc=1,light=[r,.6],use='lamp'); [b.box(sx*.33-.05,sx*.33+.05,y,y+1.1,z-.05,z+.05,c,'LanternBar',nc=1) for sx in(-1,1) for z in(-.88,-.22)]; b.box(-.42,.42,y-.08,y+.04,-.97,-.13,c,'LanternFoot',nc=1)
         b.wedge(-.47,.47,y+1.1,y+1.5,-1.02,-.55,c,'B','LanternTop',nc=1); b.wedge(-.47,.47,y+1.1,y+1.5,-.55,-.08,c,'F','LanternTop',nc=1); b.ball(0,y+1.55,-.55,.18,c,name='LanternKnob',nc=1); b.box(-.08,.08,y+.9,y+1.05,-.3,0,c,'Bracket',nc=1); b.box(-.22,.22,y+.5,y+1.35,-.07,0,c,'WallPlate',nc=1)
-def poolsteps(b,w=6,n=5,d=1.6,st='ctile_blue'):
-    """steps down into a pool; origin the pool edge, water towards -Z"""
-    for i in range(n): b.box(-w/2,w/2,-8,-.6-1.3*i,-d*(i+1),-d*i,st,'PoolStepsIn')
-def groundpool(b,x0,x1,z0,z1,cope='stone',steps='B'):
-    """swimming pool in the ground, 8 deep. returns the hole to cut out of the garden"""
+def poolsteps(b,w=6,n=5,d=1.6,st='ctile_blue',rails=True):
+    """steps down into a pool; origin the pool edge, water towards -Z. Dark edges you can see under water, a steel rail to hold on"""
+    for i in range(n): b.box(-w/2,w/2,-8,-.6-1.3*i,-d*(i+1),-d*i,st,'PoolStepsIn'); b.box(-w/2+.02,w/2-.02,-.6-1.3*i,-.57-1.3*i,-d*(i+1)+.04,-d*(i+1)+.3,'navy','StepEdge',nc=1,noq=1)
+    for s in((-1,1) if rails else ()):
+        x=s*(w/2-.35); P=[(x,.3,1.0),(x,3.0,.8),(x,3.3,.2),(x,3.0,-.5),(x,1.35,-2.6),(x,-1.0,-5.2),(x,-3.6,-5.5)]
+        for i,(p,q) in enumerate(zip(P,P[1:])): b.rod(p,q,.17,'steel','PoolRail',nc=1,noq=1); b.ball(*p,.18,'steel',name='PoolRail',nc=1,noq=1)
+        b.cyl(x,.48,1.0,.42,.08,'steel',name='RailFoot',nc=1,noq=1)
+def poolladder(b):
+    """steel ladder over the edge; origin the pool edge, water towards -Z"""
+    with b.group('PoolLadder'):
+        for s in(-1,1):
+            x=s*.8; P=[(x,.35,1.3),(x,2.7,1.15),(x,3.15,.6),(x,2.75,.0),(x,.2,-.35),(x,-4.6,-.42)]
+            for p,q in zip(P,P[1:]): b.rod(p,q,.16,'steel','LadderRail',nc=1,noq=1); b.ball(*q,.17,'steel',name='LadderRail',nc=1,noq=1)
+            b.cyl(x,.48,1.3,.4,.07,'steel',name='RailFoot',nc=1,noq=1)
+        for i in range(4): b.box(-.75,.75,-.75-1.1*i,-.62-1.1*i,-.75,-.3,'steel','LadderStep',nc=1,noq=1)
+def groundpool(b,x0,x1,z0,z1,cope='stone',steps='B',rails=True):
+    """swimming pool in the ground, 8 deep, with a mosaic line, lanes, ladders and lights. returns the hole to cut out of the garden"""
     with b.group('Pool'):
         b.box(x0-1,x1+1,-9,-8,z0-1,z1+1,'ctile_blue','PoolFloor')
         for a in((x0-1,x1+1,z0-1,z0),(x0-1,x1+1,z1,z1+1),(x0-1,x0,z0,z1),(x1,x1+1,z0,z1)): b.box(a[0],a[1],-8,.15,a[2],a[3],'ctile_blue','PoolWall')
         for a in((x0-1.6,x1+1.6,z0-1.6,z0+.12),(x0-1.6,x1+1.6,z1-.12,z1+1.6),(x0-1.6,x0+.12,z0+.12,z1-.12),(x1-.12,x1+1.6,z0+.12,z1-.12)): b.box(a[0],a[1],.15,.45,a[2],a[3],cope,'PoolEdge')
         b.water(x0,x1,-8,0,z0,z1)
-        for x in((x0+x1)/2-(x1-x0)/4,(x0+x1)/2+(x1-x0)/4): b.box(x-1.2,x+1.2,-3,-2.4,z0,z0+.1,'neon_blue','PoolLight',nc=1,light=[20,.8])
-        with b.at((x0+x1)/2 if steps in 'FB' else (x1 if steps=='R' else x0),0,z1 if steps=='B' else (z0 if steps=='F' else (z0+z1)/2),{'B':'F','F':'B','R':'L','L':'R'}[steps]): poolsteps(b)
+        for x in((x0+x1)/2-(x1-x0)/4,(x0+x1)/2+(x1-x0)/4): b.box(x-1.2,x+1.2,-3,-2.4,z0,z0+.1,'neon_blue','PoolLight',nc=1,light=[20,.8]); b.box(x-1.35,x+1.35,-3.15,-2.25,z0,z0+.05,'steel','LightRing',nc=1,noq=1)
+        # a band of small dark tiles at the water line, the gutter in the edge, lanes on the floor
+        for st,y0,y1,t in(('navy',-.95,-.35,.05),('pool_tile',-1.15,-.95,.06)):
+            for a in((x0,x1,z0,z0+t),(x0,x1,z1-t,z1)): b.box(a[0],a[1],y0,y1,a[2],a[3],st,'WaterLine',nc=1,noq=1)
+            for a in((x0,x0+t),(x1-t,x1)): b.box(a[0],a[1],y0,y1,z0+t,z1-t,st,'WaterLine',nc=1,noq=1)
+        for z in(z0-.95,z1+.75): b.box(x0-.75,x1+.75,.45,.47,z,z+.2,'dark','PoolGutter',nc=1,noq=1)
+        for x in(x0-.95,x1+.75): b.box(x,x+.2,.45,.47,z0-.75,z1+.75,'dark','PoolGutter',nc=1,noq=1)
+        long=x1-x0>=z1-z0; w=(z1-z0) if long else (x1-x0); n=max(1,int(w//9))
+        for i in range(n):
+            q=(z0 if long else x0)+w*(i+.5)/n; A=(x0+5,x1-5,q-.35,q+.35) if long else (q-.35,q+.35,z0+5,z1-5); b.box(A[0],A[1],-8,-7.97,A[2],A[3],'navy','LaneLine',nc=1,noq=1)
+            for e in(0,1): b.box(*((A[e]-.35+.0*e,A[e]+.35) if long else (q-1.2,q+1.2)),-8,-7.965,*((q-1.2,q+1.2) if long else (A[2+e]-.35,A[2+e]+.35)),'navy','LaneLine',nc=1,noq=1)
+        b.cyl((x0+x1)/2,-7.95,(z0+z1)/2,1.4,.06,'steel',name='FloorDrain',nc=1,noq=1)
+        T={'B':((x0+x1)/2,z1,'F'),'F':((x0+x1)/2,z0,'B'),'R':(x1,(z0+z1)/2,'L'),'L':(x0,(z0+z1)/2,'R')}
+        with b.at(T[steps][0],0,T[steps][1],T[steps][2]): poolsteps(b,rails=rails)
+        o={'B':'F','F':'B','L':'R','R':'L'}[steps]; e=((x1-x0)/2-3) if o in 'FB' else ((z1-z0)/2-3)
+        for s in((-1,1) if w>14 else (1,)) if rails else ():
+            with b.at(T[o][0]+(s*e if o in 'FB' else 0),0,T[o][1]+(s*e if o in 'LR' else 0),T[o][2]): poolladder(b)
     return (x0-1,x1+1,z0-1,z1+1)

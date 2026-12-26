@@ -4,6 +4,7 @@ from bayprops import *
 from waterpark import chute,rideway
 from streets import cart
 import trip
+from roadside import weatherface
 G=-.1; NL=3; BANK='Needle'; CAFE=154; DECK=168; NAMES=('G','1','2')
 def octaplate(b,r,y0,y1,st,name,holes=()):
     """eight-sided floor that can have holes; r = distance to each side"""
@@ -79,6 +80,7 @@ def deck(b):
         octaplate(b,R,-1,0,'deck','DeckFloor',[HOLE]); octaroom(b,'Sky deck',18.5); octaplate(b,R+.6,-1.4,-.5,'whiteboard','DeckEdge',[(-R-.02,R+.02,-R-.02,R+.02)])
         lifts(b,3,10.6)
         b.box(-9.6,9.6,9.6,10.6,-5.2,5.2,'aqua','LiftRoof'); b.box(-9.2,-8.9,0,9.6,-4.1,4.3,'navyp','LiftSide'); b.box(8.9,9.2,0,9.6,-4.1,4.3,'navyp','LiftSide')
+        with b.group('SkyWeather'): b.box(-9.32,-9.2,1.9,8.9,-3.9,4.1,'steel','MapPanel',nc=1); P(b,-9.32,.1,'L',weatherface,7.6,2.1,8.7)
         b.rail('x',8.75,-7.7,9.7,y=0,top='aqua'); b.rail('x',14.25,-7.7,9.7,y=0,top='aqua'); b.rail('z',-7.7,8.9,14.1,y=0,top='aqua')
         q=R*math.tan(math.pi/8); p=R-.5; w=p*math.tan(math.pi/8)
         for i in range(8):                                                                  # railing with two openings: the glass step (front) and the slide (right)

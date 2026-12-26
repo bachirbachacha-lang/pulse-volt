@@ -106,7 +106,9 @@ def make(mat,tr,refl,mode,haze,st=''):
     elif mat=='Rubber': f=s.voro(pos,9,out='Color'); g=s.node('SeparateColor'); s.l.new(f,g.inputs[0]); c=s.shade(col,s.ramp(g.outputs[0],0,1,.86,1.1)); h=g.outputs[0]; k=.25; dist=.02; ro=.88
     elif mat=='Cardboard': f=s.noise(s.scale(pos,(1,1,4)),3,5,.7); c=s.shade(col,s.ramp(f,.3,.7,.86,1.08)); ro=.95
     elif mat=='Glass': ro=.03
-    elif mat=='Neon': I['Emission Strength'].default_value=1.3 if day else 4.5; s.l.new(col,I['Emission Color'])
+    elif mat=='Neon':                                                                        # white lamps are bright, coloured ones keep their colour
+        s.l.new(col,I['Emission Color']); I['Emission Strength'].default_value=1.3
+        if mode in('in','dusk','night'): g=s.node('SeparateColor'); s.l.new(col,g.inputs[0]); s.l.new(s.math('ADD',s.math('MULTIPLY',s.math('MINIMUM',s.math('MINIMUM',g.outputs[0],g.outputs[1]),g.outputs[2]),3.9),.6),I['Emission Strength'])
     s.put(I['Base Color'],c); I['Roughness'].default_value=ro; I['Metallic'].default_value=me; I['Specular IOR Level'].default_value=spec
     if refl>0 and mat!='Glass': I['Coat Weight'].default_value=min(1,refl*5); I['Coat Roughness'].default_value=.06; ro=min(ro,.35); I['Roughness'].default_value=ro
     if refl>=.4: I['Metallic'].default_value=1.; I['Roughness'].default_value=.02                       # a mirror

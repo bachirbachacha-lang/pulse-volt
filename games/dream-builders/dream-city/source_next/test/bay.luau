@@ -65,6 +65,8 @@ return function(stories, H)
 		end
 	end
 
+	H.said, H.has, H.hold, H.drop = said, has, hold, drop
+
 	-- Train, plane, helicopter, boat, river, camels -------------------------------------------------------------------------
 	local function ticketSigns()
 		local signs, count = {}, 0

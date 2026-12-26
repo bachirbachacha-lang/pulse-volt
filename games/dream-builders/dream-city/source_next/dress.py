@@ -147,7 +147,7 @@ def bunting(b,r,w=7):
         for i,((x0,y0),(x1,y1)) in enumerate(zip(P,P[1:])): m=(x0+x1)/2; b.tri((x0+.12,y0,-.07),(x1-.12,y1,-.07),(m,(y0+y1)/2-.85,-.07),C[i%6],.03,'Flag',noq=1)
 def growth(b,r,w=1.8):
     """how tall are you?"""
-    with b.group('HeightChart'): b.box(-.55,.55,1.4,8,-.06,0,'petal_yellow','ChartBoard',**N); [bar(b,-.55,-.55+(.5 if i%2 else .8),1.7+.6*i,1.76+.6*i,-.07,'navyp') for i in range(11)]; b.sign(0,7.72,-.06,1.05,.42,'SO TALL!',st='coral',color='#ffffff',d=.02); disc(b,.2,5.2,-.075,.5,'orange'); bar(b,.02,.38,2.4,5.0,-.07,'orange'); [disc(b,.2+.08*(-1)**i,2.8+.5*i,-.085,.14,'cognac') for i in range(5)]
+    with b.group('HeightChart'): b.box(-.55,.55,1.4,8,-.06,0,'petal_yellow','ChartBoard',**N); [bar(b,-.55,-.55+(.5 if i%2 else .8),1.7+.6*i,1.76+.6*i,-.07,'navyp') for i in range(10)]; b.sign(0,7.72,-.06,1.05,.42,'SO TALL!',st='coral',color='#ffffff',d=.02); disc(b,.2,5.2,-.075,.5,'orange'); bar(b,.02,.38,2.4,5.0,-.07,'orange'); [disc(b,.2+.08*(-1)**i,2.8+.5*i,-.085,.14,'cognac') for i in range(5)]
 def hosereel(b,r,w=2.8):
     with b.group('HoseReel'): b.box(-1.2,1.2,3.8,6.2,-.12,0,'red','ReelPlate',**N); b.cyl(0,5,-.42,2.1,.5,'red','z','Reel',**N); b.cyl(0,5,-.42,1.7,.56,'zinc_dark','z','ReelHose',**NQ); b.cyl(0,5,-.42,.8,.62,'red','z','ReelHub',**NQ); b.rod((.95,4.6,-.42),(1.05,3.4,-.42),.16,'zinc_dark','HoseEnd',**NQ); b.sign(0,6.7,0,1.8,.6,'HOSE',st='red',color='#ffffff',d=.05)
 def gel(b,r,w=1.0):
@@ -158,6 +158,21 @@ def ad(b,r,w=3.4,texts=('NEW IN',)):
     with b.group('ShopPoster'): b.box(-w/2,w/2,5,8.2,-.14,0,'steel','Frame',**N); b.box(-w/2+.14,w/2-.14,5.14,8.06,-.18,-.14,c,'PosterFace',**NQ); b.sign(0,7.2,-.18,w-.6,1.0,t,st=c,color='#ffffff',d=.02); disc(b,0,5.95,-.19,1.1,'petal_yellow'); b.sign(0,5.95,-.2,.9,.5,r.choice(('WOW','YES','NEW')),st='petal_yellow',color='#2c3e5c',d=.01)
 def bigbanner(b,r,w=5,texts=('GO SUNRISE!',)):
     with b.group('Banner'): c=r.choice(('teal','coral','navyp')); b.rod((-w/2-.2,10.6,-.2),(w/2+.2,10.6,-.2),.16,'oakw','BannerPole',**N); b.box(-w/2,w/2,6,10.6,-.24,-.16,c,'BannerCloth',**N); b.sign(0,9.2,-.24,w-.6,1.3,r.choice(texts),st=c,color='#ffffff',d=.02); disc(b,0,7.5,-.26,1.7,'petal_yellow'); disc(b,0,7.5,-.28,1.1,c)
+def umbrellas(b,r):
+    """a stand with umbrellas that you can take along; origin on the wall, floor height"""
+    with b.group('UmbrellaStand'):
+        b.box(-.78,.78,0,.12,-1.5,-.14,'black','StandFoot'); b.box(-.66,.66,.12,.16,-1.38,-.26,'steel','DripTray',**NQ)
+        for s in(-1,1):
+            for z in(-1.44,-.2): b.box(s*.72-.05,s*.72+.05,.12,2.1,z-.05,z+.05,'black','StandPost',**N)
+            b.box(s*.72-.05,s*.72+.05,2.0,2.1,-1.4,-.24,'black','StandRail',**N); b.box(s*.72-.04,s*.72+.04,.95,1.03,-1.4,-.24,'black','StandRail',**NQ)
+        for z in(-1.44,-.82,-.2): b.box(-.68,.68,2.0,2.1,z-.05,z+.05,'black','StandRail',**N)
+        for z in(-1.44,-.2): b.box(-.68,.68,.95,1.03,z-.04,z+.04,'black','StandRail',**NQ)
+        C=[('red','#c4503f'),('navyp','#26456e'),('teal','#2f6f62'),('mustard','#e0a63a'),('black','#26282c')]; k=r.randrange(5)
+        for i,(x,z,ax,az) in enumerate(((-.36,-1.12,.07,.05),(.34,-1.1,-.05,.08),(-.32,-.5,.06,-.06),(.36,-.52,-.08,-.04))):
+            c,hx=C[(k+i)%5]; p=(x,.18,z); q=(x+ax*2.6,2.75,z+az*2.6); at=lambda t:tuple(p[j]+(q[j]-p[j])*t for j in range(3))
+            b.rod(at(.06),at(.42),.2,c,'Cloth',**NQ); b.rod(at(.38),at(.8),.3,c,'Cloth',hx=tint(hx,.93),**NQ); b.rod(at(.78),at(.86),.2,c,'Cloth',**NQ); b.rod(at(0),at(.08),.06,'steel','Tip',**NQ); b.rod(at(.84),at(1.12),.12,'walnut','Crook',**NQ)
+            e=at(1.12); [b.ball(e[0]+.13*(1-math.cos(t*math.pi/4)),e[1]+.13*math.sin(t*math.pi/4),e[2],.13,'walnut',name='Crook',**NQ) for t in range(1,5)]
+        b.box(-.8,.8,.1,2.9,-1.52,-.12,'white','UmbrellaBox',tr=1,nc=1,use='take',ua=dict(Item='Umbrella'))
 def socket(b): b.box(-.3,.3,1.0,1.42,-.05,0,'white','Socket',**NQ); b.box(-.22,-.04,1.12,1.3,-.06,-.05,'grey','SocketHole',**NQ); b.box(.04,.22,1.12,1.3,-.06,-.05,'grey','SocketHole',**NQ)
 # ---- which things hang in which room: (width, low, high, function)
 def po(*ks,**k): return [(3.6,4.4,8.9,(lambda q:lambda b,r:poster(b,r,q,**k))(q)) for q in ks]
@@ -297,6 +312,21 @@ def dress(b,house):
                     pos=[0,0,0]; pos[a]=c[a]; pos[nr]=f; face={(0,-1):'F',(0,1):'B',(2,1):'R',(2,-1):'L'}[(a,side)]; p=b.path; b.path=['ExitSigns']
                     with b.at(pos[0],c[1],pos[2],face): b.box(-1.15,1.15,h+.55,h+1.35,-.2,0,'whiteboard','ExitBox',**N); b.sign(0,h+.95,-.2,2.1,.66,'EXIT',st='green',color='#ffffff',d=.03)
                     b.path=p; done['exits']+=1
+    if not house.startswith(('lighthouse','camp','stadium','karts','waterpark','animalpark','pier','island')):   # one umbrella stand next to a door that leads outside
+        inside=lambda x,z,y:any(abs(R['y']-y)<.6 and R['x'][0]<x<R['x'][1] and R['z'][0]<z<R['z'][1] for R in b.rooms); best=None
+        for o in b.opens:
+            a=0 if abs(o['along'][0])>.5 else 2; nr=2-a; c=o['c']
+            if abs(c[1])>1: continue
+            for side in(1,-1):
+                f=c[nr]+side*o['t']/2; at=lambda d:(c[0],f+side*d) if a==0 else (f+side*d,c[2])
+                if not inside(*at(1.5),c[1]) or inside(*at(-o['t']-1.5),c[1]): continue
+                for u in[c[a]+s*(o['w']/2+g) for g in(1.5,2.1,2.8,3.6,4.6,6) for s in(1,-1)]:
+                    if free(a,u,nr,f+side*.1,side,c[1]+.1,c[1]+3,1.75,1.5) and free(a,u,nr,f+side*1.7,side,c[1]+.4,c[1]+5.5,2.4,2.8):
+                        q=(round(c[2]/6) if nr==2 else round(c[2]/6)+3,-o['w'],abs(u-c[a])); best=min(best,(q,a,f,u,side,nr,c[1])) if best else (q,a,f,u,side,nr,c[1]); break
+        if best:
+            q,a,f,u,side,nr,y=best; pos=[0,0,0]; pos[a]=u; pos[nr]=f; face={(0,-1):'F',(0,1):'B',(2,1):'R',(2,-1):'L'}[(a,side)]; p=b.path; b.path=['Entrance']
+            with b.at(pos[0],y,pos[2],face): umbrellas(b,r)
+            b.path=p; done['umbrellas']=1
     b.lite=0; done['parts']=len(b.parts)-n0; return done
 def covered(sp,a,u,nr,f,side,y0,y1,w):
     """is there solid wall behind the whole thing?"""

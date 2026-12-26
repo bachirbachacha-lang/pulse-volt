@@ -131,7 +131,7 @@ local lift: { Scene } = {
 			Paint.box(pad, w * 0.06, 62, w * 0.3, 40, "#2c3357")
 			Paint.box(pad, w * 0.05, 60, w * 0.32, 4, "#c9a35a")
 			local star = cat(pad, 1.4)
-			return function(u, t)
+			return function(_, t)
 				twinkle(t)
 				Paint.move(pad, star.frame, w * 0.21, 61)
 				star.frame.Rotation = math.sin(t * 1.2) * 3

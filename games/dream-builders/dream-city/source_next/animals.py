@@ -2,7 +2,7 @@
 The scripts read: AnimalBody (use 'animal' or 'pet', with Kind, Name, Likes, Neck, Roam), AnimalHead and AnimalTail (they move), LegA and LegB (they walk)."""
 from bayprops import *
 from bayrides import start
-import trip
+import trip,gates
 from houses import beanbag
 from beasts import *
 G=-.1
@@ -26,14 +26,13 @@ def petshop(b):
 def animalpark(b):
     b.start=(90,0); b.box(74,100,-1.1,G,-106,106,'paving','TestGround'); wx,wz=400,44
     with b.group('HappyPaws'):
-        pool=groundpool(b,20,60,20,44,'snow','F')
+        pool=groundpool(b,20,60,20,44,'snow','F',False)
         paths=[(-6,6,-96,96),(-14,-6,-14,14),(6,14,-14,14),(14,74,-6,6)]; areas=[((-66,-10,-102,-18),'turf'),((-66,-10,18,102),'sand_floor'),((14,70,12,52),'snow'),((14,70,60,102),'turf'),((12,70,-102,-52),'turf')]
         lot(b,-70,74,-106,106,'grass',[*paths,*[a for a,_ in areas],pool],name='ParkGrass'); [b.box(r[0],r[1],-1.1,G+.02,r[2],r[3],'paving','ParkPath') for r in paths]
         for a,st in areas: lot(b,*a,st,[pool] if st=='snow' else [],name='PenGround')
         # way in
         with b.group('ParkGate'):
-            for z in(-10,10): b.box(70.6,73.4,G,16,z-1.4,z+1.4,'oakw','GatePost'); b.ball(72,17.4,z,3.6,'petal_yellow',name='GateBall',nc=1)
-            b.box(71.4,72.6,11,16,-8.6,8.6,'mint','GateBeam',nc=1); [P(b,72+q*.6,0,'R' if q>0 else 'L',lambda k:k.sign(0,13.5,0,16,3.6,'HAPPY PAWS\nANIMAL PARK',st='mint',color='#2c3e5c',d=.12)) for q in(-1,1)]; [b.ball(72,17.6+(i==1)*.5,-3+3*i,(2,2.2,2)[i],'fur_brown',name='PawToe',nc=1) for i in range(3)]; b.ball(72,16.6,0,3.6,'fur_brown',name='Paw',nc=1)
+            with b.at(72,G,0,'R'): gates.wildlife(b)
             for u,v in((-105.6,-11.6),(11.6,105.6)): b.box(72.6,73.8,G,4,u,v,'leaf','Hedge')
             for u in(-105.4,105.4): b.box(-70,72.6,G,3.96,u-.6,u+.6,'leaf','Hedge')
             b.box(-70,-68.8,G,4.02,-104.8,104.8,'leaf','Hedge')
@@ -54,8 +53,7 @@ def animalpark(b):
         # 2: little farm, you may go in
         with b.group('LittleFarm'):
             fence2(b,'x',-52,12,28); fence2(b,'x',-52,38,70); fence2(b,'x',-102,12,70); fence2(b,'z',12,-102,-52); fence2(b,'z',70,-102,-52)
-            for x in(28.6,37.4): b.box(x-.6,x+.6,G,10,-52.6,-51.4,'red','FarmPost')
-            b.box(28,38,8.4,11.2,-52.4,-51.6,'red','FarmBeam',nc=1); P(b,33,-51.6,'B',lambda k:k.sign(0,9.8,0,9,2.2,'LITTLE FARM',st='red',color='#ffffff',d=.1))
+            with b.group('FarmGate'),b.at(33,G,-52,'B'): gates.farmyard(b)
             with b.group('Barn'),b.at(54,G,-90,'B'):
                 for s in(-1,1): b.box(s*13-.4,s*13+.4,0,11,-10,10,'red','BarnWall')
                 b.box(-12.6,12.6,0,11,9.2,10,'red','BarnWall'); [b.box(s*9.8-2.8,s*9.8+2.8,0,11,-10,-9.2,'red','BarnWall') for s in(-1,1)]; b.box(-7,7,9.6,11,-10,-9.2,'red','BarnWall'); b.gable(-13.4,13.4,-10,10,11,6,'roof_dark','red',1.2,.5); [b.box(s*7-.3,s*7+.3,0,9.6,-10.1,-10,'whiteboard','BarnTrim',nc=1) for s in(-1,1)]; b.box(-7.3,7.3,9.6,10.2,-10.1,-10,'whiteboard','BarnTrim',nc=1); b.box(-12.6,12.6,0,.06,-9.2,9.2,'straw','BarnFloor',nc=1)

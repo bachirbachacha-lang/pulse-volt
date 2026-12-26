@@ -1,6 +1,7 @@
 """Sea Breeze Hotel: lobby, breakfast room, 30 rooms with bath, spa, Royal Suite, roof with pool. Origin: middle of the front (-Z), which looks at Beach Road. In the world it stands at x 804, z -256, 'L'."""
 from bayprops import *
 from offices import officecore,restrooms
+from grand import *
 NL=6; BANK='Hotel'; W=60; D=46; TOP=70
 CITY=(-50,-30,-10,10,30,50); SEAR=(-49.5,-28.5,28.5,49.5)
 PAL=(dict(f='oak',b='sand',a='aqua',w='wall_warm'),dict(f='ash',b='cream',a='coral',w='wall'),dict(f='oak',b='linen',a='mustard',w='wall_sage'))
@@ -41,6 +42,13 @@ def lobby(b):
         b.sign(0,10.8,25.66,12,1.2,'ROOMS   SPA   POOL',st='navyp'); P(b,0,13,'F',rug,9,24,'aqua','whiteboard')
         for x in(-50,-28,-8,8,28,50):
             for z in(6,19): b.downlight(x,z)
+        # the grand things: columns, chandelier, flowers, the wave, curtains
+        with b.group('GrandHall'):
+            for x in(-9.6,9.6):
+                for z in(4.2,20.2): P(b,x,z,'F',column)
+            P(b,33.5,13,'F',column); P(b,0,12,'F',chandelier); P(b,0,12,'F',flowertable); cove(b,-8,8,4,20,13); cove(b,-31,-13,5,17,13); cove(b,16,31,5,17,13); P(b,-22,11,'F',chandelier,13,1.7,4.6,(22,.8)); P(b,23.6,13.4,'F',chandelier,13,1.7,4.6,(22,.8))
+            P(b,22.6,16.4,'F',wave); ropeline(b,[(43.6,6.4),(43.6,11),(43.6,15.4),(43.6,19.8)]); P(b,36.4,1,'B',leaflets); [P(b,x,-(-.45),'B',longcurtain,1.7,11.6,'linen') for x in(-59.2,-44.5,-29.4,-14.8,-8.6,8.6,14.8,29.4,44.5,59.0)]; P(b,-14.4,18.6,'F',side_table); P(b,34,3,'B',side_table)
+            [b.box(a,c,0,.04,z-.12,z+.12,'marble_dark','FloorInlay',nc=1,noq=1) for a,c,z in((-59,59,1.6),(-59,59,24.6))]
         # breakfast
         with b.group('Breakfast'):
             b.room('Breakfast room',-W,-18.3,26.3,D,'oak'); P(b,-W+.8,36,'R',servery,14,'Pancakes|Omelette|Fruit cup|Croissant','Breakfast'); P(b,-23,27.4,'B',lambda k:(k.box(-4,4,0,3,-2,0,'oakw','DrinkBar'),k.box(-4.1,4.1,3,3.15,-2.1,0,'marble','DrinkTop'),juicer(k,'Orange juice|Mango juice|Milk',3.15))); [P(b,x,z,'F',ctable,4,('aqua','coral')[i%2],'oakw',4.2) for i,(x,z) in enumerate(((-46,33),(-46,41),(-33,41),(-24,37)))]; npc(b,-55,40,'R','Chef Aya','Breakfast chef',['Pancakes with a sea view!','Eat well, swim later.'],'#fafafa'); b.downlight(-48,37); b.downlight(-29,37)

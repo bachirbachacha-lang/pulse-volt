@@ -9,6 +9,7 @@ local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Clock = require(city.Clock)
 local Config = require(city.Config)
 local RideMath = require(city.RideMath)
+local Umbrella = require(city.Umbrella)
 local Kit = require(script.Parent.Kit)
 local Looks = require(script.Parent.Looks)
 local Trips = require(script.Parent.Trips)
@@ -237,6 +238,7 @@ local list: { [string]: Item } = {
 	["Gold coin"] = { kind = "coin", bits = { can(0, 0.3, -0.45, 0.8, 0.1, "#f0b93a", { rx = 90, mat = Enum.Material.Metal }), can(0, 0.3, -0.45, 0.56, 0.13, "#ffd75e", { rx = 90, mat = Enum.Material.Metal }) } },
 	["Room key"] = { kind = "key", bits = { box(0, 0.15, -0.45, 0.6, 0.86, 0.05, "#223a5e"), box(0, 0.38, -0.48, 0.44, 0.14, 0.03, "#ffd75e"), box(-0.1, -0.08, -0.48, 0.24, 0.1, 0.03, "#fafafa") } },
 	["Boarding pass"] = { kind = "pass", bits = { box(0, 0.2, -0.45, 1, 0.5, 0.03, "#fafafa"), box(0, 0.4, -0.47, 1, 0.12, 0.02, "#2f7fd6"), box(0.28, 0.14, -0.47, 0.02, 0.36, 0.02, "#b9c2d3"), box(-0.16, 0.16, -0.47, 0.5, 0.08, 0.02, "#3a4a66") } },
+	["Umbrella"] = { kind = "umbrella", bits = {} }, -- made in build()
 	["Dumbbell"] = { kind = "weight", bits = { box(0, 0, 0, 1.1, 0.14, 0.14, "#b9bec6", { mat = Enum.Material.Metal }), can(-0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }), can(0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }) } },
 }
 
@@ -281,6 +283,12 @@ local function build(name: string, item: Item): Tool
 		weld.Parent = part
 		part.CFrame = handle.CFrame * weld.C0
 		part.Parent = tool
+	end
+	if item.kind == "umbrella" then
+		-- the arm points forward and the umbrella leans back, so its middle is above your head
+		local one, two = Umbrella.colours(tostring(math.random(1, 99)))
+		local over = Vector3.new(-1.1, 3.6, 0.95)
+		Umbrella.hang(tool, handle, Umbrella.lean(Vector3.zero, over), Umbrella.pieces(one, two, over.Magnitude, 5.4, true), "Bit")
 	end
 	tool:SetAttribute("DreamItem", true)
 	return tool
@@ -338,6 +346,13 @@ end
 function acts.book(player)
 	if Kit.ready(player, "book", 1) then
 		Kit.show(player, "book", { index = math.random(1, 8) })
+	end
+end
+-- a click turns the umbrella once around, so the drops fly off
+function acts.umbrella(player, tool)
+	local handle = handleOf(tool)
+	if handle and Kit.ready(player, "toy", 1) then
+		Kit.fx("sparkle", handle, "drops", 60)
 	end
 end
 function acts.weight(player, tool)
@@ -580,8 +595,8 @@ function Items.give(player: Player, name: string, marks: { [string]: any }?): bo
 	end
 	local mine = carried(player)
 	for _, tool in mine do
-		-- a second basketball would only be in the way
-		if tool.Name == name and item.kind == "ball" then
+		-- a second basketball or umbrella would only be in the way
+		if tool.Name == name and (item.kind == "ball" or item.kind == "umbrella") then
 			humanoid:EquipTool(tool)
 			return true
 		end

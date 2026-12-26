@@ -23,8 +23,8 @@ def bigtent(b,w,d,c,c2,inside):
             for (z0,e0),(z1,e1) in(((-.8,-1.9),(d*.5,0)),((d*.5,0),(d+.4,-3.9))):
                 f=lambda x,h,e:h+e-(k if x==m else 0); hm=(h0+h1)/2
                 for u,v,hu,hv in((a,m,h0,hm),(m,q,hm,h1)): b.quad((u,f(u,hu if e0>-3 else 9,e0),z0),(v,f(v,hv,e0),z0),(v,f(v,hv,e1) if e1>-3 else 5.5-(k if v==m else 0),z1),(u,f(u,hu,e1) if e1>-3 else 5.5-(k if u==m else 0),z1),('charwood','dark')[i%2],.12,'TentRoof',mat='Fabric')
-        for s in(-1,1): b.box(s*w/2-.07,s*w/2+.07,.05,5.6,.8,d,'charwood','TentSide',mat='Fabric'); [b.box(s*w/2-.1,s*w/2+.1,y,y+.35,.8,d,k_,'TentStripe',nc=1) for y,k_ in((1.5,c),(2.2,'cream'),(2.9,c2),(4.4,c))]
-        b.box(-w/2,w/2,.05,5.4,d-.08,d+.06,'charwood','TentBack',mat='Fabric'); [b.box(-w/2+.1,w/2-.1,y,y+.35,d-.12,d-.08,k_,'TentStripe',nc=1) for y,k_ in((1.5,c),(2.2,'cream'),(2.9,c2),(4.4,c))]
+        for s in(-1,1): b.box(s*w/2-.07,s*w/2+.07,.05,5.6,.8,d,'charwood','TentSide',mat='Fabric'); [b.box(s*w/2-.1,s*w/2+.1,y,y+.35,.83,d-.13,k_,'TentStripe',nc=1) for y,k_ in((1.5,c),(2.2,'cream'),(2.9,c2),(4.4,c))]
+        b.box(-w/2,w/2,.05,5.4,d-.08,d+.06,'charwood','TentBack',mat='Fabric'); [b.box(-w/2+.12,w/2-.12,y,y+.35,d-.115,d-.07,k_,'TentStripe',nc=1) for y,k_ in((1.5,c),(2.2,'cream'),(2.9,c2),(4.4,c))]
         m=round(w/1.3); [b.oval(-w/2+w*(i+.5)/m,5.45 if n*(i+.5)/m%1 and True else 5.5,-.86,.16,.62,.16,(c,'cream',c2)[i%3],'Tassel') for i in range(m)]
         for i in range(n):
             x=(X[i]+X[i+1])/2; b.rod((x,8.1,d*.5),(x,6.5,d*.5),.05,'dark','LampRope',nc=1); b.box(x-.32,x+.32,5.5,6.4,d*.5-.32,d*.5+.32,'neon',name='Shade',nc=1,light=[20,.85],use='lamp'); b.box(x-.4,x+.4,6.4,6.55,d*.5-.4,d*.5+.4,'brass','LanternTop',nc=1); b.box(x-.4,x+.4,5.36,5.5,d*.5-.4,d*.5+.4,'brass','LanternFoot',nc=1); [b.box(x+u*.33-.04,x+u*.33+.04,5.5,6.4,d*.5+v*.33-.04,d*.5+v*.33+.04,'brass','LanternBar',nc=1) for u in(-1,1) for v in(-1,1)]
@@ -51,7 +51,7 @@ def sleeptent(b,c='clay'):
     with b.group('SleepTent'):
         b.box(-w/2,w/2,0,.12,0,d,c,'TentCarpet'); b.rod((0,0,.1),(0,h,.1),.24,'trunk','TentPole',nc=1); b.rod((0,0,d-.1),(0,h,d-.1),.24,'trunk','TentPole',nc=1); b.rod((0,h,-.8),(0,h,d+.8),.26,'trunk','TentPole',nc=1)
         for s in(-1,1):
-            b.quad((0,h+.05,-.5),(s*(w/2+.5),2.6,-.5),(s*(w/2+.5),2.6,d+.4),(0,h+.05,d+.4),'cream',.12,'TentRoof',mat='Fabric'); b.box(s*w/2-.06,s*w/2+.06,.05,3.1,0,d,'cream','TentSide',mat='Fabric'); b.box(s*w/2-.09,s*w/2+.09,1.2,1.6,0,d,c,'TentStripe',nc=1); [b.oval(s*(.5+.62*i),h-.35-.72*i,-.56,.14,.5,.14,(c,'mustard')[i%2],'Tassel') for i in range(7)]
+            b.quad((0,h+.05,-.5),(s*(w/2+.5),2.6,-.5),(s*(w/2+.5),2.6,d+.4),(0,h+.05,d+.4),'cream',.12,'TentRoof',mat='Fabric'); b.box(s*w/2-.06,s*w/2+.06,.05,3.1,0,d,'cream','TentSide',mat='Fabric'); b.box(s*w/2-.09,s*w/2+.09,1.2,1.6,.03,d-.08,c,'TentStripe',nc=1); [b.oval(s*(.5+.62*i),h-.35-.72*i,-.56,.14,.5,.14,(c,'mustard')[i%2],'Tassel') for i in range(7)]
             b.quad((s*.25,h-.6,.02),(s*w/2,2.9,.02),(s*w/2,0.1,.02),(s*(w/2-1.1),0.1,.02),'linen',.08,'TentDoor',mat='Fabric'); [b.rod((s*(w/2+.5),2.6,z),(s*(w/2+3),0,z),.07,'rope','TentRope',nc=1) for z in(.4,d-.4)]
         b.tri((0,h-.05,d),(-w/2,2.9,d),(w/2,2.9,d),'cream',.1,'TentBack',mat='Fabric'); b.box(-w/2,w/2,.05,2.95,d-.06,d+.06,'cream','TentBack',mat='Fabric')
         P(b,-1.2,10.6,'F',bed,5,c,'mustard','oakw',y=.12); b.box(2.4,4,.12,1.7,8.6,10.2,'oakw','Chest'); b.box(2.3,4.1,1.7,1.85,8.5,10.3,'walnut','Chest',nc=1); b.box(2.95,3.45,1.85,2.65,9.2,9.7,'neon',name='Shade',nc=1,light=[12,.6],use='lamp'); b.box(2.85,3.55,2.65,2.77,9.1,9.8,'brass','LanternTop',nc=1)

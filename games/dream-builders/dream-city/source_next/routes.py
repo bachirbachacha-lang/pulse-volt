@@ -51,7 +51,7 @@ def ride(k,p,margin,step):
     face=(lambda d:norm(T.soft(d))) if level else (lambda d:norm(T.flat(d)))
     start,ahead=np.array(T.at(0)),face(0); groups=collections.defaultdict(list)
     for i,q in enumerate(P):
-        if q['b']==p['b'] and q['path'].startswith(path+'/TripCar') and q.get('tr')!=1: groups[q['path'][len(path)+1:].split('/')[0]+str(q.get('car',''))].append(i)
+        if q['b']==p['b'] and q['path'].startswith(path+'/TripCar') and (q.get('tr')!=1 or q['n']=='TripBase'): groups[q['path'][len(path)+1:].split('/')[0]+str(q.get('car',''))].append(i)
     # several cars have the same path: every TripBase begins a new one
     cars=[]
     for L in groups.values():
@@ -66,7 +66,7 @@ def ride(k,p,margin,step):
             along=float((home-start)@ahead); at,way=start+ahead*along,ahead
             if kind in('boat','heli'):
                 nose=norm(nose*[1,0,1]); real=ahead if level else norm(np.array(T.look(0,SOFT[kind]))*[1,0,1]); wrong=math.atan2(real[2]*nose[0]-real[0]*nose[2],real@nose); way,along,at=nose,0,start
-        o,B=frame(at,way); lc=(C[L]-c0-o)@B; lR=np.einsum('ji,njk->nik',B,R[L]); lh=H[L]
+        o,B=frame(at,way); lc=(C[L]-c0-o)@B; lR=np.einsum('ji,njk->nik',B,R[L]); lh=np.where(np.array([P[i].get('tr')==1 for i in L])[:,None],.01,H[L])
         for d in np.arange(0,T.length*(1 if T.loop else 1)+1e-6,step):
             q=d+along; at=np.array(T.at(q)); way=face(q) if level else np.array(T.look(q,SOFT[kind])); o,B=frame(at,way)
             if wrong:

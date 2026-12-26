@@ -3,7 +3,7 @@ from bayprops import *
 from offices import restrooms,camera
 from streets import cart
 from vehicles import wheel,wheelhand
-import trip
+import trip,gates
 from kit import turn3
 # ---------------------------------------------------------------- stadium
 def flag(b,c,h=16):
@@ -133,9 +133,7 @@ def karts(b):
                         with b.at(x,0,z,turn=math.degrees(math.atan2(d[0],d[2]))): b.box(-.9,.9,-.1,1.9,-3.4,3.4,('red','whiteboard','aqua')[i%3],'TyreStack')
         # start line, arch and four gates for the lap clock
         with b.at(-54,0,-22): [b.box(-W/2+1.25*i,-W/2+1.25*(i+1),0,.05,-1.25+1.25*j,1.25*j,('dark','whiteboard')[(i+j)%2],'StartLine',nc=1) for i in range(16) for j in range(2)]
-        with b.group('StartArch'),b.at(-54,0,-22):
-            for s in(-1,1): b.box(s*12.4-.8,s*12.4+.8,-.1,15,-.8,.8,'coral','ArchPost')
-            b.box(-13.2,13.2,12,16,-.8,.8,'coral','ArchBeam',nc=1); [P(b,0,-.8*s,'F' if s>0 else 'B',lambda k:k.sign(0,14,0,22,3,'BAY KARTS',st='coral',color='#ffffff',d=.1)) for s in(1,-1)]; [b.ball(-4+4*i,11.2,0,1.4,('neon_red','neon_amber','neon_green')[i],name='StartLamp',nc=1) for i in range(3)]
+        with b.group('StartArch'),b.at(-54,-.1,-22): gates.raceway(b)
         for g,at in enumerate((0,.27,.52,.78)):
             i=min(range(len(seg)),key=lambda j:(seg[j][0][0]+54)**2+(seg[j][0][2]+22)**2) if g==0 else None; j=(i if g==0 else (I0+round(len(seg)*at)))%len(seg)
             if g==0: I0=j

@@ -139,7 +139,7 @@ def kitchen(b,w=11,front='wall_warm',top='marble',wood='walnut'):
     with b.group('Kitchen'):
         L=-w/2; f=L+3.1; hf=tint(STY[front]['hex'],.90)                                           # fridge on the left
         b.box(L,f,0,8.5,-2.3,0,front,'FridgeHousing'); b.box(L+.15,f-.15,.3,8.2,-2.45,-2.3,'steel','Fridge',use='fridge'); b.box(L+.15,f-.15,3.05,3.1,-2.47,-2.4,'dark','FridgeGap',nc=1); b.cyl(f-.42,5.0,-2.68,.12,2.6,'steel',name='FridgeHandle',nc=1); b.cyl(f-.42,2.1,-2.68,.12,1.3,'steel',name='FridgeBar',nc=1); b.box(L+.75,L+1.75,4.6,5.7,-2.48,-2.45,'dark','IceTap',nc=1); b.box(L+.9,L+1.6,5.35,5.6,-2.5,-2.48,'neon_blue','IceTap',nc=1)
-        for i,(q,y) in enumerate((('petal_yellow',6.6),('white',6.4),('petal_pink',6.9))): b.box(L+1.95+.02*i,L+2.35,y,y+.36,-2.475,-2.45,q,'Note',nc=1)
+        for i,(q,y) in enumerate((('petal_yellow',6.6),('white',6.4),('petal_pink',6.9))): b.box(L+1.95+.02*i,L+2.35,y,y+.36,-2.475-.016*i,-2.45,q,'Note',nc=1)
         b.box(f,w/2,.35,2.8,-2.1,0,front,'Cabinets'); b.box(f,w/2,0,.35,-1.8,0,'black'); b.box(f,w/2,2.8,3.05,-2.32,0,top,'Worktop'); b.box(f,w/2,3.05,5.2,-.12,0,top,'Splashback'); b.box(f,w/2,5.2,8.5,-1.2,0,wood,'WallUnits'); b.box(f+.1,w/2-.1,5.1,5.2,-1,-.2,'neon','Glow',nc=1); b.box(f-.02,w/2+.02,8.5,8.68,-1.36,0,wood,'UnitsTop',nc=1)
         n=round((w/2-f)/2); u=(w/2-f)/n; h=f+u*(n-1)+u/2
         for i in range(n):
@@ -253,13 +253,13 @@ def console(b,w=4,wood='walnut'):
         with b.at(-w/2+.75,2.7,-.5): b.cyl(0,.3,0,.42,.6,'marble',name='Vase',nc=1); r=luck(b,22); [(b.rod((0,.5,0),(math.cos(i*1.26)*.36,1.35+.2*(i%2),math.sin(i*1.26)*.3),.04,'green','Stem',nc=1),bloom(b,r,math.cos(i*1.26)*.38,1.4+.2*(i%2),math.sin(i*1.26)*.32,.38,'petal_white',eye=i%2==0)) for i in range(5)]
 def flame(b,x,y,z,w,h,use=True,light=(18,1)):
     """a fire: pointed tongues of light over glowing coals. The scripts light them, put them out and let them flicker"""
-    r=luck(b,24); n=max(3,round(w/.7)); b.box(x-w/2,x+w/2,y,y+h*.7,z-.1,z+.1,'neon_amber','Flame',nc=1,noq=1,tr=1,light=list(light),ua=dict(Look='tongues'),**(dict(use='fire') if use else {}))
+    r=luck(b,24); n=max(3,round(w/.5)); b.box(x-w/2,x+w/2,y,y+h*.7,z-.1,z+.1,'neon_amber','Flame',nc=1,noq=1,tr=1,light=list(light),ua=dict(Look='tongues'),**(dict(use='fire') if use else {}))
     for i in range(n):
-        u=x-w/2+w*(i+.5)/n; q=h*r.uniform(.6,1.05)*(1.12-.55*abs(2*(i+.5)/n-1)); d=min(.66,w/n*1.35); dz=r.uniform(-.16,.16); lean=r.uniform(-8,8)
-        for k,(c,hx,f,g,tr) in enumerate((('neon_amber','#ff6a14',1.,1.,.3),('neon_amber','#ffa526',.66,.68,.12),('neon','#ffe6a0',.32,.42,0))):        # outside, middle, heart
+        big=i%2==0; u=x-w/2+w*(i+.5)/n; q=h*(r.uniform(.95,1.3) if big else r.uniform(.5,.75))*(1.1-.5*abs(2*(i+.5)/n-1)); d=min(.5,w/n*1.05)*(1 if big else .8); dz=r.uniform(-.1,.1)+(.0 if big else -.24); lean=r.uniform(-9,9)
+        for k,(c,hx,f,g,tr) in enumerate((('neon_amber','#ff7614',1.,1.,.3),('neon_amber','#ffb02e',.66,.7,0),('neon','#fff0b4',.36,.44,0))[:3 if big else 2]):        # outside, middle, heart
             H=q*f; R=turn3(r.uniform(-5,5),0,lean); up=[R[j][1] for j in range(3)]
-            for m,hh,ww in(((.27,.54,1.),(.47,.62,.66),(.74,.52,.27)),((.3,.6,1.),(.62,.7,.42)),((.5,1.,1.),))[k]:                                      # wide at the foot, a thin point at the top
-                b.oval(u+up[0]*H*m,y-.06+H*m,z+dz-.035*k+up[2]*H*m,d*g*ww,H*hh,d*.78*g*ww,c,'FlameTongue',R=R,noq=1,hx=hx,**(dict(tr=tr) if tr else {}))
+            for m,hh,ww in(((.22,.44,1.),(.46,.6,.64),(.78,.5,.25)),((.34,.68,1.),(.7,.6,.36)),((.5,1.,1.),))[k]:                                      # wide at the foot, a thin point at the top
+                b.oval(u+up[0]*H*m,y-.06+H*m,z+dz-(d*.2*k*(1 if w>2 or i%4<2 else -1))+up[2]*H*m,d*g*ww,H*hh,d*.78*g*ww,c,'FlameTongue',R=R,noq=1,hx=hx,**(dict(tr=tr) if tr else {}))
     for i in range(max(4,n)): b.ball(x-w/2+w*(i+.5)/max(4,n)+r.uniform(-.1,.1),y-.08,z+r.uniform(-.3,.3),r.uniform(.2,.34),('dark','neon_red','dark')[i%3],name='Coal',nc=1,noq=1,**(dict(hx='#ff5a1f') if i%3==1 else {}))
 def fireplace(b,w=9,h=13):
     with b.group('Fireplace'):
@@ -398,5 +398,5 @@ def cabintrim(b,NL,st='steel',hx='#a9b0b6',edge='#8d949b'):
     F(-3.2,3.2,3.4,8.4,7.86,8,st,'MirrorEdge',hx=edge); b.box(-3.9,3.9,0,.4,7.94,8,'dark','CabinSkirting',**N)
     b.cyl(0,2.9,7.72,.16,7.6,'steel','x','HandRail',**N); [b.box(x-.05,x+.05,2.82,2.98,7.72,8,'steel','HandRail',**N) for x in(-3.3,0,3.3)]; b.cyl(-3.76,2.9,4.4,.16,6.0,'steel','z','HandRail',**N); [b.box(-4,-3.76,2.82,2.98,z-.05,z+.05,'steel','HandRail',**N) for z in(1.8,4.4,7)]
     [b.box(min(q*3.97,q*4),max(q*3.97,q*4),y0,y1,z0,z0+2.2,st,'CabinPanel',hx=hx,**N) for q in(-1,1) for z0 in(.75,3.15,5.55) for y0,y1 in((.5,2.6),(3.2,8.8)) if q<0 or z0>4]
-    b.box(-2.55,2.55,.0,.03,-.1,.55,'steel','DoorTrack',**N); F(-1.2,1.2,8.85,9.75,-.36,-.28,'brass','LiftSignFrame',.08); b.box(2.92,3.58,3.4,4.8,-.36,-.3,'steel','CallPlate',**N); b.cyl(3.25,4.1,-.46,.26,.03,'neon_white','z','CallLight',**N)
+    b.box(-2.55,2.55,.0,.05,-.1,.55,'steel','DoorTrack',**N); F(-1.2,1.2,8.85,9.75,-.36,-.28,'brass','LiftSignFrame',.08); b.box(2.92,3.58,3.4,4.8,-.36,-.3,'steel','CallPlate',**N); b.cyl(3.25,4.1,-.46,.26,.03,'neon_white','z','CallLight',**N)
     b.box(3.95,4,2.3,3.55+.85*((NL-1)//2),1.6,3.55,'dark','ButtonPlate',**N)

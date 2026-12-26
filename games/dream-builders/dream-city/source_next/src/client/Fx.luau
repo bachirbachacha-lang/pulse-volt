@@ -200,6 +200,10 @@ function effects.sparkle(part, kind)
 	elseif which == "petals" then
 		burst(part, which, 80, Vector3.new(0, 7, 0))
 		play(part, "rustle", 1.3)
+	elseif which == "drops" then
+		-- an umbrella that is turned around
+		burst(part, "splash", 16, Vector3.new(0, 3, 0))
+		play(part, "splash", 1.7, 0.25)
 	elseif which == "hearts" then
 		burst(part, which, 14)
 		tune(part, { 9, 14 }, 0.12, 0.6)

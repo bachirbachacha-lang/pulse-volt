@@ -352,7 +352,7 @@ fs.writeFile(OUT .. "models/DreamCity_Scripts.rbxm", rb.serializeModel({ kit }))
 -- The place ---------------------------------------------------------------------------------------------------
 local g = I.new("DataModel")
 local ws = g:GetService("Workspace")
-for k, v in { StreamingEnabled = true, StreamingMinRadius = 192, StreamingTargetRadius = 512, StreamOutBehavior = E.StreamOutBehavior.Opportunistic, FallenPartsDestroyHeight = -200, Gravity = 196.2 } do
+for k, v in { StreamingEnabled = true, StreamingMinRadius = 96, StreamingTargetRadius = 320, StreamOutBehavior = E.StreamOutBehavior.Opportunistic, StreamingIntegrityMode = E.StreamingIntegrityMode.PauseOutsideLoadedArea, ModelStreamingBehavior = E.ModelStreamingBehavior.Improved, FallenPartsDestroyHeight = -200, Gravity = 196.2 } do
 	try(ws, k, v)
 end
 root.Parent = ws

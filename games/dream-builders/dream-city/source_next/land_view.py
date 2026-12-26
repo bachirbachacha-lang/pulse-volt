@@ -34,7 +34,7 @@ def add(sc,P,eye,fw,half,px,clip,mat,geo,lin,NAME):
     for q in land.PONDS: out=out&~((abs(mid[:,0]-q[0])<39)&(abs(mid[:,2]-q[1])<39))
     ok=out&seen(mid,eye,fw,half,60)
     if clip: ok&=(mid[:,0]>clip[0]-900)&(mid[:,0]<clip[1]+900)
-    F=F[ok]; q=r.ravel()[F].mean(1); way=q>=1.5; k=(q>.5)&~way; put(sc,geo,'dunes',V,F[~k&~way],sand,mat('Sand')); put(sc,geo,'rocks',V,F[k],rock,mat('Sandstone')); put(sc,geo,'track',V,F[way],np.array(lin('#b08c62')),mat('Sand'))
+    F=F[ok]; q=r.ravel()[F]; way=(q==2).mean(1)>=.5; k=((q==1).mean(1)>.5)&~way; put(sc,geo,'dunes',V,F[~k&~way],sand,mat('Sand')); put(sc,geo,'rocks',V,F[k],rock,mat('Sandstone')); put(sc,geo,'track',V,F[way],np.array(lin('#b08c62')),mat('Sand'))
     for q in land.PONDS: x=np.arange(q[0]-40,q[0]+40.1,1.6); z=np.arange(q[1]-40,q[1]+40.1,1.6); X,Z=np.meshgrid(x,z,indexing='ij'); V,F=grid(x,z,land.height(X,Z)[0]+.07); put(sc,geo,'pond',V,F,sand,mat('Sand'))
     x=np.arange(904,1030.1,2.); z=np.arange(-1200,900.1,2. if eye[0]>600 else 6.); X,Z=np.meshgrid(x,z,indexing='ij'); V,F=grid(x,z,land.beach(X,Z)+.14); mid=V[F].mean(1); put(sc,geo,'beach',V,F[seen(mid,eye,fw,half,60)],sand,mat('Sand'))
     for q in land.ISLES:

@@ -109,6 +109,13 @@
        ]
       },
       {
+       "name": "Umbrella",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Umbrella.luau"
+       ]
+      },
+      {
        "name": "Remotes",
        "className": "Folder",
        "children": [

@@ -4,7 +4,7 @@ from vehicles import car,van,bus,fireengine
 from town import bucket
 from nature import boulder,tuft
 from props import lantern
-import land, roads, roadside
+import land, roads, roadside, gates
 X0,X1,Z0,Z1=-304,312,-592,304
 BAY=(330,906,-600,440)                  # the land of the second city, see bay.py
 SEA=(956,1760,-760,600)                 # real water in front of it
@@ -263,7 +263,7 @@ def campgate(b):
 def fair(b):
     G=-.1
     with b.group('SunnyFair'):
-        with b.group('FairGate'): [b.box(126+s*8,126+s*10.4,G,14,113,115.4,('red','yellow')[s>0],'GatePost') for s in(-1,1)]; b.sign(126,12.4,113.8,15,3,'SUNNY FAIR',st='petal_white',color='#cf4a3d',d=.4); [b.ball(126-9+2*i,14.6,113.9,.7,('neon_amber','neon_pink')[i%2],name='FairyLight',nc=1,tag='DreamNight') for i in range(10)]
+        with b.group('FairGate'),b.at(126,G,114.2): gates.funfair(b)
         P(b,250,264,'F',ferris); P(b,154,186,'F',carousel,y=G); P(b,246,176,'F',fairtrain,46,17,y=G)
         with b.group('Station'): b.box(222,270,G,.5,152.6,156.4,'stone','StationPlatform'); [b.box(x-.25,x+.25,.5,8.4,153,153.5,'red','StationPost',nc=1) for x in(226,246,266)]; b.box(222,270,8.4,8.8,151.6,157,'red','StationRoof',nc=1); b.sign(246,7.4,152.9,14,1.3,'FAIR TRAIN',st='petal_white',color='#cf4a3d',d=.1); P(b,252,153.6,'B',lambda k:k.box(-.8,.8,3,4.4,-.2,.2,'neon_green','TrainButton',nc=1,use='ride',text='RIDE',tc='#1d3b24'),y=.6)
         P(b,246,176,'F',lambda k:(P(k,0,0,'F',tree,15,1.3),[P(k,a,c,'F',bush,1.2,'petal_pink') for a,c in((8,3),(-9,-2),(16,-4),(-18,4))],P(k,24,0,'F',flowerbed,12,4),P(k,-26,0,'F',flowerbed,12,4)),y=G)
