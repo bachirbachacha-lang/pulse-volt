@@ -25,6 +25,7 @@ for n_,f_ in dict(crystal='crystal',spiral='spiral',garden='garden',gate='gate',
 P['skycity']=('skycity','city')
 for i in range(1,7): P['sk_row%d'%i]=('skycity','row%d'%i)
 for n_,f_ in dict(souk='ground',so_tea='teahouse',so_carpet='carpethall',so_inn='inn',so_museum='museum',so_r1='r1',so_r2='r2',so_r3='r3',so_r4='r4',so_homes='homes',so_homes2='homes2').items(): P[n_]=('souk',f_)
+for n_,f_ in dict(village='ground',vi_hall='hall',vi_inn='inn',vi_mill='mill',vi_r1='r1',vi_r2='r2',vi_r3='r3',farm='farm',fa_barn='barn',fa_house='farmhouse',fa_green='greenhouse').items(): P[n_]=('valley',f_)
 P['needle']=('skyneedle','needle')
 P['showroom']=('showroom','showroom')
 P['beachhouse']=('beachhouse','beachhouse'); P['beachhouse2']=('places','beachhouse2'); P['bayvilla']=('places','bayvilla'); P['bayfamily']=('places','bayfamily'); P['baycourt']=('places','baycourt')

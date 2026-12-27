@@ -953,6 +953,14 @@ local function garage(share)
 		put(s, seat, "SteerFloat", 0)
 		local at0 = at(chassis)
 		local fastest = 0
+		-- the pretend world has no gravity, so here the car is kept at the same height over the ground, up and down the hills
+		local skip = { see(s, model), see(s, get(s, me.player, "Character")), see(s, get(s, you.player, "Character")) }
+		local function groundUnder(p)
+			local hit = w:raycast(s, p + V3.new(0, 4, 0), V3.new(0, -80, 0), { FilterDescendantsInstances = skip, IgnoreWater = true })
+			return if hit and hit.Position then hit.Position.Y else nil
+		end
+		local under = groundUnder(at0)
+		local ride = if under then at0.Y - under else 0
 		local function drive(seconds)
 			fastest = 0
 			for _ = 1, seconds * 30 do
@@ -960,7 +968,12 @@ local function garage(share)
 				local v, a = get(me, chassis, "AssemblyLinearVelocity"), get(me, chassis, "AssemblyAngularVelocity")
 				local cf = get(s, chassis, "CFrame")
 				fastest = math.max(fastest, v:Dot(cf.LookVector))
-				local to = CF.new(cf.Position + V3.new(v.X, if boat then v.Y else 0, v.Z) / 30) * CF.Angles(0, a.Y / 30, 0) * cf.Rotation
+				local rise = if boat then v.Y / 30 else 0
+				local floor = if boat then nil else groundUnder(cf.Position)
+				if floor then
+					rise = math.clamp(floor + ride - cf.Position.Y, -4, 4)
+				end
+				local to = CF.new(cf.Position + V3.new(v.X / 30, rise, v.Z / 30)) * CF.Angles(0, a.Y / 30, 0) * cf.Rotation
 				W.place(s, chassis, to)
 			end
 		end

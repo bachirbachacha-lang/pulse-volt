@@ -794,15 +794,45 @@ return function(stories, H)
 		-- pets
 		local pens = users(park, "pet")
 		ok(#pens == 8, "eight pets")
+		-- the body itself is an invisible block, so look at the parts of the animal that you can see
+		local function seen(body): { [any]: number }
+			local list = {}
+			for _, part in all(body.parent, function(q)
+				return q.class == "Part" or q.class == "WedgePart" or q.class == "MeshPart"
+			end) do
+				if get(s, part, "Transparency") < 1 then
+					list[part] = get(s, part, "Transparency")
+				end
+			end
+			return list
+		end
+		local function gone(list): boolean
+			for part in list do
+				if get(s, part, "Transparency") < 1 then
+					return false
+				end
+			end
+			return next(list) ~= nil
+		end
+		local function same(list): boolean
+			for part, before in list do
+				if get(s, part, "Transparency") ~= before then
+					return false
+				end
+			end
+			return next(list) ~= nil
+		end
 		for _, body in pens do
 			local name = body.attrs.Name
+			local looks = seen(body)
+			ok(next(looks) ~= nil, name .. " can be seen in the pen")
 			go(me, body)
 			ok(press(me, body), name .. ": sign")
 			w:advance(0.4, 0.1)
 			ok(pick(me, "Come with me!"), name .. " comes along")
 			w:advance(1, 0.1)
 			ok(me.player.attrs.Pet == name, name .. " is my pet")
-			ok(get(s, body, "Transparency") == 1, name .. " is not in the pen any more")
+			ok(gone(looks), name .. " is not in the pen any more")
 			-- both devices draw it next to me, also after a long walk
 			for _, who in { me, you } do
 				w:put(you, CF.new(0, 3, -100))
@@ -827,11 +857,12 @@ return function(stories, H)
 			end
 			ok(pick(me, name .. ": go home"), "the button to send it home")
 			w:advance(0.6, 0.1)
-			ok(me.player.attrs.Pet == nil and get(s, body, "Transparency") < 1, name .. " is back in the pen")
+			ok(me.player.attrs.Pet == nil and same(looks), name .. " is back in the pen")
 			w:advance(0.6, 0.1)
 		end
 		-- one pet for one friend
 		local body = pens[1]
+		local looks = seen(body)
 		go(me, body)
 		press(me, body)
 		w:advance(0.4, 0.1)
@@ -845,7 +876,7 @@ return function(stories, H)
 		ok(me.player.attrs.Pet ~= nil and you.player.attrs.Pet == nil, "only one friend gets the pet")
 		w:leaveGame(me)
 		w:advance(0.6, 0.1)
-		ok(get(s, body, "Transparency") < 1 and not body.attrs.Out, "it goes home when its friend leaves the game")
+		ok(same(looks) and not body.attrs.Out, "it goes home when its friend leaves the game")
 	end
 
 	-- Karts, football and the paint box ---------------------------------------------------------------------------------------------
