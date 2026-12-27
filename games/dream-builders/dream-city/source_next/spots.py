@@ -3,7 +3,7 @@ import json, runpy, sys, io, contextlib, collections, os, hashlib
 from concurrent.futures import ProcessPoolExecutor
 from kit import yaw, mv, FACE
 from city import PL, SKIP, UP, OUTSIDE
-R=14.5; OUT=OUTSIDE+('BayRides',)   # places without a floor of their own
+R=14.5; OUT=OUTSIDE+('BayRides','WorldRides')   # places without a floor of their own
 def pick(c,near):
     near.sort(key=lambda q:(q[0]-c[0])**2+(q[1]-c[1])**2+(q[2]-c[2])**2); out=[]
     for q in near:

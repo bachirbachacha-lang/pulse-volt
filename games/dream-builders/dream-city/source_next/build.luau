@@ -286,13 +286,26 @@ for path in vehicles do
 	try(folders[path], "ModelStreamingMode", E.ModelStreamingMode.Atomic)
 	atomic += 1
 end
+-- every group with a car or a boat in it. Such a group gets no simple picture for far away, because the car may be gone
+local moves = {}
+for path in vehicles do
+	local up = path
+	while up do
+		moves[up] = true
+		up = up:match("^(.*)/[^/]+$")
+	end
+	local top = path:match("^([^/]+)/")
+	if top and top ~= "Streets" and top ~= "DreamBay" then
+		VEHICLES[top] = 1
+	end
+end
 for path, m in folders do
 	local group = path:match("^Streets/([^/#]+)$") or path:match("^DreamBay/([^/#]+)$")
 	local top, part = path:match("^([^/]+)/([^/#]+)$")
-	if group and GROUND[group] or path == "BayRides" or path == "Horizon" then
+	if group and GROUND[group] or path == "BayRides" or path == "WorldRides" or path == "Horizon" then
 		-- the ground, the sea and the trains, planes and boats that follow a route
 		try(m, "ModelStreamingMode", E.ModelStreamingMode.Persistent)
-	elseif top and VEHICLES[top] and not part:find("Cars$") and part ~= "Boats" and part ~= "KartTrack" then
+	elseif top and VEHICLES[top] and not moves[path] and part ~= "KartTrack" then
 		try(m, "LevelOfDetail", E.ModelLevelOfDetail.StreamingMesh)
 	elseif not path:find("/") and path ~= "Streets" and path ~= "DreamBay" and not VEHICLES[path] or path:match("/BigWheel$") then
 		try(m, "LevelOfDetail", E.ModelLevelOfDetail.StreamingMesh)

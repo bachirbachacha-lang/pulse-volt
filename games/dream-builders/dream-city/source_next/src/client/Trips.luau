@@ -14,16 +14,21 @@ local Trips = {}
 
 local SEA = -4 -- the top of the sea
 
--- soft: how gently it turns. close: until here it moves on every picture. far: from here on it is not moved at all.
-type Look = { soft: number, close: number, far: number, sound: string?, loud: number?, low: number?, high: number? }
+-- soft: how gently it turns. close: until here it moves on every picture. far: from here on it is not moved at all. calm: no sound while it stands.
+type Look = { soft: number, close: number, far: number, sound: string?, loud: number?, low: number?, high: number?, calm: boolean? }
 local LOOKS: { [string]: Look } = {
-	train = { soft = 6, close = 600, far = 1600, sound = "wind", loud = 0.5, low = 0.5, high = 1.1 },
+	train = { soft = 6, close = 600, far = 1600, sound = "wind", loud = 0.5, low = 0.5, high = 1.1, calm = true },
 	plane = { soft = 16, close = 1200, far = 5000, sound = "wind", loud = 1.1, low = 0.55, high = 1.05 },
 	heli = { soft = 10, close = 900, far = 2500, sound = "wind", loud = 0.9, low = 1.5, high = 1.8 },
-	boat = { soft = 10, close = 500, far = 1800, sound = "water", loud = 0.7, low = 0.6, high = 1 },
+	boat = { soft = 10, close = 500, far = 1800, sound = "water", loud = 0.7, low = 0.6, high = 1, calm = true },
 	rings = { soft = 4, close = 160, far = 300 },
 	camel = { soft = 5, close = 160, far = 340 },
 	animal = { soft = 3, close = 220, far = 600 },
+	cable = { soft = 8, close = 700, far = 2600, sound = "wind", loud = 0.35, low = 0.45, high = 0.7, calm = true },
+	balloon = { soft = 16, close = 900, far = 3200, sound = "wind", loud = 0.35, low = 0.5, high = 0.6 },
+	carpet = { soft = 10, close = 600, far = 1600, sound = "wind", loud = 0.5, low = 0.7, high = 1 },
+	coaster = { soft = 4, close = 500, far = 1300, sound = "wind", loud = 1, low = 0.6, high = 1.5, calm = true },
+	drop = { soft = 4, close = 400, far = 1300, sound = "wind", loud = 0.8, low = 0.6, high = 1.5, calm = true },
 }
 
 -- a part that does something extra on its own: a rotor blade, a wing, a leg
@@ -297,7 +302,7 @@ function Rides.makers.trip(part, group)
 				end
 			end
 			if hum then
-				hum.Volume = Sounds[look.sound or "wind"].volume * (look.loud or 1) * (if vehicle == "train" or vehicle == "boat" then quick else 0.35 + 0.65 * quick)
+				hum.Volume = Sounds[look.sound or "wind"].volume * (look.loud or 1) * (if look.calm then quick else 0.35 + 0.65 * quick)
 				hum.PlaybackSpeed = (look.low or 1) + ((look.high or 1) - (look.low or 1)) * quick
 				if vehicle == "heli" then
 					-- the beat of the big blades

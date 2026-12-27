@@ -13,16 +13,16 @@ PL=[ # file, name on the map, x, z, way the front looks
  ('airport','Dream Bay Airport',600,178,'F'),('mall','Bay Mall',632,-162,'B'),('hotel','Sea Breeze Hotel',804,-256,'L'),('stadium','Dream Bay Stadium',632,-442,'F'),('karts','Bay Karts',402,-240,'F'),('waterpark','Splash Bay',840,36,'F'),('animalpark','Happy Paws',400,44,'F'),
  ('needle','Sky Needle',560,-25,'F'),('showroom','Dream Drive',706,-25,'F'),('beachhouse','Blue Beach House',790,-420,'L'),('beachhouse2','Yellow Beach House',790,-500,'L'),('bayvilla','Bay Villa',552,120,'B'),('baycourt','Bay Courtyard',632,120,'B'),('bayfamily','Bay Family House',713,120,'B'),
  # the big world around them
- ('highway','Highways',0,0,'F'),('horizon','Horizon',0,0,'F')]
+ ('highway','Highways',0,0,'F'),('horizon','Horizon',0,0,'F'),('rides','WorldRides',0,0,'F')]
 # the towns of the big world. Every module has its list of sets (SETS: file, name, x, z, way, height of the floor) and says what its region is called (REGION)
 import importlib
-TOWNFILES=('skycity','souk','valley','port','speedway','peak','hills')
+TOWNFILES=('skycity','souk','valley','port','speedway','peak','hills','fuel','wonder','isle')
 REGIONS=[r for m in TOWNFILES for r in getattr(importlib.import_module(m),'REGIONS',[importlib.import_module(m)])]
 BIGWORLD=[q for m in REGIONS for q in m.SETS]
 PL+=[q[:5] for q in BIGWORLD]
 STREETS=[m.SETS[0][1].replace(' ','') for m in REGIONS]                    # the first set of every town is its ground
 OUTSIDE=('Streets','DreamBay','Highways','Horizon',*STREETS)                       # ground and street things, not buildings
-NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides','Highways','Horizon',*STREETS)   # nothing you travel to
+NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides','WorldRides','Highways','Horizon',*STREETS)   # nothing you travel to
 UP={'island':-4,'camp':-.3,**{q[0]:q[5] for q in BIGWORLD}}                                     # stands at sea level
 SKIP=('TestGround',)
 WET=('Road','Pavement','CarPark','Forecourt','ParkPath','FairPath','OldTownPaving','TownSquare','Promenade','PierSquare','CitySquare','Court','PlayGround','BandstandSquare','BeachPath','Driveway','Terrace','Plaza','StadiumGround','MallSquare','AirportSquare','NeedleGround','Apron','Runway','Taxiway','Track','KartPaddock','PierDeck','ParkFloor','Foundation','ParkPath2','QuayFloor','SoukStreet')

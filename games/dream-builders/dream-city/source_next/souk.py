@@ -247,7 +247,7 @@ def towngate(b,w=34,h=30):
         b.box(-a,a,h-9,h-2,-4,4,'mudbrick2','GateTop'); arch(b,-a,a,11,h-9,-4,4,'mudbrick2',7); merlons(b,-a,a,-3.6,h-2); b.sign(0,h-5.4,-4.1,26,3.6,'AMBER SOUQ',st='charwood',color='#ffd79a',d=.16)
 def flyingcarpet(b):
     """a carpet with four seats and a fringe"""
-    with b.group('Trip'): b.box(-3.4,3.4,-.15,.1,-5,5,'carpet_red','TripBase',nc=1,mat='Fabric'); b.box(-3,3,.1,.16,-4.6,4.6,'mustard','CarpetBand',mat='Fabric',**N); b.box(-2.6,2.6,.14,.2,-4.2,4.2,'carpet_red','CarpetHeart',mat='Fabric',**N); [b.seat(s*1.4-1,s*1.4+1,.2,.8,z-1,z+1,('teal','mustard')[z>0],'TripSeat') for s in(-1,1) for z in(-1.8,1.8)]; [b.box(-3.3+.6*i,-3.0+.6*i,-.1,.05,z,z+.7,'mustard','Fringe',mat='Fabric',**N) for i in range(12) for z in(-5.7,5)]
+    with b.group('TripCar'): b.box(-3.4,3.4,-.15,.1,-5,5,'carpet_red','TripBase',nc=1,mat='Fabric'); b.box(-3,3,.1,.16,-4.6,4.6,'mustard','CarpetBand',mat='Fabric',**N); b.box(-2.6,2.6,.14,.2,-4.2,4.2,'carpet_red','CarpetHeart',mat='Fabric',**N); [b.seat(s*1.4-1,s*1.4+1,.2,.8,z-1,z+1,('teal','mustard')[z>0],'TripSeat') for s in(-1,1) for z in(-1.8,1.8)]; [b.box(-3.3+.6*i,-3.0+.6*i,-.1,.05,z,z+.7,'mustard','Fringe',mat='Fabric',**N) for i in range(12) for z in(-5.7,5)]
 R1=[('spice','SEVEN SPICES','clay'),('gold','GOLDEN MOON','navy'),('lamp','THOUSAND LIGHTS','mustard'),('sweet','HONEY CORNER','clay')]
 R2=[('pot','THE BLUE POT','teal'),('cloth','SILK ROAD CLOTH','purple'),('scent','AMBER AND ROSE','clay'),('music','DRUM LANE','teal')]
 R3=[('bread','JOUD THE BAKER','mustard'),('spice','RED PEPPER','clay'),('lamp','LITTLE SUNS','teal'),('gold','STAR OF GOLD','navy'),('cloth','THREADS','mustard'),('carpet','SOFT STEPS','clay')]

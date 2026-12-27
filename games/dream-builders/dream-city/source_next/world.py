@@ -234,7 +234,7 @@ def build():
     top=np.unravel_index(np.argmax(np.where(X<-1500,H,0)),H.shape); px,pz=float(X[top]),float(Z[top]); P=PADS+[('PeakTop',px-56,px+56,pz-48,pz+48,4*round((float(H[top])-16)/4),90)]
     for q in P: H=flat(X,Z,H,q); pads[q[0]]=list(q[1:6])
     # deep water along the quay of the port and in front of the landing of the palm island
-    H=np.where((X>1016)&(X<1500)&(Z>1200)&(Z<1960),np.minimum(H,-16.),H); H=np.where((X>1780)&(X<1945)&(Z>1450)&(Z<1550),np.minimum(H,-12.),H)
+    H=np.where((X>1016)&(X<1500)&(Z>1200)&(Z<1960),np.minimum(H,-16.),H); H=np.where((X>1740)&(X<1945)&(Z>1370)&(Z<1660),np.minimum(H,-12.),H)
     H,R=roads(X,Z,H,pads)
     H,kind,U=runs(X,Z,H,kind,pads)
     # rock where it is steep, snow high up, sand by the water
