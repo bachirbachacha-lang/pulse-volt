@@ -157,6 +157,7 @@ local list: { [string]: Item } = {
 	-- from the oven
 	["Bread"] = { kind = "food", bits = { ball(0, 0.14, -0.62, 0.62, "#c98f4e", 0.5, 1.1), box(0, 0.38, -0.8, 0.36, 0.04, 0.06, "#8f5f2c"), box(0, 0.4, -0.6, 0.36, 0.04, 0.06, "#8f5f2c"), box(0, 0.38, -0.4, 0.36, 0.04, 0.06, "#8f5f2c") } },
 	["Baguette"] = { kind = "food", bits = { ball(0, 0.1, -0.7, 0.34, "#d29a52", 0.32, 2), box(0, 0.25, -1, 0.2, 0.03, 0.05, "#8f5f2c"), box(0, 0.26, -0.7, 0.2, 0.03, 0.05, "#8f5f2c"), box(0, 0.25, -0.4, 0.2, 0.03, 0.05, "#8f5f2c") } },
+	["Oats"] = { kind = "food", bits = { box(0, 0.06, -0.46, 0.5, 0.62, 0.34, "#d9b98a"), box(0, 0.1, -0.64, 0.38, 0.3, 0.03, "#f6efdc"), ball(-0.1, 0.4, -0.46, 0.22, "#e6cfa0", 0.16), ball(0.1, 0.41, -0.42, 0.22, "#dcc08c", 0.16), ball(0, 0.42, -0.52, 0.2, "#eedcb4", 0.14) } },
 	["Flat bread"] = { kind = "food", bits = { can(0, 0.06, -0.7, 1.1, 0.07, "#e2b878"), can(0.18, 0.1, -0.85, 0.22, 0.03, "#a8703a"), can(-0.2, 0.1, -0.6, 0.26, 0.03, "#a8703a"), can(0.1, 0.1, -0.45, 0.16, 0.03, "#b98147") } },
 	["Garlic bread"] = { kind = "food", bits = { ball(0, 0.1, -0.6, 0.4, "#d29a52", 0.28, 1.2), box(0, 0.23, -0.6, 0.28, 0.05, 0.9, "#f6df8a"), box(0.05, 0.27, -0.75, 0.06, 0.02, 0.06, LEAF), box(-0.06, 0.27, -0.45, 0.06, 0.02, 0.06, LEAF) } },
 	["Croissant"] = { kind = "food", bits = { ball(0, 0.15, -0.5, 0.42, "#d3954a", 0.4), ball(-0.28, 0.12, -0.42, 0.36, "#c98740", 0.32), ball(0.28, 0.12, -0.42, 0.36, "#c98740", 0.32), ball(-0.5, 0.1, -0.28, 0.24, "#b97732", 0.2), ball(0.5, 0.1, -0.28, 0.24, "#b97732", 0.2) } },
@@ -638,6 +639,14 @@ function Items.give(player: Player, name: string, marks: { [string]: any }?): bo
 	tool.Parent = backpack
 	humanoid:EquipTool(tool)
 	return true
+end
+
+-- the food or drink in the player's hand, for feeding animals
+function Items.foodOf(player: Player): Tool?
+	local character = player.Character
+	local tool = if character then character:FindFirstChildOfClass("Tool") else nil
+	local item = if tool and tool:GetAttribute("DreamItem") then Items.names[tool.Name] else nil
+	return if item and (item.kind == "food" or item.kind == "drink") then tool else nil
 end
 
 return Items

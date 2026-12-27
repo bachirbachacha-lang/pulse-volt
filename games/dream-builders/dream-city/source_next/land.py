@@ -23,6 +23,14 @@ def height(x,z):
 def desert(x,z): return (x<BEACH[0])&~((x>-304)&(x<312)&(z>-592)&(z<304))&~((x>330)&(x<906)&(z>-600)&(z<440))&~((x>304)&(x<338)&(z>-116)&(z<-68))
 def beach(x,z):
     x=A(x,float); z=A(z,float); w=.5*noise(x/13+70,z/19)+.35*noise(x/5,z/7+40); t=smooth((x-930)/18); return np.where(x<930,-.62+.18*w,-.62-(x-930)*.121+w*t+.18*w*(1-t))
+LAKE=(-256,-192,168,220,-.8)
+def lake(x,z):
+    """(height, kind) in the pond of Sunset Park: 0 sand, 1 mud, 2 grass. The twin of Dunes.lake"""
+    x=A(x,float); z=A(z,float); l=LAKE; dx=(x-(l[0]+l[1])/2)/((l[1]-l[0])/2-4); dz=(z-(l[2]+l[3])/2)/((l[3]-l[2])/2-4)
+    far=np.sqrt(dx*dx+dz*dz)+.3*(noise(x/11+65,z/11+9)-.5)+.1*(noise(x/4.3+99,z/4.3)-.5); h=-.32-7.2*smooth((1-far)/.55); return h,np.where(h>-.62,2,np.where(h>-3.6,0,1))
+def shore(a,y=-.9):
+    """the place on the bank where the ground is y high, seen from the middle in direction a (radians)"""
+    r=np.arange(2,40,.1); cx,cz=(LAKE[0]+LAKE[1])/2,(LAKE[2]+LAKE[3])/2; h=lake(cx+r*np.cos(a),cz+r*np.sin(a))[0]; k=int(np.argmax(h>y)); return float(cx+r[k]*np.cos(a)),float(cz+r[k]*np.sin(a))
 def isle(q,x,z):
     x=A(x,float); z=A(z,float); far=np.sqrt((x-q[0])**2+(z-q[1])**2)/q[2]+.34*(noise(x/19+11,z/19+3)-.5)+.12*(noise(x/7,z/7)-.5); return -16+(q[3]+16)*smooth((1-far)/.62)+2.5*noise(x/9,z/9+30)
 # ------------------------------------------------------------------ the lawns: cells of 4 x 4 studs

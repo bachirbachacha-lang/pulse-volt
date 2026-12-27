@@ -30,7 +30,8 @@ function Water.cubes(low: Vector3, high: Vector3): (Vector3, Vector3)
 	return Vector3.new(up(low.X), up(low.Y), up(low.Z)), Vector3.new(down(high.X), down(high.Y), down(high.Z))
 end
 
-local function fill(low: Vector3, high: Vector3)
+-- level: how high the water stands, when that is not at the top of the highest cube
+local function fill(low: Vector3, high: Vector3, level: number)
 	local n = (high - low) / GRID
 	local nx, ny, nz = math.round(n.X), math.round(n.Y), math.round(n.Z)
 	local solid, amount, liquid = {}, {}, {}
@@ -39,7 +40,7 @@ local function fill(low: Vector3, high: Vector3)
 		for y = 1, ny do
 			solid[x][y] = table.create(nz, Enum.Material.Air)
 			amount[x][y] = table.create(nz, 0)
-			liquid[x][y] = table.create(nz, 1)
+			liquid[x][y] = table.create(nz, math.clamp((level - low.Y - (y - 1) * GRID) / GRID, 0, 1))
 		end
 	end
 	-- all three in one go: writing only the water would keep any ground that is in the same place
@@ -50,10 +51,10 @@ Kit.uses.water = {
 	start = function(part)
 		local low, high = Water.cubes(corners(part))
 		if high.X > low.X and high.Y > low.Y and high.Z > low.Z then
-			local pieces = 0
+			local pieces, level = 0, part:GetAttribute("Level") or high.Y
 			for x = low.X, high.X - 1, PIECE do
 				for z = low.Z, high.Z - 1, PIECE do
-					fill(Vector3.new(x, low.Y, z), Vector3.new(math.min(x + PIECE, high.X), high.Y, math.min(z + PIECE, high.Z)))
+					fill(Vector3.new(x, low.Y, z), Vector3.new(math.min(x + PIECE, high.X), high.Y, math.min(z + PIECE, high.Z)), level)
 					pieces += 1
 					if pieces % 4 == 0 then
 						task.wait() -- a little rest, so the server never stands still

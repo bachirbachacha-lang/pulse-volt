@@ -13,13 +13,7 @@ local Remotes = city.Remotes
 local uses = Kit.uses
 local Animals = {}
 
--- the food in the player's hand
-local function foodOf(player: Player): Tool?
-	local character = player.Character
-	local tool = if character then character:FindFirstChildOfClass("Tool") else nil
-	local item = if tool and tool:GetAttribute("DreamItem") then Items.names[tool.Name] else nil
-	return if item and (item.kind == "food" or item.kind == "drink") then tool else nil
-end
+local foodOf = Items.foodOf
 
 local HAPPY: { [string]: { string } } = {
 	Giraffe = { "%s bends all the way down to you.", "%s bats her long eyelashes." },

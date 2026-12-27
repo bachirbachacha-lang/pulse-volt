@@ -52,10 +52,14 @@ def nose(b,q,z,W,c):
     """the streamlined end of the train: levels of (height, half width in front, how far it sticks out)"""
     L=[(-2.4,3.0,1.5,'dark'),(-1.3,3.35,2.2,'paint_white'),(1.6,3.5,2.42,c),(2.5,3.45,2.36,'paint_white'),(3.1,3.4,2.25,'cabinglass'),(7.9,3.15,.95,'paint_white'),(9.3,2.7,.12,None)]
     for (y0,w0,d0,st),(y1,w1,d1,_) in zip(L,L[1:]):
-        X0=W if y0<8 else W-.1; X1=W if y1<9 else W-.3; A=[(-X0,y0,z),(-w0,y0,z+q*d0),(w0,y0,z+q*d0),(X0,y0,z)]; B=[(-X1,y1,z),(-w1,y1,z+q*d1),(w1,y1,z+q*d1),(X1,y1,z)]; b.skin(A,B,st,.14,'TrainNose' if st!='cabinglass' else 'TrainGlass',q)
+        X0=W if y0<8 else W-.1; X1=W if y1<9 else W-.3
+        if st=='dark':                                                                             # the rail runs between two skirts, so nothing touches it
+            for s in(-1,1): f=lambda X,w,y,d:[(s*X,y,z),(s*w,y,z+q*d),(s*1.45,y,z+q*d)][::s]; b.skin(f(X0,w0,y0,d0),f(X1,w1,y1,d1),st,.14,'TrainNose',q); b.box(s*1.45,s*1.58,y0,y1,z+q*.1,z+q*(d0+.1),'dark','SkirtInside',nc=1,noq=1)
+            continue
+        A=[(-X0,y0,z),(-w0,y0,z+q*d0),(w0,y0,z+q*d0),(X0,y0,z)]; B=[(-X1,y1,z),(-w1,y1,z+q*d1),(w1,y1,z+q*d1),(X1,y1,z)]; b.skin(A,B,st,.14,'TrainNose' if st!='cabinglass' else 'TrainGlass',q)
         if st=='cabinglass': [b.rod(p,r,.22,'dark','ScreenFrame',nc=1,noq=1) for p,r in zip(A[1:3],B[1:3])]
     for s in(-1,1): b.oval(s*2.5,.35,z+q*2.34,1.5,.7,.3,'dark','LampBowl'); b.oval(s*2.7,.4,z+q*2.44,.62,.46,.2,'neon_white','TrainLamp'); b.oval(s*2.1,.4,z+q*2.44,.4,.36,.2,'lamp_red','TrainLamp')
-    b.box(-1.6,1.6,8.1,8.8,z+q*.72-.06,z+q*.72+.06,'dark','TrainSign',nc=1,text='SKY TRAIN',tc='#ffd98a') if q<0 else None; b.rod((-.4,3.2,z+q*2.34),(1.6,5.6,z+q*1.68),.09,'dark','Wiper',nc=1,noq=1); b.box(-.9,.9,-2.0,-1.4,z+q*1.4,z+q*2.5,'dark','Coupler',nc=1)
+    b.box(-1.6,1.6,8.1,8.8,z+q*.72-.06,z+q*.72+.06,'dark','TrainSign',nc=1,text='SKY TRAIN',tc='#ffd98a') if q<0 else None; b.rod((-.4,3.2,z+q*2.34),(1.6,5.6,z+q*1.68),.09,'dark','Wiper',nc=1,noq=1); b.box(-.45,.45,-1.22,-.72,z+q*1.8,z+q*2.75,'dark','Coupler',nc=1); b.box(-.62,.62,-1.3,-.64,z+q*2.75,z+q*2.95,'zinc_dark','Coupler',nc=1)
 def traincar(b,end,c='aqua'):
     """origin: middle of the floor, front looks along -Z. end: -1 front car, 1 last car, 0 between"""
     L=11.4; W=4.4; N=dict(nc=1,noq=1)

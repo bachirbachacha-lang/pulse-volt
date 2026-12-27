@@ -28,6 +28,9 @@ def blades(sc,P,eye,fw,half,px,clip,mat,geo,lin):
     base=np.array(lin('#6b9446'))*(.78+.42*rng.random((N,1)))*(.84+.32*land.noise(B[:,0]/21,B[:,2]/21))[:,None]; dry=rng.random(N)<.07; base[dry]=np.array(lin('#a59a58')); col=np.concatenate([base*.5,base*.5,base*.95,base*.95,base*1.3]); put(sc,geo,'blades',V,F,col,leaf(),False)
 def add(sc,P,eye,fw,half,px,clip,mat,geo,lin,NAME):
     blades(sc,P,eye,fw,half,px,clip,mat,geo,lin)
+    if NAME in('city','streets') and np.linalg.norm(eye-np.array([-224,0,194.]))<700:
+        q=land.LAKE; x=np.arange(q[0]-1,q[1]+1.1,1.); z=np.arange(q[2]-1,q[3]+1.1,1.); X,Z=np.meshgrid(x,z,indexing='ij'); h,k=land.lake(X,Z); V,F=grid(x,z,h+.02); k=np.round(k.ravel()[F].mean(1))
+        for v,c,m in((2,'#5e8040','Grass'),(0,'#d2b489','Sand'),(1,'#68624a','Ground')): put(sc,geo,'lake',V,F[k==v],np.array(lin(c)),mat(m))
     if NAME not in('city',): return
     sand,rock=np.array(lin('#dec092')),np.array(lin('#ba8e6a'))
     x=np.concatenate([np.arange(land.EDGE[0],-324,8.),np.arange(-324,908.1,4.)]); z=np.arange(land.EDGE[2],land.EDGE[3]+.1,6.); X,Z=np.meshgrid(x,z,indexing='ij'); h,r=land.height(X,Z); V,F=grid(x,z,h+.06); mid=V[F].mean(1); out=land.desert(mid[:,0],mid[:,2]);

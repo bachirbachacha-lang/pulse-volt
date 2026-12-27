@@ -85,3 +85,7 @@ import os
 if os.environ.get('MAP'):
     x0,x1,z0,z1=map(int,os.environ['MAP'].split(','))
     for z in range(z1-1,z0-1,-2): print('%5d '%z+''.join('#' if ok[int(x-X0),int(z-Z0)] else ('?' if free[int(x-X0),int(z-Z0)] else '.') for x in range(x0,x1,2)))
+# LINES="x,z,x,z;…" : how many steps of each straight walk are blocked
+if os.environ.get('LINES'):
+    for t in os.environ['LINES'].split(';'):
+        a=list(map(float,t.split(','))); k=int(max(abs(a[0]-a[2]),abs(a[1]-a[3])))+1; print('line',t,sum(1 for q in np.linspace(0,1,k) if T.query([a[0]+(a[2]-a[0])*q,a[1]+(a[3]-a[1])*q])[0]>1.2),'of',k)

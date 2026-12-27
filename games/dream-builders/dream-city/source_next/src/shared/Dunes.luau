@@ -92,6 +92,18 @@ function Dunes.height(x: number, z: number): (number, number)
 	return Dunes.LOW + open * (sand * (1 - 0.8 * hills) + rock), if open * rock > 3.5 then 1 else 0
 end
 
+-- the pond of Sunset Park: a hollow with crooked, sloping banks. x from, x to, z from, z to, how high the water stands
+Dunes.LAKE = { -256, -192, 168, 220, -0.8 }
+-- how high the ground is there, and what it is made of: 0 sand, 1 mud, 2 grass
+function Dunes.lake(x: number, z: number): (number, number)
+	local l = Dunes.LAKE
+	local dx = (x - (l[1] + l[2]) / 2) / ((l[2] - l[1]) / 2 - 4)
+	local dz = (z - (l[3] + l[4]) / 2) / ((l[4] - l[3]) / 2 - 4)
+	local far = math.sqrt(dx * dx + dz * dz) + 0.3 * (noise(x / 11 + 65, z / 11 + 9) - 0.5) + 0.1 * (noise(x / 4.3 + 99, z / 4.3) - 0.5)
+	local h = -0.32 - 7.2 * smooth((1 - far) / 0.55)
+	return h, if h > -0.62 then 2 elseif h > -3.6 then 0 else 1
+end
+
 -- the beach: flat sand, then slowly into the sea. Small waves in the sand make the waterline crooked.
 Dunes.BEACH = { 904, 1032, -1200, 900 }
 Dunes.SHORE = 956 -- from here on the lower part is filled with water

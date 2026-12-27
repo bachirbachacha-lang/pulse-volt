@@ -3,7 +3,7 @@ import math,collections,numpy as np, routes as W
 P,C,H,R,LO,HI=W.P,W.C,W.H,W.R,W.LO,W.HI
 own=collections.defaultdict(list)
 for i,p in enumerate(P):
-    if p['b'] in('HappyPaws','YellowBeachHouse','BlueBeachHouse','BayVilla','SeaBreezeHotel','ThePier','TreasureIsland','DreamBay') and p.get('tr')!=1: own[p['path']].append(i)
+    if p['b'] in('HappyPaws','YellowBeachHouse','BlueBeachHouse','BayVilla','SeaBreezeHotel','ThePier','TreasureIsland','DreamBay','DesertCamp') and p.get('tr')!=1: own[p['path']].append(i)
 bad=0; seen=0
 for k,p in enumerate(P):
     if p.get('use') not in('animal','pet') or 'Roam' not in p.get('ua',{}): continue

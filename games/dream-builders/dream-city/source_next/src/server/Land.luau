@@ -111,6 +111,18 @@ local function pond(one: { number })
 	end)
 end
 
+-- the pond of the park: real banks inside the square basin, and the water again, because a write replaces everything in its block
+local BED = { [0] = M.Sand, [1] = M.Mud, [2] = M.Grass }
+local function lake()
+	local l = Dunes.LAKE
+	write(Vector3.new(l[1], -8, l[3]), Vector3.new(l[2], 0, l[4]), function(x, y, z)
+		local h, kind = Dunes.lake(x + 2, z + 2)
+		local f = full(h, y)
+		local water = if h < -0.45 then full(l[5], y) else 0
+		return if f > 0 then BED[kind] else M.Air, f, water
+	end)
+end
+
 local function desert()
 	local edge, count = Dunes.EDGE, 0
 	for x0 = edge[1], edge[2] - 1, PIECE do
@@ -221,13 +233,14 @@ function Land.start()
 			[M.Sandstone] = Color3.fromRGB(186, 142, 106),
 			[M.Rock] = Color3.fromRGB(132, 122, 112),
 			[M.Ground] = Color3.fromRGB(176, 140, 98),
+			[M.Mud] = Color3.fromRGB(104, 98, 74),
 		} :: { [Enum.Material]: Color3 }
 	do
 		terrain:SetMaterialColor(material, colour)
 	end
 	-- one after the other. If a step goes wrong, the flat ground of that step simply stays as it is
 	task.spawn(function()
-		for _, step in { { lawns, "lawns" }, { beach, "beach" }, { isles, "islands" }, { desert, "desert" } } :: { { any } } do
+		for _, step in { { lawns, "lawns" }, { lake, "park pond" }, { beach, "beach" }, { isles, "islands" }, { desert, "desert" } } :: { { any } } do
 			local ok, problem: any = pcall(step[1])
 			if not ok then
 				warn("Dream City: the real ground (" .. step[2] .. ") did not work, the flat ground stays. " .. tostring(problem))

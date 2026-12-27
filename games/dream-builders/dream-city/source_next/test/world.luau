@@ -76,6 +76,31 @@ return function(stories, H)
 			end
 		end
 		print("  flat pieces under the ground: " .. below .. ", lawns with real grass in the middle: " .. lawn)
+		-- the pond of the park: banks inside the basin, water over them, and the ducks swim where it is deep enough
+		local l = Dunes.LAKE
+		local bank, bed, dry = 0, 0, 0
+		for x = l[1] + 2, l[2] - 2, 4 do
+			for z = l[3] + 2, l[4] - 2, 4 do
+				local h = Dunes.lake(x, z)
+				local c = top(x, z)
+				if h > l[5] then
+					bank += 1
+				else
+					bed += 1
+				end
+				if not c or not near(c[1], h, 0.02) then
+					dry += 1
+				end
+			end
+		end
+		ok(bank > 40 and bed > 60 and dry == 0, string.format("the park pond has banks and a bed: %d %d %d", bank, bed, dry))
+		for _, p in all(city, function(n)
+			return n.props.Name == "DuckBody"
+		end) do
+			local b = at(p)
+			ok(Dunes.lake(b.X, b.Z) < -2.4, string.format("a duck has water under it: %.1f %.1f %.1f", b.X, b.Z, (Dunes.lake(b.X, b.Z))))
+			ok(near(b.Y, l[5] + 0.3, 0.15), "a duck swims on the water: " .. b.Y)
+		end
 		local params = rb.RaycastParams and nil
 		for _, q in { { -20, -92, "street" }, { 640, -92, "street" }, { 0, -60, "start" } } do
 			ok(not top(q[1], q[2]), "no ground in the way on the " .. q[3])

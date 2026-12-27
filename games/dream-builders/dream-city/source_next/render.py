@@ -20,7 +20,8 @@ def load():
         d['parts']=[p for p in d['parts'] if p['n']!='PondLid']+[dict(c=[q[0],-8.05,q[1]],s=[2*q[2],8,2*q[2]],R=[[1,0,0],[0,1,0],[0,0,1]],st='water',sh='Block',n='PondWater',path='Pond') for q in land.PONDS]
     for p in d['parts']:
         if p.get('tr')==1: continue
-        q=ST.get(p.get('st')) or {}
+        q=ST.get(p.get('st')) or {}; lv=(p.get('ua') or {}).get('Level')
+        if lv is not None: t=p['c'][1]+p['s'][1]/2-lv; p['s']=[p['s'][0],p['s'][1]-t,p['s'][2]]; p['c']=[p['c'][0],p['c'][1]-t/2,p['c'][2]]          # the water stands lower than its basin
         p['_h']=p.get('hx') or q.get('hex'); p['_m']=p.get('mat') or q.get('mat'); p['_t']=p.get('tr',q.get('tr',0)) or 0; p['_r']=q.get('refl',0)
         P.append(p)
     return d,P

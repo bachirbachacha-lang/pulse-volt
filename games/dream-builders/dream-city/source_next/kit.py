@@ -250,8 +250,8 @@ class Kit:
             for q in(-1,1):
                 e=m+q*(m-z0+over); s.slope(x0-en,x1+en,e,y-over*g+t*.55,m,y+h+t*.55,t,st,'RoofSlope')
                 for a in(x0,x1): s.wedge(a-.3,a+.3,y,y+h,m if q>0 else z0,z1 if q>0 else m,wall,'B' if q<0 else 'F','Gable')
-            s.cyl(m*0+(x0+x1)/2,y+h+t*.86,m,1.0,x1-x0+2*en+.1,st,'x','Ridge')
-            if s.fine:
+            s.cyl(m*0+(x0+x1)/2,y+h+t*.86,m,min(1.,2*t),x1-x0+2*en+.1,st,'x','Ridge')
+            if s.fine and t>=.5:                                                                  # a small roof (a hut, a kennel) has no gutters
                 L=math.hypot(m-z0+over,h+over*g); c=(m-z0+over)/L
                 for q in(-1,1):
                     e=m+q*(m-z0+over); ye=y-over*g+t*.55; s.box(x0-en,x1+en,ye-t*.62,ye+t*.30,e+q*.02,e+q*.16,'trim','Fascia',nc=1); s.cyl((x0+x1)/2,ye-.02,e+q*.38,.5,x1-x0+2*en,'zinc','x','Gutter',nc=1)

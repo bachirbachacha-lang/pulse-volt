@@ -7,6 +7,7 @@ local PoolSim = require(city.PoolSim)
 local Songs = require(city.Songs)
 local Stories = require(city.Stories)
 local Particles = require(city.Particles)
+local Items = require(script.Parent.Items)
 local Kit = require(script.Parent.Kit)
 local Rest = require(script.Parent.Rest)
 local Remotes = city.Remotes
@@ -503,7 +504,15 @@ uses.duck = {
 	object = "Duck",
 	distance = 14,
 	wait = 0.6,
-	run = function(_, duck)
+	run = function(player, duck)
+		local food = Items.foodOf(player)
+		if food then
+			local name = food.Name
+			food:Destroy()
+			Kit.fx("bite", duck, nil, 60)
+			Kit.fx("sparkle", duck, "hearts", 80)
+			Kit.toast(player, if name == "Oats" then "Quack quack! Oats are the best food for ducks." else "The duck tastes it and shakes its tail. Ducks like oats more.")
+		end
 		Kit.fx("quack", duck, nil, 60)
 	end,
 }

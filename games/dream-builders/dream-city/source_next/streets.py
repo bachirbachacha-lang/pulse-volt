@@ -120,9 +120,25 @@ def stall(b,c,goods,sign,n='Market'):
         b.sign(0,7.5,-2.4,6,1.1,sign,st=c,color='#ffffff',d=.12)
         for i,(k,it) in enumerate(goods): crate(b,-2.6+2.6*i,-.1,k,5,2.6,it,2.2)
 def cart(b,c,items,what,text):
+    """a food cart: framed panels, spoked wheels, a push bar, jars on the counter and a cloth umbrella"""
+    N=dict(nc=1); NQ=dict(nc=1,noq=1)
     with b.group('FoodCart'):
-        b.box(-2.6,2.6,1.4,4,-1.3,1.3,c,'Cart'); b.box(-2.8,2.8,4,4.15,-1.5,1.5,'whiteboard','CartTop'); [b.cyl(s*1.9,1.1,z,2.2,.25,'dark','z','CartWheel',nc=1) for s in(-1,1) for z in(-1.45,1.45)]
-        b.cyl(0,7,0,.2,6,'steel',name='Pole',nc=1); [b.cyl(0,9.6+.5*i,0,7-2.3*i,.5,(c,'whiteboard',c)[i],name='Umbrella',nc=1) for i in range(3)]; b.sign(0,2.7,-1.3,4.4,1.3,text,st='whiteboard',color='#c0392b',d=.06); b.box(-.8,.8,4.15,5,-.9,-.5,'dark','CartMenu',nc=1,use='order',ua=dict(Items=items,What=what)); [food(b,-1.9+1.2*i,4.15,.5,i) for i in range(4)]
+        b.box(-2.6,2.6,1.4,4,-1.3,1.3,c,'Cart'); b.box(-2.8,2.8,4,4.15,-1.5,1.5,'whiteboard','CartTop')
+        for z in(-1.31,1.31):
+            for y0,y1 in((1.36,1.56),(3.84,4.0)): b.box(-2.66,2.66,y0,y1,z-.05,z+.05,'whiteboard','CartTrim',**NQ)
+            [b.box(x-.08,x+.08,1.56,3.84,z-.05,z+.05,'whiteboard','CartTrim',**NQ) for x in(-2.58,2.58)]
+        for s in(-1,1):
+            for z in(-1.5,1.5):
+                x=s*1.9; b.cyl(x,1.1,z,2.2,.2,'dark','z','CartWheel',**N); b.cyl(x,1.1,z*1.004,1.86,.215,'whiteboard','z','WheelRim',**NQ); b.cyl(x,1.1,z*1.008,1.7,.215,'dark','z','WheelRim',**NQ,hx='#5b5f66'); [b.add([x,1.1,z*1.012],[1.74,.09,.22],'whiteboard',R=turn3(0,0,45*k),name='WheelSpoke',**NQ) for k in range(4)]; b.cyl(x,1.1,z*1.02,.42,.26,'brass','z','WheelHub',**NQ)
+        b.rod((2.6,3.3,-1.0),(3.7,3.75,-1.0),.14,'steel','PushBar',**N); b.rod((2.6,3.3,1.0),(3.7,3.75,1.0),.14,'steel','PushBar',**N); b.rod((3.7,3.75,-1.12),(3.7,3.75,1.12),.2,'walnut','PushBar',**N)
+        b.sign(0,2.7,-1.3,4.4,1.3,text,st='whiteboard',color='#c0392b',d=.06); b.box(-.8,.8,4.15,5,-.9,-.5,'dark','CartMenu',nc=1,use='order',ua=dict(Items=items,What=what)); [food(b,-1.9+1.2*i,4.15,.5,i) for i in range(4)]
+        for i,k in enumerate(('petal_pink','petal_yellow','mint')): x=1.35+.5*i; b.cyl(x,4.5,-.75,.42,.7,'glass',name='Jar',**N); b.cyl(x,4.42,-.75,.36,.5,k,name='JarSweets',**NQ); b.cyl(x,4.89,-.75,.44,.1,'steel',name='JarLid',**NQ)
+        b.box(-2.55,-1.75,4.15,4.62,-1.1,-.5,'steel','NapkinBox',**N); b.box(-2.45,-1.85,4.62,4.72,-1.0,-.6,'white','Napkins',**NQ)
+        b.cyl(0,7,0,.2,6,'steel',name='Pole',**N); a=[i*math.pi/4+.39 for i in range(9)]; h,r=10.0,3.9; y=lambda u,q,t:(q*math.cos(u),t,q*math.sin(u))
+        for i in range(8):
+            u,v=a[i],a[i+1]; k=(c,'whiteboard')[i%2]; m0,m1=y(u,r*.55,h+.32),y(v,r*.55,h+.32); p,q=y(u,r,h-.7),y(v,r,h-.7)
+            b.tri((0,h+1.0,0),m0,m1,k,.07,'Umbrella',mat='Fabric',**N); b.quad(m0,m1,q,p,k,.07,'Umbrella',mat='Fabric',**N); b.quad(p,q,(q[0],q[1]-.45,q[2]),(p[0],p[1]-.45,p[2]),k,.05,'UmbrellaFrill',mat='Fabric',**N); b.rod((0,h+.78,0),(m0[0],m0[1]-.07,m0[2]),.06,'steel','UmbrellaRib',**NQ); b.rod((m0[0],m0[1]-.07,m0[2]),(p[0]*.99,p[1]-.06,p[2]*.99),.06,'steel','UmbrellaRib',**NQ)
+        b.ball(0,h+1.08,0,.3,'brass',name='UmbrellaTop',**N)
 def walker(b,pts,name,lines,shirt,pants='#2f3237',role='Neighbour'):
     b.spot(pts[0][0]-.5,pts[0][0]+.5,-.1,0,pts[0][1]-.5,pts[0][1]+.5,'PersonSpot',use='npc',ua=dict(Name=name,Role=role,Lines='|'.join(lines),Shirt=shirt,Pants=pants,Pose='walk',Path='|'.join(f'{x},{z}' for x,z in pts)))
 def bulbs(b,p,q,n=9,sag=2.4,lit=4):
@@ -152,23 +168,12 @@ def square(b):
         npc(b,-13.6,-146,'L','Umm Khalid','Fruit seller',['Sweet oranges, fresh today!','Take one, neighbour.'],'#8c3f36','#8c3f36',y=-.1); npc(b,13.6,-146,'R','Jude','Flower seller',['Flowers make every day better.'],'#5aa469',y=-.1); npc(b,-13.6,-216,'L','Baker Ben','Sweet seller',['Warm cookies, straight from the oven!'],'#ee8a3c',y=-.1); npc(b,13.6,-216,'R','Salma','Gift maker',['I made all of these by hand.'],'#8465b5',y=-.1); npc(b,7,-168,'F','Hani','Street musician',['This square has the best echo in the city.','Clap along!'],'#3f7fc4','#2f3237','dance',y=-.1)
         for s in(-1,1): 
             for z in(-146,-211): P(b,s*102.6,z+(1 if s<0 else 0),'F',lambda k:(k.box(-1,1,0,2.4,-1,1,'green','WheelieBin'),k.box(-1.1,1.1,2.4,2.7,-1.1,1.1,'dark','BinLid',nc=1)),y=-.1)
-def duck(b,x,z,a=0):
-    with b.group('Duck'),b.at(x,0,z,turn=a): b.ball(0,.25,0,1.3,'yellow',name='DuckBody',nc=1,use='duck'); b.ball(0,1,-.55,.8,'yellow',name='DuckHead',nc=1); b.box(-.18,.18,.85,1,-1.2,-.85,'orange','DuckBill',nc=1); b.box(-.35,.35,.4,.55,.5,1,'yellow','DuckTail',nc=1); [b.ball(s*.22,1.15,-.85,.14,'dark',name='DuckEye',nc=1) for s in(-1,1)]
 def park(b):
     with b.group('SunsetPark'):
         G=-.1
-        with b.group('ParkGate'): [b.box(-126+s*8,-126+s*11,G,13,113,116,'sandstone','GatePost') for s in(-1,1)]; b.box(-137.4,-114.6,13,14,112.6,116.4,'sandstone','GateTop'); b.sign(-126,11.2,113.6,14,2.4,'SUNSET PARK',st='green',color='#ffffff',d=.3); [b.ball(-126+s*9.5,15.2,114.5,2,'neon_white',name='GateLamp',nc=1,light=[22,.9],tag='DreamNight') for s in(-1,1)]
-        with b.group('Pond'):
-            x0,x1,z0,z1=POND; b.box(x0-1,x1+1,-9,-8,z0-1,z1+1,'sand_floor','PondFloor')
-            for a in((x0-1,x1+1,z0-1,z0),(x0-1,x1+1,z1,z1+1),(x0-1,x0,z0,z1),(x1,x1+1,z0,z1)): b.box(a[0],a[1],-8,.15,a[2],a[3],'stone','PondWall')
-            b.water(x0,x1,-8,0,z0,z1); r=random.Random(7)
-            for i in range(26):
-                t=i/26*232; px,pz=(x0+t,z0-1.2) if t<64 else ((x1+1.2,z0+t-64) if t<116 else ((x1-(t-116),z1+1.2) if t<180 else (x0-1.2,z1-(t-180))))
-                if abs(px+224)>6: b.ball(px,.1,pz,1.6+1.5*r.random(),('stone_dark','stone','concrete')[i%3],name='Rock',nc=1)
-            for x,z in((-248,176),(-238,212),(-204,176),(-200,208),(-212,200)): b.cyl(x,.08,z,3,.1,'leaf2',name='LilyPad',nc=1); b.ball(x+.4,.4,z,.8,'petal_pink',name='LilyFlower',nc=1)
-            for x,z,a in((-240,190,30),(-236,196,80),(-206,188,-60),(-212,212,140),(-248,204,200)): duck(b,x,z,a)
-            with b.at((x0+x1)/2-22,0,z1): poolsteps(b,8)
-            with b.at((x0+x1)/2+22,0,z0,'B'): poolsteps(b,8)
+        import parkthings as T
+        with b.group('ParkGate'): P(b,-126,114.5,'F',T.parkgate,y=G)
+        T.pond(b)
         with b.group('Bridge'):
             n=14; zz=[162+64*i/n for i in range(n+1)]; hh=[G+.1+4*math.sin(math.pi*i/n) for i in range(n+1)]
             for i in range(n):
@@ -181,10 +186,7 @@ def park(b):
             L(-288,-240,256,256.3); L(-288,-240,293.7,294); L(-288,-287.7,256,294); L(-240.3,-240,256,294); L(-264.15,-263.85,256,294); [L(-264+s*24-(16 if s>0 else 0),-264+s*24+(16 if s<0 else 0),z,z+.3) for s in(-1,1) for z in(268,281.7)]; [L(-264+s*8-.15,-264+s*8+.15,268,282) for s in(-1,1)]
             P(b,-264,300.4,'F',ballrack,y=G); [P(b,x,250.2,'B',parkbench,y=G) for x in(-276,-252)]
         with b.group('Bandstand'),b.at(-200,G,276):
-            b.cyl(0,.8,0,22,1.6,'oakw',name='StageFloor'); b.box(-4,4,0,.8,-13,-10,'stone','StageStep')
-            for i in range(8): a=math.pi/8+i*math.pi/4; b.cyl(9.6*math.sin(a),6.6,9.6*math.cos(a),.5,10,'whiteboard',name='Column',nc=1)
-            for i in range(5): b.cyl(0,11.9+1.3*i,0,23-4.6*i,1.3,('teal','whiteboard')[i%2],name='BandstandRoof',nc=1)
-            b.ball(0,18.8,0,1.2,'gold',name='Finial',nc=1); P(b,0,5.4,'F',drums,y=1.6); P(b,-5,1,'F',xylophone,8,y=1.6); P(b,6,3.4,'F',lambda k:(k.box(-1.4,1.4,0,3,-1,0,'dark','Speaker'),k.cyl(0,2,-1.02,1.5,.1,'steel','z','SpeakerCone',nc=1),k.box(-.5,.5,3,3.5,-.8,-.2,'neon_blue','MusicButton',nc=1,use='music')),y=1.6); b.ball(0,11,0,1,'neon_white',name='StreetLight',nc=1,light=[26,1],tag='DreamNight')
+            T.bandstand(b); P(b,0,5.4,'F',drums,y=1.6); P(b,-5,1,'F',xylophone,8,y=1.6); P(b,6,3.4,'F',lambda k:(k.box(-1.4,1.4,0,3,-1,0,'dark','Speaker'),k.cyl(0,2,-1.02,1.5,.1,'steel','z','SpeakerCone',nc=1),k.box(-.5,.5,3,3.5,-.8,-.2,'neon_blue','MusicButton',nc=1,use='music')),y=1.6)
         with b.group('Picnic'):
             for x,z in((-164,262),(-150,274),(-166,288)):
                 with b.group('PicnicTable'),b.at(x,G,z): b.box(-3,3,2.6,2.85,-1.3,1.3,'oakw','Table'); [b.box(q*2.4-.15,q*2.4+.15,0,2.6,-1,1,'oakw','Leg',nc=1) for q in(-1,1)]; [b.seat(q*1.4-1.3,q*1.4+1.3,1.35,1.55,s*2.4-.6,s*2.4+.6,'oakw') for s in(-1,1) for q in(-1,1)]; [b.box(q*2.4-.15,q*2.4+.15,0,1.35,-2.8,2.8,'oakw','Leg',nc=1) for q in(-1,1)]; food(b,-1,2.85,0,2); food(b,1,2.85,.2,4)
@@ -304,7 +306,7 @@ def cars(b):
 def people(b):
     with b.group('Walkers'):
         W=lambda *a,**k:walker(b,*a,**k)
-        W([(-111,-60),(-111,60),(-60,79),(-111,60)],'Omar',['Lovely day for a walk.','The tower lift is really fast.'],'#3f7fc4'); W([(111,60),(111,-60),(60,-70),(111,-60)],'Layla',['Have you been to Rose Hall?','There is a party every day!'],'#d9485a')
+        W([(-105.5,-60),(-105.5,60),(-60,79),(-105.5,60)],'Omar',['Lovely day for a walk.','The tower lift is really fast.'],'#3f7fc4'); W([(111,60),(111,-60),(60,-70),(111,-60)],'Layla',['Have you been to Rose Hall?','There is a party every day!'],'#d9485a')
         W([(-43.6,-118),(-43.6,-243),(43.6,-243),(43.6,-118)],'Yousef',['The coffee shop has a lounge upstairs.','I love this square at night.'],'#5aa469'); W([(24,-160),(24,-206),(-24,-206),(-24,-160)],'Dana',['Fresh cookies at the red bakery!'],'#8465b5')
         W([(-60,-331),(60,-331),(100,-331),(60,-331)],'Fahad',['The film was so good.'],'#2f3237','#3f7fc4'); W([(-100,-467),(100,-467)],'Grandpa Saleh',['I have lived on Palm Lane for forty years.','My roses won first prize.'],'#c39a80'); W([(100,-489),(-100,-489)],'Hessa',['Which house is yours?'],'#ee9ab4')
         W([(-126,120),(-126,144),(-200,144),(-280,144),(-200,144)],'Runner Ali',['Five more laps!'],'#ee8a3c','#2f3237',role='Runner'); W([(-280,244),(-200,244),(-140,244)],'Noura',['The ducks are called Bill and Quackie.'],'#3a9a98'); W([(130,142),(220,142),(290,142)],'Sami',['Let us try the fair train!'],'#f4c542'); W([(186,160),(186,280)],'Reem',['I won at the hoop game!'],'#b9714f'); W([(-141,-300),(-141,-190),(-141,-120)],'Majid',['Fresh Basket has the best mangoes.'],'#77543f'); W([(141,-120),(141,-186),(141,-300)],'Nurse Amal',['Off to the clinic. Stay healthy!'],'#fafafa','#3a9a98')

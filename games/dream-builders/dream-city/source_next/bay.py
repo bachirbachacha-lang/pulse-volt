@@ -153,9 +153,9 @@ def cars(b):
 def people(b):
     with b.group('Walkers'):
         W=lambda *a,**k:walker(b,*a,**k)
-        W([(900,-580),(900,-120),(900,-300)],'Runner Lena',['The sea air keeps me fast!'],'#f0806a','#2f3237',role='Runner'); W([(901,-60),(901,430)],'Jad',['I walk to the end every day.'],'#3f7fc4'); W([(514,-70),(740,-70)],'Noor',['The sky tower is so high my ears popped!'],'#8465b5')
-        W([(507,-300),(507,-140),(507,-300)],'Adam',['Did you see the football match?'],'#5aa469'); W([(757,-300),(757,-140)],'Lea',['The mall has an ice rink. Inside!'],'#ee9ab4','#3f7fc4'); W([(620,123),(740,123),(520,123)],'Captain Omar',['My plane leaves in a moment.'],'#fafafa','#2c3e5c',role='Pilot')
-        W([(808,-120),(880,-120),(880,-64),(808,-64)],'Yasmin',['I love the smell of the sea.'],'#f4c542'); W([(787,-520),(787,-380)],'Hugo',['These beach houses are my dream.'],'#3a9a98'); W([(477,-300),(477,-130),(477,-300)],'Malik',['The karts are so loud!'],'#cf4a3d','#2f3237')
+        W([(900,-580),(900,-120),(900,-300)],'Runner Lena',['The sea air keeps me fast!'],'#f0806a','#2f3237',role='Runner'); W([(901,-60),(901,430)],'Jad',['I walk to the end every day.'],'#3f7fc4'); W([(514,-66),(740,-66)],'Noor',['The sky tower is so high my ears popped!'],'#8465b5')
+        W([(507,-300),(507,-140),(507,-300)],'Adam',['Did you see the football match?'],'#5aa469'); W([(753,-300),(753,-140)],'Lea',['The mall has an ice rink. Inside!'],'#ee9ab4','#3f7fc4'); W([(620,123),(740,123),(520,123)],'Captain Omar',['My plane leaves in a moment.'],'#fafafa','#2c3e5c',role='Pilot')
+        W([(808,-120),(880,-120),(880,-64),(808,-64)],'Yasmin',['I love the smell of the sea.'],'#f4c542'); W([(787,-520),(787,-380)],'Hugo',['These beach houses are my dream.'],'#3a9a98'); W([(473,-300),(473,-130),(473,-300)],'Malik',['The karts are so loud!'],'#cf4a3d','#2f3237')
 def details(b):
     r=random.Random(78); S=roadside
     with b.group('Kerbs'): S.kerbs(b,ROAD+LAY+[(X1-20,X1,-110,-74)],skip=[('x',X1-20,-110,-74)]+[('z',v,X1-20,X1) for v in(-110,-74)])
