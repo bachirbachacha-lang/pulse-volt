@@ -3,7 +3,7 @@ import json
 P=json.load(open('out/city.json'))['parts']; M=json.load(open('out/map.json'))
 from city import NOPLACE
 CITY=[('Dream City',(-304,312,-592,304)),('Dream Bay',(318,1478,-624,452))]   # name, x0,x1,z0,z1 of the picture
-SEA=(975,1735,-735,575)                                                    # how far the boats go
+SEA=(975,3480,-3990,3990)                                                    # how far the boats go
 SHORT={'Desert Camp':'CAMP','Dream Tower':'TOWER','Sunrise School':'SCHOOL','Skyline Offices':'OFFICES','Rose Hall':'ROSE HALL','Fresh Basket':'MARKET','Cloud Cup':'CLOUD CUP','Sunny Clinic':'CLINIC','Fire Station':'FIRE','City Patrol':'PATROL','Starlight Cinema':'CINEMA',
 'Bean and Dream':'COFFEE','Golden Crumb':'BAKERY','Slice of the Moon':'PIZZA','Story Nook':'BOOKS','Thread and Thimble':'CLOTHES','Toy Rocket':'TOYS','Petal Street':'FLOWERS','Scoops':'ICE CREAM','Palm Villa':'VILLA','Courtyard House':'HOUSE','Family House':'HOUSE','Garden Cottage':'COTTAGE','Garden Villa':'VILLA','Pine Cabin':'CABIN','Town Houses':'HOMES','Brick House':'HOUSE',
 'The Pier':'PIER','Lighthouse':'LIGHT','Treasure Island':'ISLAND','Dream Bay Airport':'AIRPORT','Bay Mall':'MALL','Sea Breeze Hotel':'HOTEL','Dream Bay Stadium':'STADIUM','Bay Karts':'KARTS','Splash Bay':'WATER PARK','Happy Paws':'ANIMALS','Sky Needle':'SKY NEEDLE','Dream Drive':'CARS','Blue Beach House':'HOUSE','Yellow Beach House':'HOUSE','Bay Villa':'VILLA','Bay Courtyard':'HOUSE','Bay Family House':'HOUSE'}

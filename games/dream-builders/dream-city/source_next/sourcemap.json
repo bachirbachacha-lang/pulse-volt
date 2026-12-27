@@ -74,6 +74,13 @@
        ]
       },
       {
+       "name": "Growth",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Growth.luau"
+       ]
+      },
+      {
        "name": "Highways",
        "className": "ModuleScript",
        "filePaths": [
@@ -578,6 +585,13 @@
          "className": "ModuleScript",
          "filePaths": [
           "src/client/Ui.luau"
+         ]
+        },
+        {
+         "name": "Wild",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Wild.luau"
          ]
         }
        ]

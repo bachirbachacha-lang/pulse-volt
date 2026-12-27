@@ -36,6 +36,9 @@ return {
 	WorldReach = 9999, -- how far around the cities the huge land is written, in studs. Less starts faster and needs less memory
 	LandWork = 0.007, -- how long the server works on the land in one frame, in seconds
 
+	-- trees, rocks, flowers and crops on the open land around every player
+	Wild = true,
+
 	-- cars that drive through the streets by themselves. They stop for red lights and for people.
 	Traffic = true,
 

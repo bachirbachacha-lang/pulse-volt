@@ -12,8 +12,17 @@ LOOK={ # mode: sun strength, sun colour, sun direction (as the light travels, Ro
  'night':(.05,(.6,.7,1),(.5,-.8,-.4),.004,1.5,(1/2500,(.03,.05,.10),.4)),
  'in':(4.2,(1,.93,.82),(.55,-.62,-.62),.09,.35,None),'cut':(2.2,(1,.97,.92),(.4,-1.6,-.5),.1,0,None)}
 LOOK['room']=(*LOOK['in'][:4],.95,None); LOOK['film']=(*LOOK['in'][:4],1.5,None)
+def seen_ones():
+    """the buildings that can be in the picture (with a little room around it, for shadows)"""
+    ix=json.load(open(f'{HERE}/out/parts/index.json')); out=set()
+    for n in sys.argv[2].split(','):
+        eye,tgt,lens,clip,mode=SH[n]; e=np.array(eye,float); f=np.array(tgt,float)-e; f/=np.linalg.norm(f); W,H=(map(int,sys.argv[3:5]) if len(sys.argv)>5 else (640,360)); half=math.atan(math.hypot(18,18*H/W)/lens)+.06
+        for g,(lo,hi,k) in ix['index'].items():
+            lo,hi=np.array(lo),np.array(hi); c=(lo+hi)/2; rad=np.linalg.norm(hi-lo)/2; near=np.linalg.norm(np.maximum(np.maximum(lo-e,e-hi),0)); v=c-e; L=np.linalg.norm(v)
+            if near<260 or math.acos(max(-1,min(1,float(v@f)/max(L,.01))))-math.asin(min(1,rad/max(L,rad+.001)))<half: out.add(g)
+    d=dict(styles=ix['styles'],parts=[]); [d['parts'].extend(json.load(open(f'{HERE}/out/parts/{g}.json'))) for g in sorted(out)]; return d
 def load():
-    d=json.load(open(SRC)); ST=d.get('styles',{}); P=[]
+    d=seen_ones() if NAME=='city' and not os.environ.get('SCENE') and os.path.exists(f'{HERE}/out/parts/index.json') else json.load(open(SRC)); ST=d.get('styles',{}); P=[]
     if NAME=='city' and os.path.exists(f'{HERE}/out/traffic.json'): import roads; roads.drive_in(d['parts'])
     if NAME=='city' and not os.environ.get('NOLAND'):
         import land
@@ -37,8 +46,14 @@ def sky(mode):
 def ext(p): return np.abs(np.array(p['R']))@np.array(p['s'])/2
 def run(name,W,H,SA):
     eye,tgt,lens,clip,mode=SH[name]; inside=mode in('in','room','film'); base='in' if inside else mode; bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; look=LOOK[mode]; eye_=np.array(eye,float); fw=np.array(tgt,float)-eye_; fw/=np.linalg.norm(fw); px=36/lens/W   # how big one pixel is, one stud away
-    half=math.atan(math.hypot(18,18*H/W)/lens)+.12; by={}
-    for p in PARTS:
+    half=math.atan(math.hypot(18,18*H/W)/lens)+.12; by={}; M={}; ALL=PARTS
+    if NAME=='city' and not inside and mode!='cut' and not os.environ.get('NOLAND'):          # the huge world: its ground, its plants, and the sea
+        import land_view, kit; ST={**{k:v for k,v in kit.STY.items()},**D.get('styles',{})}
+        more=land_view.world(sc,eye_,fw,half,lambda mt,st='':M.setdefault((mt,0,0,st),mats.make(mt,0,0,mode,look[5],st)),geo,lin,tuple(map(int,os.environ.get('REACH','120,340,760').split(','))))
+        I=[[1,0,0],[0,1,0],[0,0,1]]; more+=[dict(c=[(x0+x1)/2,-4.5,(z0+z1)/2],s=[x1-x0,1,z1-z0],R=I,st='sea',sh='Block',n='Sea',path='Sea') for x0,x1,z0,z1 in((906,3584,-4096,4096),(-4608,-304,-4096,4096),(-304,906,-4096,-600),(-304,906,440,4096))]
+        for p in more: q=ST[p['st']]; p['_h']=p.get('hx') or q['hex']; p['_m']=p.get('mat') or q['mat']; p['_t']=p.get('tr',q.get('tr',0)) or 0; p['_r']=q.get('refl',0)
+        ALL=PARTS+more
+    for p in ALL:
         c=np.array(p['c']); e=ext(p) if inside else 0
         if clip:
             if inside: ok=clip[0]<=c[0]+e[0] and c[0]-e[0]<=clip[1] and clip[2]<=c[1]<=clip[3] and clip[4]<=c[2]+e[2] and c[2]-e[2]<=clip[5] or p['path'].split('/')[0]=='Site'
@@ -51,7 +66,7 @@ def run(name,W,H,SA):
         sh='Ball' if p['sh']=='Oval' else p['sh']; q=0
         if sh in('Cylinder','Ball'): z=max(sorted(p['s'])[1:]) if sh=='Ball' else p['s'][1]; z=z/dist/px; q=10 if z<9 else 16 if z<40 else 28 if z<140 else 56
         by.setdefault((p['_m'],p['_t'],p['_r'],p['st'] if p.get('st') in WATER else '',sh,q),[]).append(p)
-    M={}; rg=np.random.default_rng(4)
+    rg=np.random.default_rng(4)
     for (mt,tr,rf,st,sh,q),L in by.items():
         k=(mt,tr,rf,st)
         if k not in M: M[k]=mats.make(mt,tr,rf,mode if not inside else 'in',look[5],st)
@@ -94,7 +109,7 @@ def run(name,W,H,SA):
         if not os.environ.get('NOLAND'): import land_view; land_view.add(sc,PARTS,eye_,fw,half,px,clip,lambda mt,st='':M.setdefault((mt,0,0,st),mats.make(mt,0,0,mode,look[5],st)),geo,lin,NAME)
     sky(mode if mode in('day','dusk','night') else 'day'); sc.world.node_tree.nodes['Background'].inputs[1].default_value=look[3]
     d=look[2]; s=bpy.data.lights.new('s','SUN'); s.energy=look[0]; s.angle=.012 if mode!='cut' else .3; s.color=look[1]; ob=bpy.data.objects.new('s',s); ob.rotation_euler=Vector((d[0],-d[2],d[1])).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(ob)
-    c=bpy.data.cameras.new('c'); c.lens=lens; c.clip_end=9000; c.clip_start=.1; co=bpy.data.objects.new('c',c); sc.collection.objects.link(co); sc.camera=co; g=lambda v:Vector((v[0],-v[2],v[1])); co.location=g(eye); co.rotation_euler=(g(tgt)-g(eye)).to_track_quat('-Z','Y').to_euler()
+    c=bpy.data.cameras.new('c'); c.lens=lens; c.clip_end=16000; c.clip_start=.1; co=bpy.data.objects.new('c',c); sc.collection.objects.link(co); sc.camera=co; g=lambda v:Vector((v[0],-v[2],v[1])); co.location=g(eye); co.rotation_euler=(g(tgt)-g(eye)).to_track_quat('-Z','Y').to_euler()
     sc.render.engine='CYCLES'; cy=sc.cycles; cy.samples=SA; cy.use_denoising=True; cy.max_bounces=6; cy.transparent_max_bounces=16; cy.diffuse_bounces=3; cy.caustics_reflective=False; cy.caustics_refractive=False; cy.sample_clamp_indirect=4
     sc.render.resolution_x=W; sc.render.resolution_y=H; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=look[4]
     if os.environ.get('ONE'): sc.render.threads_mode='FIXED'; sc.render.threads=1

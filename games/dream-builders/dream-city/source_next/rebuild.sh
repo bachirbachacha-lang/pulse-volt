@@ -3,10 +3,10 @@
 # ./rebuild.sh hotel streets : only these again, then the city and the file. ./rebuild.sh city : only the city and the file
 cd /home/user/dream-city/source; S=/tmp/claude-0/s/049003155446/scratchpad
 { if [ $# -eq 0 ]; then
-  ./all.sh $(cat out/names.txt | tr ',' ' ' | sed 's/\bbay\b//;s/\bbayrides\b//;s/\bstreets\b//;s/\bvehicles\b//') > out/all_run.txt 2>&1
-  grep "problem rooms [1-9]\|out of reach [1-9]\|Error" out/all_run.txt; grep -c "problem rooms 0" out/all_run.txt; OPEN="camp vehicles streets bay bayrides"
+  ./all.sh $(cat out/names.txt | tr ',' ' ' | sed 's/\bbay\b//;s/\bbayrides\b//;s/\bstreets\b//;s/\bvehicles\b//;s/\bhighway\b//;s/\bhorizon\b//') > out/all_run.txt 2>&1
+  grep "problem rooms [1-9]\|out of reach [1-9]\|Error" out/all_run.txt; grep -c "problem rooms 0" out/all_run.txt; OPEN="camp vehicles streets bay bayrides highway horizon"
 else
-  A=""; OPEN=""; for n in "$@"; do case $n in city) ;; camp|vehicles|streets|bay|bayrides) OPEN="$OPEN $n";; *) A="$A $n";; esac; done
+  A=""; OPEN=""; for n in "$@"; do case $n in city) ;; camp|vehicles|streets|bay|bayrides|highway|horizon) OPEN="$OPEN $n";; *) A="$A $n";; esac; done
   [ -n "$A" ] && { ./all.sh $A > out/all_run.txt 2>&1; grep "problem rooms [1-9]\|out of reach [1-9]\|Error" out/all_run.txt; grep -c "problem rooms 0" out/all_run.txt; }
 fi
 [ -n "$OPEN" ] && printf '%s\n' $OPEN | xargs -P 4 -I{} sh -c 'python3 run.py {} > out/run_{}.log 2>&1 || echo "{} failed"'

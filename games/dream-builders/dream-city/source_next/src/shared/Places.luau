@@ -12,7 +12,7 @@ return {
 		{ name = "Dream Bay", edge = { x0 = 318, x1 = 1478, z0 = -624, z1 = 452 } },
 	} :: { City },
 	-- how far out the boats go
-	sea = { x0 = 975, x1 = 1735, z0 = -735, z1 = 575 } :: Edge,
+	sea = { x0 = 975, x1 = 3480, z0 = -3990, z1 = 3990 } :: Edge,
 	list = {
 		{ city = 1, name = "Dream Tower", short = "TOWER", x = 0, z = 0, doorX = 0, doorY = 0, doorZ = -60, x0 = -56, x1 = 56, z0 = -36, z1 = 36, colour = "#f0c060" },
 		{ city = 1, name = "Sunrise School", short = "SCHOOL", x = 0, z = 186, doorX = 0, doorY = 0, doorZ = 120, x0 = -72, x1 = 72, z0 = 142, z1 = 230, colour = "#ffb454" },
@@ -114,10 +114,12 @@ return {
 		{ city = 1, x0 = -114, x1 = 114, z0 = -358, z1 = -334, colour = "#6d7077" },
 		{ city = 1, x0 = -114, x1 = 114, z0 = -486, z1 = -470, colour = "#6d7077" },
 		{ city = 1, x0 = 138, x1 = 312, z0 = -110, z1 = -74, colour = "#6d7077" },
+		{ city = 1, x0 = -306, x1 = -240, z0 = 82, z1 = 106, colour = "#6d7077" },
+		{ city = 1, x0 = 114, x1 = 138, z0 = -594, z1 = -486, colour = "#6d7077" },
 		{ city = 2, x0 = 312, x1 = 760, z0 = -110, z1 = -74, colour = "#6d7077" },
 		{ city = 2, x0 = 480, x1 = 504, z0 = -564, z1 = -110, colour = "#6d7077" },
 		{ city = 2, x0 = 480, x1 = 504, z0 = -74, z1 = 150, colour = "#6d7077" },
-		{ city = 2, x0 = 760, x1 = 784, z0 = -564, z1 = 150, colour = "#6d7077" },
+		{ city = 2, x0 = 760, x1 = 784, z0 = -602, z1 = 150, colour = "#6d7077" },
 		{ city = 2, x0 = 504, x1 = 760, z0 = -344, z1 = -320, colour = "#6d7077" },
 		{ city = 2, x0 = 504, x1 = 760, z0 = -564, z1 = -540, colour = "#6d7077" },
 		{ city = 2, x0 = 504, x1 = 760, z0 = 126, z1 = 150, colour = "#6d7077" },

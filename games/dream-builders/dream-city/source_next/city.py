@@ -11,9 +11,11 @@ PL=[ # file, name on the map, x, z, way the front looks
  # the second city by the sea
  ('bay','Dream Bay',0,0,'F'),('train','Sky Train Line',0,0,'F'),('bayrides','Bay Rides',0,0,'F'),('pier','The Pier',0,0,'F'),('lighthouse','Lighthouse',1216,-92,'L'),('island','Treasure Island',1420,-560,'F'),
  ('airport','Dream Bay Airport',600,178,'F'),('mall','Bay Mall',632,-162,'B'),('hotel','Sea Breeze Hotel',804,-256,'L'),('stadium','Dream Bay Stadium',632,-442,'F'),('karts','Bay Karts',402,-240,'F'),('waterpark','Splash Bay',840,36,'F'),('animalpark','Happy Paws',400,44,'F'),
- ('needle','Sky Needle',560,-25,'F'),('showroom','Dream Drive',706,-25,'F'),('beachhouse','Blue Beach House',790,-420,'L'),('beachhouse2','Yellow Beach House',790,-500,'L'),('bayvilla','Bay Villa',552,120,'B'),('baycourt','Bay Courtyard',632,120,'B'),('bayfamily','Bay Family House',713,120,'B')]
-OUTSIDE=('Streets','DreamBay')                       # ground and street things, not buildings
-NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides')   # nothing you travel to
+ ('needle','Sky Needle',560,-25,'F'),('showroom','Dream Drive',706,-25,'F'),('beachhouse','Blue Beach House',790,-420,'L'),('beachhouse2','Yellow Beach House',790,-500,'L'),('bayvilla','Bay Villa',552,120,'B'),('baycourt','Bay Courtyard',632,120,'B'),('bayfamily','Bay Family House',713,120,'B'),
+ # the big world around them
+ ('highway','Highways',0,0,'F'),('horizon','Horizon',0,0,'F')]
+OUTSIDE=('Streets','DreamBay','Highways','Horizon')                       # ground and street things, not buildings
+NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides','Highways','Horizon')   # nothing you travel to
 UP={'island':-4,'camp':-.3}                                     # stands at sea level
 SKIP=('TestGround',)
 WET=('Road','Pavement','CarPark','Forecourt','ParkPath','FairPath','OldTownPaving','TownSquare','Promenade','PierSquare','CitySquare','Court','PlayGround','BandstandSquare','BeachPath','Driveway','Terrace','Plaza','StadiumGround','MallSquare','AirportSquare','NeedleGround','Apron','Runway','Taxiway','Track','KartPaddock','PierDeck','ParkFloor','Foundation')
@@ -37,5 +39,11 @@ def main():
             a=mv(Q,[r['x'][0],0,r['z'][0]]); c=mv(Q,[r['x'][1],0,r['z'][1]]); R.append(dict(r,n=g+'/'+r['n'],y=r['y']+t[1],x=sorted((a[0]+x,c[0]+x)),z=sorted((a[2]+z,c[2]+z))))
         M.append(dict(file=f,name=n,id=g,x=x,z=z,way=w,door=[round(go[0],2),round(go[2],2)],parts=sum(p['n'] not in SKIP for p in d['parts'])))
     json.dump(dict(styles=st,parts=P,rooms=R,start=[0,-60]),open('out/city.json','w')); json.dump(M,open('out/map.json','w'),indent=0)
+    # one file for each building, so a picture only has to read what it sees
+    import os,shutil,numpy as np; shutil.rmtree('out/parts',ignore_errors=True); os.makedirs('out/parts'); G={}; I={}
+    for p in P: G.setdefault(p['b'],[]).append(p)
+    for g,L in G.items():
+        c=np.array([p['c'] for p in L]); e=(np.abs(np.array([p['R'] for p in L]))@np.array([p['s'] for p in L])[:,:,None])[:,:,0]/2; I[g]=[(c-e).min(0).tolist(),(c+e).max(0).tolist(),len(L)]; json.dump(L,open(f'out/parts/{g}.json','w'))
+    json.dump(dict(styles=st,index=I),open('out/parts/index.json','w'))
     print('parts',len(P),'rooms',len(R),'seats',sum('seat' in p for p in P),'doors',sum('root' in p for p in P),'usable',sum('use' in p for p in P),'lamps',sum('light' in p for p in P)); return P
 if __name__=='__main__': main()

@@ -31,15 +31,30 @@ def add(sc,P,eye,fw,half,px,clip,mat,geo,lin,NAME):
     if NAME in('city','streets') and np.linalg.norm(eye-np.array([-224,0,194.]))<700:
         q=land.LAKE; x=np.arange(q[0]-1,q[1]+1.1,1.); z=np.arange(q[2]-1,q[3]+1.1,1.); X,Z=np.meshgrid(x,z,indexing='ij'); h,k=land.lake(X,Z); V,F=grid(x,z,h+.02); k=np.round(k.ravel()[F].mean(1))
         for v,c,m in((2,'#5e8040','Grass'),(0,'#d2b489','Sand'),(1,'#68624a','Ground')): put(sc,geo,'lake',V,F[k==v],np.array(lin(c)),mat(m))
-    if NAME not in('city',): return
-    sand,rock=np.array(lin('#dec092')),np.array(lin('#ba8e6a'))
-    x=np.concatenate([np.arange(land.EDGE[0],-324,8.),np.arange(-324,908.1,4.)]); z=np.arange(land.EDGE[2],land.EDGE[3]+.1,6.); X,Z=np.meshgrid(x,z,indexing='ij'); h,r=land.height(X,Z); V,F=grid(x,z,h+.06); mid=V[F].mean(1); out=land.desert(mid[:,0],mid[:,2]);
-    for q in land.PONDS: out=out&~((abs(mid[:,0]-q[0])<39)&(abs(mid[:,2]-q[1])<39))
-    ok=out&seen(mid,eye,fw,half,60)
-    if clip: ok&=(mid[:,0]>clip[0]-900)&(mid[:,0]<clip[1]+900)
-    F=F[ok]; q=r.ravel()[F]; way=(q==2).mean(1)>=.5; k=((q==1).mean(1)>.5)&~way; put(sc,geo,'dunes',V,F[~k&~way],sand,mat('Sand')); put(sc,geo,'rocks',V,F[k],rock,mat('Sandstone')); put(sc,geo,'track',V,F[way],np.array(lin('#b08c62')),mat('Sand'))
-    for q in land.PONDS: x=np.arange(q[0]-40,q[0]+40.1,1.6); z=np.arange(q[1]-40,q[1]+40.1,1.6); X,Z=np.meshgrid(x,z,indexing='ij'); V,F=grid(x,z,land.height(X,Z)[0]+.07); put(sc,geo,'pond',V,F,sand,mat('Sand'))
-    x=np.arange(904,1030.1,2.); z=np.arange(-1200,900.1,2. if eye[0]>600 else 6.); X,Z=np.meshgrid(x,z,indexing='ij'); V,F=grid(x,z,land.beach(X,Z)+.14); mid=V[F].mean(1); put(sc,geo,'beach',V,F[seen(mid,eye,fw,half,60)],sand,mat('Sand'))
-    for q in land.ISLES:
-        R=q[2]*1.3; x=np.arange(q[0]-R,q[0]+R,2.); z=np.arange(q[1]-R,q[1]+R,2.); X,Z=np.meshgrid(x,z,indexing='ij'); h=land.isle(q,X,Z); V,F=grid(x,z,h); st=np.maximum(abs(land.isle(q,X+3,Z)-h),abs(land.isle(q,X,Z+3)-h)).ravel(); green=((h.ravel()>4)&(st<2.6))[F].mean(1)>.5; low=(h.ravel()[F].mean(1)<-2)&~green
-        put(sc,geo,'isle',V,F[green],np.array(lin('#5c803e')),mat('Grass')); put(sc,geo,'isle',V,F[low],sand,mat('Sand')); put(sc,geo,'isle',V,F[~green&~low],np.array(lin('#847a70')),mat('Rock'))
+# ---- the huge world: heights, kinds of ground and plants come out of the game's own modules (test/ground.luau)
+KINDS={0:('Sand','#dec092'),1:('Limestone','#c49c74'),2:('Ground','#b08c62'),3:('Grass','#5c803e'),4:('LeafyGrass','#5e7c40'),5:('Rock','#807870'),6:('Snow','#ecf2fa'),7:('Sandstone','#c46c46'),8:('Ground','#b08c62'),9:('Mud','#68624a'),10:('Sand','#dec092'),11:('Sand','#dec092'),12:('Concrete','#96948e')}
+def world(sc,eye,fw,half,mat,geo,lin,reach=(120,340,760)):
+    """the land around the camera, fine in front and coarse far away. gives back the plants as parts"""
+    import json,subprocess,os,tempfile
+    lune='/tmp/claude-0/s/049003155446/scratchpad/lune'; d=tempfile.mkdtemp(dir='out'); L=[(4,240),(8,640),(16,1500),(32,3400),(64,9000)]; G=[]
+    for st,R in L:
+        x0=max(-4608+st/2,round((eye[0]-R)/64)*64+st/2); x1=min(3584-st/2,round((eye[0]+R)/64)*64+st/2); z0=max(-4096+st/2,round((eye[2]-R)/64)*64+st/2); z1=min(4096-st/2,round((eye[2]+R)/64)*64+st/2); G.append(dict(x0=x0,z0=z0,step=st,nx=int((x1-x0)/st)+1,nz=int((z1-z0)/st)+1))
+    json.dump(dict(grids=G,eye=[float(eye[0]),float(eye[2])],reach=list(reach),out=d+'/'),open(d+'/job.json','w')); subprocess.run([lune,'run','test/ground',d+'/job.json'],check=True)
+    inner=None
+    for n,g in enumerate(G,1):
+        q=np.fromfile(f'{d}/{n}.bin',dtype=np.dtype([('h','<f4'),('k','u1')])); h=q['h'].astype(float).reshape(g['nx'],g['nz']); k=q['k'].reshape(g['nx'],g['nz']); x=g['x0']+g['step']*np.arange(g['nx']); z=g['z0']+g['step']*np.arange(g['nz']); V,F=grid(x,z,h-(.0 if n==1 else .25*n)); kk=k.ravel()[F[:,0]]; m=V[F].mean(1)
+        keep=~((m[:,0]>-304)&(m[:,0]<904)&(m[:,2]>-592)&(m[:,2]<304)|(m[:,0]>330)&(m[:,0]<904)&(m[:,2]>-600)&(m[:,2]<440))
+        if inner: s=g['step']; keep&=~((m[:,0]>inner[0]+s)&(m[:,0]<inner[1]-s)&(m[:,2]>inner[2]+s)&(m[:,2]<inner[3]-s))
+        keep&=seen(m,eye,fw,half,200); inner=(x[0],x[-1],z[0],z[-1])
+        for i in np.unique(kk[keep]): mt,c=KINDS[int(i)]; put(sc,geo,'land',V,F[keep&(kk==i)],np.array(lin(c)),mat(mt))
+    T={}
+    for p in json.load(open('out/wild.json'))['parts']: T.setdefault(p['path'].split('/')[1],[]).append(p)
+    P=[]; E={1:'',2:'_m',3:'_f'}
+    for n,x,y,z,turn,lean,side,lv,far in json.load(open(d+'/things.json')):
+        o=np.array([x,y,z]); dist=np.linalg.norm(o-eye)
+        if not seen(o[None],eye,fw,half,60)[0]: continue
+        S=T.get(n+E[lv]) or (T.get(n) if lv==2 and far else None)
+        if not S or lv==3 and not far: continue
+        c,s=math.cos(turn),math.sin(turn); Y=np.array([[c,0,s],[0,1,0],[-s,0,c]]); c,s=math.cos(lean),math.sin(lean); Z=np.array([[c,-s,0],[s,c,0],[0,0,1]]); c,s=math.cos(side),math.sin(side); X=np.array([[1,0,0],[0,c,-s],[0,s,c]]); R=X@Z@Y
+        for p in S: r=dict(p); r['c']=(o+R@np.array(p['c'])).tolist(); r['R']=(R@np.array(p['R'])).tolist(); P.append(r)
+    import shutil; shutil.rmtree(d); return P

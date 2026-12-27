@@ -161,7 +161,7 @@ end
 
 local noise = math.noise
 
--- the distance to the nearest road (0 on the road and right next to it), how high the road is there, and if it is a bridge
+-- the distance to the flat strip of the nearest road (below 0 on the road and right next to it), how high the road is there, and if it is a bridge
 local function road(key: number, x: number, z: number): (number, number, boolean)
 	local best, high, bridge = math.huge, 0, false
 	for _, one in ways[key] do
@@ -174,7 +174,30 @@ local function road(key: number, x: number, z: number): (number, number, boolean
 			best, high, bridge = by, one[6] + t * one[7], one[9] == 1
 		end
 	end
-	return math.max(best, 0), high, bridge
+	return best, high, bridge
+end
+
+-- how far it is from here to the edge of the nearest road or town (big numbers only say: far away)
+function World.clear(x: number, z: number): number
+	if not ready then
+		World.load()
+	end
+	local best = math.huge
+	if x < X0 or z < Z0 or x >= World.X1 or z >= World.Z1 then
+		return best
+	end
+	local key = (x - X0) // SQUARE * 64 + (z - Z0) // SQUARE
+	if ways[key] then
+		best = (road(key, x, z)) + BESIDE
+	end
+	local flat = pads[key]
+	if flat then
+		for _, pad in flat do
+			local dx, dz = math.max(pad.x0 - x, 0, x - pad.x1), math.max(pad.z0 - z, 0, z - pad.z1)
+			best = math.min(best, math.sqrt(dx * dx + dz * dz))
+		end
+	end
+	return best
 end
 
 -- the land with its flat places and roads: gives back the height and what the ground is made of
@@ -195,6 +218,7 @@ local function level(x: number, z: number, h: number, kind: number): (number, nu
 	end
 	if ways[key] then
 		local by, high, bridge = road(key, x, z)
+		by = math.max(by, 0)
 		if by < SOFT then
 			local t = by / SOFT
 			t = t * t * (3 - 2 * t)

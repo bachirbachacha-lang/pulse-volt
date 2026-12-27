@@ -25,7 +25,7 @@ CANYON=(-2480,-60,900,980)                                                     #
 PADS=[('SkylineCity',-440,720,-2090,-1150,4,170),('OldTown',-460,200,770,1270,4,120),('DreamPort',520,1010,1270,1890,0,60),('Speedway',-1720,-900,230,840,4,130),
       ('Village',-2060,-1560,1900,2420,12,150),('Farm',-1420,-860,1290,1650,8,110),('WonderPark',-640,-40,1500,1920,4,110),
       ('SkiBase',-2760,-2420,-2010,-1790,20,120),('Observatory',-905,-745,-2330,-2190,112,110),('LakeCamp',-1180,-940,-1190,-1050,4,60),
-      ('CanyonView',-2200,-2060,-280,-190,152,60),('Vineyard',-3010,-2850,1560,1720,24,110),
+      ('CanyonView',-2200,-2060,-280,-190,152,60),('Vineyard',-2940,-2780,1400,1540,36,90),
       ('FuelDesert',-1010,-850,40,160,8,60),('FuelForest',-1560,-1400,-1990,-1870,16,60),('FuelSouth',-600,-440,1300,1414,4,50),('PalmIsland',2120,2380,1370,1630,4,40)]
 DEEP=.9                                                                 # the ground of a flat place lies this much under its floors: roads (-.6) and pavements (-.1) stand out of it
 ISLANDS=[(2350,-1850,330,240,26,.2),(2010,-1560,120,90,9,.5),(2760,-1540,150,110,12,1.1),(2620,-2260,130,95,10,.3),(1930,-2150,90,70,8,0.),
@@ -43,7 +43,11 @@ ROADS=[('West Road',44,[(-306,94),(-360,97),(-520,120),(-760,176),(-1100,190),(-
        ('Vine Road',44,[(-2060,2160),(-2300,2140),(-2560,1960),(-2820,1700),(-3100,1450),(-3180,1000),(-3080,500),(-2960,120),(-2850,-120)]),
        ('Lake Lane',30,[(-1150,-1790),(-1060,-1700),(-800,-1560),(-790,-1300),(-940,-1120)]),
        ('Canyon Lane',30,[(-1640,170),(-1620,60),(-1650,-70),(-1710,-200),(-1800,-310),(-1930,-360),(-2030,-322),(-2060,-236)]),
-       ('Star Hill Lane',30,[(-700,-1722),(-712,-1790),(-760,-1900),(-800,-2010)]+winding(-825,-2260,86,196,0,-266,9)[::-1]+[(-745,-2246)])]
+       ('Star Hill Lane',30,[(-700,-1722),(-712,-1790),(-760,-1900),(-800,-2010)]+winding(-825,-2260,86,196,0,-266,9)[::-1]+[(-745,-2246)]),
+       # short drives from the road into the places next to it
+       ('Speedway Drive',30,[(-1300,193),(-1300,234)]),('Fuel Drive 1',30,[(-976,184),(-976,156)]),('Fuel Drive 2',30,[(-884,181),(-884,156)]),('Fuel Drive 3',30,[(-1530,-1846),(-1530,-1874)]),('Fuel Drive 4',30,[(-1430,-1828),(-1430,-1874)]),
+       ('Fuel Drive 5',30,[(-572,1440),(-572,1400)]),('Fuel Drive 6',30,[(-468,1440),(-468,1400)]),('Farm Drive',30,[(-1160,1240),(-1160,1294)]),('Park Drive',30,[(-340,1440),(-340,1504)]),('Ski Drive',30,[(-2580,-1766),(-2580,-1794)]),
+       ('Vineyard Drive',30,[(-2998,1541),(-2972,1504),(-2936,1480)])]
 def grid():
     x=W[0]+S*np.arange(NX); z=W[2]+S*np.arange(NZ); return np.meshgrid(x.astype(float),z.astype(float),indexing='ij')
 def near(X,Z,P,H=None):
@@ -168,14 +172,17 @@ def core(X,Z):
 def flat(X,Z,H,q):
     n,x0,x1,z0,z1,y,b=q; h=y-DEEP; dx=np.maximum(np.maximum(x0-X,X-x1),0); dz=np.maximum(np.maximum(z0-Z,Z-z1),0); d=np.sqrt(dx*dx+dz*dz); return np.where(d<b,h+(H-h)*sm((d-20)/(b-20)),H)
 def sample(H,x,z): return ndimage.map_coordinates(H,[(A(x,float)-W[0])/S,(A(z,float)-W[2])/S],order=1,mode='nearest')
-def profile(H,P,most=.085,even=False,ends=(None,None)):
+def profile(H,P,most=.085,even=False,ends=(None,None),calm=()):
     """how high a road runs: over the ground, but never too steep; over rivers and gorges it stays up (that is a bridge)"""
     x=[p[0] for p in P]; z=[p[1] for p in P]; g=sample(ndimage.gaussian_filter(H,1.2),x,z); y=np.maximum(g+.7,.6); y=ndimage.grey_closing(np.pad(y,30,mode='edge'),size=25)[30:-30]; L=np.hypot(np.diff(x),np.diff(z)); a=np.concatenate([[0],np.cumsum(L)]); T=a[-1]; y0=y[0] if ends[0] is None else ends[0]; y1=y[-1] if ends[1] is None else ends[1]
     if even: u=a/T; return y0+(y1-y0)*(u-.06*np.sin(2*np.pi*u)),g
     for _ in range(4):
-        y=ndimage.gaussian_filter1d(np.pad(y,30,mode='edge'),3)[30:-30]; y=np.minimum(y,np.minimum(y0+most*a,y1+most*(T-a))); y=np.maximum(y,np.maximum(y0-most*a,y1-most*(T-a)))   # never higher or lower than the ends allow
+        y=ndimage.gaussian_filter1d(np.pad(y,30,mode='edge'),3)[30:-30]; 
+        for i in calm: t=sm((abs(a-a[i])-40)/70); y=y[i]*(1-t)+y*t
+        y=np.minimum(y,np.minimum(y0+most*a,y1+most*(T-a))); y=np.maximum(y,np.maximum(y0-most*a,y1-most*(T-a)))   # never higher or lower than the ends allow
         for i in range(1,len(y)): y[i]=min(y[i],y[i-1]+most*L[i-1])
         for i in range(len(y)-2,-1,-1): y[i]=min(y[i],y[i+1]+most*L[i])
+    for i in calm: t=sm((abs(a-a[i])-26)/40); y=y[i]*(1-t)+y*t                          # level where another road joins
     k=5; t=np.clip(np.minimum(a,T-a)/40,0,1); y=np.where(a<T/2,y0,y1)*(1-sm(t))+y*sm(t); y[0]=y0; y[-1]=y1; return y,g
 def end(p,done,pads):
     """how high the end of a road is, and what is there"""
@@ -185,10 +192,19 @@ def end(p,done,pads):
     for n,q in pads.items():
         if q[0]-3<=x<=q[1]+3 and q[2]-3<=z<=q[3]+3: return q[4]-.6,n
     best=min(((math.hypot(x-a[0],z-a[2]),a[1],r['name'],a) for r in done for a in r['P']),default=(1e9,0,'')); assert best[0]<40,('this road ends nowhere',p,best); return best[1],best[2],(best[3][0],best[3][2])
+def joins(n,Q):
+    """the points of a road where other roads begin or end"""
+    o=[]
+    for m,_,P in ROADS:
+        if m==n: continue
+        for e in (P[0],P[-1]):
+            d=[math.hypot(q[0]-e[0],q[1]-e[1]) for q in Q]; i=int(np.argmin(d))
+            if d[i]<40 and 3<i<len(Q)-4: o.append(i)
+    return sorted(set(o))
 def roads(X,Z,H,pads):
     out=[]
     for n,w,P in ROADS:
-        e0,e1=end(P[0],out,pads),end(P[-1],out,pads); P=[e0[2] if len(e0)>2 else P[0]]+list(P[1:-1])+[e1[2] if len(e1)>2 else P[-1]]; Q=soft(P,16); y,g=profile(H,Q,.125 if w<40 else .085,n in('Star Hill Lane','Canyon Lane'),(e0[0],e1[0])); under=np.array(g)<y-9; lab,k=ndimage.label(under)
+        e0,e1=end(P[0],out,pads),end(P[-1],out,pads); P=[e0[2] if len(e0)>2 else P[0]]+list(P[1:-1])+[e1[2] if len(e1)>2 else P[-1]]; Q=soft(P,16); y,g=profile(H,Q,.125 if w<40 else .085,n in('Star Hill Lane','Canyon Lane'),(e0[0],e1[0]),joins(n,Q)); under=np.array(g)<y-9; lab,k=ndimage.label(under)
         for c in range(1,k+1):
             if (lab==c).sum()<5: under[lab==c]=False                                       # a short hollow is filled up
         under=ndimage.binary_dilation(under,iterations=1); d,hy,al=near(X,Z,Q,list(y)); _,br,_=near(X,Z,Q,list(under.astype(float))); half=w/2+12; b=np.clip(abs(H-hy)*1.5,48,190); t=sm((d-half)/b); new=(hy-.7)+(H-hy+.7)*t; keep=(br>.35)&(H<hy-5); H=np.where((d<half+b)&~keep,new,H)

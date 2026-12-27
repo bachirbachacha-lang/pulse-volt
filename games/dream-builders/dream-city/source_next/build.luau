@@ -55,6 +55,10 @@ local traffic = serde.decode("json", fs.readFile("out/traffic.json"))
 for _, p in traffic.parts do
 	table.insert(d.parts, p)
 end
+-- and so are the trees, rocks and crops of the open land
+for _, p in (serde.decode("json", fs.readFile("out/wild.json")) :: any).parts do
+	table.insert(d.parts, p)
+end
 for _, p in d.parts do
 	-- the cars in the show room stand next to the building, not in it
 	p.path = p.path:gsub("^DreamDrive/(%a+)/(Car#?%d*)", "DreamDrive/%1Cars/%2")
@@ -285,7 +289,7 @@ end
 for path, m in folders do
 	local group = path:match("^Streets/([^/#]+)$") or path:match("^DreamBay/([^/#]+)$")
 	local top, part = path:match("^([^/]+)/([^/#]+)$")
-	if group and GROUND[group] or path == "BayRides" then
+	if group and GROUND[group] or path == "BayRides" or path == "Horizon" then
 		-- the ground, the sea and the trains, planes and boats that follow a route
 		try(m, "ModelStreamingMode", E.ModelStreamingMode.Persistent)
 	elseif top and VEHICLES[top] and not part:find("Cars$") and part ~= "Boats" and part ~= "KartTrack" then
@@ -310,6 +314,8 @@ for _, f in fs.readDir("src/shared") do
 end
 folders.TrafficCars.Parent = shared
 folders.TrafficCars:SetAttribute("Building", nil)
+folders.WildThings.Parent = shared
+folders.WildThings:SetAttribute("Building", nil)
 local remotes = I.new("Folder")
 remotes.Name = "Remotes"
 for _, name in { "Move", "Toast", "Show", "Fx", "PoolPlay", "Answer", "GetUp", "PoolShot", "Ask", "Car" } do
