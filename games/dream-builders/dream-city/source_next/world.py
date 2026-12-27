@@ -42,8 +42,8 @@ ROADS=[('West Road',44,[(-306,94),(-360,97),(-520,120),(-760,176),(-1100,190),(-
        ('Valley Road',44,[(-130,1400),(-300,1440),(-640,1440),(-860,1330),(-1160,1240),(-1440,1300),(-1560,1450),(-1640,1660),(-1800,1900)]),
        ('Vine Road',44,[(-2060,2160),(-2300,2140),(-2560,1960),(-2820,1700),(-3100,1450),(-3180,1000),(-3080,500),(-2960,120),(-2850,-120)]),
        ('Lake Lane',30,[(-1150,-1790),(-1060,-1700),(-800,-1560),(-790,-1300),(-940,-1120)]),
-       ('Canyon Lane',30,[(-1640,170),(-1620,60),(-1650,-70),(-1710,-200),(-1800,-310),(-1930,-360),(-2030,-322),(-2060,-236)]),
-       ('Star Hill Lane',30,[(-700,-1722),(-712,-1790),(-760,-1900),(-800,-2010)]+winding(-825,-2260,86,196,0,-266,9)[::-1]+[(-745,-2246)]),
+       ('Canyon Lane',30,[(-1640,170),(-1600,50),(-1560,-110),(-1590,-280),(-1700,-400),(-1850,-420),(-1950,-345),(-1990,-250),(-2060,-236)]),
+       ('Star Hill Lane',30,[(-700,-1722),(-712,-1790),(-760,-1900),(-800,-2010)]+winding(-825,-2260,138,214,-12,-266,9)[::-1]+[(-745,-2246)]),
        # short drives from the road into the places next to it
        ('Speedway Drive',30,[(-1300,193),(-1300,234)]),('Fuel Drive 1',30,[(-976,184),(-976,156)]),('Fuel Drive 2',30,[(-884,181),(-884,156)]),('Fuel Drive 3',30,[(-1530,-1846),(-1530,-1874)]),('Fuel Drive 4',30,[(-1430,-1828),(-1430,-1874)]),
        ('Fuel Drive 5',30,[(-572,1440),(-572,1400)]),('Fuel Drive 6',30,[(-468,1440),(-468,1400)]),('Farm Drive',30,[(-1160,1240),(-1160,1294)]),('Park Drive',30,[(-340,1440),(-340,1504)]),('Ski Drive',30,[(-2580,-1766),(-2580,-1794)]),
@@ -206,7 +206,7 @@ def roads(X,Z,H,pads):
     for n,w,P in ROADS:
         e0,e1=end(P[0],out,pads),end(P[-1],out,pads); P=[e0[2] if len(e0)>2 else P[0]]+list(P[1:-1])+[e1[2] if len(e1)>2 else P[-1]]; Q=soft(P,16); y,g=profile(H,Q,.125 if w<40 else .085,n in('Star Hill Lane','Canyon Lane'),(e0[0],e1[0]),joins(n,Q)); under=np.array(g)<y-9; lab,k=ndimage.label(under)
         for c in range(1,k+1):
-            if (lab==c).sum()<5: under[lab==c]=False                                       # a short hollow is filled up
+            if (lab==c).sum()<5 or n=='Star Hill Lane': under[lab==c]=False                 # a short hollow is filled up, and the lane round the hill lies on a wide bank
         under=ndimage.binary_dilation(under,iterations=1); d,hy,al=near(X,Z,Q,list(y)); _,br,_=near(X,Z,Q,list(under.astype(float))); half=w/2+12; b=np.clip(abs(H-hy)*1.5,48,190); t=sm((d-half)/b); new=(hy-.7)+(H-hy+.7)*t; keep=(br>.35)&(H<hy-5); H=np.where((d<half+b)&~keep,new,H)
         out.append(dict(name=n,w=w,P=[(round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)) for p,v in zip(Q,y)],bridge=[bool(v) for v in under],ends=[e0[1],e1[1]]))
     return H,out

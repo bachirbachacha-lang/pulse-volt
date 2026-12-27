@@ -31,7 +31,7 @@ if job == "check" then
 				local h = World.height(thing.x, thing.z)
 				if thing.name ~= "RoadPost" then
 					if World.clear(thing.x, thing.z) < 8.9 then wrong("on a road or in a town", thing) end
-					if math.abs(h - thing.y) > 1.7 then wrong("not on the ground", thing) end
+					if math.abs(h - thing.y) > (if kind:find("Rock") then 3.7 else 1.7) then wrong("not on the ground", thing) end
 					if h < World.SEA - 0.71 then wrong("in the water", thing) end
 				elseif math.abs(h - thing.y) > 1 then wrong("a post in the air", thing) end
 				if thing.x < World.X0 + i * 64 - 20 or thing.x > World.X0 + i * 64 + 84 then wrong("outside of its cell", thing) end

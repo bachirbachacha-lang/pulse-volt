@@ -274,10 +274,12 @@ def edge(b):
         for j in range(5): [b.box(x0-q*(i+1),x0-q*i,-30,2,-4096+1638.4*j,-4096+1638.4*(j+1),'leaf','FarLand',hx='#6f8a5a',**n) for i in range(2)]
         # mountains far behind the land: each one is a pair of wedges, bluish because so much air is in between
         def far(x,z,turn,w,h,c):
-            with b.at(x,0,z,turn=turn): [b.add([s_*w*.25,h/2-20,0],[r.uniform(700,1100),h,w*.5],'rock','Wedge',yaw(90*s_),'FarMountain',hx=tint(c,r.uniform(.94,1.05)),**n) for s_ in(-1,1)]
-        for i in range(17): far(-7200+520*i+r.uniform(-120,120),-6100+r.uniform(-500,500),r.uniform(-14,14),r.uniform(1300,1950),r.uniform(420,900),'#8796a6')
-        for i in range(15): far(-6900+r.uniform(-500,300),-4300+620*i+r.uniform(-120,120),90+r.uniform(-14,14),r.uniform(1300,1950),r.uniform(380,860),'#8b98a5')
-        for i in range(13): far(-6600+560*i+r.uniform(-120,120),6200+r.uniform(-300,500),r.uniform(-14,14),r.uniform(1200,1900),r.uniform(260,560),'#8c9c98')
+            with b.at(x,0,z,turn=turn):
+                for k in range(3):
+                    q,f=(0,1.) if k==0 else (r.uniform(.22,.40)*w*(1 if k==1 else -1),r.uniform(.42,.74)); u=w*(.62 if k==0 else .5); [b.add([q+s_*u*.25,h*f/2-20,r.uniform(-160,160)],[r.uniform(500,900),h*f,u*.5],'rock','Wedge',yaw(90*s_),'FarMountain',hx=tint(c,r.uniform(.96,1.04)),**n) for s_ in(-1,1)]
+        for i in range(17): far(-7200+520*i+r.uniform(-120,120),-6100+r.uniform(-500,500),r.uniform(-14,14),r.uniform(1300,1950),r.uniform(420,900),'#93a3b3')
+        for i in range(15): far(-6900+r.uniform(-500,300),-4300+620*i+r.uniform(-120,120),90+r.uniform(-14,14),r.uniform(1300,1950),r.uniform(380,860),'#97a5b2')
+        for i in range(13): far(-6600+560*i+r.uniform(-120,120),6200+r.uniform(-300,500),r.uniform(-14,14),r.uniform(1200,1900),r.uniform(260,560),'#98a8a6')
 def highway(b):
     load(); b.start=(-420,150)
     for w in WAYS:

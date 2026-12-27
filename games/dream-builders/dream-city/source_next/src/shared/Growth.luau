@@ -158,6 +158,9 @@ function Growth.cell(i: number, j: number): Cell
 				if World.clear(mx, mz) > 16 then
 					local west, east = World.height(mx - 8, mz), World.height(mx + 8, mz)
 					local lean = math.atan2(east - west, 16)
+					if math.abs(east + west - 2 * World.height(mx, mz)) > 1.3 or math.abs(east - west) > 6 then
+						continue -- too crooked for a field
+					end
 					for _, dz in { -4, 4 } do
 						local y = (World.height(mx - 6, mz + dz) + World.height(mx + 6, mz + dz)) / 2
 						table.insert(rows, { name = crop, x = mx, y = y, z = mz + dz, turn = 0, lean = lean, side = 0, far = false })
@@ -208,7 +211,7 @@ function Growth.cell(i: number, j: number): Cell
 			table.insert(things, {
 				name = name,
 				x = x,
-				y = y - math.min(1.6, 1.4 * steep * (if lies then 0.2 else 1)),
+				y = y - (if name:find("Rock") then math.min(3.6, 0.3 + 3.4 * steep) else math.min(1.6, 1.4 * steep * (if lies then 0.2 else 1))),
 				z = z,
 				turn = turn * 2 * math.pi,
 				lean = if lies then math.atan2(dx, 4) else 0,

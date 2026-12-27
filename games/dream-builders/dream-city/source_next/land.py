@@ -9,6 +9,9 @@ def smooth(t): t=np.clip(t,0,1); return t*t*(3-2*t)
 def noise(x,z):
     i=np.floor(x); j=np.floor(z); u=smooth(x-i); v=smooth(z-j); a,b,c,d=dice(i,j),dice(i+1,j),dice(i,j+1),dice(i+1,j+1); return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v
 def outside(r,x,z): dx=np.maximum(np.maximum(r[0]-x,0),x-r[1]); dz=np.maximum(np.maximum(r[2]-z,0),z-r[3]); return np.sqrt(dx*dx+dz*dz)
+def toroad(x,z):
+    """how far it is to the roads that leave the two cities: there are no rocky hills there"""
+    w=np.where(x<0,abs(z-94+(306+x)*.16),1e9); s_=np.where(z>90,np.where(z<470,abs(x+435),abs(x+900-z)*.7),1e9); n=np.where(z<0,np.minimum(abs(x-126),abs(x-785)),1e9); return np.minimum(np.minimum(w,s_),n)
 def height(x,z):
     """(height, kind) of the desert: 0 sand, 1 rock, 2 a track of hard earth"""
     x=A(x,float); z=A(z,float); far=np.minimum(outside(CITY,x,z),outside(BAYR,x,z)); op=smooth((far-6)/120)*smooth((896-x)/150)
@@ -18,7 +21,7 @@ def height(x,z):
     for ax,az,r,dp in PONDS: low=low-dp*smooth((1-np.sqrt((x-ax)**2+(z-az)**2)/r)/.9)
     u,v=x*.87+z*.5,z*.87-x*.5; bend=26*noise(v/140+31,A(7.5)+0*v); a=1-abs(2*noise((u+bend)/118,v/300)-1); b=1-abs(2*noise((u+bend)/47+19,v/95+4)-1)
     sand=36*a*a*(.35+.65*noise(x/260+3,z/260+8))+7*b*b+1.6*noise(x/17,z/17)
-    border=far+150*(noise(x/90+13,z/90+77)-.5)+60*(noise(x/31,z/31+5)-.5); hills=smooth((border-260)/110)*smooth((noise(x/165+50,z/165+20)-.5)/.09); high=40+58*noise(x/110+5,z/110+60); w=high*hills/13; l=np.floor(w); rock=np.where(hills>0,13*(l+smooth((w-l-.55)/.45))+3*noise(x/21+9,z/21),0)
+    border=far+150*(noise(x/90+13,z/90+77)-.5)+60*(noise(x/31,z/31+5)-.5); hills=smooth((border-260)/110)*smooth((noise(x/165+50,z/165+20)-.5)/.09)*smooth((toroad(x,z)-80)/120); high=40+58*noise(x/110+5,z/110+60); w=high*hills/13; l=np.floor(w); rock=np.where(hills>0,13*(l+smooth((w-l-.55)/.45))+3*noise(x/21+9,z/21),0)
     return np.where(op<=0,low,LOW+op*(sand*(1-.8*hills)+rock)),np.where(way,2,(op*rock>3.5).astype(int))
 def desert(x,z): return (x<BEACH[0])&~((x>-304)&(x<312)&(z>-592)&(z<304))&~((x>330)&(x<906)&(z>-600)&(z<440))&~((x>304)&(x<338)&(z>-116)&(z<-68))
 def beach(x,z):

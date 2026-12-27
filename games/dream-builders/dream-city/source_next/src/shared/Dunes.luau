@@ -81,6 +81,19 @@ function Dunes.height(x: number, z: number): (number, number)
 	-- rocky hills with steps, further away
 	local border = far + 150 * (noise(x / 90 + 13, z / 90 + 77) - 0.5) + 60 * (noise(x / 31, z / 31 + 5) - 0.5)
 	local hills = smooth((border - 260) / 110) * smooth((noise(x / 165 + 50, z / 165 + 20) - 0.5) / 0.09)
+	if hills > 0 then
+		-- not next to the roads that leave the two cities
+		local road = math.huge
+		if x < 0 then
+			road = math.abs(z - 94 + (306 + x) * 0.16)
+		end
+		if z > 90 then
+			road = math.min(road, if z < 470 then math.abs(x + 435) else math.abs(x + 900 - z) * 0.7)
+		elseif z < 0 then
+			road = math.min(road, math.abs(x - 126), math.abs(x - 785))
+		end
+		hills *= smooth((road - 80) / 120)
+	end
 	local rock = 0
 	if hills > 0 then
 		local high = 40 + 58 * noise(x / 110 + 5, z / 110 + 60)
