@@ -11,7 +11,7 @@ if #names > 1 and names[#names]:find("/") then
 	share, shares = tonumber(a), tonumber(b)
 	table.remove(names)
 end
-local w = W.new("../DreamBuilders_TEST_City.rbxl", { deferred = names[1] == "deferred" })
+local w = W.new(process.env.PLACE or "../DreamBuilders_TEST_City.rbxl", { deferred = names[1] == "deferred" })
 if names[1] == "deferred" then
 	table.remove(names, 1)
 end

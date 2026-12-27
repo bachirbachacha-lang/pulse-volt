@@ -103,7 +103,7 @@ def ground(b):
         x,z=r.uniform(-1710,-910),r.uniform(240,440)
         if -1600<x<-1020 and z<460: continue
         T.plant(('Palm1','Rock1','Bush1','Palm2')[i%4],x,z)
-    T.places=[('Race Track','TRACK',START+40,514,(-1700,-920,470,820),'#5a6070'),('Main Grandstand','STAND',-1330,446,(-1396,-1264,424,452),'#ff8a75')]; T.save()
+    T.places=[('Race Track','TRACK',START+40,524,(-1700,-920,470,820),'#5a6070'),('Main Grandstand','STAND',-1330,418,(-1396,-1264,424,452),'#ff8a75')]; T.save()
 def pits(b):
     """the pit building: six garages, a hall with the clock, stairs up to a lounge and a long balcony over the start"""
     b.start=(0,-14); w,d=228,44; x0=-w/2; W2=dict(sto='whiteboard',sti='wall',fr='steel'); C=('red','navyp','mustard','green','coral','teal')

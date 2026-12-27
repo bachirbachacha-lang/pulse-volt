@@ -9,9 +9,11 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Clock = require(city.Clock)
+local Config = require(city.Config)
 local Particles = require(city.Particles)
 local Places = require(city.Places)
 local Sounds = require(city.Sounds)
+local World = require(city.World)
 local Remotes = city.Remotes
 local Ui = require(script.Parent.Ui)
 
@@ -45,6 +47,50 @@ local function myCar(): (Model?, BasePart?, VehicleSeat?)
 end
 
 local SEA = -4 -- the top of the sea
+-- keeps a boat on the water: the sea, the lake and the river. It slides along the shore and never drives up on the land
+local function shore(at: Vector3, flow: Vector3, half: number): Vector3
+	if not Config.RealGround then
+		-- without the big land there is only the square of sea in front of the beach
+		local sea = Places.sea
+		local x = (if at.X < sea.x0 then sea.x0 - at.X elseif at.X > sea.x1 then sea.x1 - at.X else 0)
+		local z = (if at.Z < sea.z0 then sea.z0 - at.Z elseif at.Z > sea.z1 then sea.z1 - at.Z else 0)
+		return Vector3.new(if x ~= 0 and flow.X * x < 0 then x * 1.5 else flow.X, 0, if z ~= 0 and flow.Z * z < 0 then z * 1.5 else flow.Z)
+	end
+	if not World.sails(at.X, at.Z) then
+		-- too shallow: gently back to where the ground goes down, or to the inside of the map
+		local dx = (World.height(at.X - 8, at.Z)) - (World.height(at.X + 8, at.Z))
+		local dz = (World.height(at.X, at.Z - 8)) - (World.height(at.X, at.Z + 8))
+		local middle = Vector3.new((World.X0 + World.X1) / 2 - at.X, 0, (World.Z0 + World.Z1) / 2 - at.Z)
+		local closed = at.X < World.X0 + 100 or at.X > World.X1 - 100 or at.Z < World.Z0 + 100 or at.Z > World.Z1 - 100
+		local down = if closed then middle else Vector3.new(dx, 0, dz)
+		if down.Magnitude < 1e-3 then
+			return flow * 0.5
+		end
+		local out = down.Unit
+		return if flow:Dot(out) > 7 then flow else out * 7
+	end
+	local quick = flow.Magnitude
+	if quick < 0.5 then
+		return flow
+	end
+	local far = half * 0.8 + quick * 0.22
+	local function free(way: Vector3): boolean
+		local there = at + way * far
+		return World.sails(there.X, there.Z)
+	end
+	if free(flow / quick) then
+		return flow
+	end
+	local x, z = Vector3.new(flow.X, 0, 0), Vector3.new(0, 0, flow.Z)
+	local first, second = if math.abs(flow.X) > math.abs(flow.Z) then x else z, if math.abs(flow.X) > math.abs(flow.Z) then z else x
+	for _, part in { first, second } do
+		if part.Magnitude > 0.5 and free(part.Unit) then
+			return part
+		end
+	end
+	return Vector3.zero
+end
+
 local rock = 0
 local function sail(chassis: BasePart, seat: VehicleSeat, dt: number): number
 	local cf, v = chassis.CFrame, chassis.AssemblyLinearVelocity
@@ -74,16 +120,8 @@ local function sail(chassis: BasePart, seat: VehicleSeat, dt: number): number
 	local wave = 0.14 * math.sin(rock * 1.6) + 0.35 * quick * math.sin(rock * 5.3)
 	local height = SEA + chassis.Size.Y / 2 - (chassis:GetAttribute("Low") or 1.2) + wave
 	local flow = ahead * forward + right * sideways
-	-- the buoys: here the open sea begins
-	local sea, at = Places.sea, chassis.Position
-	local x = (if at.X < sea.x0 then sea.x0 - at.X elseif at.X > sea.x1 then sea.x1 - at.X else 0)
-	local z = (if at.Z < sea.z0 then sea.z0 - at.Z elseif at.Z > sea.z1 then sea.z1 - at.Z else 0)
-	if x ~= 0 and flow.X * x < 0 then
-		flow = Vector3.new(x * 1.5, 0, flow.Z)
-	end
-	if z ~= 0 and flow.Z * z < 0 then
-		flow = Vector3.new(flow.X, 0, z * 1.5)
-	end
+	local at = chassis.Position
+	flow = shore(at, flow, chassis.Size.Z / 2)
 	chassis.AssemblyLinearVelocity = flow + Vector3.new(0, math.clamp((height - at.Y) * 6, -40, 24), 0)
 	-- the bow comes up when it goes fast, and it leans into the bend
 	local want = CFrame.lookAlong(at, ahead) * CFrame.Angles(0.13 * quick * math.sign(forward) + 0.02 * math.sin(rock * 1.3), 0, -0.3 * steer * quick + 0.02 * math.sin(rock * 1.1))

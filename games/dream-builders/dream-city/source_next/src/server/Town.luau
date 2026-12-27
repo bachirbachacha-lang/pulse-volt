@@ -7,6 +7,7 @@ local Clock = require(city.Clock)
 local Places = require(city.Places)
 local RideMath = require(city.RideMath)
 local Kit = require(script.Parent.Kit)
+local Land = require(script.Parent.Land)
 local Remotes = city.Remotes
 
 local uses = Kit.uses
@@ -151,6 +152,15 @@ function Town.travel(player: Player, index: number)
 		task.wait(0.25)
 	end
 	local spot = Vector3.new(place.doorX, place.doorY + 3.4, place.doorZ)
+	-- the big land is written while the game starts. If this place is not there yet, it comes next
+	if not Land.ready(spot) then
+		Land.hurry(spot, 320)
+		Kit.toast(player, "One moment, " .. place.name .. " is being built ...")
+		local started = os.clock()
+		while not Land.ready(spot) and os.clock() - started < 15 do
+			task.wait(0.1)
+		end
+	end
 	pcall(function()
 		player:RequestStreamAroundAsync(spot, 4)
 	end)

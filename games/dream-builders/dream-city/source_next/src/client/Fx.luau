@@ -364,6 +364,165 @@ function effects.lift(pad, times)
 	end)
 end
 
+-- Gas stations ------------------------------------------------------------------------------------------------
+-- a hose from the pump to the car, and the numbers on the pump run up
+function effects.fuel(pump, data)
+	local chassis: any = if type(data) == "table" then data.car else nil
+	local seconds = if type(data) == "table" and type(data.seconds) == "number" then data.seconds else 3
+	play(pump, "water", 1.5, 0.6, seconds)
+	play(pump, "click", 0.8, 1)
+	if typeof(chassis) == "Instance" and chassis:IsA("BasePart") then
+		-- the filler cap is at the back of the car, on the side of the pump
+		local side = if chassis.CFrame:PointToObjectSpace(pump.Position).X > 0 then 1 else -1
+		local from, to = Instance.new("Attachment"), Instance.new("Attachment")
+		from.Position = Vector3.new(0, -pump.Size.Y / 2 - 1, 0)
+		from.Parent = pump
+		to.Position = Vector3.new(side * (chassis.Size.X / 2 + 0.1), chassis.Size.Y / 2, chassis.Size.Z * 0.3)
+		to.Parent = chassis
+		local hose = Instance.new("RopeConstraint")
+		hose.Attachment0, hose.Attachment1 = from, to
+		hose.Visible = true
+		hose.Thickness = 0.22
+		hose.Color = BrickColor.new("Black")
+		hose.Length = (from.WorldPosition - to.WorldPosition).Magnitude * 1.22
+		hose.Parent = pump
+		for _, thing in { from, to, hose } :: { Instance } do
+			Debris:AddItem(thing, seconds)
+		end
+	end
+	local gui = pump:FindFirstChild("Count")
+	if gui then
+		gui:Destroy()
+	end
+	local screen = Instance.new("SurfaceGui")
+	screen.Name = "Count"
+	screen.Face = if pump.CFrame:VectorToWorldSpace(Vector3.zAxis):Dot((workspace.CurrentCamera :: Camera).CFrame.Position - pump.Position) > 0 then Enum.NormalId.Back else Enum.NormalId.Front
+	screen.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	screen.PixelsPerStud = 60
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.TextColor3 = Color3.fromRGB(255, 255, 255)
+	label.TextScaled = true
+	label.Font = Enum.Font.GothamBold
+	label.Text = "0"
+	label.Parent = screen
+	screen.Parent = pump
+	animate(seconds, function(u)
+		label.Text = string.format("%d%%", math.floor(100 * u + 0.5))
+	end)
+	Debris:AddItem(screen, seconds + 4)
+end
+
+-- the car wash: the brushes turn, water and foam come out of the nozzles
+function effects.carwash(spot, data)
+	local seconds = if type(data) == "number" then data else 6
+	local brushes = {}
+	for _, brush in siblings(spot, "WashBrush", 40) do
+		brushes[brush] = hold(brush)
+	end
+	local nozzles = siblings(spot, "WashNozzle", 40)
+	play(spot, "water", 0.9, 1.2, seconds)
+	play(spot, "bubbles", 0.7, 0.8, seconds)
+	local last = -1
+	animate(seconds, function(u, age)
+		-- slowly at first and at the end
+		local turn = 9 * (age - 0.5 * math.min(age, 1)) * math.min(1, (1 - u) * 8 + 0.2)
+		for brush, home in brushes do
+			brush.CFrame = home * CFrame.Angles(0, turn, 0)
+		end
+		local beat = math.floor(age * 3)
+		if beat ~= last and u < 0.92 then
+			last = beat
+			for i, nozzle in nozzles do
+				if (i + beat) % 3 == 0 then
+					burst(nozzle, if (i + beat) % 2 == 0 then "bubbles" else "splash", 5)
+				end
+			end
+		end
+	end, function()
+		for brush in brushes do
+			release(brush)
+		end
+	end)
+end
+
+-- the car lift: the plate and the car on it, softly up or down
+function effects.carlift(plate, data)
+	if type(data) ~= "table" or typeof(data.push) ~= "Vector3" then
+		return
+	end
+	local seconds = if type(data.seconds) == "number" then data.seconds else 2
+	local from = plate.CFrame
+	local car: any = data.car
+	local pivot = if typeof(car) == "Instance" and car:IsA("Model") then car:GetPivot() else nil
+	play(plate, "wind", 1.8, 1, seconds)
+	animate(seconds, function(u)
+		local push = data.push * (u * u * (3 - 2 * u))
+		plate.CFrame = from + push
+		if pivot and car.Parent then
+			car:PivotTo(pivot + push)
+		end
+	end, function()
+		play(plate, "thud", 0.9, 0.6)
+	end)
+end
+
+-- the lucky wheel: turns a few times and stops with the chosen field under the pointer
+local wheelTurns: { [Instance]: { homes: { [BasePart]: CFrame }, angle: number, centre: CFrame } } = {}
+function effects.prizewheel(spot, data)
+	local group = if spot.Parent then spot.Parent:FindFirstChild("Wheel") else nil
+	local disc = if group then group:FindFirstChild("Wheel") else nil
+	if not group or not disc or not disc:IsA("BasePart") or type(data) ~= "table" or type(data.field) ~= "number" then
+		return
+	end
+	local one = wheelTurns[group]
+	if not one then
+		-- the middle of the wheel, looking along its axle; the round part is a cylinder, and that lies along its own X
+		one = { homes = {}, angle = 0, centre = CFrame.lookAt(disc.Position, disc.Position + disc.CFrame.RightVector) }
+		wheelTurns[group] = one
+	end
+	local field: BasePart?
+	for _, part in group:GetChildren() do
+		if part:IsA("BasePart") then
+			if not one.homes[part] then
+				one.homes[part] = one.centre * CFrame.Angles(0, 0, -one.angle) * one.centre:Inverse() * part.CFrame
+			end
+			if part:GetAttribute("Field") == data.field then
+				field = part
+			end
+		end
+	end
+	if not field then
+		return
+	end
+	local seconds = if type(data.seconds) == "number" then data.seconds else 4.5
+	-- how far this field has to turn to stand at the top
+	local at = one.centre:PointToObjectSpace(one.homes[field].Position)
+	local goal = math.pi / 2 - math.atan2(at.Y, at.X)
+	local from = one.angle
+	local way = (goal - from) % (2 * math.pi) + 2 * math.pi * 4
+	local pegs = 0
+	animate(seconds, function(u)
+		local angle = from + way * (1 - (1 - u) ^ 3)
+		one.angle = angle
+		local turn = one.centre * CFrame.Angles(0, 0, angle) * one.centre:Inverse()
+		for part, home in one.homes do
+			part.CFrame = turn * home
+		end
+		-- the pointer clicks on every peg
+		local now = math.floor(angle / (math.pi / 6))
+		if now ~= pegs then
+			pegs = now
+			play(spot, "click", 1.5, 0.5)
+		end
+	end, function()
+		one.angle = goal
+		burst(spot, "confetti", 40, Vector3.new(0, 3, 0))
+		tune(spot, { 4, 7, 11, 16 }, 0.08)
+	end)
+end
+
 function effects.print(tray)
 	local paper = Instance.new("Part")
 	paper.Name = "Paper"

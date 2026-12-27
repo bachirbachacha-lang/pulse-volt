@@ -9,7 +9,7 @@ local deferred = names[1] == "deferred"
 if deferred then
 	table.remove(names, 1)
 end
-local w = W.new("../DreamBuilders_TEST_City.rbxl", { deferred = deferred, reach = if names[1] == "bigland" then 9999 else nil })
+local w = W.new(process.env.PLACE or "../DreamBuilders_TEST_City.rbxl", { deferred = deferred, reach = if names[1] == "bigland" then 9999 else nil })
 local spots = serde.decode("json", fs.readFile("out/spots.json"))
 for _, s in w.services.ServerScriptService.children do
 	w:run(w.server, s)

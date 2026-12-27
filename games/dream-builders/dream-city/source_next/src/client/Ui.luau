@@ -412,7 +412,7 @@ local function worldPicture(map: Frame)
 end
 
 -- the page of the whole world: press a town to look at its own map
-local function worldPage(body: Frame, open: (which: number) -> ()): Frame
+local function worldPage(body: Frame, choose: (which: number) -> ()): Frame
 	local page = make("Frame", { Name = "Page", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, body)
 	local holder = make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(0.7, -8, 1, 0) }, page)
 	local map = make("Frame", { Name = "World", BackgroundColor3 = DEEP, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ClipsDescendants = true }, holder)
@@ -437,10 +437,10 @@ local function worldPage(body: Frame, open: (which: number) -> ()): Frame
 		make("UIStroke", { Color = Color3.fromRGB(26, 32, 48), Thickness = 1.5 }, spot)
 		words(spot, tostring(i), UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.8), 17, { Font = BOLD, TextColor3 = Color3.fromRGB(26, 32, 48), ZIndex = 5 })
 		spot.Activated:Connect(function()
-			open(i)
+			choose(i)
 		end)
 		local button = Ui.button(frame, one.name, UDim2.new(), UDim2.new(), function()
-			open(i)
+			choose(i)
 		end, { LayoutOrder = i })
 		local name = button:FindFirstChildOfClass("TextLabel")
 		if name then

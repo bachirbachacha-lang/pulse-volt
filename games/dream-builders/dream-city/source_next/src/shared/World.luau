@@ -356,6 +356,15 @@ function World.open(x0: number, z0: number, size: number): boolean
 	return true
 end
 
+-- can a boat float here? The water must be deep enough, and the edge of the map is closed
+function World.sails(x: number, z: number): boolean
+	if x < X0 + 100 or x > World.X1 - 100 or z < Z0 + 100 or z > World.Z1 - 100 then
+		return false
+	end
+	World.load()
+	return (World.height(x, z)) < World.SEA - 1.4
+end
+
 -- is this place inside the map?
 function World.inside(x: number, z: number): boolean
 	return x > X0 and x < World.X1 and z > Z0 and z < World.Z1

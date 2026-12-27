@@ -245,6 +245,21 @@ function Kit.all(group: Instance?, name: string): { BasePart }
 	return found
 end
 
+-- the car that stands at a place (a paint box, a petrol pump): its model and its chassis
+function Kit.carAt(place: Vector3, distance: number, high: number?): (Model?, BasePart?)
+	local best: Model?, base: BasePart?, close = nil, nil, distance
+	for _, chassis in CollectionService:GetTagged("DreamCar") do
+		local model = chassis.Parent
+		if chassis:IsA("BasePart") and model and model:IsA("Model") and chassis:GetAttribute("Boat") ~= true then
+			local d = ((chassis.Position - place) * Vector3.new(1, 0, 1)).Magnitude
+			if d < close and math.abs(chassis.Position.Y - place.Y) < (high or 8) then
+				best, base, close = model, chassis, d
+			end
+		end
+	end
+	return best, base
+end
+
 -- the building a part belongs to
 function Kit.building(part: Instance): Instance?
 	local up = part.Parent

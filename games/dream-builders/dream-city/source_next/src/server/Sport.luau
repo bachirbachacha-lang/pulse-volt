@@ -185,16 +185,7 @@ local COLOURS: { { string } } = {
 	{ "Candy pink", "#f3b9c9" },
 }
 local function carOn(spot: BasePart): Model?
-	local best: Model?, distance = nil, 13
-	for _, chassis in CollectionService:GetTagged("DreamCar") do
-		if chassis:IsA("BasePart") and chassis.Parent and chassis.Parent:IsA("Model") then
-			local d = ((chassis.Position - spot.Position) * Vector3.new(1, 0, 1)).Magnitude
-			if d < distance and math.abs(chassis.Position.Y - spot.Position.Y) < 8 then
-				best, distance = chassis.Parent, d
-			end
-		end
-	end
-	return best
+	return (Kit.carAt(spot.Position, 13))
 end
 
 uses.paintcar = {

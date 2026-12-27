@@ -51,18 +51,20 @@ def scooter(b,paint='paint_red',name='Snow Scooter'):
         for k,x,z in(('FL',-1.4,-3.2),('FR',1.4,-3.2),('RL',-.8,3.2),('RR',.8,3.2)): b.cyl(x,.9,z,1.8,.4,'tyre','x','Wheel_'+k,nc=1,tr=1)
 def igloo(b):
     """a round house of snow blocks with a small tunnel. Inside: a fur rug, cushions, a lamp"""
-    R=8.4; T=1.0; F=[0,17,34,51,68]
+    R=10.6; T=1.0; F=[0,17,34,51,68]
     with b.group('SnowHouse'):
         for k,(p,q) in enumerate(zip(F,F[1:])):
-            a0,a1=math.radians(p),math.radians(q); n=(15,15,12,8)[k]; w=2*math.pi*R*math.cos(a0)/n
+            a0,a1=math.radians(p),math.radians(q); n=(19,18,15,10)[k]; w=2*math.pi*R*math.cos(a0)/n
             for i in range(n):
                 a=360*(i+.5*(k%2))/n; v=(a+180)%360-180
-                if abs(v)<(26 if k<2 else 0): continue
+                if abs(v)<(26,26,20,0)[k]: continue
                 with b.at(0,0,0,turn=a): b.slope(-w/2+.05,w/2-.05,-R*math.cos(a0),R*math.sin(a0)+.1,-R*math.cos(a1),R*math.sin(a1)+.1,T,'snow','SnowBlock',hx=('#f4f9fc','#e9f1f7','#ffffff')[(i+k)%3])
-        b.cyl(0,R*math.sin(math.radians(68))+.25,0,6.9,1.0,'snow',name='SnowTop')
-        for i,a in enumerate((8,36,64,92,120,148,172)):                                         # the tunnel
-            for z in(-12.2,-10.0,-7.9): c,s=math.cos(math.radians(a)),math.sin(math.radians(a)); b.add([3.9*c,.2+5.0*s,z],[.9,2.35,2.1],'snow',R=turn3(0,0,a),name='SnowBlock',hx=('#eef5fa','#ffffff')[(i+int(z))%2])
-        b.box(-3.4,3.4,-.12,0,-13.4,-6,'snow','SnowFloor'); b.cyl(0,-.06,0,16,.12,'snow',name='SnowFloor'); P(b,0,1,'F',rug,8,7,'cream','sand'); [P(b,x,z,f,floorcushion,c) for x,z,f,c in((-4.4,1,'R','aqua'),(4.4,1,'L','coral'),(0,4.6,'F','mustard'))]; b.cyl(0,.9,1,1.6,1.8,'oakw',name='LowTable'); b.cyl(0,2.2,1,.7,.8,'neon_amber',name='LampGlow',nc=1,light=[18,1.2]); [b.oval(x,.7,z,2.2,1.6,1.7,'fur_white','FurRoll') for x,z in((-5,4.6),(5,4.4))]
+        b.cyl(0,R*math.sin(math.radians(68))+.25,0,8.6,1.0,'snow',name='SnowTop')
+        for m,z in enumerate((-15.4,-13.1,-10.8)):                                              # the tunnel, high enough to walk through
+            for s in(-1,1): [b.box(s*3.9-.45,s*3.9+.45,1.7*j-.1,1.7*(j+1)-.1,z-1.15,z+1.15,'snow','SnowBlock',hx=('#eef5fa','#ffffff')[(j+m)%2]) for j in(0,1)]
+            for i,a in enumerate((15,45,75,105,135,165)): c,s=math.cos(math.radians(a)),math.sin(math.radians(a)); b.add([3.9*c,3.3+3.9*s,z],[.9,2.2,2.3],'snow',R=turn3(0,0,a),name='SnowBlock',hx=('#eef5fa','#ffffff')[(i+m)%2])
+        [b.oval(s*5.1,.7,-9.6,2.4,2.8,2.4,'snow','SnowHeap',nc=0) for s in(-1,1)]
+        b.box(-3.4,3.4,-.12,0,-16.6,-8,'snow','SnowFloor'); b.cyl(0,-.06,0,20.4,.12,'snow',name='SnowFloor'); P(b,0,1,'F',rug,8,7,'cream','sand'); [P(b,x,z,f,floorcushion,c) for x,z,f,c in((-4.4,1,'R','aqua'),(4.4,1,'L','coral'),(0,4.6,'F','mustard'))]; b.cyl(0,.9,1,1.6,1.8,'oakw',name='LowTable'); b.cyl(0,2.2,1,.7,.8,'neon_amber',name='LampGlow',nc=1,light=[18,1.2]); [b.oval(x,.7,z,2.2,1.6,1.7,'fur_white','FurRoll') for x,z in((-5,4.6),(5,4.4))]
 def floorcushion(b,c): b.box(-1.3,1.3,0,.7,-1.2,1.2,c,'FloorCushion',mat='Fabric'); b.seat(-1.1,1.1,.68,.8,-1,1,c)
 def bigfir(b,h=40):
     """the village fir: very tall, with coloured lamps and a snow star on top"""
@@ -114,7 +116,7 @@ def ground(b):
         [b.box(-2706+s*11-.4,-2706+s*11+.4,-.6,13,-1996.4,-1995.6,'red','GatePost') for s in(-1,1)]; b.sign(-2706,11.6,-1996.2,21,2.8,'FINISH',st='red',color='#ffffff',d=.3);
         with b.at(-2706,11.6,-1995.8,'B'): b.sign(0,0,0,21,2.8,'PEAK RUN',st='red',color='#ffffff',d=.12)
         [hay(b,-2706+s*(14+.6*k),-.4,-1990+4.6*k,90) for s in(-1,1) for k in range(5)]; [hay(b,-2722+4.6*k,-.4,-1962,0) for k in(0,1,6,7)]; [P(b,-2706+s*21,-1984,'F',flagpole_,c) for s,c in((-1,'aqua'),(1,'petal_yellow'))]; P(b,-2684,-1972,'R',skirack,6,y=-.3); P(b,-2684,-1986,'R',lambda k:[k.group('x') and None or sledge(k,-3.4+3.4*i,c) for i,c in enumerate(('red','aqua','lime'))],y=-.3)
-    with b.group('SnowPlay'): P(b,-2470,-1990,'F',igloo,y=-.3); P(b,-2448,-1984,'F',snowman,'lime',1.2,y=-.3); P(b,-2492,-1984,'F',campfire,6,6.5,y=-.3); P(b,-2446,-1968,'L',parkbench,y=-.3)
+    with b.group('SnowPlay'): P(b,-2470,-1986,'F',igloo,y=-.3); P(b,-2448,-1984,'F',snowman,'lime',1.2,y=-.3); P(b,-2492,-1984,'F',campfire,6,6.5,y=-.3); P(b,-2446,-1968,'L',parkbench,y=-.3)
     with b.group('Cars'):
         for i,(k,p) in enumerate((('suv','paint_blue'),('pickup','paint_white'),('suv','paint_orange'),('hatch','paint_green'))):
             with b.at(-2638+18*i+(56 if i>1 else 0),-.6,-1870,turn=0): car(b,k,p,'cream')
@@ -134,7 +136,7 @@ def ground(b):
         x,z=r.uniform(-2756,-2424),r.uniform(-2008,-1794)
         if any(q[0]-7<x<q[1]+7 and q[2]-7<z<q[3]+7 for q in T.keep+[(-2745,-2663,-1953,-1866),(-2645,-2500,-1975,-1836),(-2734,-2676,-2010,-1954),(-2606,-2554,-1850,-1790),(-2676,-2630,-1998,-1970),(-2508,-2424,-1962,-1882),(-2754,-2672,-1852,-1804),(-2494,-2422,-1866,-1812),(-2504,-2436,-2008,-1962),(-2624,-2556,-2008,-1970)]): continue
         T.plant(('SnowPine1','SnowPine2','SnowPine1','SnowRock1')[i%4],x,z)
-    T.places=[('Peak Square','SQUARE',-2560,-1912,(-2640,-2524,-1960,-1884),'#dcd2c0'),('Outdoor Ice Rink','ICE RINK',-2704,-1890,(-2740,-2668,-1948,-1896),'#cfeef8'),('End of the Peak Run','RUN',-2706,-1966,(-2722,-2690,-2004,-1964),'#ffffff'),('Snow House','SNOW HOUSE',-2470,-2004,(-2480,-2460,-1998,-1980),'#e8f2f8')]
+    T.places=[('Peak Square','SQUARE',-2560,-1912,(-2640,-2524,-1960,-1884),'#dcd2c0'),('Outdoor Ice Rink','ICE RINK',-2704,-1890,(-2740,-2668,-1948,-1896),'#cfeef8'),('End of the Peak Run','RUN',-2706,-1966,(-2722,-2690,-2004,-1964),'#ffffff'),('Snow House','SNOW HOUSE',-2470,-2006,(-2481,-2459,-1997,-1975),'#e8f2f8')]
     T.save()
 def bulbs_(b,p,q,n=8,sag=1.8):
     """a rope with warm bulbs"""

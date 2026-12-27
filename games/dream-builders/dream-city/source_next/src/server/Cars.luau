@@ -8,7 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Clock = require(city.Clock)
+local Config = require(city.Config)
 local Places = require(city.Places)
+local World = require(city.World)
 local Kit = require(script.Parent.Kit)
 local Remotes = city.Remotes
 
@@ -165,6 +167,10 @@ local function setUp(chassis: BasePart)
 	local title = chassis:GetAttribute("Title") or "Car"
 	local reach = math.max(chassis.Size.X, chassis.Size.Z) * 0.5 + 8
 	local drive = Kit.prompt(chassis, if car.boat then "Drive the boat" else "Drive", title, function(player)
+		if car.model:GetAttribute("OnLift") then
+			Kit.toast(player, "The car is up on the lift. Press the green button first, then it comes down.")
+			return
+		end
 		Kit.sit(player, car.seat)
 	end, { distance = reach })
 	local others = Kit.freeSeat(car.model, "Seat")
@@ -240,6 +246,18 @@ Remotes.Car.OnServerEvent:Connect(function(player: Player, what: unknown)
 	end
 end)
 
+-- is this no place for a boat?
+local function stranded(at: Vector3): boolean
+	if at.Y > 6 then
+		return true
+	end
+	if Config.RealGround then
+		return not World.inside(at.X, at.Z) or (World.height(at.X, at.Z)) > SEA + 1.5
+	end
+	local sea = Places.sea
+	return at.X < sea.x0 - 30 or at.X > sea.x1 + 30 or at.Z < sea.z0 - 30 or at.Z > sea.z1 + 30
+end
+
 function Cars.start()
 	for _, chassis in CollectionService:GetTagged("DreamCar") do
 		if chassis:IsA("BasePart") then
@@ -253,15 +271,15 @@ function Cars.start()
 			for _, car in cars do
 				local at = car.chassis.Position
 				local away = (at - car.home.Position).Magnitude > 12
-				local sea = Places.sea
-				-- a boat on dry land, or a car that fell into the sea
-				local lost = at.Y < -30 or car.boat and (at.X < sea.x0 - 30 or at.X > sea.x1 + 30 or at.Z < sea.z0 - 30 or at.Z > sea.z1 + 30 or at.Y > 6) or not car.boat and at.Y < -3
+				-- a boat on dry land, or a car that fell into the water
+				local lost = at.Y < -30 or car.boat and stranded(at) or not car.boat and at.Y < -3
 				if away and not car.seat.Occupant and (lost or os.clock() - car.left > 150 and #Kit.around(at, 120) == 0 and #Kit.around(car.home.Position, 60) == 0) then
 					car.trip += 1
 					park(car, true)
 					car.model:PivotTo(car.home)
 					setLights(car, false)
 					car.model:SetAttribute("Beacon", nil)
+					car.model:SetAttribute("OnLift", nil)
 				end
 			end
 		end

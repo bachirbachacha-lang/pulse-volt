@@ -364,6 +364,43 @@ local HAIR: { { string } } = {
 	{ "Snow white", "#f1efec" },
 }
 local STYLES = { "short", "long", "bun", "curly" }
+-- The lucky wheel ------------------------------------------------------------------------------------------------
+-- Free, no money: every spin gives a toy or something sweet. The server picks the field, the devices turn the wheel.
+-- The same order as the fields on the wheel (see wonder.py).
+local FIELDS = { "Teddy bear", "Candy", "Toy star", "Cap", "Basketball", "Cupcake", "Balloon", "Toy car", "Comic", "Donut", "Scarf", "?" }
+local SURPRISE = { "Rose", "Wooden toy", "Party cake", "Bracelet", "Cloud cake" }
+local SPIN, AGAIN = 4.6, 30 -- how long a spin takes, and how long the same player waits for the next one
+local turning: { [BasePart]: boolean } = {}
+
+uses.prizewheel = {
+	action = "Spin (free)",
+	object = "Lucky wheel",
+	distance = 11,
+	wait = 0.5,
+	run = function(player, spot)
+		if turning[spot] then
+			Kit.toast(player, "The wheel is still turning.")
+			return
+		end
+		if not Kit.ready(player, "prize wheel", AGAIN) then
+			Kit.toast(player, "Let somebody else spin. You can go again in half a minute.")
+			return
+		end
+		turning[spot] = true
+		local field = math.random(#FIELDS)
+		Kit.fx("prizewheel", spot, { field = field, seconds = SPIN }, 120)
+		task.wait(SPIN + 0.2)
+		turning[spot] = nil
+		local prize = FIELDS[field]
+		if prize == "?" then
+			prize = SURPRISE[math.random(#SURPRISE)]
+		end
+		if player.Parent and Items.give(player, prize) then
+			Kit.toast(player, "The wheel says: " .. prize .. "!")
+		end
+	end,
+}
+
 -- how the hair looked before, so it can be put back
 type Before = { mesh: SpecialMesh?, texture: string, vertex: Vector3, part: BasePart, colour: Color3, look: SurfaceAppearance?, paint: string? }
 local before: { [Player]: { Before } } = {}

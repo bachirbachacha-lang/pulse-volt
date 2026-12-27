@@ -1,6 +1,7 @@
 """Writes src/shared/Places.luau: the map of both cities that the Map button, the travel script and the boats read."""
 import json
-P=json.load(open('out/city.json'))['parts']; M=json.load(open('out/map.json'))
+P=json.load(open('out/city.json'))['parts']; M=json.load(open('out/map.json')); OFB={}
+for q in P: OFB.setdefault(q['b'],[]).append(q)
 from city import NOPLACE,REGIONS,UP
 CITY=[('Dream City',(-304,312,-592,304)),('Dream Bay',(318,1478,-624,452))]   # name, x0,x1,z0,z1 of the picture
 SEA=(975,3480,-3990,3990)                                                    # how far the boats go
@@ -15,11 +16,17 @@ BOX={'Desert Camp':(-303,-243,-146,-74),'The Pier':(906,1186,-104,-28),'Lighthou
 DOOR={'Desert Camp':(-412,-117.5),'Scoops':(45,-226),'Splash Bay':(787,36),'Happy Paws':(476.6,44),'Sky Needle':(560,-70.5)}
 def ext(q): return [(q['c'][i]-e,q['c'][i]+e) for i in range(3) for e in(sum(abs(q['R'][i][j])*q['s'][j]/2 for j in range(3)),)]
 def hi(q): e=ext(q); return *e[0],*e[2]
-HARD=[(ext(q),q) for q in P if q.get('nc')!=1 and 'root' not in q and q['n']!='Dune']
+CELL=32; HARD={}                                                             # the solid parts by squares of 32 studs, so a place only looks at what is close
+for q in P:
+    if q.get('nc')==1 or 'root' in q or q['n']=='Dune': continue
+    e=ext(q)
+    for i in range(int((e[0][0]-2)//CELL),int((e[0][1]+2)//CELL)+1):
+        for j in range(int((e[2][0]-2)//CELL),int((e[2][1]+2)//CELL)+1): HARD.setdefault((i,j),[]).append((e,q))
 def ground_at(x,z,base=0):
     """the height of the ground, and whether a person has room there"""
-    y=max([e[1][1] for e,q in HARD if e[0][0]<=x<=e[0][1] and e[2][0]<=z<=e[2][1] and base-6<e[1][1]<base+1.5] or [base-.32])
-    bad=[(q['b'],q['n']) for e,q in HARD if e[0][0]<x+1.4 and e[0][1]>x-1.4 and e[2][0]<z+1.4 and e[2][1]>z-1.4 and e[1][1]>y+1 and e[1][0]<y+6]
+    near=HARD.get((int(x//CELL),int(z//CELL)),[])
+    y=max([e[1][1] for e,q in near if e[0][0]<=x<=e[0][1] and e[2][0]<=z<=e[2][1] and base-6<e[1][1]<base+1.5] or [base-.32])
+    bad=[(q['b'],q['n']) for e,q in near if e[0][0]<x+1.4 and e[0][1]>x-1.4 and e[2][0]<z+1.4 and e[2][1]>z-1.4 and e[1][1]>y+1 and e[1][0]<y+6]
     return y,bad
 L=[]; warn=[]
 def line(city,name,short,dx,dz,b,c,base=0):
@@ -39,7 +46,7 @@ for m in M:
     if m['id'] in NOPLACE or m['file']=='streets':
         if m['file']=='bay': extra(1); bay=True
         continue
-    n=m['name']; e=[hi(q) for q in P if q['b']==m['id'] and q['n'] in('OuterWall','Slab')]
+    n=m['name']; e=[hi(q) for q in OFB[m['id']] if q['n'] in('OuterWall','Slab')]
     b=BOX.get(n) or [round(f(v[i] for v in e)) for i,f in enumerate((min,max,min,max))]
     line(2 if bay else 1,n,SHORT[n],*DOOR.get(n,m['door']),b,COLOUR.get(n,'#ffd9a0' if -260<m['z']<-100 else '#f3e2c4'))
 extra(2)
@@ -48,8 +55,8 @@ for i,r in enumerate(REGIONS):
     k=3+i; g=r.REGION; CITY.append((g['name'],tuple(g['edge'])))
     for m in M:
         if OF.get(m['name'])!=i or m['id'] in NOPLACE: continue
-        e=[hi(q) for q in P if q['b']==m['id'] and q['n'] in('OuterWall','Slab','PodiumRoof')]; n=m['name']
-        if not e and n not in getattr(r,'BOX',{}): e=[hi(q) for q in P if q['b']==m['id'] and q.get('nc')!=1]; print('   no outer walls, its square comes from everything solid:',n)
+        e=[hi(q) for q in OFB[m['id']] if q['n'] in('OuterWall','Slab','PodiumRoof')]; n=m['name']
+        if not e and n not in getattr(r,'BOX',{}): e=[hi(q) for q in OFB[m['id']] if q.get('nc')!=1]; print('   no outer walls, its square comes from everything solid:',n)
         b=getattr(r,'BOX',{}).get(n) or [round(f(v[j] for v in e)) for j,f in enumerate((min,max,min,max))]
         line(k,n,r.SHORT[n],*getattr(r,'DOOR',{}).get(n,m['door']),b,getattr(r,'COLOUR',{}).get(n,'#f3e2c4'),g['y'] if n in getattr(r,'DOOR',{}) else UP[m['file']])
     f='out/towns/%s.json'%r.TOWN

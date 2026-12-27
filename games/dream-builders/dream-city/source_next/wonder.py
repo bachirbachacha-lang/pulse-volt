@@ -234,7 +234,7 @@ def prizewheel(b,R=4.2):
             b.cyl(0,y,-.9,2*R,.5,'walnut','z','Wheel',nc=1); n=12
             for i in range(n):
                 a=2*math.pi*(i+.5)/n; u,v=math.radians(360*i/n),math.radians(360*(i+1)/n); p=lambda t,q:(q*math.cos(t),y+q*math.sin(t),-1.17); b.tri(p(0,0),p(u,R-.25),p(v,R-.25),C[i%6],.04,'WheelField',nc=1); b.ball((R-.12)*math.cos(u),y+(R-.12)*math.sin(u),-1.3,.3,'gold',name='WheelPeg',**N)
-                b.add([R*.62*math.cos(a),y+R*.62*math.sin(a),-1.21],[1.7,.5,.03],'whiteboard',R=turn3(0,0,math.degrees(a)),name='WheelLabel',text=ic[i],tc='#3a2a4a',**N)
+                b.add([R*.62*math.cos(a),y+R*.62*math.sin(a),-1.21],[1.7,.5,.03],'whiteboard',R=turn3(0,0,math.degrees(a)),name='WheelLabel',text=ic[i],tc='#3a2a4a',ua=dict(Field=i+1),**N)
             b.cyl(0,y,-1.3,1.2,.4,'gold','z','WheelHub',nc=1)
         b.quad((-.45,y+R+.7,-1.45),(.45,y+R+.7,-1.45),(.05,y+R-.7,-1.45),(-.05,y+R-.7,-1.45),'red',.14,'WheelPointer',nc=1); b.box(-1.0,1.0,1.2,2.4,-2.0,-1.6,'neon_amber','PrizeWheelSpot',nc=1,use='prizewheel',ua=dict(What='Lucky wheel',Do='Spin (free)',Reach=11),text='SPIN',tc='#5a2a10')
         [b.ball((R+.5)*math.cos(2*math.pi*i/16),y+(R+.5)*math.sin(2*math.pi*i/16),-.7,.4,('neon_amber','neon_pink')[i%2],name='WheelBulb',nc=1,tag='DreamNight') for i in range(16)]; b.cyl(0,y,-.55,2*R+1.6,.3,'charwood','z','WheelRing',nc=1)

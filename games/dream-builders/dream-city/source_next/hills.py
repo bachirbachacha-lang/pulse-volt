@@ -148,9 +148,9 @@ def lake(b):
         P(b,X-10,-1326,'F',telescope,'The other shore',y=y0); P(b,X,-1319,'F',parkbench,y=y0); P(b,X+3.4,-1262,'R',lifebuoy,y=y0)
         for s in(-1,1): b.rod((X+s*9,y0+.2,-1326),(X+s*10.6,y0+6,-1333),.18,'oakw','FishingRod',nc=1,use='fishing'); b.rod((X+s*10.6,y0+6,-1333),(X+s*11,-LY-4.1,-1336),.05,'white','FishingLine',**N); b.ball(X+s*11,-LY-4.0,-1336,.7,'red',name='Float',nc=1); b.box(X+s*7-.8,X+s*7+.8,y0,y0+1.4,-1326,-1324.4,'teal','BaitBox',nc=1)
         b.truss(X+4.6,-1290,-LY-9,y0+3.4,'steel')
-        for i,(x,z,c) in enumerate(((X-8,-1258,'coral'),(X-8,-1278,'petal_yellow'),(X+9,-1258,'teal'))):
+        for i,(x,z,c) in enumerate(((X-8,-1279,'coral'),(X-8,-1298,'petal_yellow'),(X+9,-1277,'teal'))):
             with b.at(x,-2*LY,z): canoe(b,c)
-        with b.at(X+10,-2*LY,-1282): boat(b,'jet','paint_white','aqua')
+        with b.at(X+10,-2*LY,-1302): boat(b,'jet','paint_white','aqua')
     with b.group('SwimDeck'):                                             # a floating deck with a small slide
         x,z=-1150,-1322; b.box(x-9,x+9,-2*LY-.6,-2*LY+.9,z-9,z+9,'deck','FloatDeck'); [b.cyl(x+q*7.6,-2*LY-.5,z,2.2,17,'blue','z','FloatTank',nc=1) for q in(-1,1)]; b.truss(x+9.6,z,-2*LY-6,-2*LY+3,'steel'); b.box(x-4,x+4,-2*LY+7.4,-2*LY+8,z+1,z+8,'oakw','DiveDeck'); [b.box(x+q*3.7-.25,x+q*3.7+.25,-2*LY+.9,-2*LY+7.4,z+v-.25,z+v+.25,'oakw','DivePost') for q in(-1,1) for v in(1.4,7.6)]; b.truss(x+4.6,z+4.4,-2*LY+.9,-2*LY+11,'oakw'); b.box(x-1.2,x+1.2,-2*LY+8,-2*LY+8.3,z-5.5,z+3,'sky','DiveBoard'); [b.rail('z',x+q*3.85,z+1.2,z+(7.8 if q<0 else 3),3,-2*LY+8) for q in(-1,1)]; b.rail('x',z+7.85,x-3.7,x+3.7,3,-2*LY+8)
     zip_(b,(-1165.6,17+7.4-.3,-1093.6),(-1099,-LY+7.2,-1230),17-.3,'Ride to the lake')

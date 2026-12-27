@@ -366,6 +366,13 @@
        ]
       },
       {
+       "name": "Station",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Station.luau"
+       ]
+      },
+      {
        "name": "Town",
        "className": "ModuleScript",
        "filePaths": [

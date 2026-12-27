@@ -13,6 +13,7 @@ globals:
   UDim2: {any: true}
   CFrame: {any: true}
   Color3: {any: true}
+  BrickColor: {any: true}
   ColorSequence: {any: true}
   ColorSequenceKeypoint: {any: true}
   NumberRange: {any: true}
