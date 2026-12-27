@@ -1,9 +1,9 @@
-DreamTower 7/8: tried 164, rays 35268, seconds 5498
+DreamTower 7/8: tried 164, rays 41989, seconds 4480
   pool              1  Show:pool=1
   note*             3  +Sound.Playing=3 Move:=2
   call              2  +Sound.Playing=2 Fx:ding=3 LiftDoor.CFrame=2 LiftDoor.CanCollide=2 Move:=6 Toast=1
   fridge            6  +FridgeInside.CFrame=6 +FridgeInside.CanCollide=6 +FridgeInside.Color=6 +FridgeInside.Material=6 +FridgeInside.Size=6 +FridgeInside.Transparency=6 +Sound.Playing=6 Fridge.CFrame=6 FridgeHandle.CFrame=6 Fx:door=6 Move:=12 Show:choose=6
-  hinge            24  +Sound.Playing=24 Door_Handle.CFrame=24 Door_Leaf.CFrame=24 Door_Leaf.CanCollide=24 Fx:ding=3 Fx:door=24 Move:=42 Toast=1 UsePrompt.ActionText=24
+  hinge            24  +Sound.Playing=24 DoorPanel.CFrame=23 Door_Handle.CFrame=24 Door_Leaf.CFrame=24 Door_Leaf.CanCollide=24 Fx:ding=3 Fx:door=24 KickPlate.CFrame=1 Move:=42 Toast=1 UsePrompt.ActionText=24
   TubSeat           1  +TubSeat.Occupant=1 Move:=2 SEATED=1
   washer            4  +Sound.Playing=4 +UsePrompt.Enabled=4 Fx:wash=4 Move:=4 Toast=1
   toilet            6  +Sound.Playing=6 Fx:flush=6 Move:=4
@@ -12,7 +12,7 @@ DreamTower 7/8: tried 164, rays 35268, seconds 5498
   button*          24  +Sound.Playing=1 Fx:ding=9 LiftDoor.CFrame=3 LiftDoor.CanCollide=3 Move:=62
   cook              2  Show:choose=2
   weights           1  +Attachment.CFrame=1 +Pad@Busy=1 +UsePrompt.Enabled=1 Fx:lift=1 RESTING=1
-  curtain F         3  +Sound.Playing=3 CurtainL.CFrame=3 CurtainL.Size=3 CurtainR.CFrame=3 CurtainR.Size=3 Fx:rustle=3 Move:=6 UsePrompt.ActionText=3
+  curtain F         3  +Sound.Playing=3 CurtainL.CFrame=3 CurtainL.Size=3 CurtainR.CFrame=3 CurtainR.Size=3 FoldL.CFrame=3 FoldR.CFrame=3 Fx:rustle=3 Move:=36 UsePrompt.ActionText=3
   bath              3  +Loop_water.Playing=3 +UsePrompt.Enabled=3 Move:=3 Stream.Transparency=3 Water.Transparency=3
   shower            4  +Holder_mist.CFrame=4 +Holder_shower.CFrame=4 +Loop_water.Playing=4 +Particles_mist.Color=4 +Particles_mist.Enabled=4 +Particles_mist.Size=4 +Particles_mist.Transparency=4 +Particles_shower.Color=4 +Particles_shower.Enabled=4 +Particles_shower.Size=4 +Particles_shower.Transparency=4 +ShowerHead@On=4 Move:=8 UsePrompt.ActionText=4
   read              2  Show:book=2

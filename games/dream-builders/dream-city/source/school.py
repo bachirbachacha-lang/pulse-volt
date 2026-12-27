@@ -15,7 +15,7 @@ def classroom(b,x0,x1,z0,z1,c,subject,front='L',rows=3,cols=4,floor='ash',pupils
     for i,(nm,l) in enumerate(pupils): 
         k=(1,5,6,10)[i%4]; npc(b,x+s*(k//rows)*4.6+s*1.3,cz+(k%rows-(rows-1)/2)*5.4+.6,'L' if s>0 else 'R',nm,'Student',l,('#e76f51','#2a9d8f','#e9c46a','#8465b5')[i%4],'#2c3e5c','sit',1.45)
 def school(b):
-    b.start=(0,-52); R=random.Random(3)
+    b.start=(0,-52); b.course=False; R=random.Random(3)
     with b.group('SunriseSchool'):
         # ---------------------------------------- grounds
         with b.group('Grounds'):
@@ -65,7 +65,8 @@ def school(b):
         with b.group('Entrance'):
             for s in(-1,1): b.box(s*12,s*15,0,34,-35,-30.5,'orange','Tower'); b.cyl(s*7,5.6,-39,.7,11.2,'white',name='CanopyPost')
             b.box(-15,15,34,36,-35.4,-30,'white','TowerTop'); b.box(-11.9,11.9,11.2,12.4,-40.4,-30.5,'orange','Canopy'); b.box(-11.6,11.6,11.05,11.2,-40,-31,'neon_white','CanopyLight',nc=1,light=[22,.8]); b.box(-12,12,29.7,34,-33.6,-30.5,'white','ClockWall')
-            with b.at(0,0,-31.05): lightbox(b,22,4.2,'SUNRISE SCHOOL',21.5-1.5,'#fff3cf','red')
+            [b.box(x-.15,x+.15,12.4,13,-39.8,-39.4,'white','SignPost',nc=1) for x in(-9,-3,3,9)]
+            with b.at(0,0,-39.4): lightbox(b,22.4,3.6,'SUNRISE SCHOOL',14.8,'#fff3cf','red'); b.box(-11.4,11.4,12.94,13.08,-.42,.06,'white','SignEdge',nc=1); b.box(-11.4,11.4,16.52,16.66,-.42,.06,'white','SignEdge',nc=1); [b.box(x-.4,x+.4,16.66,16.86,-.9,-.3,'neon_white','SignLamp',nc=1) for x in(-8,0,8)]
             with b.at(0,0,-33.6): b.cyl(0,31.9,-.1,3.8,.2,'dark','z','ClockRim',nc=1); b.cyl(0,31.9,-.22,3.4,.06,'whiteboard','z','ClockFace',nc=1,use='clock',ua=dict(Size=3.6))
             for i in range(7): 
                 a=math.radians(180/8*(i+1)); 

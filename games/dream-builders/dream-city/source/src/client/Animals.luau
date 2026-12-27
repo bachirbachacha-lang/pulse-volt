@@ -57,18 +57,33 @@ local function animalOf(body: BasePart, group: Instance): Animal
 	local foot = Vector3.new(home.Position.X, ground, home.Position.Z)
 	local stand = CFrame.lookAt(foot, foot + (if look.Magnitude > 0.1 then look.Unit else Vector3.new(0, 0, -1)))
 	local animal: Animal = { body = body, back = stand:Inverse(), home = stand, parts = {}, neck = Vector3.new(0, body:GetAttribute("NeckY") or 2, body:GetAttribute("NeckZ") or 0), leg = 1, seed = foot.X * 0.731 + foot.Z * 0.377 }
+	-- the pieces of one leg (thigh, knee, shin, hoof), of the tail and of a wing turn together, around the top of the highest piece
+	local function limb(kind: string, at: Vector3): string
+		return kind .. (if kind == "tail" then "" else (if at.X < 0 then "-" else "+") .. (if kind == "wing" then "" elseif at.Z < 0 then "-" else "+"))
+	end
+	local tops: { [string]: Vector3 } = {}
+	for _, part in found do
+		local kind = KINDS[part.Name]
+		if kind and kind ~= "head" then
+			local place, half = animal.back * Rides.homeOf(part), part.Size / 2
+			local high = place.Position.Y + math.abs(place.XVector.Y) * half.X + math.abs(place.YVector.Y) * half.Y + math.abs(place.ZVector.Y) * half.Z
+			local key = limb(kind, place.Position)
+			if not tops[key] or high > tops[key].Y then
+				tops[key] = Vector3.new(place.Position.X, high, place.Position.Z)
+			end
+		end
+	end
 	for _, part in found do
 		local place = animal.back * Rides.homeOf(part)
 		local kind = KINDS[part.Name] or "body"
 		local pivot = place.Position
-		if kind == "legA" or kind == "legB" then
-			local tall = pivot.Y * 2
-			animal.leg = math.max(animal.leg, tall)
-			pivot = Vector3.new(pivot.X, tall, pivot.Z)
-		elseif kind == "tail" then
-			pivot = Vector3.new(0, pivot.Y + part.Size.Y / 2, pivot.Z - 0.3)
-		elseif kind == "wing" then
-			pivot += Vector3.new(0, part.Size.Y / 2, 0)
+		if kind ~= "body" and kind ~= "head" then
+			pivot = tops[limb(kind, pivot)]
+			if kind == "tail" then
+				pivot = Vector3.new(0, pivot.Y, pivot.Z - 0.3)
+			elseif kind ~= "wing" then
+				animal.leg = math.max(animal.leg, pivot.Y)
+			end
 		end
 		table.insert(animal.parts, { part = part, home = animal.back * Rides.homeOf(part), kind = kind, pivot = pivot, side = if place.Position.X < 0 then -1 else 1 })
 	end
@@ -129,7 +144,7 @@ local function acting(animal: Animal, t: number): (string?, number)
 	return animal.body:GetAttribute("Act"), t - at
 end
 
-local GRAZE: { [string]: number } = { Cow = 0.55, Sheep = 0.6, Goat = 0.6, Zebra = 0.75, Pony = 0.75, Giraffe = 0.3, Flamingo = 0.8, Tortoise = 0.15, Elephant = 0.2 }
+local GRAZE: { [string]: number } = { Cow = 0.55, Sheep = 0.6, Goat = 0.6, Zebra = 0.75, Pony = 0.75, Giraffe = 0.3, Flamingo = 0.8, Tortoise = 0.15, Elephant = 0.2, Camel = 0.35 }
 
 function Rides.makers.animal(body, group)
 	local animal = animalOf(body, group)

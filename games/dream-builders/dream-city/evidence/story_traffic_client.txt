@@ -1,0 +1,5 @@
+== traffic_client
+  cars drawn at once: up to 12, fastest 25.0 studs/s, backwards -0.00, height of the middle 1.49 to 1.75, moves looked at 4974
+PASSED 19  FAILED 0
+ERRORS 0
+WARNINGS 0

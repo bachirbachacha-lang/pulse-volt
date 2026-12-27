@@ -32,6 +32,20 @@
        ]
       },
       {
+       "name": "Dunes",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Dunes.luau"
+       ]
+      },
+      {
+       "name": "Folk",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Folk.luau"
+       ]
+      },
+      {
        "name": "Particles",
        "className": "ModuleScript",
        "filePaths": [
@@ -60,6 +74,20 @@
        ]
       },
       {
+       "name": "Roads",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Roads.luau"
+       ]
+      },
+      {
+       "name": "Routes",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Routes.luau"
+       ]
+      },
+      {
        "name": "Songs",
        "className": "ModuleScript",
        "filePaths": [
@@ -78,6 +106,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/shared/Stories.luau"
+       ]
+      },
+      {
+       "name": "Umbrella",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Umbrella.luau"
        ]
       },
       {
@@ -212,6 +247,20 @@
        ]
       },
       {
+       "name": "Land",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Land.luau"
+       ]
+      },
+      {
+       "name": "Lawns",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Lawns.luau"
+       ]
+      },
+      {
        "name": "Looks",
        "className": "ModuleScript",
        "filePaths": [
@@ -268,6 +317,13 @@
        ]
       },
       {
+       "name": "Traffic",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Traffic.luau"
+       ]
+      },
+      {
        "name": "Trips",
        "className": "ModuleScript",
        "filePaths": [
@@ -279,6 +335,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/server/Water.luau"
+       ]
+      },
+      {
+       "name": "Weather",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/server/Weather.luau"
        ]
       }
      ]
@@ -343,6 +406,13 @@
          ]
         },
         {
+         "name": "Dress",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Dress.luau"
+         ]
+        },
+        {
          "name": "Drive",
          "className": "ModuleScript",
          "filePaths": [
@@ -361,6 +431,13 @@
          "className": "ModuleScript",
          "filePaths": [
           "src/client/Fx.luau"
+         ]
+        },
+        {
+         "name": "Lamps",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Lamps.luau"
          ]
         },
         {
@@ -413,6 +490,13 @@
          ]
         },
         {
+         "name": "Quality",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Quality.luau"
+         ]
+        },
+        {
          "name": "Rides",
          "className": "ModuleScript",
          "filePaths": [
@@ -424,6 +508,20 @@
          "className": "ModuleScript",
          "filePaths": [
           "src/client/Screens.luau"
+         ]
+        },
+        {
+         "name": "Sky",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Sky.luau"
+         ]
+        },
+        {
+         "name": "Traffic",
+         "className": "ModuleScript",
+         "filePaths": [
+          "src/client/Traffic.luau"
          ]
         },
         {

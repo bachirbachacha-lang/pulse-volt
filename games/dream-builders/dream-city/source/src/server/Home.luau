@@ -308,7 +308,7 @@ uses.houselight = {
 }
 
 -- Curtains --------------------------------------------------------------------------------------------
-type Curtain = { left: BasePart?, right: BasePart?, homes: { [BasePart]: CFrame }, sizes: { [BasePart]: Vector3 }, closed: boolean, busy: boolean }
+type Curtain = { left: BasePart?, right: BasePart?, homes: { [BasePart]: CFrame }, sizes: { [BasePart]: Vector3 }, folds: { [BasePart]: { BasePart } }, closed: boolean, busy: boolean }
 local curtains: { [BasePart]: Curtain } = {}
 uses.curtain = {
 	action = "Close",
@@ -317,10 +317,14 @@ uses.curtain = {
 	distance = 9,
 	high = true,
 	start = function(rail)
-		local curtain: Curtain = { left = Kit.nearest(rail, "CurtainL"), right = Kit.nearest(rail, "CurtainR"), homes = {}, sizes = {}, closed = false, busy = false }
-		for _, part in { curtain.left, curtain.right } do
+		local curtain: Curtain = { left = Kit.nearest(rail, "CurtainL"), right = Kit.nearest(rail, "CurtainR"), homes = {}, sizes = {}, folds = {}, closed = false, busy = false }
+		for side, part in { FoldL = curtain.left, FoldR = curtain.right } :: { [string]: BasePart? } do
 			if part then
 				curtain.homes[part], curtain.sizes[part] = part.CFrame, part.Size
+				curtain.folds[part] = Kit.all(rail.Parent, side)
+				for _, fold in curtain.folds[part] do
+					curtain.sizes[fold], curtain.homes[fold] = fold.Size, fold.CFrame
+				end
 			end
 		end
 		curtains[rail] = curtain
@@ -332,12 +336,19 @@ uses.curtain = {
 		end
 		curtain.busy, curtain.closed = true, not curtain.closed
 		local half = rail:GetAttribute("Wide") / 2
-		for part, home in curtain.homes do
-			local size = curtain.sizes[part]
+		for part, folds in curtain.folds do
+			local home, size = curtain.homes[part], curtain.sizes[part]
 			-- a closed curtain reaches from its own end to the middle of the window
 			local x = rail.CFrame:PointToObjectSpace(home.Position).X
 			local goal = if curtain.closed then home + rail.CFrame.RightVector * (math.sign(x) * half / 2 - x) else home
 			Kit.move(part, goal, 1.1, if curtain.closed then Vector3.new(half, size.Y, size.Z) else size)
+			-- the folds spread out over the wider cloth
+			for _, fold in folds do
+				local from = curtain.homes[fold]
+				local at = rail.CFrame:PointToObjectSpace(from.Position).X
+				local to = if curtain.closed then math.sign(x) * half / 2 + (at - x) * half / size.X else at
+				Kit.move(fold, from + rail.CFrame.RightVector * (to - at), 1.1)
+			end
 		end
 		Kit.fx("rustle", rail, nil, 40)
 		task.wait(1.15)
@@ -364,7 +375,21 @@ uses.fire = {
 	run = function(_, flame, prompt)
 		local on = not flame:GetAttribute("On")
 		flame:SetAttribute("On", on)
-		flame.Transparency = if on then 0 else 1
+		-- a fire with tongues has one invisible part for the light, and the tongues you see
+		if flame:GetAttribute("Look") == "tongues" then
+			for _, tongue in (flame.Parent :: Instance):GetChildren() do
+				if tongue:IsA("BasePart") and tongue.Name == "FlameTongue" then
+					local look = tongue:GetAttribute("Clear")
+					if type(look) ~= "number" then
+						look = tongue.Transparency
+						tongue:SetAttribute("Clear", look)
+					end
+					tongue.Transparency = if on then look else 1
+				end
+			end
+		else
+			flame.Transparency = if on then 0 else 1
+		end
 		for _, thing in flame:GetDescendants() do
 			if thing:IsA("ParticleEmitter") or thing:IsA("Light") then
 				(thing :: any).Enabled = on

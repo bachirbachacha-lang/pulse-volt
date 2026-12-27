@@ -1,4 +1,4 @@
-BayRides: tried 0, rays 1512, seconds 5767
+BayRides: tried 0, rays 1979, seconds 1504
 NOT REACHABLE 0
 NO EFFECT 0
 ERRORS 0

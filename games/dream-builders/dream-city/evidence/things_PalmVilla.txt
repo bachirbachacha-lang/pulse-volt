@@ -1,17 +1,18 @@
-PalmVilla: tried 64, rays 12530, seconds 5666
+PalmVilla: tried 65, rays 15405, seconds 1192
   hottub            1  +Particles_bubbles.Enabled=1 +Particles_mist.Enabled=1 +PointLight.Enabled=1 +Sound.Playing=1 +TubPanel@Look=1 Fx:click=1 PointLight.Color=1 UsePrompt.ActionText=1
-  slide             2  +Sound.Playing=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  slide             2  +Sound.Playing=2 DoorRail.CFrame=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
   BathSeat          2  PRESS FAILED: switched off=2
   fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
-  hinge            10  +Sound.Playing=10 Door_Handle.CFrame=10 Door_Leaf.CFrame=10 Door_Leaf.CanCollide=10 Fx:ding=2 Fx:door=10 Move:=10 Toast=2 UsePrompt.ActionText=10
+  hinge            10  +Sound.Playing=10 DoorPanel.CFrame=10 Door_Handle.CFrame=10 Door_Leaf.CFrame=10 Door_Leaf.CanCollide=10 Fx:ding=2 Fx:door=10 Move:=10 Toast=2 UsePrompt.ActionText=10
   TubSeat           4  +TubSeat.Occupant=4 SEATED=4
   washer            2  +Sound.Playing=2 +UsePrompt.Enabled=2 Fx:wash=2
   toilet            3  +Sound.Playing=3 Fx:flush=3
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Umbrella=1 Toast=1
   switch F          7  +Downlight@GlowColour=7 +Downlight@Off=7 +PendantLamp@GlowColour=3 +PendantLamp@Off=3 +PointLight.Enabled=7 +Sound.Playing=7 Downlight.Color=7 Downlight.Material=7 Fx:click=7 Loop_water.Playing=1 Particles_drops.Enabled=1 PendantLamp.Color=3 PendantLamp.Material=3 Stream.Transparency=1 Tap@On=1 UsePrompt.ActionText=1
   read              2  Show:book=2
   cook              2  Show:choose=2 Toast=1
   tv                2  +Sound.Playing=2 Fx:click=2 Screen@Channel=2
-  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 Fx:rustle=2 Move:=4 UsePrompt.ActionText=2
+  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 FoldL.CFrame=2 FoldR.CFrame=2 Fx:rustle=2 Move:=24 UsePrompt.ActionText=2
   bath              2  +Loop_water.Playing=2 +UsePrompt.Enabled=2 Move:=2 Stream.Transparency=2 Water.Transparency=2
   shower            2  +Holder_mist.CFrame=2 +Holder_shower.CFrame=2 +Loop_water.Playing=2 +Particles_mist.Color=2 +Particles_mist.Enabled=2 +Particles_mist.Size=2 +Particles_mist.Transparency=2 +Particles_shower.Color=2 +Particles_shower.Enabled=2 +Particles_shower.Size=2 +Particles_shower.Transparency=2 +ShowerHead@On=2 UsePrompt.ActionText=2
   roller            1  +Sound.Playing=1 Fx:roller=1 GarageDoor.CanCollide=1 Move:=1

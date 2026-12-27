@@ -1,0 +1,5 @@
+== camp
+  animals: Sahra (Camel, Dates), Dahab (Camel, Dates), Qamar (Camel, Dates), Saqr (Falcon, Meat)
+PASSED 24  FAILED 0
+ERRORS 0
+WARNINGS 0

@@ -81,12 +81,12 @@ def core(l,label=True):
             with b.group(f'Lift{i+1}_L{l:02d}'):
                 b.room('Lift cabin',x-4.1,x+4.1,4,12.2,'marble_dark',rec=False)
                 b.box(x-4.2,x+4.2,9.2,9.5,4.3,12.2,'white','CabinCeiling'); b.box(x-3,x+3,9.1,9.2,6,10.5,'neon_white','CabinLight',nc=1,light=[14,.9])
-                b.box(x-4.1,x+4.1,0,9.2,12,12.2,'walnut','CabinBack'); b.box(x-3.2,x+3.2,3,8.4,11.93,12,'mirror','CabinMirror',nc=1); b.box(x-3.6,x+3.6,2.8,2.95,11.6,11.8,'brass','CabinRail',nc=1)
+                b.box(x-4.1,x+4.1,0,9.2,12,12.2,'walnut','CabinBack'); b.box(x-3.2,x+3.2,3.4,8.4,11.93,12,'mirror','CabinMirror',nc=1); P(x,4,'F',cabintrim,NL,'walnut','#7d5a41','#b8923f')
                 for q in(-1,1): b.box(x+q*4,x+q*4.2,0,9.2,4.3,12,'walnut','CabinSide')
                 b.box(x-3.8,x+3.8,.02,4,5,11.5,'white','CabinZone',tr=1,nc=1,zone=[i+1,l],noq=1,bank='Tower')
-                for q in(-1,1): b.box(x+(0 if q>0 else -2.55),x+(2.55 if q>0 else 0),.03,8.45,4.36,4.5,'brass','LiftDoor',door='lift',slide=q*2.4,lift=[i+1,l],nc=0,bank='Tower')
+                for q in(-1,1): b.box(x+(.015 if q>0 else -2.55),x+(2.55 if q>0 else -.015),.03,8.45,4.36,4.5,'brass','LiftDoor',door='lift',slide=q*2.4,lift=[i+1,l],nc=0,bank='Tower')
                 b.sign(x,9.3,3.7,2.4,.9,'L' if l==1 else str(l),d=.12)
-                b.box(x+3,x+3.5,3.6,4.6,3.55,3.7,'brass','CallButton',nc=1,call=[i+1,l],bank='Tower')
+                b.box(x+3,x+3.5,3.6,4.6,3.55,3.64,'brass','CallButton',nc=1,call=[i+1,l],bank='Tower')
                 for k in range(NL):
                     with b.at(x+3.98,0,6.1+.95*(k%2),'L'): b.box(-.36,.36,2.6+.85*(k//2),3.3+.85*(k//2),-.1,0,'brass','FloorButton',nc=1,button=[i+1,l,k+1],bank='Tower',text='L' if k==0 else str(k+1),tc='#1d1a17')
 def lifthall(l,st='marble',rug=True):
@@ -277,7 +277,7 @@ def level10():
             P(27,-9.6,'B',console,3.6,w); P(-20.6,20,'F',plant,5)
             # master suite
             P(43,-4-E,'F',bed,7.6,'cream','cognac','walnut'); P(48.2,-4-E,'F',night,w)
-            P(43,-10.5,'F',rug,16,12,'sand','cream'); P(43,-27,'F',lambda k:(sofa(k,9,'cream','cognac'))); P(43,-32,'F',coffee); P(52.4,-32.8,'F',plant,6.5); P(33,-32.8,'F',plant,6.5); P(54.6,-20,'L',curtain,26,'sand'); b.downlight(38,-12); b.downlight(48,-24); P(43,-19,'F',pendant,1,1,3); P(30+E,-15,'R',art,5,4)
+            P(43,-10.5,'F',rug,16,12,'sand','cream'); P(43,-27,'F',lambda k:(sofa(k,9,'cream','cognac'))); P(43,-32,'F',coffee); P(52.4,-32.8,'F',plant,6.5); P(33,-32.8,'F',plant,6.5); P(54.6,-20,'L',curtain,26,'sand',11.3); b.downlight(38,-12); b.downlight(48,-24); P(43,-19,'F',pendant,1,1,3); P(30+E,-15,'R',art,5,4)
             P(20+E,-24,'R',wardrobe,18,w); P(26,-10-E,'F',lambda k:k.box(-1.6,1.6,.5,9,-.12,0,'mirror','Mirror')); P(26.2,-24,'F',lambda k:k.box(-1.1,1.1,0,3,-5,5,'marble','Dresser')); b.downlight(26,-22)
             # spa
             P(48.4,4,'L',tub,7,3.6); P(43,14-E,'F',vanity,8,2,w); P(34,14-E,'F',shower,6,5); P(52.6,14-E,'F',toilet); P(52.6,-1.2,'F',plant,5); P(30+E,4,'R',towel); b.downlight(36,4); b.downlight(46,6)
@@ -459,7 +459,7 @@ def fins():
 def site():
     with b.group('Site'):
         b.box(-108,108,-1.1,-.1,36,76,'grass','Garden'); b.box(-108,-56,-1.1,-.1,-36,36,'grass','Garden'); b.box(56,108,-1.1,-.1,-36,36,'grass','Garden')
-        b.box(-108,108,-1.1,-.1,-74,-36,'paving','Plaza'); b.box(-56,56,-1.1,-.12,-36,36,'concrete','Foundation')
+        [b.box(q[0],q[1],-1.1,-.1,q[2],q[3],'paving','Plaza') for q in b.cut([-108,108,-74,-36],[(22.5,45.5,-74,-69),(-45.5,-22.5,-74,-69)])]; [b.box(s*22.5,s*45.5,-1.1,-.6,-74,-69,'asphalt','CarPark') for s in(-1,1)]; b.box(-56,56,-1.1,-.12,-36,36,'concrete','Foundation')
         b.box(-4,4,-.1,-.04,-74,-36,'marble_dark','EntrancePath',nc=1)
         for s in(-1,1):
             for x in(22,44,70,92): P(s*x,-62,'F',tree,15,1.0)
@@ -473,7 +473,9 @@ def site():
                 for i in range(5): b.cyl(-5+2.5*i,2.2,0,.25,2.6,'water_clear',nc=1); b.ball(-5+2.5*i,3.6,0,.7,'water_clear',nc=1)
 def build():
     level1(); level2()
+    b.lite=.42; b.cornice=False
     for l in range(3,8): typical(l)
+    b.lite=0; b.cornice=True
     level8(); level9(); level10(); outside(); fins()
     site(); b.box(-6,6,-.1,.15,-70,-66,'marble','SpawnPad',spawn=1,face=1)
 def tower(k):

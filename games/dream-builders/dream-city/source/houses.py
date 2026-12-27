@@ -15,7 +15,7 @@ VP=[dict(floor='oak',sofa='cream',acc='teal',wood='walnut',feat='wall_sage',rug=
     dict(floor='walnut_floor',sofa='char',acc='mustard',wood='oakw',feat='wall_navy',rug='cream',kit='wall_navy',bed='navy',out='plaster_sand',base='sandstone',slat='oakw',door='teal',car='paint_black')]
 def villa(b,p=VP[0],num=1):
     """modern flat-roof villa with a real pool"""
-    b.start=(-3,4); b.ceil=11; w=p['wood']; f=p['floor']
+    b.start=(-3,4); b.course=False; b.ceil=11; w=p['wood']; f=p['floor']
     with b.group('PalmVilla'):
         with b.group('Garden'):
             hole=groundpool(b,-24,-4,72,88)
@@ -76,7 +76,7 @@ FP=[dict(floor='oak',sofa='cream',acc='clay',wood='oakw',feat='wall_warm',rug='s
     dict(floor='ash',sofa='char',acc='blush',wood='oakw',feat='wall_dark',rug='cream',kit='wall_navy',bed='blush',out='brick_white',trim='black',roof='roof_blue',door='teal')]
 def family(b,p=FP[0],num=2):
     """brick family house, pitched roof, porch, garage, trampoline"""
-    b.start=(1,4); b.ceil=11; w=p['wood']; f=p['floor']; t=p['trim']
+    b.start=(1,4); b.course=False; b.ceil=11; w=p['wood']; f=p['floor']; t=p['trim']
     with b.group('MapleHouse'):
         with b.group('Garden'):
             garden(b,drive=(23,35,0,30),path=(-2,4,0,17),terrace=(-20,20,60.4,72))
@@ -271,13 +271,13 @@ def townhouse(b,i,c,door,num,bedc,k):
             b.wall('x',37,-9.55,3.9,[(1,3.8,8.5,'door',D)]); b.wall('z',3.9,20.1,36.7); b.wall('x',20.1,4.2,9.55); b.wall('x',41.4,-1.7,9.55,[(4,3.8,8.5,'door',D)]); b.wall('z',-2,37.3,49.55,[(39.3,3.4,8.5,'door',D)])
             q=dict(bed=bedc,acc=acc,wood=w); bedroom(b,-9.5,27,'R',q,6); P(b,3.6,30,'L',wardrobe,8,w); P(b,-3,27,'F',rug,8,11,'cream',acc); P(b,-4.4,16.5,'B',curtain,8,'sand'); P(b,9.5,18.2,'L',armchair,acc); b.downlight(-3,24); b.downlight(-3,33); b.downlight(6.6,18)
             P(b,-6,47.6,'F',tub,5.8); P(b,-9.5,42.4,'R',toilet); P(b,-2-E,44,'L',vanity,3.6,1,w); b.downlight(-6,42); b.downlight(4,39.4)
-            bedroom(b,9.5,46.4,'L',dict(q,bed='sage' if bedc!='sage' else 'blush'),4.4,False); P(b,-1.7,47.4,'R',books,3.4,6.4,w); b.downlight(2,45.6)
+            bedroom(b,9.5,47.25,'L',dict(q,bed='sage' if bedc!='sage' else 'blush'),4.2,False); P(b,-1.7,47.4,'R',books,3.4,6.4,w); b.downlight(2,45.6)
             b.slab(-9.55,9.55,16.45,49.55,top=12)
         with b.at(0,0,0,'L'): b.gable(-50,-16,-10,10,24,9,('roof_tile','roof_dark','roof_brown')[k],c,over=0,ends=1)
         b.cyl(0,28,15.62,2.2,.2,'white','z','RoundWindow',nc=1); b.cyl(0,28,15.5,1.7,.2,'glass_ext','z','RoundWindow',nc=1)
 def townrow(b,p=None,num=5):
     """three joined town houses"""
-    b.start=(-13,4); b.ceil=11
+    b.start=(-13,4); b.course=False; b.ceil=11
     with b.group('TownHouses'):
         H=[('plaster_pink','teal','blush'),('plaster_yellow','navyp','navy'),('plaster_blue','red','sage')]
         paths=[(-15.5,-11,0,15.5),(4.5,9,0,15.5),(24.5,29,0,15.5)]
@@ -322,14 +322,6 @@ def cabin(b,p=None,num=8):
         bedroom(b,15.5,30,'L',dict(bed='sage',acc='cognac',wood=w),5.4,False); P(b,10.2,24.5,'B',curtain,5.6,'sand'); b.downlight(8,29)
         P(b,13.6,45.5,'F',shower,3.6,3.6,True,False); P(b,15.5,39.4,'L',vanity,4,1,w); P(b,7.4,45.5,'F',toilet); b.downlight(9,40)
         b.slab(-13.55,15.55,24.45,45.55,top=12,st='oak'); b.gable(-14.4,16.4,24,46,11.2,10,'roof_brown',o,1.8); b.box(-16.6,-14.5,0,27,32.6,37.4,'cobble','Chimney'); b.box(-16.9,-14.2,27,27.7,32.3,37.7,'stone_dark','ChimneyTop')
-def pine(b,h=18,s=1):
-    """fir tree: skirts of tilted branches"""
-    with b.group('Pine'):
-        b.cyl(0,h*.4,0,.8,h*.8,'trunk',name='Trunk')
-        for i,(y,r,t) in enumerate(((.2,.27,.3),(.42,.2,.27),(.62,.13,.25))):
-            for q in range(5):
-                with b.at(turn=72*q+36*i): R=h*r*s; b.slope(-R*.74,R*.74,-R,h*y,-.1,h*(y+t),.5,('leaf','leaf2')[(q+i)%2],'Branches',nc=1)
-        b.ball(0,h*.86,0,h*.06,'leaf',name='Top',nc=1)
 def hammock(b):
     with b.group('Hammock'):
         for s in(-1,1): b.cyl(s*5,2.4,0,.5,4.8,'trunk',name='Post')

@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Config = require(city.Config)
 local Places = require(city.Places)
+local Quality = require(script.Parent.Quality)
 local Stories = require(city.Stories)
 local Remotes = city.Remotes
 
@@ -527,6 +528,17 @@ function Ui.start()
 			end
 		end, { BackgroundColor3 = LOOK.card, TextColor3 = LOOK.gold })
 		make("UIStroke", { Color = LOOK.gold, Transparency = 0.4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, button)
+	end
+	if Config.QualityButton then
+		-- fewer raindrops, shadows and dressed people for slow phones
+		local function level(): string
+			return if Quality.full() then "Effects: full" else "Effects: light"
+		end
+		local button
+		button = Ui.button(screen, level(), UDim2.new(0, 12, 0.5, 30), UDim2.fromOffset(78, 26), function()
+			Quality.set(not Quality.full())
+			button.Text = level()
+		end, { BackgroundColor3 = LOOK.card, TextColor3 = LOOK.dim })
 	end
 	me.CharacterAdded:Connect(Ui.close)
 end

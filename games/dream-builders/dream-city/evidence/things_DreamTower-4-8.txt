@@ -1,11 +1,11 @@
-DreamTower 4/8: tried 165, rays 36872, seconds 5421
+DreamTower 4/8: tried 165, rays 43397, seconds 4275
   arcade            1  Show:arcade=1
   note*             3  +Sound.Playing=3 Move:=2
-  slide             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:bell=1 Fx:door=3 Move:=3 UsePrompt.ActionText=3
+  slide             3  +Sound.Playing=3 DoorRail.CFrame=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:bell=1 Fx:door=3 Move:=3 UsePrompt.ActionText=3
   belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 UsePrompt.ActionText=1
   call              2  +Sound.Playing=2 Fx:ding=2 LiftDoor.CFrame=2 LiftDoor.CanCollide=2 Move:=6
   fridge            2  +FridgeInside.CFrame=2 +FridgeInside.CanCollide=2 +FridgeInside.Color=2 +FridgeInside.Material=2 +FridgeInside.Size=2 +FridgeInside.Transparency=2 +Sound.Playing=2 Fridge.CFrame=2 FridgeHandle.CFrame=2 Fx:door=2 Move:=4 Show:choose=2
-  hinge            20  +Sound.Playing=20 Door_Handle.CFrame=20 Door_Leaf.CFrame=20 Door_Leaf.CanCollide=20 Fx:ding=1 Fx:door=20 Move:=30 UsePrompt.ActionText=20
+  hinge            20  +Sound.Playing=20 DoorPanel.CFrame=19 Door_Handle.CFrame=20 Door_Leaf.CFrame=20 Door_Leaf.CanCollide=20 Fx:ding=1 Fx:door=20 KickPlate.CFrame=1 Move:=30 UsePrompt.ActionText=20
   tv F              3  +Screen@Off=3 +Sound.Playing=3 Fx:click=3
   washer            4  +Sound.Playing=4 +UsePrompt.Enabled=4 Fx:wash=4 Move:=2 Toast=1
   toilet            6  +Sound.Playing=6 Fx:flush=6 Move:=8
@@ -14,14 +14,14 @@ DreamTower 4/8: tried 165, rays 36872, seconds 5421
   button*          24  +Sound.Playing=1 Fx:ding=10 LiftDoor.CFrame=3 LiftDoor.CanCollide=3 Move:=66 Toast=1
   cook              4  Move:=2 Show:choose=4
   tv                5  +Sound.Playing=5 Fx:click=5 Screen@Channel=5
-  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 Fx:rustle=2 Move:=4 UsePrompt.ActionText=2
+  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 FoldL.CFrame=2 FoldR.CFrame=2 Fx:rustle=2 Move:=24 UsePrompt.ActionText=2
   bath              4  +Loop_water.Playing=4 +UsePrompt.Enabled=4 Move:=4 Stream.Transparency=4 Water.Transparency=4
   shower            3  +Holder_mist.CFrame=3 +Holder_shower.CFrame=3 +Loop_water.Playing=3 +Particles_mist.Color=3 +Particles_mist.Enabled=3 +Particles_mist.Size=3 +Particles_mist.Transparency=3 +Particles_shower.Color=3 +Particles_shower.Enabled=3 +Particles_shower.Size=3 +Particles_shower.Transparency=3 +ShowerHead@On=3 Move:=2 UsePrompt.ActionText=3
   read              1  Move:=2 Show:book=1
   wardrobe          4  Show:choose=4
   tap              14  +Holder_drops.CFrame=14 +Loop_water.Playing=14 +Particles_drops.Color=14 +Particles_drops.Enabled=14 +Particles_drops.Size=14 +Particles_drops.Transparency=14 +Tap@On=14 Move:=2 Stream.Transparency=14 UsePrompt.ActionText=14
   lamp F           13  +PointLight.Enabled=7 +Shade@GlowColour=13 +Shade@Off=13 +Sound.Playing=13 Fx:click=13 Move:=2 Shade.Color=13 Shade.Material=13
-  switch F         32  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=32 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=1 Downlight.Color=1 Downlight.Material=1 Fx:click=32 Fx:ding=1 Loop_water.Playing=1 Move:=18 Particles_drops.Enabled=1 Stream.Transparency=1 Tap@On=1 Toast=2 UsePrompt.ActionText=1
+  switch F         32  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=32 DoorRail.CFrame=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=1 Downlight.Color=1 Downlight.Material=1 Fx:click=32 Fx:ding=1 Loop_water.Playing=1 Move:=18 Particles_drops.Enabled=1 Stream.Transparency=1 Tap@On=1 Toast=2 UsePrompt.ActionText=1
   BathSeat          4  PRESS FAILED: switched off=4
   bed               8  RESTING=8 Show:sleep=8
 NOT REACHABLE 0

@@ -971,6 +971,30 @@ function W:raycast(realm, origin, direction, params)
 			end
 		end
 	end
+	-- the real ground: a height for every square of 4 studs
+	if next(self.ground) and not include then
+		local n = if math.abs(dx) + math.abs(dz) < 0.5 then 1 else math.ceil(direction.Magnitude / 1.5)
+		for i = 0, n do
+			local t = i / n
+			local cell = self.ground[((ox + dx * t) // 4 + 2000) * 5000 + (oz + dz * t) // 4 + 2000]
+			if cell then
+				if n == 1 then
+					local u = (cell[1] - oy) / dy
+					if dy < 0 and u >= 0 and u <= 1 and u < bestT then
+						bestT, bestN, best = u, V3.yAxis, "ground"
+						self.groundMaterial = cell[2]
+					end
+					break
+				elseif oy + dy * t < cell[1] and i > 0 then
+					if t < bestT then
+						bestT, bestN, best = t, V3.yAxis, "ground"
+						self.groundMaterial = cell[2]
+					end
+					break
+				end
+			end
+		end
+	end
 	-- water counts too, unless the script says that it does not
 	if not (params and params.IgnoreWater) and not include then
 		for _, w in self.water do
@@ -983,6 +1007,11 @@ function W:raycast(realm, origin, direction, params)
 	end
 	if not best then
 		return nil
+	end
+	if best == "ground" then
+		local result = { Instance = see(realm, self.terrain), Position = origin + direction * bestT, Distance = direction.Magnitude * bestT, Normal = bestN, Material = self.groundMaterial }
+		other[result] = "RaycastResult"
+		return result
 	end
 	if best == "water" then
 		local result = { Instance = see(realm, self.terrain), Position = origin + direction * bestT, Distance = direction.Magnitude * bestT, Normal = bestN, Material = E.Material.Water }
@@ -1667,6 +1696,17 @@ end
 M["GuiService.GetGuiInset"] = function()
 	return rb.Vector2.new(0, 58), rb.Vector2.zero
 end
+-- where the sun stands: it rises in the east at 6 and sets in the west at 18 (a simple circle, good enough for the rainbow)
+M["Lighting.GetSunDirection"] = function(_, node)
+	local clock = node.props.ClockTime or 14
+	local a = (clock - 6) / 12 * math.pi
+	return rb.Vector3.new(math.cos(a), math.sin(a), 0.25).Unit
+end
+M["Lighting.GetMoonDirection"] = function(_, node)
+	local clock = node.props.ClockTime or 14
+	local a = (clock - 18) / 12 * math.pi
+	return rb.Vector3.new(math.cos(a), math.sin(a), 0.25).Unit
+end
 M["Workspace.GetServerTimeNow"] = function(realm)
 	return 1.75e9 + realm.world.time
 end
@@ -1705,7 +1745,56 @@ M["Terrain.WriteVoxelChannels"] = function(realm, _, region, grid, channels)
 			error("the " .. name .. " block has the wrong size", 0)
 		end
 	end
-	table.insert(realm.world.water, { low = region.CFrame.Position - region.Size / 2, high = region.CFrame.Position + region.Size / 2 })
+	local world, low = realm.world, region.CFrame.Position - region.Size / 2
+	local high = low + region.Size
+	if low.X % 4 ~= 0 or low.Y % 4 ~= 0 or low.Z % 4 ~= 0 then
+		error("Region has to be aligned to the grid (use Region3:ExpandToGrid)", 0)
+	end
+	if nx * ny * nz > 4194304 then
+		error("Region is too large", 0)
+	end
+	-- real ground: only the highest solid cube of every column is remembered
+	local solid, amount, liquid = channels.SolidMaterial, channels.SolidOccupancy, channels.LiquidOccupancy
+	local ground, some, wet = world.ground, false, false
+	for i = 1, nx do
+		for k = 1, nz do
+			local key = ((low.X / 4 + i - 1) + 2000) * 5000 + (low.Z / 4 + k - 1) + 2000
+			local top
+			for j = ny, 1, -1 do
+				if amount and amount[i][j][k] > 0 then
+					if solid[i][j][k] == E.Material.Air then
+						table.insert(world.notes, "ground without a material")
+					end
+					top = low.Y + (j - 1 + amount[i][j][k]) * 4
+					break
+				end
+			end
+			for j = 1, ny do
+				wet = wet or liquid[i][j][k] > 0
+			end
+			if top then
+				ground[key], some = { top, solid[i][math.ceil((top - low.Y) / 4 - 0.001)][k] }, true
+			elseif ground[key] and high.Y >= ground[key][1] and low.Y < ground[key][1] then
+				ground[key] = nil
+			end
+		end
+	end
+	world.groundWrites = (world.groundWrites or 0) + 1
+	if some then
+		-- ground written over water would take the water away, unless the same call writes it again
+		for _, w in world.water do
+			if not wet and w.low.X < high.X and w.high.X > low.X and w.low.Z < high.Z and w.high.Z > low.Z and w.low.Y < high.Y and w.high.Y > low.Y then
+				world.drowned = (world.drowned or 0) + 1
+				table.insert(world.notes, string.format("ground was written over water at %.0f %.0f %.0f", low.X, low.Y, low.Z))
+			end
+		end
+	elseif wet then
+		table.insert(world.water, { low = low, high = high })
+	end
+end
+M["Terrain.SetMaterialColor"] = function(realm, _, material, colour)
+	realm.world.materialColours = realm.world.materialColours or {}
+	realm.world.materialColours[material.Name] = colour
 end
 M["Camera.ScreenPointToRay"] = function(realm, node, x, y, depth)
 	-- the screen starts below the top bar (58 pixels)
@@ -2278,7 +2367,7 @@ local READ = {
 local readList = {}
 function W.new(file, options)
 	options = options or {}
-	local self = setmetatable({ time = 0, seq = 0, heap = {}, later = {}, cancelled = setmetatable({}, { __mode = "k" }), errors = {}, warnings = {}, prints = {}, notes = {}, old = {}, guessed = {}, tagged = {}, clients = {}, realms = {}, moved = {}, dyn = {}, walkers = {}, flying = {}, tweens = {}, water = {}, messages = {}, deferred = options.deferred == true }, W)
+	local self = setmetatable({ time = 0, seq = 0, heap = {}, later = {}, cancelled = setmetatable({}, { __mode = "k" }), errors = {}, warnings = {}, prints = {}, notes = {}, old = {}, guessed = {}, tagged = {}, clients = {}, realms = {}, moved = {}, dyn = {}, walkers = {}, flying = {}, tweens = {}, water = {}, ground = {}, messages = {}, deferred = options.deferred == true }, W)
 	for name in api do
 		class(name)
 	end
@@ -2294,8 +2383,8 @@ function W.new(file, options)
 	end
 	self.server = newRealm(self, "server", true)
 	self.realms = { self.server }
-	local place = rb.deserializePlace(fs.readFile(file))
-	local map = {}
+	local place: any = rb.deserializePlace(fs.readFile(file))
+	local map: any = {}
 	local function load(x, parent)
 		local cls = x.ClassName
 		local list = readList[cls]
@@ -2362,6 +2451,12 @@ function W.new(file, options)
 			node.refs = nil
 		end
 	end
+	-- the file itself is not needed any more: gives a lot of memory back
+	map = nil
+	for _, x in place:GetChildren() do
+		x:Destroy()
+	end
+	place = nil
 	local byName = {}
 	for _, c in self.game.children do
 		byName[c.class] = c

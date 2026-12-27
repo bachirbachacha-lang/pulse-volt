@@ -42,7 +42,7 @@ type Car = {
 	wet: boolean?,
 }
 
-local TURNS: { [string]: string } = { Blade = "rotor", RotorHub = "rotor", EngineFan = "fan", LegA = "legA", LegB = "legB", Flipper = "wing" }
+local TURNS: { [string]: string } = { Blade = "rotor", RotorHub = "rotor", EngineFan = "fan", TailRotor = "tail", LegA = "legA", LegB = "legB", Flipper = "wing" }
 
 local function flat(v: Vector3): Vector3
 	return Vector3.new(v.X, 0, v.Z)
@@ -84,13 +84,20 @@ local function hinge(car: Car)
 		end
 	end
 	for _, extra in car.extras do
-		local part = car.parts[extra.index]
 		local at = (car.back * car.homes[extra.index]).Position
 		extra.side = if at.X < 0 then -1 else 1
 		if extra.kind == "rotor" and hub then
 			extra.pivot = CFrame.new(hub)
 		elseif extra.kind == "legA" or extra.kind == "legB" then
-			extra.pivot = CFrame.new(at + Vector3.new(0, part.Size.Magnitude * 0.45, 0))
+			-- all pieces of one leg turn around the top of the highest piece
+			local top = at
+			for _, other in car.extras do
+				local spot = (car.back * car.homes[other.index]).Position
+				if other.kind == extra.kind and spot.X * at.X > 0 and spot.Z * at.Z > 0 and spot.Y > top.Y then
+					top = spot
+				end
+			end
+			extra.pivot = CFrame.new(top)
 		elseif extra.kind == "wing" then
 			extra.pivot = CFrame.new(0.2 * extra.side, at.Y, 0)
 		else
@@ -104,6 +111,8 @@ local function turnOf(extra: Extra, t: number, car: Car, spin: number, step: num
 		return CFrame.Angles(0, spin, 0)
 	elseif extra.kind == "fan" then
 		return CFrame.Angles(0, 0, spin)
+	elseif extra.kind == "tail" then
+		return CFrame.Angles(spin * 1.7, 0, 0)
 	elseif extra.kind == "wing" then
 		-- a few strong beats, then a glide
 		local beat = 0.12 + 0.42 * math.max(0, math.sin(t * 0.7 + car.number * 1.7))

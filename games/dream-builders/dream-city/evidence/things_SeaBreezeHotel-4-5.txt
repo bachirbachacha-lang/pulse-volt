@@ -1,22 +1,24 @@
-SeaBreezeHotel 4/5: tried 118, rays 28663, seconds 5557
+SeaBreezeHotel 4/5: tried 119, rays 33243, seconds 764
   order             7  Move:=2 Show:choose=7
-  slide             4  +Sound.Playing=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
-  switch F          9  +Downlight@GlowColour=3 +Downlight@Off=3 +PointLight.Enabled=3 +Sound.Playing=9 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Downlight.Color=3 Downlight.Material=3 Fx:click=9 Fx:ding=1 Move:=2
-  hinge            14  +Sound.Playing=14 Door_Handle.CFrame=14 Door_Leaf.CFrame=14 Door_Leaf.CanCollide=14 Fx:door=14 Move:=16 UsePrompt.ActionText=14
+  slide             2  +Sound.Playing=2 DoorRail.CFrame=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=2 Fx:door=2 Move:=2 UsePrompt.ActionText=2
+  call              2  +Sound.Playing=2 Fx:ding=2 LiftDoor.CFrame=2 LiftDoor.CanCollide=2 Move:=4
+  hinge            16  +Sound.Playing=16 DoorPanel.CFrame=16 Door_Handle.CFrame=16 Door_Leaf.CFrame=16 Door_Leaf.CanCollide=16 Fx:ding=1 Fx:door=16 Move:=20 Toast=1 UsePrompt.ActionText=16
   TubSeat           1  +TubSeat.Occupant=1 SEATED=1
-  toilet            7  +Sound.Playing=7 Fx:flush=7 Move:=2
-  song              1  Show:choose=1
-  button*          15  +Sound.Playing=1 Fx:ding=8 LiftDoor.CFrame=3 LiftDoor.CanCollide=3 Move:=38 Toast=1
-  tv F              6  +Screen@Off=6 +Sound.Playing=6 Fx:click=6
-  curtain F         6  +Sound.Playing=6 CurtainL.CFrame=6 CurtainL.Size=6 CurtainR.CFrame=6 CurtainR.Size=6 Fx:rustle=6 Move:=12 UsePrompt.ActionText=6
-  shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 Move:=2 UsePrompt.ActionText=6
-  call              2  +Sound.Playing=2 Fx:ding=3 LiftDoor.CFrame=2 LiftDoor.CanCollide=2 Move:=6
-  tv                9  +Screen@Fed=1 +Sound.Playing=9 Fx:click=9 Screen@Channel=8
-  wardrobe          6  Move:=2 Show:choose=6
+  washer            1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:wash=1
+  toilet            7  +Sound.Playing=7 Fx:flush=7
+  button*          14  +Sound.Playing=1 Fx:ding=7 LiftDoor.CFrame=1 LiftDoor.CanCollide=1 Move:=36 Toast=1
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Suitcase=1 Toast=1
+  tv F              8  +Screen@Off=8 +Sound.Playing=8 Fx:click=8
+  curtain F         6  +Sound.Playing=6 CurtainL.CFrame=6 CurtainL.Size=6 CurtainR.CFrame=6 CurtainR.Size=6 FoldL.CFrame=6 FoldR.CFrame=6 Fx:rustle=6 Move:=74 UsePrompt.ActionText=6
+  fire F            1  +FlameTongue@Clear=1 +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame@On=1 FlameTongue.Transparency=1 Fx:ding=1 Fx:hiss=1 Move:=2 UsePrompt.ActionText=1
+  shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 UsePrompt.ActionText=6
+  tv                6  +Sound.Playing=6 Fx:click=6 Screen@Channel=6
+  switch F          9  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=9 Downlight.Color=1 Downlight.Material=1 Fx:click=9 Fx:ding=2 Move:=6
+  tap               8  +Holder_drops.CFrame=8 +Loop_water.Playing=8 +Particles_drops.Color=8 +Particles_drops.Enabled=8 +Particles_drops.Size=8 +Particles_drops.Transparency=8 +Tap@On=8 Stream.Transparency=8 UsePrompt.ActionText=8
   lamp F            6  +PointLight.Enabled=6 +Shade@GlowColour=6 +Shade@Off=6 +Sound.Playing=6 Fx:click=6 Move:=2 Shade.Color=6 Shade.Material=6
   note*             5  +Sound.Playing=5 Move:=4
-  tap               7  +Holder_drops.CFrame=7 +Loop_water.Playing=7 +Particles_drops.Color=7 +Particles_drops.Enabled=7 +Particles_drops.Size=7 +Particles_drops.Transparency=7 +Tap@On=7 Move:=2 Stream.Transparency=7 UsePrompt.ActionText=7
-  bed               7  RESTING=7 Show:sleep=7
+  wardrobe          6  Move:=2 Show:choose=6
+  bed               7  Move:=4 RESTING=7 Show:sleep=7
 NOT REACHABLE 0
 NO EFFECT 0
 ERRORS 0

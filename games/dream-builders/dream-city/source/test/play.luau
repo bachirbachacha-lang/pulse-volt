@@ -422,7 +422,7 @@ function stories.lifts()
 end
 
 -- The map ----------------------------------------------------------------------------------------------------------------------------------------------------
-local OPEN_AIR = { ["Sunset Park"] = 1, ["Sunny Fair"] = 1, ["Old Town Square"] = 1 }
+local OPEN_AIR = { ["Desert Camp"] = 1, ["Sunset Park"] = 1, ["Sunny Fair"] = 1, ["Old Town Square"] = 1 }
 for _, name in { "Dream Bay Beach", "Boat Harbour", "Lighthouse", "Treasure Island", "Bay Karts", "Splash Bay", "Happy Paws", "Bay Square", "The Pier", "Dream Bay Stadium" } do
 	OPEN_AIR[name] = 1
 end
@@ -953,6 +953,14 @@ local function garage(share)
 		put(s, seat, "SteerFloat", 0)
 		local at0 = at(chassis)
 		local fastest = 0
+		-- the pretend world has no gravity, so here the car is kept at the same height over the ground, up and down the hills
+		local skip = { see(s, model), see(s, get(s, me.player, "Character")), see(s, get(s, you.player, "Character")) }
+		local function groundUnder(p)
+			local hit = w:raycast(s, p + V3.new(0, 4, 0), V3.new(0, -80, 0), { FilterDescendantsInstances = skip, IgnoreWater = true })
+			return if hit and hit.Position then hit.Position.Y else nil
+		end
+		local under = groundUnder(at0)
+		local ride = if under then at0.Y - under else 0
 		local function drive(seconds)
 			fastest = 0
 			for _ = 1, seconds * 30 do
@@ -960,7 +968,12 @@ local function garage(share)
 				local v, a = get(me, chassis, "AssemblyLinearVelocity"), get(me, chassis, "AssemblyAngularVelocity")
 				local cf = get(s, chassis, "CFrame")
 				fastest = math.max(fastest, v:Dot(cf.LookVector))
-				local to = CF.new(cf.Position + V3.new(v.X, if boat then v.Y else 0, v.Z) / 30) * CF.Angles(0, a.Y / 30, 0) * cf.Rotation
+				local rise = if boat then v.Y / 30 else 0
+				local floor = if boat then nil else groundUnder(cf.Position)
+				if floor then
+					rise = math.clamp(floor + ride - cf.Position.Y, -4, 4)
+				end
+				local to = CF.new(cf.Position + V3.new(v.X / 30, rise, v.Z / 30)) * CF.Angles(0, a.Y / 30, 0) * cf.Rotation
 				W.place(s, chassis, to)
 			end
 		end
@@ -1510,7 +1523,9 @@ function stories.day()
 	print("  street lights at night: " .. dark .. ", in the day: " .. bright)
 end
 
-require("./bay")(stories, { w = w, s = s, W = W, ok = ok, get = get, see = see, put = put, city = city, at = at, building = building, all = all, users = users, named = named, signOf = signOf, go = go, press = press, use = use, screen = screen, pick = pick, options = options, toasts = toasts, shows = shows, tool = tool, activate = activate, root = root, humanoid = humanoid, jump = jump, free = free, floorBelow = floorBelow, Ui = Ui, where = where, key = key })
+local tools = { w = w, s = s, W = W, ok = ok, get = get, see = see, put = put, city = city, at = at, building = building, all = all, users = users, named = named, signOf = signOf, go = go, press = press, use = use, screen = screen, pick = pick, options = options, toasts = toasts, shows = shows, tool = tool, activate = activate, root = root, humanoid = humanoid, jump = jump, free = free, floorBelow = floorBelow, Ui = Ui, where = where, key = key }
+require("./bay")(stories, tools)
+require("./world")(stories, tools)
 for _, name in names do
 	local t = os.clock()
 	print("== " .. name)

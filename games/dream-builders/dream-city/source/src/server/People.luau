@@ -6,8 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 local Config = require(ReplicatedStorage:WaitForChild("DreamCity").Config)
+local Folk = require(ReplicatedStorage:WaitForChild("DreamCity").Folk)
 local Kit = require(script.Parent.Kit)
-local Looks = require(script.Parent.Looks)
 
 local People = {}
 
@@ -17,15 +17,6 @@ local persons: { Person } = {}
 
 -- movements that ship with Roblox
 local MOVES = { idle = 507766388, walk = 507777826, run = 507767714, sit = 2506281703, wave = 507770239, dance = 507771019, dance2 = 507776043, cheer = 507770677, point = 507770453 }
-local SKIN = { "#f6d3b3", "#e0ac82", "#c68b5e", "#9c6a45", "#7a4f35", "#edc49c" }
-local HAIR: { [string]: { string } } = {
-	Layla = { "hijab", "#8a6f9e" }, Aisha = { "hijab", "#c98a9a" }, Huda = { "hijab", "#3f6f7a" }, ["Umm Khalid"] = { "hijab", "#2b2a33" }, Hessa = { "hijab", "#b79f7f" }, Noura = { "hijab", "#5f7f5f" }, Salma = { "hijab", "#d8c3a5" }, Rania = { "hijab", "#44506b" },
-	Mia = { "long", "#6b4129" }, Sara = { "long", "#2a1c14" }, Tala = { "long", "#3a241a" }, Reem = { "long", "#1f1712" }, Farah = { "long", "#4a2f1f" }, Lola = { "long", "#8a4f2c" }, Jasmine = { "long", "#241811" }, Maya = { "long", "#5a3420" }, Lamia = { "long", "#7a2f2f" }, Mimi = { "long", "#c9954a" },
-	Emma = { "bun", "#c9954a" }, Hana = { "bun", "#2a1c14" }, Yara = { "bun", "#3a241a" }, Lina = { "bun", "#6b4129" }, Pia = { "bun", "#a5562c" }, Hala = { "bun", "#1f1712" }, Dana = { "bun", "#4a2f1f" }, ["Officer Rima"] = { "bun", "#2a1c14" }, ["Wheel Wanda"] = { "bun", "#b5482f" },
-	Lulu = { "curly", "#4a2f1f" }, Jude = { "curly", "#2a1c14" }, Noor = { "curly", "#1f1712" }, Lulwa = { "curly", "#6b4129" }, Leo = { "curly", "#c9954a" }, Zed = { "curly", "#2a1c14" }, Nora = { "long", "#2a1c14" },
-}
-local OUTFITS: { [string]: string } = { Chef = "Chef", ["Pizza chef"] = "Chef", ["Deli chef"] = "Chef", Baker = "Chef", ["Fair cook"] = "Chef", ["Popcorn chef"] = "Chef", Doctor = "Doctor", Dentist = "Doctor", Nurse = "Doctor", ["Fire captain"] = "Firefighter", Firefighter = "Firefighter", Principal = "Business suit", ["News reader"] = "Business suit" }
-local THOBE = { ["Grandpa Saleh"] = true, Fahad = true, Faisal = true, Khalid = true, Majid = true, Tariq = true }
 
 local function pick<T>(list: { T }, name: string): T
 	local n = 0
@@ -35,15 +26,25 @@ local function pick<T>(list: { T }, name: string): T
 	return list[n % #list + 1]
 end
 
--- One plain body is made once and copied for everybody -------------------------------------------
-local body: Model?
-local triedBody = false
-local function plainBody(): Model?
-	if body or triedBody then
-		return body
+-- One plain body of every kind is made once and copied for everybody. The round shapes, faces and clothes are drawn by each
+-- device (client module Dress, shared module Folk); here the body only gets its colours.
+type Build = { HeightScale: number, WidthScale: number, DepthScale: number, HeadScale: number, BodyTypeScale: number, ProportionScale: number }
+local BUILD: { [string]: Build } = {
+	man = { HeightScale = 1, WidthScale = 0.84, DepthScale = 0.84, HeadScale = 0.95, BodyTypeScale = 0, ProportionScale = 0 },
+	woman = { HeightScale = 0.96, WidthScale = 0.74, DepthScale = 0.76, HeadScale = 0.95, BodyTypeScale = 0, ProportionScale = 0 },
+	child = { HeightScale = 0.74, WidthScale = 0.7, DepthScale = 0.7, HeadScale = 0.88, BodyTypeScale = 0, ProportionScale = 0 },
+}
+local bodies: { [string]: Model } = {}
+local triedBody: { [string]: boolean } = {}
+local function plainBody(kind: string): Model?
+	if bodies[kind] or triedBody[kind] then
+		return bodies[kind]
 	end
-	triedBody = true
+	triedBody[kind] = true
 	local description = Instance.new("HumanoidDescription")
+	for name, value in BUILD[kind] :: any do
+		(description :: any)[name] = value
+	end
 	local made, model = false, nil :: any
 	for _, method in { "CreateHumanoidModelFromDescriptionAsync", "CreateHumanoidModelFromDescription" } do
 		if not made then
@@ -54,17 +55,16 @@ local function plainBody(): Model?
 		end
 	end
 	if made and model then
-		body = model
+		bodies[kind] = model
 		model.Archivable = true
 	else
 		warn("Dream City: people could not be made. " .. tostring(model))
 	end
-	return body
+	return bodies[kind]
 end
 
-local function paint(model: Model, info: Info)
-	local skin = Color3.fromHex(pick(SKIN, info.Name .. info.Role))
-	local shirt, pants = Color3.fromHex(info.Shirt), Color3.fromHex(info.Pants)
+local function paint(model: Model, info: Info, look: Folk.Look)
+	local skin, shirt, pants = Color3.fromHex(look.skin), Color3.fromHex(look.shirt), Color3.fromHex(look.pants)
 	local colours = model:FindFirstChildOfClass("BodyColors")
 	if colours then
 		colours.HeadColor3, colours.LeftArmColor3, colours.RightArmColor3 = skin, skin, skin
@@ -76,26 +76,12 @@ local function paint(model: Model, info: Info)
 			part.Color = if name:match("Torso") then shirt elseif name:match("Leg") or name:match("Foot") then pants else skin
 		end
 	end
-	local outfit = OUTFITS[info.Role]
-	if THOBE[info.Name] then
-		Looks.wear(model, "Thobe and ghutra")
-		if info.Name == "Grandpa Saleh" then
-			Looks.add(model, "beard", "#f1efe9")
-		end
-	else
-		if outfit then
-			Looks.wear(model, outfit)
-		else
-			Looks.shirt(model, info.Shirt)
-		end
-		if outfit ~= "Chef" and outfit ~= "Firefighter" then
-			local hair = HAIR[info.Name] or { "short", pick({ "#1f1712", "#2a1c14", "#4a2f1f", "#6b4129" }, info.Name) }
-			Looks.add(model, hair[1], hair[2])
-		end
-	end
-	if pick({ 1, 2, 3, 4, 5 }, info.Role .. info.Name) == 1 then
-		Looks.add(model, "glasses", "")
-	end
+	-- what every device needs to draw this person
+	model:SetAttribute("Role", info.Role)
+	model:SetAttribute("Shirt", info.Shirt)
+	model:SetAttribute("Pants", info.Pants)
+	model:SetAttribute("Pose", info.Pose)
+	model:SetAttribute("Person", true)
 end
 
 local function play(humanoid: Humanoid, move: string, speed: number?): AnimationTrack?
@@ -217,7 +203,8 @@ end
 
 local function appear(person: Person)
 	local info = person.info
-	local plain = plainBody()
+	local look = Folk.look(info.Name, info.Role, info.Shirt, info.Pants, info.Pose)
+	local plain = plainBody(look.kind)
 	if not plain or person.model then
 		return
 	end
@@ -238,7 +225,6 @@ local function appear(person: Person)
 	end
 	local model = plain:Clone()
 	model.Name = info.Name
-	model:SetAttribute("Person", true)
 	person.model = model
 	local humanoid, root = model:FindFirstChildOfClass("Humanoid"), model:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root or not root:IsA("BasePart") then
@@ -249,9 +235,10 @@ local function appear(person: Person)
 	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	humanoid.BreakJointsOnDeath = false
-	paint(model, info)
+	paint(model, info, look)
 	nameTag(model, info)
-	model:PivotTo(info.Place * CFrame.new(0, 3, 0))
+	-- feet on the ground: half of the middle part, plus the legs
+	model:PivotTo(info.Place * CFrame.new(0, root.Size.Y / 2 + humanoid.HipHeight, 0))
 	local walking = info.Pose == "walk" and info.Path ~= nil
 	root.Anchored = not walking and seat == nil
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
@@ -268,6 +255,7 @@ local function appear(person: Person)
 		humanoid.WalkSpeed = if running then 14 else 7
 		play(humanoid, if running then "run" else "walk", if running then 0.9 else 0.8)
 		root:SetNetworkOwner(nil)
+		root:AddTag("DreamWalker") -- the cars in the streets stop for them
 		task.spawn(stroll, person, humanoid, root, info.Path :: { Vector3 })
 	else
 		play(humanoid, if info.Pose == "dance" then pick({ "dance", "dance2" }, info.Name) elseif info.Pose == "cheer" then "cheer" else "idle")

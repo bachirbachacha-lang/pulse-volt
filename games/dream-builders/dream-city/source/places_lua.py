@@ -4,15 +4,15 @@ P=json.load(open('out/city.json'))['parts']; M=json.load(open('out/map.json'))
 from city import NOPLACE
 CITY=[('Dream City',(-304,312,-592,304)),('Dream Bay',(318,1478,-624,452))]   # name, x0,x1,z0,z1 of the picture
 SEA=(975,1735,-735,575)                                                    # how far the boats go
-SHORT={'Dream Tower':'TOWER','Sunrise School':'SCHOOL','Skyline Offices':'OFFICES','Rose Hall':'ROSE HALL','Fresh Basket':'MARKET','Cloud Cup':'CLOUD CUP','Sunny Clinic':'CLINIC','Fire Station':'FIRE','City Patrol':'PATROL','Starlight Cinema':'CINEMA',
+SHORT={'Desert Camp':'CAMP','Dream Tower':'TOWER','Sunrise School':'SCHOOL','Skyline Offices':'OFFICES','Rose Hall':'ROSE HALL','Fresh Basket':'MARKET','Cloud Cup':'CLOUD CUP','Sunny Clinic':'CLINIC','Fire Station':'FIRE','City Patrol':'PATROL','Starlight Cinema':'CINEMA',
 'Bean and Dream':'COFFEE','Golden Crumb':'BAKERY','Slice of the Moon':'PIZZA','Story Nook':'BOOKS','Thread and Thimble':'CLOTHES','Toy Rocket':'TOYS','Petal Street':'FLOWERS','Scoops':'ICE CREAM','Palm Villa':'VILLA','Courtyard House':'HOUSE','Family House':'HOUSE','Garden Cottage':'COTTAGE','Garden Villa':'VILLA','Pine Cabin':'CABIN','Town Houses':'HOMES','Brick House':'HOUSE',
 'The Pier':'PIER','Lighthouse':'LIGHT','Treasure Island':'ISLAND','Dream Bay Airport':'AIRPORT','Bay Mall':'MALL','Sea Breeze Hotel':'HOTEL','Dream Bay Stadium':'STADIUM','Bay Karts':'KARTS','Splash Bay':'WATER PARK','Happy Paws':'ANIMALS','Sky Needle':'SKY NEEDLE','Dream Drive':'CARS','Blue Beach House':'HOUSE','Yellow Beach House':'HOUSE','Bay Villa':'VILLA','Bay Courtyard':'HOUSE','Bay Family House':'HOUSE'}
-COLOUR={'Dream Tower':'#f0c060','Sunrise School':'#ffb454','Skyline Offices':'#8fb8de','Rose Hall':'#f7b6c8','Starlight Cinema':'#c9a3e6','Sunny Clinic':'#a8e0d1','Fire Station':'#ff8a75','City Patrol':'#8fa9e8','Fresh Basket':'#a6d98c','Cloud Cup':'#cfe3f5',
+COLOUR={'Desert Camp':'#f0cf96','Dream Tower':'#f0c060','Sunrise School':'#ffb454','Skyline Offices':'#8fb8de','Rose Hall':'#f7b6c8','Starlight Cinema':'#c9a3e6','Sunny Clinic':'#a8e0d1','Fire Station':'#ff8a75','City Patrol':'#8fa9e8','Fresh Basket':'#a6d98c','Cloud Cup':'#cfe3f5',
 'The Pier':'#d9b88a','Lighthouse':'#ff8a75','Treasure Island':'#f3d98b','Dream Bay Airport':'#9fd0f0','Bay Mall':'#f7b6c8','Sea Breeze Hotel':'#ffd9a0','Dream Bay Stadium':'#a6d98c','Bay Karts':'#ff9f6b','Splash Bay':'#8fe0ea','Happy Paws':'#c6e08a','Sky Needle':'#c9a3e6','Dream Drive':'#8fa9e8','Bay Villa':'#f3e2c4','Bay Courtyard':'#f3e2c4','Bay Family House':'#f3e2c4','Blue Beach House':'#a9cdf0','Yellow Beach House':'#f7e08a'}
 # places without outer walls: their square on the map
-BOX={'The Pier':(906,1186,-104,-28),'Lighthouse':(1186,1252,-125,-58),'Treasure Island':(1348,1466,-606,-514),'Dream Bay Stadium':(510,754,-534,-350),'Bay Karts':(330,474,-330,-150),'Splash Bay':(790,890,-50,120),'Happy Paws':(330,474,-62,150)}
+BOX={'Desert Camp':(-303,-243,-146,-74),'The Pier':(906,1186,-104,-28),'Lighthouse':(1186,1252,-125,-58),'Treasure Island':(1348,1466,-606,-514),'Dream Bay Stadium':(510,754,-534,-350),'Bay Karts':(330,474,-330,-150),'Splash Bay':(790,890,-50,120),'Happy Paws':(330,474,-62,150)}
 # where you arrive, when the checking spot of the building lies on a road
-DOOR={'Scoops':(45,-226),'Splash Bay':(787,36),'Happy Paws':(476.6,44),'Sky Needle':(560,-70.5)}
+DOOR={'Desert Camp':(-412,-117.5),'Scoops':(45,-226),'Splash Bay':(787,36),'Happy Paws':(476.6,44),'Sky Needle':(560,-70.5)}
 def ext(q): return [(q['c'][i]-e,q['c'][i]+e) for i in range(3) for e in(sum(abs(q['R'][i][j])*q['s'][j]/2 for j in range(3)),)]
 def hi(q): e=ext(q); return *e[0],*e[2]
 HARD=[(ext(q),q) for q in P if q.get('nc')!=1 and 'root' not in q and q['n']!='Dune']

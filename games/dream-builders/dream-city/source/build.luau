@@ -50,6 +50,11 @@ local function folder(path)
 end
 -- a part that is longer than Roblox allows becomes two parts
 local parts = {}
+-- the cars that drive by themselves are only shapes to copy, so they are kept with the scripts
+local traffic = serde.decode("json", fs.readFile("out/traffic.json"))
+for _, p in traffic.parts do
+	table.insert(d.parts, p)
+end
 for _, p in d.parts do
 	-- the cars in the show room stand next to the building, not in it
 	p.path = p.path:gsub("^DreamDrive/(%a+)/(Car#?%d*)", "DreamDrive/%1Cars/%2")
@@ -90,8 +95,8 @@ for _, p in parts do
 	if class == "Part" then
 		x.Shape = if p.sh == "Ball" then E.PartType.Ball elseif p.sh == "Cylinder" then E.PartType.Cylinder else E.PartType.Block
 	end
-	x.Color = col[p.st]
-	x.Material = (E.Material :: any)[s.mat]
+	x.Color = if p.hx then C.fromHex(p.hx) else col[p.st]
+	x.Material = (E.Material :: any)[p.mat or s.mat]
 	x.Transparency = p.tr or s.tr
 	x.Reflectance = s.refl
 	x.TopSurface = E.SurfaceType.Smooth
@@ -101,7 +106,21 @@ for _, p in parts do
 	x.CanCollide = p.nc ~= 1
 	x.CanTouch = p.seat ~= nil and p.notouch ~= 1 or p.spawn ~= nil
 	x.CanQuery = p.noq ~= 1
-	x.CastShadow = not (p.nc == 1 or s.tr > 0 or math.max(p.s[1], p.s[2], p.s[3]) < 1.2 or p.tr == 1)
+	-- shadows: everything solid, and loose shapes that are big enough to see it (leaves, car bodies, cushions)
+	local sides = { p.s[1], p.s[2], p.s[3] }
+	table.sort(sides)
+	x.CastShadow = not (s.tr > 0 or s.mat == "Neon" or (p.tr or 0) > 0 or sides[3] < 1.2) and (p.nc ~= 1 or (p.noq ~= 1 and sides[2] >= 1.1))
+	if x.CastShadow then
+		add("shadows")
+	end
+	if p.sh == "Oval" then
+		-- a round shape that is as wide, high and deep as we like. Only for looks: nobody bumps into it
+		local round = I.new("SpecialMesh")
+		round.MeshType = E.MeshType.Sphere
+		round.Parent = x
+		x.CanCollide = false
+		add("ovals")
+	end
 	if p.light then
 		local l = I.new("PointLight")
 		l.Range = math.min(60, p.light[1])
@@ -169,6 +188,13 @@ for _, p in parts do
 	end
 	if p.light and p.room then
 		x:AddTag("DreamLight")
+	end
+	if p.light then
+		x:AddTag("DreamLamp")
+	end
+	if p.wet then
+		x:AddTag("DreamWet")
+		add("gets wet")
 	end
 	if p.tag then
 		x:AddTag(p.tag)
@@ -247,7 +273,7 @@ for path in uses do
 			top = found
 		end
 	end
-	if (size[path] or 0) < 160 then
+	if (size[path] or 0) < 500 then
 		try(folders[top], "ModelStreamingMode", E.ModelStreamingMode.Atomic)
 		atomic += 1
 	end
@@ -282,6 +308,8 @@ shared.Name = "DreamCity"
 for _, f in fs.readDir("src/shared") do
 	module("ModuleScript", f:gsub("%.luau$", ""), "src/shared/" .. f).Parent = shared
 end
+folders.TrafficCars.Parent = shared
+folders.TrafficCars:SetAttribute("Building", nil)
 local remotes = I.new("Folder")
 remotes.Name = "Remotes"
 for _, name in { "Move", "Toast", "Show", "Fx", "PoolPlay", "Answer", "GetUp", "PoolShot", "Ask", "Car" } do
@@ -324,7 +352,7 @@ fs.writeFile(OUT .. "models/DreamCity_Scripts.rbxm", rb.serializeModel({ kit }))
 -- The place ---------------------------------------------------------------------------------------------------
 local g = I.new("DataModel")
 local ws = g:GetService("Workspace")
-for k, v in { StreamingEnabled = true, StreamingMinRadius = 256, StreamingTargetRadius = 768, FallenPartsDestroyHeight = -200, Gravity = 196.2 } do
+for k, v in { StreamingEnabled = true, StreamingMinRadius = 96, StreamingTargetRadius = 320, StreamOutBehavior = E.StreamOutBehavior.Opportunistic, StreamingIntegrityMode = E.StreamingIntegrityMode.PauseOutsideLoadedArea, ModelStreamingBehavior = E.ModelStreamingBehavior.Improved, FallenPartsDestroyHeight = -200, Gravity = 196.2 } do
 	try(ws, k, v)
 end
 root.Parent = ws
@@ -339,19 +367,34 @@ for k, v in { CameraMaxZoomDistance = 80, CharacterWalkSpeed = 16 } do
 	try(starter, k, v)
 end
 local L = g:GetService("Lighting")
-for k, v in { Brightness = 2.6, ClockTime = 9.6, GeographicLatitude = 30, Ambient = C.fromRGB(92, 88, 84), OutdoorAmbient = C.fromRGB(138, 140, 146), EnvironmentDiffuseScale = 0.8, EnvironmentSpecularScale = 1, ShadowSoftness = 0.15, ExposureCompensation = 0.05, GlobalShadows = true, Technology = E.Technology.ShadowMap } do
+-- the light of the real world: strong sun, soft blue light from the sky, reflections. Sky.luau changes the colours with the hour and the weather
+for k, v in { Brightness = 3, ClockTime = 9.6, GeographicLatitude = 28, Ambient = C.fromRGB(66, 63, 60), OutdoorAmbient = C.fromRGB(104, 109, 118), EnvironmentDiffuseScale = 0.9, EnvironmentSpecularScale = 1, ShadowSoftness = 0.12, ExposureCompensation = 0.1, GlobalShadows = true, LightingStyle = E.LightingStyle.Realistic, PrioritizeLightingQuality = true } do
 	try(L, k, v)
 end
+try(g:GetService("MaterialService"), "Use2022MaterialsXml", true)
+local ground = ws:FindFirstChildOfClass("Terrain") or I.new("Terrain")
+ground.Parent = ws
+local clouds = I.new("Clouds")
+clouds.Cover, clouds.Density, clouds.Color = 0.52, 0.55, C.fromRGB(255, 255, 255)
+clouds.Parent = ground
+for k, v in { Decoration = true, GrassLength = 0.35, WaterColor = C.fromRGB(38, 122, 142), WaterTransparency = 0.75, WaterReflectance = 0.7, WaterWaveSize = 0.18, WaterWaveSpeed = 9 } do
+	try(ground, k, v)
+end
 local a = I.new("Atmosphere")
-a.Density, a.Offset, a.Color, a.Decay, a.Glare, a.Haze = 0.28, 0.2, C.fromRGB(205, 220, 236), C.fromRGB(120, 140, 168), 0.1, 1.2
+a.Density, a.Offset, a.Color, a.Decay, a.Glare, a.Haze = 0.3, 0.12, C.fromRGB(199, 214, 232), C.fromRGB(106, 126, 158), 0.15, 1.5
 a.Parent = L
 local bl = I.new("BloomEffect")
-bl.Intensity, bl.Size, bl.Threshold = 0.35, 20, 1.6
+bl.Intensity, bl.Size, bl.Threshold = 0.3, 24, 1.7
 bl.Parent = L
 local cc = I.new("ColorCorrectionEffect")
-cc.Contrast, cc.Saturation = 0.06, 0.05
+cc.Contrast, cc.Saturation = 0.08, 0.06
 cc.Parent = L
-I.new("Sky").Parent = L
+local rays = I.new("SunRaysEffect")
+rays.Intensity, rays.Spread = 0.045, 0.7
+rays.Parent = L
+local sky = I.new("Sky")
+sky.SunAngularSize, sky.MoonAngularSize, sky.StarCount = 13, 9, 4000
+sky.Parent = L
 fs.writeFile(OUT .. "DreamBuilders_TEST_City.rbxl", rb.serializePlace(g))
 for k, n in problems do
 	print("NOT SET", n, k)

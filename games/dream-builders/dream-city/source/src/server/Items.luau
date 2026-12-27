@@ -9,6 +9,7 @@ local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Clock = require(city.Clock)
 local Config = require(city.Config)
 local RideMath = require(city.RideMath)
+local Umbrella = require(city.Umbrella)
 local Kit = require(script.Parent.Kit)
 local Looks = require(script.Parent.Looks)
 local Trips = require(script.Parent.Trips)
@@ -151,10 +152,13 @@ local list: { [string]: Item } = {
 	["Grilled corn"] = { kind = "food", bits = { can(0, 0.3, -0.42, 0.28, 0.75, "#f0b32f"), can(0, 0.38, -0.42, 0.29, 0.06, "#8a5a24"), can(0, 0.2, -0.42, 0.29, 0.06, "#8a5a24"), can(0, -0.2, -0.42, 0.07, 0.4, "#d9b98a") } },
 	["Fruit cup"] = { kind = "food", bits = { can(0, 0.08, -0.45, 0.56, 0.5, "#eef7fb", GLASS), ball(-0.1, 0.25, -0.45, 0.24, "#ff9427"), ball(0.12, 0.27, -0.42, 0.24, "#e0402f"), ball(0, 0.36, -0.5, 0.24, "#8cc63f"), ball(0, 0.08, -0.45, 0.36, "#ffd93b") } },
 	["Olives"] = { kind = "food", bits = bowl("#e9efe2", ball(-0.16, 0.28, -0.6, 0.22, "#5e7a34"), ball(0.14, 0.28, -0.66, 0.22, "#5e7a34"), ball(0, 0.28, -0.45, 0.22, "#6f8d40"), ball(0.04, 0.38, -0.6, 0.22, "#6f8d40")) },
+	["Meat"] = { kind = "food", bits = { ball(0, 0.16, -0.62, 0.5, "#8a4326", 0.42, 0.72), can(0, 0.12, -0.14, 0.14, 0.4, "#f3ead6"), ball(0, 0.12, 0.08, 0.2, "#f3ead6") } },
 	["Dates"] = { kind = "food", bits = bowl("#6b4329", ball(-0.18, 0.28, -0.6, 0.2, "#5a3420", 0.18, 0.34), ball(0.12, 0.3, -0.62, 0.2, "#6b3f26", 0.18, 0.34), ball(0, 0.36, -0.55, 0.2, "#5a3420", 0.18, 0.34)) },
 	-- from the oven
 	["Bread"] = { kind = "food", bits = { ball(0, 0.14, -0.62, 0.62, "#c98f4e", 0.5, 1.1), box(0, 0.38, -0.8, 0.36, 0.04, 0.06, "#8f5f2c"), box(0, 0.4, -0.6, 0.36, 0.04, 0.06, "#8f5f2c"), box(0, 0.38, -0.4, 0.36, 0.04, 0.06, "#8f5f2c") } },
 	["Baguette"] = { kind = "food", bits = { ball(0, 0.1, -0.7, 0.34, "#d29a52", 0.32, 2), box(0, 0.25, -1, 0.2, 0.03, 0.05, "#8f5f2c"), box(0, 0.26, -0.7, 0.2, 0.03, 0.05, "#8f5f2c"), box(0, 0.25, -0.4, 0.2, 0.03, 0.05, "#8f5f2c") } },
+	["Oats"] = { kind = "food", bits = { box(0, 0.06, -0.46, 0.5, 0.62, 0.34, "#d9b98a"), box(0, 0.1, -0.64, 0.38, 0.3, 0.03, "#f6efdc"), ball(-0.1, 0.4, -0.46, 0.22, "#e6cfa0", 0.16), ball(0.1, 0.41, -0.42, 0.22, "#dcc08c", 0.16), ball(0, 0.42, -0.52, 0.2, "#eedcb4", 0.14) } },
+	["Flat bread"] = { kind = "food", bits = { can(0, 0.06, -0.7, 1.1, 0.07, "#e2b878"), can(0.18, 0.1, -0.85, 0.22, 0.03, "#a8703a"), can(-0.2, 0.1, -0.6, 0.26, 0.03, "#a8703a"), can(0.1, 0.1, -0.45, 0.16, 0.03, "#b98147") } },
 	["Garlic bread"] = { kind = "food", bits = { ball(0, 0.1, -0.6, 0.4, "#d29a52", 0.28, 1.2), box(0, 0.23, -0.6, 0.28, 0.05, 0.9, "#f6df8a"), box(0.05, 0.27, -0.75, 0.06, 0.02, 0.06, LEAF), box(-0.06, 0.27, -0.45, 0.06, 0.02, 0.06, LEAF) } },
 	["Croissant"] = { kind = "food", bits = { ball(0, 0.15, -0.5, 0.42, "#d3954a", 0.4), ball(-0.28, 0.12, -0.42, 0.36, "#c98740", 0.32), ball(0.28, 0.12, -0.42, 0.36, "#c98740", 0.32), ball(-0.5, 0.1, -0.28, 0.24, "#b97732", 0.2), ball(0.5, 0.1, -0.28, 0.24, "#b97732", 0.2) } },
 	["Cinnamon roll"] = { kind = "food", bits = { can(0, 0.08, -0.45, 0.66, 0.26, "#d8a05c"), can(0, 0.2, -0.45, 0.5, 0.06, "#8a5229"), can(0, 0.22, -0.45, 0.32, 0.06, "#fbf3e2") } },
@@ -177,6 +181,7 @@ local list: { [string]: Item } = {
 	["Fries"] = { kind = "food", bits = { box(0, 0, -0.42, 0.46, 0.5, 0.26, "#d8362f"), box(-0.14, 0.32, -0.42, 0.08, 0.42, 0.08, "#ffd23f", { rz = 8 }), box(-0.03, 0.36, -0.46, 0.08, 0.46, 0.08, "#f6c431"), box(0.08, 0.34, -0.38, 0.08, 0.42, 0.08, "#ffd23f"), box(0.16, 0.3, -0.44, 0.08, 0.38, 0.08, "#f6c431", { rz = -8 }) } },
 	["Nachos"] = { kind = "food", bits = bowl("#ffc93b", box(0.15, 0.3, -0.6, 0.3, 0.05, 0.3, "#f0b32f", { rx = 25, ry = 20 }), box(-0.16, 0.3, -0.55, 0.3, 0.05, 0.3, "#f0b32f", { rx = -20, ry = 60 }), box(0, 0.36, -0.7, 0.3, 0.05, 0.3, "#f0b32f", { rx = 40 })) },
 	["Popcorn"] = { kind = "food", bits = { box(0, 0, -0.45, 0.5, 0.6, 0.5, "#ffffff"), box(-0.13, 0, -0.45, 0.1, 0.61, 0.51, "#d8362f"), box(0.13, 0, -0.45, 0.1, 0.61, 0.51, "#d8362f"), ball(-0.12, 0.36, -0.5, 0.24, "#fff6d6"), ball(0.1, 0.38, -0.4, 0.24, "#fff0bf"), ball(0, 0.46, -0.5, 0.24, "#fff6d6"), ball(0.14, 0.36, -0.55, 0.2, "#fff0bf") } },
+	["Lentil soup"] = { kind = "food", bits = bowl("#d98f35", box(0.1, 0.25, -0.55, 0.12, 0.02, 0.08, LEAF), box(-0.12, 0.25, -0.68, 0.1, 0.02, 0.08, LEAF, { ry = 40 }), ball(0.2, 0.26, -0.74, 0.16, "#ffe28a", 0.08)) },
 	["Pasta"] = { kind = "food", bits = bowl("#f0cf7d", ball(0, 0.26, -0.6, 0.6, "#f0cf7d", 0.24), ball(0, 0.36, -0.6, 0.32, "#c9402f", 0.18), box(0.1, 0.44, -0.6, 0.1, 0.02, 0.08, LEAF)) },
 	["Salad bowl"] = { kind = "food", bits = bowl("#6fbf4a", ball(-0.18, 0.27, -0.6, 0.3, "#7fce58", 0.2), ball(0.16, 0.28, -0.68, 0.3, "#5fae3f", 0.2), ball(0.1, 0.32, -0.46, 0.18, "#e0402f"), ball(-0.1, 0.32, -0.76, 0.18, "#e0402f")) },
 	["Cereal"] = { kind = "food", bits = bowl("#ffffff", can(0.1, 0.25, -0.6, 0.14, 0.05, "#e0a53f"), can(-0.14, 0.25, -0.52, 0.14, 0.05, "#d8574a"), can(-0.05, 0.25, -0.74, 0.14, 0.05, "#e0a53f"), can(0.2, 0.25, -0.76, 0.14, 0.05, "#6fbf4a")) },
@@ -234,6 +239,7 @@ local list: { [string]: Item } = {
 	["Gold coin"] = { kind = "coin", bits = { can(0, 0.3, -0.45, 0.8, 0.1, "#f0b93a", { rx = 90, mat = Enum.Material.Metal }), can(0, 0.3, -0.45, 0.56, 0.13, "#ffd75e", { rx = 90, mat = Enum.Material.Metal }) } },
 	["Room key"] = { kind = "key", bits = { box(0, 0.15, -0.45, 0.6, 0.86, 0.05, "#223a5e"), box(0, 0.38, -0.48, 0.44, 0.14, 0.03, "#ffd75e"), box(-0.1, -0.08, -0.48, 0.24, 0.1, 0.03, "#fafafa") } },
 	["Boarding pass"] = { kind = "pass", bits = { box(0, 0.2, -0.45, 1, 0.5, 0.03, "#fafafa"), box(0, 0.4, -0.47, 1, 0.12, 0.02, "#2f7fd6"), box(0.28, 0.14, -0.47, 0.02, 0.36, 0.02, "#b9c2d3"), box(-0.16, 0.16, -0.47, 0.5, 0.08, 0.02, "#3a4a66") } },
+	["Umbrella"] = { kind = "umbrella", bits = {} }, -- made in build()
 	["Dumbbell"] = { kind = "weight", bits = { box(0, 0, 0, 1.1, 0.14, 0.14, "#b9bec6", { mat = Enum.Material.Metal }), can(-0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }), can(0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }) } },
 }
 
@@ -278,6 +284,12 @@ local function build(name: string, item: Item): Tool
 		weld.Parent = part
 		part.CFrame = handle.CFrame * weld.C0
 		part.Parent = tool
+	end
+	if item.kind == "umbrella" then
+		-- the arm points forward and the umbrella leans back, so its middle is above your head
+		local one, two = Umbrella.colours(tostring(math.random(1, 99)))
+		local over = Vector3.new(-1.1, 3.6, 0.95)
+		Umbrella.hang(tool, handle, Umbrella.lean(Vector3.zero, over), Umbrella.pieces(one, two, over.Magnitude, 5.4, true), "Bit")
 	end
 	tool:SetAttribute("DreamItem", true)
 	return tool
@@ -335,6 +347,13 @@ end
 function acts.book(player)
 	if Kit.ready(player, "book", 1) then
 		Kit.show(player, "book", { index = math.random(1, 8) })
+	end
+end
+-- a click turns the umbrella once around, so the drops fly off
+function acts.umbrella(player, tool)
+	local handle = handleOf(tool)
+	if handle and Kit.ready(player, "toy", 1) then
+		Kit.fx("sparkle", handle, "drops", 60)
 	end
 end
 function acts.weight(player, tool)
@@ -577,8 +596,8 @@ function Items.give(player: Player, name: string, marks: { [string]: any }?): bo
 	end
 	local mine = carried(player)
 	for _, tool in mine do
-		-- a second basketball would only be in the way
-		if tool.Name == name and item.kind == "ball" then
+		-- a second basketball or umbrella would only be in the way
+		if tool.Name == name and (item.kind == "ball" or item.kind == "umbrella") then
 			humanoid:EquipTool(tool)
 			return true
 		end
@@ -620,6 +639,14 @@ function Items.give(player: Player, name: string, marks: { [string]: any }?): bo
 	tool.Parent = backpack
 	humanoid:EquipTool(tool)
 	return true
+end
+
+-- the food or drink in the player's hand, for feeding animals
+function Items.foodOf(player: Player): Tool?
+	local character = player.Character
+	local tool = if character then character:FindFirstChildOfClass("Tool") else nil
+	local item = if tool and tool:GetAttribute("DreamItem") then Items.names[tool.Name] else nil
+	return if item and (item.kind == "food" or item.kind == "drink") then tool else nil
 end
 
 return Items

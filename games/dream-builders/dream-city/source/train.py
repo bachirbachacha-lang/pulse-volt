@@ -1,6 +1,7 @@
 """The Sky Train: a high rail from Dream City to the sea, with three stations. World coordinates. The train floor and all platforms are 16 studs up."""
 from bayprops import *
 import trip
+from furniture import cushion
 Z,H=-132,16; STOPS=((268,'City Station'),(632,'Bay Mall'),(840,'The Pier')); XA,XB=229,884
 ROUTE=[(0,0,0,0,9),(70,0,0,40),(294,0,0,40),(364,0,0,0,9),(434,0,0,40),(502,0,0,40),(572,0,0,0,9)]
 def rail_(b):
@@ -43,25 +44,41 @@ def station(b,name,k,bridge=False):
         if bridge:
             with b.at(0,H,0): b.room('Bridge',3.2,18.8,-30,-17,'terrazzo'); b.box(3.2,18.8,-1.3,-.1,-30,-17,'white','PlatformBase'); [b.rail('z',x,-29.8,-17.1,3.4,top='aqua') for x in(3.33,18.67)]
 def benchrow(b,x,z,f,n,c):
+    """seats on a steel foot, back to back in the middle of the car"""
     with b.at(x,0,z,f):
-        w=n*2.2; b.box(-w/2,w/2,0,1.7,-1.7,-.1,'whiteboard','TrainBench',nc=1); b.box(-w/2,w/2,1.7,2,-1.8,-.1,c,'TrainBench',nc=1); b.box(-w/2,w/2,2,4.4,-.45,0,c,'TrainBench',nc=1)
-        for i in range(n): b.box(-w/2+2.2*i+.2,-w/2+2.2*(i+1)-.2,1.9,2.1,-1.7,-.2,'dark','TripSeat',seat=1,nc=1,tr=1)
+        w=n*2.2; b.box(-w/2+.1,w/2-.1,1.25,1.45,-1.6,-.25,'steel','BenchFrame',nc=1); [b.box(q-.1,q+.1,.05,1.25,-1.2,-.5,'steel','BenchLeg',nc=1) for q in(-w/2+.5,w/2-.5)]
+        for i in range(n): u=-w/2+2.2*i; cushion(b,u+.08,u+2.12,1.45,1.95,-1.78,-.3,c,'TrainBench',.06); b.box(u+.1,u+2.1,2.0,4.2,-.38,-.06,c,'TrainBench',nc=1); b.cyl(u+1.1,4.2,-.22,.32,2.0,c,'x','TrainBench',nc=1); b.box(u+.2,u+2,1.9,2.1,-1.7,-.2,'dark','TripSeat',seat=1,nc=1,tr=1)
+def nose(b,q,z,W,c):
+    """the streamlined end of the train: levels of (height, half width in front, how far it sticks out)"""
+    L=[(-2.4,3.0,1.5,'dark'),(-1.3,3.35,2.2,'paint_white'),(1.6,3.5,2.42,c),(2.5,3.45,2.36,'paint_white'),(3.1,3.4,2.25,'cabinglass'),(7.9,3.15,.95,'paint_white'),(9.3,2.7,.12,None)]
+    for (y0,w0,d0,st),(y1,w1,d1,_) in zip(L,L[1:]):
+        X0=W if y0<8 else W-.1; X1=W if y1<9 else W-.3
+        if st=='dark':                                                                             # the rail runs between two skirts, so nothing touches it
+            for s in(-1,1): f=lambda X,w,y,d:[(s*X,y,z),(s*w,y,z+q*d),(s*1.45,y,z+q*d)][::s]; b.skin(f(X0,w0,y0,d0),f(X1,w1,y1,d1),st,.14,'TrainNose',q); b.box(s*1.45,s*1.58,y0,y1,z+q*.1,z+q*(d0+.1),'dark','SkirtInside',nc=1,noq=1)
+            continue
+        A=[(-X0,y0,z),(-w0,y0,z+q*d0),(w0,y0,z+q*d0),(X0,y0,z)]; B=[(-X1,y1,z),(-w1,y1,z+q*d1),(w1,y1,z+q*d1),(X1,y1,z)]; b.skin(A,B,st,.14,'TrainNose' if st!='cabinglass' else 'TrainGlass',q)
+        if st=='cabinglass': [b.rod(p,r,.22,'dark','ScreenFrame',nc=1,noq=1) for p,r in zip(A[1:3],B[1:3])]
+    for s in(-1,1): b.oval(s*2.5,.35,z+q*2.34,1.5,.7,.3,'dark','LampBowl'); b.oval(s*2.7,.4,z+q*2.44,.62,.46,.2,'neon_white','TrainLamp'); b.oval(s*2.1,.4,z+q*2.44,.4,.36,.2,'lamp_red','TrainLamp')
+    b.box(-1.6,1.6,8.1,8.8,z+q*.72-.06,z+q*.72+.06,'dark','TrainSign',nc=1,text='SKY TRAIN',tc='#ffd98a') if q<0 else None; b.rod((-.4,3.2,z+q*2.34),(1.6,5.6,z+q*1.68),.09,'dark','Wiper',nc=1,noq=1); b.box(-.45,.45,-1.22,-.72,z+q*1.8,z+q*2.75,'dark','Coupler',nc=1); b.box(-.62,.62,-1.3,-.64,z+q*2.75,z+q*2.95,'zinc_dark','Coupler',nc=1)
 def traincar(b,end,c='aqua'):
     """origin: middle of the floor, front looks along -Z. end: -1 front car, 1 last car, 0 between"""
-    L=11.4; W=4.4
+    L=11.4; W=4.4; N=dict(nc=1,noq=1)
     with b.group('TripCar'):
-        b.box(-W+.2,W-.2,-1,-.02,-L+.06,L-.06,'dark','TripBase',nc=1); b.box(-W+.2,W-.2,-.02,.05,-L+.06,L-.06,'carpet_teal','TrainFloor',nc=1)
+        b.box(-W+.2,W-.2,-1,-.02,-L+.06,L-.06,'dark','TripBase',nc=1); b.box(-W+.2,W-.2,-.02,.05,-L+.06,L-.06,'lightgrey','TrainFloor',nc=1); b.box(-.7,.7,.05,.07,-L+2.6,L-2.6,'carpet_teal','TrainAisle',**N) if False else None
         z0=-L+(2.4 if end<0 else 0); z1=L-(2.4 if end>0 else 0)
         for s in(-1,1):
-            for u,v in((z0,-2),(2,z1)): b.box(s*(W-.3),s*W,-2.4,3,u,v,'paint_white','TrainSide',nc=1); b.box(s*(W-.22),s*(W-.1),3,7.8,u,v,'carglass','TrainGlass',nc=1); b.box(s*W,s*(W+.05),1.7,2.5,u,v,c,'TrainStripe',nc=1)
-            b.box(s*(W-.24),s*(W-.12),.1,7.8,-1.95,-.05,'carglass','TrainDoor',nc=1); b.box(s*(W-.24),s*(W-.12),.1,7.8,.05,1.95,'carglass','TrainDoor',nc=1); b.box(s*(W-.3),s*W,-2.4,.1,-2,2,c,'TrainSide',nc=1); b.box(s*(W-.3),s*W,7.8,9,z0,z1,'paint_white','TrainSide',nc=1)
-            for z in(-2.1,2.1,(z0+-2)/2,(z1+2)/2): b.box(s*(W-.32),s*(W+.03),3,7.8,z-.16,z+.16,'paint_white','TrainPost',nc=1)
-            b.box(s*1.3,s*W-s*.35,-3.6,-1,z0,z1,'dark','TrainSkirt',nc=1)
-        b.box(-W+.1,W-.1,9,9.35,z0,z1,'paint_white','TrainRoof',nc=1); b.box(-W+1,W-1,9.35,9.7,z0+1,z1-1,c,'TrainRoof',nc=1); b.box(-.5,.5,8.75,8.9,z0+1,z1-1,'neon_white','TrainLight',nc=1,light=[16,.7],tag='DreamNight')
+            for u,v in((z0,-2),(2,z1)): b.box(s*(W-.3),s*W,-2.2,2.7,u,v,'paint_white','TrainSide',nc=1); b.box(s*(W-.22),s*(W-.12),2.7,7.3,u,v,'cabinglass','TrainGlass',nc=1); b.box(s*W,s*(W+.05),1.6,2.4,u,v,c,'TrainStripe',nc=1); b.box(s*W,s*(W+.05),-1.3,-1.12,u,v,c,'TrainStripe',**N); b.box(s*(W-.34),s*(W-.26),2.7,2.95,u,v,'dark','WindowSeal',**N); b.box(s*(W-.34),s*(W-.26),7.1,7.35,u,v,'dark','WindowSeal',**N)
+            for a,d in((-1.95,-.05),(.05,1.95)): b.box(s*(W-.2),s*(W-.08),1.0,7.6,a,d,'cabinglass','TrainDoor',nc=1); b.box(s*(W-.24),s*(W-.04),.1,1.0,a,d,c,'TrainDoor',nc=1); b.box(s*(W-.24),s*(W-.04),7.3,7.8,a,d,c,'TrainDoor',nc=1); b.box(s*(W-.24),s*(W-.03),1.0,7.3,a,a+.14,c,'TrainDoor',**N); b.box(s*(W-.24),s*(W-.03),1.0,7.3,d-.14,d,c,'TrainDoor',**N)
+            b.box(s*(W-.3),s*W,-2.2,.1,-2,2,'paint_white','TrainSide',nc=1); b.box(s*(W-.3),s*W,7.3,8.3,z0,z1,'paint_white','TrainSide',nc=1); b.box(s*(W-.12),s*(W+.08),7.85,8.05,-2.3,2.3,'dark','DoorRail',**N); b.box(s*W,s*(W+.06),3.6,4.0,2.24,2.5,'neon_green','DoorButton',**N)
+            b.quad((s*W,8.3,z0),(s*W,8.3,z1),(s*(W-.85),9.35,z1),(s*(W-.85),9.35,z0),'paint_white',.2,'TrainRoof')
+            for z in(-2.1,2.1,(z0-2)/2,(z1+2)/2): b.box(s*(W-.32),s*(W+.03),2.7,7.3,z-.16,z+.16,'paint_white','TrainPost',nc=1)
+            b.box(s*1.3,s*(W-.35),-3.5,-1,z0+.4,z1-.4,'dark','TrainSkirt',nc=1); [b.cyl(s*1.5,-3.1,z,1.3,.5,'steel','x','TrainWheel',**N) for z in(-7,-4.6,4.6,7)]
+            b.cyl(s*2.9,7.75,(z0+z1)/2,.12,z1-z0-1,'steel','z','HoldBar',**N); [(b.box(s*2.9-.03,s*2.9+.03,7.0,7.75,z-.05,z+.05,'dark','Strap',**N),b.cyl(s*2.9,6.8,z,.5,.1,'whiteboard','x','StrapRing',**N)) for z in(-7.5,-4.5,4.5,7.5)]; [b.cyl(s*2.6,3.9,z,.13,7.7,'steel',name='HoldPole',nc=1) for z in(-2.6,2.6)]
+        b.box(-W+.85,W-.85,9.2,9.42,z0,z1,'paint_white','TrainRoof',nc=1); b.box(-W+1.6,W-1.6,9.42,9.8,z0+1.4,z1-1.4,c,'TrainRoof',nc=1); [b.box(-2.0,2.0,9.8,10.3,z-1.5,z+1.5,'lightgrey','AirCon',nc=1) for z in(-5.5,5.5)]; [b.box(-1.8,1.8,10.3,10.33,z-1.2+.4*k,z-1.0+.4*k,'dark','AirConGrill',**N) for z in(-5.5,5.5) for k in range(7)]
+        b.box(-W+.4,W-.4,8.55,8.7,z0,z1,'whiteboard','TrainCeiling',nc=1); b.box(-.45,.45,8.45,8.56,z0+1,z1-1,'neon_white','TrainLight',nc=1,light=[16,.7],tag='DreamNight'); [b.box(s*(W-.42),s*(W-.36),7.45,8.15,-1.6,1.6,'whiteboard','LineMap',**N) for s in(-1,1)]; [(b.box(s*(W-.46),s*(W-.42),7.77,7.83,-1.4,1.4,c,'LineMap',**N),[b.cyl(s*(W-.46),7.8,z,.2,.05,'navyp','x','LineMap',**N) for z in(-1.2,0,1.2)]) for s in(-1,1)]
         for q,z in((-1,z0),(1,z1)):
-            if end==q:                                                              # nose with a big window
-                b.box(-W+.1,W-.1,-1.4,3,min(z,z+q*2.4),max(z,z+q*2.4),'paint_white','TrainNose',nc=1); b.box(-W+.06,W-.06,1.7,2.5,min(z+q*.06,z+q*2.45),max(z+q*.06,z+q*2.45),c,'TrainStripe',nc=1); b.slope(-W+.3,W-.3,z+q*2.3,3,z,9.1,.16,'carglass','TrainGlass',nc=1); b.box(-W+.6,W-.6,.6,1.2,z+q*2.42-.05,z+q*2.42+.05,'neon_white','TrainLamp',nc=1)
-            else: b.box(-W+.06,W-.06,-.9,9,z-.12,z+.12,'paint_white','TrainEnd',nc=1)
+            if end==q: nose(b,q,z,W,c)
+            else: [b.box(s*1.5,s*(W-.06),-.9,8.5,z-.12,z+.12,'paint_white','TrainEnd',nc=1) for s in(-1,1)]; b.box(-1.5,1.5,7.4,8.5,z-.12,z+.12,'paint_white','TrainEnd',nc=1); b.box(-1.5,1.5,.05,7.4,z-.05,z+.05,'cabinglass','TrainEnd',nc=1); [b.box(-W+.5,W-.5,-.7+.0,8.9,z+q*(.2+.18*k)-.05,z+q*(.2+.18*k)+.05,'dark','Bellows',**N) if False else None for k in range(2)]
         for z in(-6,6): benchrow(b,-.05,z,'L',3,c); benchrow(b,.05,z,'R',3,c)
 def train(b):
     b.start=(268,-168)

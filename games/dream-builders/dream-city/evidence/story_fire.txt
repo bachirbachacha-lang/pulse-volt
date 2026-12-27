@@ -1,0 +1,5 @@
+== fire
+  fires with tongues: 20
+PASSED 181  FAILED 0
+ERRORS 0
+WARNINGS 0

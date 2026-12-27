@@ -1,7 +1,7 @@
 """Splash Bay, the water park. Origin: middle of its ground (x -50..50, z -86..84). Pools stand on the 4-stud grid, so put the origin on a multiple of 4."""
 from bayprops import *
 from bayrides import start
-import trip
+import trip,gates
 G=-.1
 def chute(b,pts,w=4,c=('sky','aqua'),c2='whiteboard',side=1.7,step=5.2,sides=(-1,1)):
     """open water slide along a smooth line: floor pieces and two low walls"""
@@ -72,7 +72,7 @@ def ring(b,c='coral'):
 RIVER=[(0,0,-34,6),(-14,0,-34,6),(-24,0,-36.6,6),(-30,0,-44,6),(-30,0,-54,6),(-30,0,-64,6),(-24,0,-71.4,6),(-14,0,-74,6),(0,0,-74,6),(14,0,-74,6),(24,0,-71.4,6),(30,0,-64,6),(30,0,-54,6),(30,0,-44,6),(24,0,-36.6,6),(14,0,-34,6)]
 def river(b):
     """a slow round river with swim rings, and an island in the middle"""
-    hole=groundpool(b,-36,36,-80,-28,'sandstone','R')
+    hole=groundpool(b,-36,36,-80,-28,'sandstone','R',False)
     with b.group('RiverIsland'):
         for x0,x1,z0,z1 in((-16,16,-68,-40),(-24,-16,-60,-48),(16,24,-60,-48)): b.box(x0,x1,-8,.5,z0,z1,'sandstone','IslandWall'); b.box(x0+(.8 if x0!=16 else 0),x1-(.8 if x1!=-16 else 0),.5,.7,z0+.8,z1-.8,'grass','IslandGrass')
         for x in(-16,16):
@@ -119,11 +119,7 @@ def waterpark(b):
                 for u,v in((-84.4,-9),(9,82.4)): b.box(x-.8,x+.8,G,4.02,u,v,'leaf','Hedge')
         with b.group('ParkGate'):
             for x,f in((-49.2,'L'),(49.2,'R')):
-                for z in(-9.6,9.6): b.box(x-1.4,x+1.4,G,15,z-1.4,z+1.4,'aqua','GatePost'); b.ball(x,16.2,z,3.4,'coral',name='GateBall',nc=1)
-                b.box(x-.6,x+.6,11.4,15.4,-8.2,8.2,'whiteboard','GateBeam',nc=1)
-                for q in(-1,1):
-                    with b.at(x+q*.6,0,0,'R' if q>0 else 'L'): b.sign(0,13.4,0,15,3.2,'SPLASH BAY',st='aqua',color='#ffffff',d=.16)
-                for i in range(5): b.wedge(x-.5,x+.5,15.4,17,-8+3.2*i,-8+3.2*i+1.6,'sky','B','GateWave',nc=1); b.wedge(x-.5,x+.5,15.4,17,-6.4+3.2*i,-6.4+3.2*i+1.6,'sky','F','GateWave',nc=1)
+                with b.at(x,G,0,f): gates.splash(b)
         # by the gate: lockers, cabins, snacks
         with b.at(-34,G,-13,'B'): hut(b,14,8,'SPLASH SNACKS','Slush|Mango ice cream|Hot dog|Fruit cup','Snack hut','aqua',('Pip','Snack seller',['Eat first or slide first? Slide first!','The blue slush turns your tongue blue.'],'#f0806a'))
         P(b,-48.2,15.6,'R',locker,8,'aqua',y=G); P(b,-48,26,'R',vending,'Water|Lemonade|Ice cream',y=G)

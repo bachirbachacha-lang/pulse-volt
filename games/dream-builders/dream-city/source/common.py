@@ -23,6 +23,9 @@ def flatroof(b,x0,x1,z0,z1,y,wall='stone',deck='concrete',h=1.8,cope='stone',hol
                 if q[0]<q[1] and q[2]<q[3]: b.box(q[0],q[1],y-1,y,q[2],q[3],deck,'RoofDeck')
         for a in((x0-.2,x1+.2,z0-.2,z0+.8),(x0-.2,x1+.2,z1-.8,z1+.2),(x0-.2,x0+.8,z0+.8,z1-.8),(x1-.8,x1+.2,z0+.8,z1-.8)):
             for r in b.cut(list(a),list(gaps)): b.box(r[0],r[1],y+h,y+h+.3,r[2],r[3],cope,'Coping')
+        if b.fine and x1-x0>8 and z1-z0>8 and not gaps:             # moulding under the edge
+            for lo,hi,o,st in((y+h-.42,y+h,.16,cope),(y-1.02,y-.72,.12,cope)):
+                for a in((x0-o,x1+o,z0-o,z0+.05),(x0-o,x1+o,z1-.05,z1+o),(x0-o,x0+.05,z0+.05,z1-.05),(x1-.05,x1+o,z0+.05,z1-.05)): b.box(a[0],a[1],lo,hi,a[2],a[3],st,'RoofMoulding',nc=1,noq=1)
 def awning(b,w,y=9.6,d=3.6,c=('red','whiteboard'),drop=1.5):
     """striped awning, back edge on the wall"""
     with b.group('Awning'):

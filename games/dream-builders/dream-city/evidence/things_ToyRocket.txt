@@ -1,9 +1,9 @@
-ToyRocket: tried 18, rays 2830, seconds 5735
-  switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
-  hinge             1  +Sound.Playing=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
+ToyRocket: tried 19, rays 3644, seconds 1435
+  switch F          1  +Downlight@GlowColour=1 +Downlight@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 DoorRail.CFrame=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Fx:click=1
+  hinge             1  +Sound.Playing=1 DoorPanel.CFrame=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Door_Leaf.CanCollide=1 Fx:door=1 Move:=1 UsePrompt.ActionText=1
   order             1  Show:choose=1
   note*             8  +Sound.Playing=8
-  take              4  +Holder_sparkle.CFrame=4 +Particles_sparkle.Color=4 +Particles_sparkle.Size=4 +Particles_sparkle.Transparency=4 +Sound.Playing=4 Fx:sparkle=4 TOOL Teddy bear=2 TOOL Toy car=2 Toast=5
+  take              5  +Holder_sparkle.CFrame=5 +Particles_sparkle.Color=5 +Particles_sparkle.Size=5 +Particles_sparkle.Transparency=5 +Sound.Playing=5 Fx:sparkle=5 TOOL Teddy bear=2 TOOL Toy car=2 TOOL Umbrella=1 Toast=6
   arcade            3  Show:arcade=3
 NOT REACHABLE 0
 NO EFFECT 0

@@ -140,7 +140,7 @@ if len(sys.argv)>2:
             for C in L[i+1:]:
                 if C[0]>=A[1]-.03: break
                 w=min(A[1],C[1])-max(A[0],C[0]); h=min(A[3],C[3])-max(A[2],C[2])
-                if w>.05 and h>.05 and w*h>.03 and P[A[4]]['st']!=P[C[4]]['st']:
+                if w>.05 and h>.05 and w*h>.03 and (P[A[4]]['st'],P[A[4]].get('hx'))!=(P[C[4]]['st'],P[C[4]].get('hx')):
                     m=[0,0,0]; o=[k for k in range(3) if k!=a]; m[a]=q/200+s*.02; m[o[0]]=max(A[0],C[0])+w/2; m[o[1]]=max(A[2],C[2])+h/2
                     if any((B[n][0]<=np.array(m)).all() and (B[n][1]>=np.array(m)).all() for n in grid[tuple(int(v//8) for v in m)]): continue
                     pa,pc=P[A[4]],P[C[4]]; lv=pa['path'].split('/')[0]

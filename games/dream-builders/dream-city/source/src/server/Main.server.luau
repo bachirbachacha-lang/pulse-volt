@@ -15,7 +15,7 @@ local function try(what: string, run: () -> ())
 end
 
 local started: { [string]: { start: (() -> ())? } } = {}
-for _, name in { "Town", "Rest", "Looks", "Items", "Doors", "Water", "Home", "Food", "Fun", "Trips", "Bay", "Mall", "Airport", "Sport", "Animals", "School", "People", "Party", "Cars" } do
+for _, name in { "Town", "Rest", "Looks", "Items", "Doors", "Water", "Home", "Food", "Fun", "Trips", "Bay", "Mall", "Airport", "Sport", "Animals", "School", "People", "Party", "Cars", "Weather", "Traffic", "Land" } do
 	try(name, function()
 		started[name] = require(script:FindFirstChild(name)) :: any
 	end)

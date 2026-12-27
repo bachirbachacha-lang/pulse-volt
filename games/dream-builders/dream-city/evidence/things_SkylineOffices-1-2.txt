@@ -1,22 +1,26 @@
-SkylineOffices 1/2: tried 169, rays 18911, seconds 5623
-  arcade            2  Show:arcade=2
-  note*            26  +Sound.Playing=26 Move:=4
+SkylineOffices 1/2: tried 170, rays 21831, seconds 1009
+  pool              1  Show:pool=1
+  note*            25  +Sound.Playing=25 Move:=4
   belt              2  +Belt@Step=2 +Screen@Since=2 +Screen@Speed=2 +Sound.Playing=2 Belt@Speed=2 Fx:ding=2 UsePrompt.ActionText=2
-  call              4  +Sound.Playing=4 Fx:ding=6 LiftDoor.CFrame=4 LiftDoor.CanCollide=4 Move:=12
-  fridge            1  +FridgeInside.CFrame=1 +FridgeInside.CanCollide=1 +FridgeInside.Color=1 +FridgeInside.Material=1 +FridgeInside.Size=1 +FridgeInside.Transparency=1 +Sound.Playing=1 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:door=1 Move:=2 Show:choose=1
-  hinge            13  +Sound.Playing=13 Door_Handle.CFrame=13 Door_Leaf.CFrame=13 Door_Leaf.CanCollide=13 Fx:door=13 Move:=15 UsePrompt.ActionText=13
+  call              8  +Sound.Playing=8 Fx:ding=11 LiftDoor.CFrame=8 LiftDoor.CanCollide=8 Move:=22
+  hinge            10  +Sound.Playing=10 DoorPanel.CFrame=10 Door_Handle.CFrame=10 Door_Leaf.CFrame=10 Door_Leaf.CanCollide=10 Fx:door=10 Move:=12 UsePrompt.ActionText=10
+  mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1
   toilet            8  +Sound.Playing=8 Fx:flush=8 Move:=2
   paint             2  +Board@Since=2 +Sound.Playing=2 Board@Seed=2 Fx:rustle=2 Move:=2
-  button*          52  +Sound.Playing=2 Fx:ding=24 LiftDoor.CFrame=8 LiftDoor.CanCollide=8 Move:=120 Toast=1
-  tv F              4  +Screen@Off=4 +Sound.Playing=4 Fx:click=4
-  quiz              1  Screen@Question=1 Show:quiz=1
-  read              2  Move:=2 Show:book=2
-  switch F          9  +Downlight@GlowColour=2 +Downlight@Off=2 +PointLight.Enabled=2 +Sound.Playing=9 Downlight.Color=2 Downlight.Material=2 Fridge.CFrame=1 FridgeHandle.CFrame=1 Fx:click=9 Fx:ding=1 Loop_water.Playing=2 Move:=4 Particles_drops.Enabled=2 Stream.Transparency=2 Tap@On=2 UsePrompt.ActionText=2
-  tap               9  +Holder_drops.CFrame=9 +Loop_water.Playing=9 +Particles_drops.Color=9 +Particles_drops.Enabled=9 +Particles_drops.Size=9 +Particles_drops.Transparency=9 +Tap@On=9 Move:=4 Stream.Transparency=9 UsePrompt.ActionText=9
   weights           1  +Attachment.CFrame=1 +Pad@Busy=1 +UsePrompt.Enabled=1 Fx:lift=1 RESTING=1
+  button*          48  +Sound.Playing=4 Fx:ding=22 LiftDoor.CFrame=12 LiftDoor.CanCollide=12 Move:=110 Toast=1
+  cook              1  Show:choose=1
+  drums             1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:drums=1
+  arcade            1  Show:arcade=1
+  quiz              1  Screen@Question=1 Show:quiz=1
+  tv F              4  +Screen@Off=4 +Sound.Playing=4 Fx:click=4 Move:=2
+  read              2  Move:=2 Show:book=2
   order             6  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:click=1 Fx:sparkle=1 Move:=2 Show:choose=5 TOOL Water=1 Toast=1
-  tv               26  +Screen@Fed=3 +Sound.Playing=26 Fx:click=26 Move:=22 Screen@Channel=23
-  fire F            1  +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame.Transparency=1 Flame@On=1 Fx:ding=1 Fx:hiss=1 Move:=2 UsePrompt.ActionText=1
+  tap               8  +Holder_drops.CFrame=8 +Loop_water.Playing=8 +Particles_drops.Color=8 +Particles_drops.Enabled=8 +Particles_drops.Size=8 +Particles_drops.Transparency=8 +Tap@On=8 Move:=4 Stream.Transparency=8 UsePrompt.ActionText=8
+  lamp F            1  +PointLight.Enabled=1 +Shade@GlowColour=1 +Shade@Off=1 +Sound.Playing=1 Fx:click=1 Shade.Color=1 Shade.Material=1
+  tv               26  +Screen@Fed=2 +Sound.Playing=26 Fx:click=26 Move:=16 Screen@Channel=24
+  switch F         12  +Downlight@GlowColour=2 +Downlight@Off=2 +PointLight.Enabled=2 +Sound.Playing=12 Downlight.Color=2 Downlight.Material=2 Fx:click=12 Fx:ding=2 Loop_water.Playing=2 Move:=6 Particles_drops.Enabled=2 Stream.Transparency=2 Tap@On=2 UsePrompt.ActionText=2
+  fire F            1  +FlameTongue@Clear=1 +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame@On=1 FlameTongue.Transparency=1 Fx:ding=1 Fx:hiss=1 Move:=2 UsePrompt.ActionText=1
 NOT REACHABLE 0
 NO EFFECT 0
 ERRORS 0

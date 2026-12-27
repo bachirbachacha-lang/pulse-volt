@@ -1,0 +1,13 @@
+DesertCamp 1/1: tried 23, rays 3761, seconds 3027
+  telescope         1  Show:telescope=1
+  Chassis           2  +Attachment.CFrame=2 +Car@Lights=2 +DriverSeat.Occupant=2 +Rush.Playing=2 +UsePrompt.Enabled=2 SEATED=2 Toast=2
+  Chassis F         2  +Seat.Occupant=2 SEATED=2
+  order             3  Show:choose=3
+  lamp F           11  +PointLight.Enabled=11 +Shade@GlowColour=11 +Shade@Off=11 +Sound.Playing=11 Fx:click=11 Shade.Color=11 Shade.Material=11 Toast=1
+  bed               3  RESTING=3 Show:sleep=3
+  fire F            1  +FlameTongue@Clear=1 +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame@On=1 FlameTongue.Transparency=1 Fx:hiss=1 UsePrompt.ActionText=1
+NOT REACHABLE 0
+NO EFFECT 0
+ERRORS 0
+WARNINGS 0
+NOTES

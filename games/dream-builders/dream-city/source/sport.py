@@ -3,7 +3,8 @@ from bayprops import *
 from offices import restrooms,camera
 from streets import cart
 from vehicles import wheel,wheelhand
-import trip
+import trip,gates
+from kit import turn3
 # ---------------------------------------------------------------- stadium
 def flag(b,c,h=16):
     with b.group('Flag'): b.cyl(0,h/2,0,.35,h,'whiteboard',name='FlagPole'); b.box(.2,5.4,h-4,h-.4,-.06,.06,c,'FlagCloth',nc=1); b.box(.25,5.35,h-2.6,h-1.8,-.09,.09,'whiteboard','FlagCloth',nc=1); b.ball(0,h+.2,0,.7,'gold',name='FlagTop',nc=1)
@@ -37,7 +38,7 @@ def teamhouse(b):
     """origin: middle of the street side, 88 wide, 36 deep, the pitch is behind (+Z)"""
     W=dict(sto='whiteboard',sti='wall',fr='aqua'); g=lambda x,w=9:(x,w,10.6,'win',dict(sill=2.4,div=3))
     with b.group('TeamHouse'):
-        b.shell(-44,44,0,36,[g(-36),g(-24),(-3.05,6,10,'glass',dict(hinge=-1)),(3.05,6,10,'glass',dict(hinge=1)),g(16),g(26),g(36)],[(0,9,10.4),(-30,4.6,9,'door',dict(st='aqua')),g(20),g(34)],[g(10)],[g(9)],**W)
+        b.shell(-44,44,0,36,[g(-36),g(-24),(-3.05,6,10,'glass',dict(hinge=-1)),(3.05,6,10,'glass',dict(hinge=1)),g(16),g(26),g(36)],[(0,9,10.4),(-30,4.6,9,'door',dict(st='aqua')),g(34)],[g(10)],[g(9)],**W)
         b.room('Gate hall',-9,9,0,36,'terrazzo'); b.room('Changing room',-44,-9,0,36,'rubber_blue'); b.room('Fan shop',9,44,0,18,'gymfloor'); b.room('Press room',9,22,18,36,'carpet_navy'); D=restrooms(b,22.3,44,18,35.55)
         b.wall('z',-9,.45,35.55,[(28,4.6,9,'door',dict(st='aqua'))]); b.wall('z',9,.45,35.55,[(9,8,10),(27,4.4,9,'door',dict(st='navyp'))]); b.wall('x',18,9.3,43.55,D); b.wall('z',22,18.3,35.55)
         # gate hall
@@ -53,7 +54,8 @@ def teamhouse(b):
         P(b,20,11,'R',gondola,8,0,False,'Scarf'); P(b,28,11,'R',gondola,8,3,False,'Cap'); P(b,36,14.4,'F',rack,8,2); [P(b,x,2.2,'B',mannequin,c,'navyp') for x,c in((15,'aqua'),(35,'coral'))]
         with b.at(42.6,0,8,'L'): b.box(-2.6,2.6,0,3.3,-1.4,.2,'aqua','ShopDesk'); till(b,'Scarf|Cap|T-shirt|Football','Fan shop',3.3)
         npc(b,43,11.6,'L','Fay','Shop helper',['Blue scarf or red scarf?','I have every ticket since 2015.'],'#1f8a99'); b.downlight(18,9); b.downlight(34,9)
-        # press room
+        # press room; on the outside of its wall a painted board for everybody on the pitch
+        with b.group('PitchBoard'),b.at(14.6,0,36.47,'B'): b.box(-8.2,8.2,4.2,11,-.12,0,'navyp','Mural',nc=1); b.box(-8.24,8.24,4.16,4.5,-.16,0,'aqua','MuralLine',nc=1); b.box(-8.24,8.24,10.7,11.04,-.16,0,'aqua','MuralLine',nc=1); b.sign(0,8.6,-.12,14.6,2.5,'DREAM BAY',st='navyp',color='#ffffff',d=.04); b.sign(0,6,-.12,12.6,1.2,'OUR TEAM. OUR CITY.',st='navyp',color='#7fe3c4',d=.04)
         b.box(9.8,21.4,3,11,35.2,35.4,'navyp','PressWall',nc=1); [b.sign(11.7+3.9*i,9.4-2.6*j,35.2,3.5,1.1,('BAY','DREAM','GOAL')[(i+j)%3],st='navyp',color='#7fe3c4',d=.05) for i in range(3) for j in range(3)]
         P(b,15.6,31.4,'F',lambda k:(k.box(-4,4,0,3,-1,1,'aqua','PressDesk'),k.box(-4.2,4.2,3,3.2,-1.2,1.2,'whiteboard','PressTop'),[(k.cyl(x,3.7,-.3,.1,1,'black',name='Mic',nc=1),k.ball(x,4.2,-.3,.4,'dark',name='Mic',nc=1)) for x in(-2.4,0,2.4)])); [P(b,x,33.6,'F',chair,'navy','dark') for x in(13.8,17.4)]
         P(b,19,22,'B',camera); [P(b,x,23,'B',chair,'coral','dark') for x in(11.4,14.6)]; b.downlight(15.5,27)
@@ -96,11 +98,18 @@ def stadium(b):
 # ---------------------------------------------------------------- karts
 def kart(b,paint='paint_red',n=1):
     """one-seat racing kart; front looks along -Z"""
+    N=dict(nc=1,noq=1)
     with b.group('Car'):
-        b.box(-2.1,2.1,.45,1.3,-4,4,'dark','Chassis',tr=1,tag='DreamCar',ua=dict(Title='Bay Kart',TopSpeed=72,Wheelbase=5.8,Kart=True)); b.box(-1.9,1.9,.45,.8,-3.6,3.8,'dark','KartFloor',nc=1); b.box(-1.2,1.2,.8,1.5,-4.3,-2.4,paint,'KartNose',nc=1); b.wedge(-1.2,1.2,1.5,2.1,-4.2,-2.4,paint,'B','KartNose',nc=1); b.box(-2.7,2.7,.5,1,-4.9,-4.3,'dark','KartBumper',nc=1); b.box(-2.4,2.4,.5,1,4,4.5,'dark','KartBumper',nc=1)
-        for s in(-1,1): b.box(s*1.95,s*3,.6,1.5,-1.4,1.7,paint,'KartPod',nc=1); b.box(s*3,s*3.05,.75,1.35,-1.2,1.5,'whiteboard','KartPod',nc=1)
-        b.box(-.95,.95,.8,1.25,.1,2,'dark','SeatCushion',nc=1); b.slope(-.95,.95,1.9,1.2,2.5,3.4,.3,'dark','SeatBack',nc=1); b.box(-.9,.9,1.24,1.42,.2,1.9,'dark','DriverSeat',seat='drive',nc=1,tr=1); wheelhand(b,0,2.6,-1.3); b.box(-1.4,1.4,.9,2.2,2.7,3.9,'steel','KartEngine',nc=1); b.cyl(1.2,1.6,4.2,.4,1.2,'steel','z','Exhaust',nc=1)
-        with b.at(0,1.86,-3.32): b.box(-.55,.55,0,.06,-.5,.5,'whiteboard','KartNumber',nc=1)
+        b.box(-2.1,2.1,.45,1.3,-4,4,'dark','Chassis',tr=1,tag='DreamCar',ua=dict(Title='Bay Kart',TopSpeed=72,Wheelbase=5.8,Kart=True)); b.box(-1.6,1.6,.5,.62,-3.2,3.6,'dark','KartFloor',nc=1)
+        for s in(-1,1):                                                            # the steel frame, side pods, pedals
+            F=[(s*.9,.7,-4.3),(s*1.5,.7,-2.2),(s*1.7,.7,2.4),(s*1.4,.8,4.2)]; [b.rod(p,q,.24,'steel','KartFrame',nc=1) for p,q in zip(F,F[1:])]; b.rod((s*1.5,.7,-2.9),(s*2.0,.8,-2.9),.24,'steel','KartFrame',nc=1)
+            b.oval(s*2.45,1.05,.15,1.0,1.0,3.5,paint,'KartPod'); b.box(s*1.95,s*2.9,.62,1.2,-1.2,1.5,paint,'KartPod',nc=1); b.box(s*2.92,s*2.96,.9,1.25,-.8,1.1,'whiteboard','KartPod',nc=1); b.rod((s*1.7,.75,-1.2),(s*2.4,.9,-1.2),.16,'steel','KartFrame',**N); b.rod((s*1.7,.75,1.4),(s*2.4,.9,1.4),.16,'steel','KartFrame',**N)
+            b.box(s*.75-.22,s*.75+.22,.95,1.6,-3.0,-2.9,('lamp_red','lime')[s>0],'Pedal',nc=1); b.rod((s*.75,.7,-3.2),(s*.75,1.1,-2.95),.1,'steel','Pedal',**N)
+        b.oval(0,1.05,-3.9,3.0,.95,1.9,paint,'KartNose'); b.quad((-1.0,1.3,-4.2),(1.0,1.3,-4.2),(.72,2.35,-2.5),(-.72,2.35,-2.5),paint,.16,'KartNose'); b.oval(0,.75,-4.45,5.2,.62,.9,'dark','KartBumper'); b.cyl(0,.85,4.35,.5,4.4,'dark','x','KartBumper',nc=1); b.rod((0,1.3,-3.0),(0,2.55,-1.42),.16,'steel','Column',nc=1)
+        b.box(-.95,.95,.8,1.2,.1,2,'dark','SeatCushion',nc=1); [b.oval(s*.92,1.6,1.2,.4,1.4,2.2,'dark','SeatSide') for s in(-1,1)]; b.slope(-.85,.85,1.9,1.2,2.5,3.4,.3,'dark','SeatBack',nc=1); b.oval(0,3.4,2.5,1.7,.6,.45,'dark','SeatBack'); b.box(-.5,.5,1.2,1.24,.4,1.7,paint,'SeatStripe',**N)
+        b.box(-.9,.9,1.24,1.42,.2,1.9,'dark','DriverSeat',seat='drive',nc=1,tr=1); wheelhand(b,0,2.6,-1.3)
+        b.box(.3,1.6,.9,1.9,2.7,3.9,'lightgrey','KartEngine',nc=1); [b.box(.24,1.66,1.02+.17*k,1.08+.17*k,2.64,3.96,'steel','EngineFin',**N) for k in range(5)]; b.cyl(.95,2.1,3.3,.7,.5,'dark',name='EngineTop',nc=1); b.oval(-.7,1.35,3.3,1.1,1.0,1.2,'lamp_red','FuelTank'); b.cyl(-.7,1.9,3.3,.3,.14,'dark',name='FuelCap',**N); b.rod((1.6,1.3,3.5),(2.0,1.3,4.4),.3,'steel','Exhaust',nc=1); b.cyl(0,.8,2.9,.2,3.6,'steel','x','Axle',nc=1); b.cyl(.0,.8,2.9,1.0,.08,'steel','x','Sprocket',**N)
+        b.add([0,1.93,-3.41],[1.05,1.0,.05],'whiteboard',R=turn3(58.3,0,0),name='KartNumber',nc=1,text=str(n),tc='#23272e')
         for k,x,z in(('FL',-2.3,-2.9),('FR',2.3,-2.9),('RL',-2.35,2.9),('RR',2.35,2.9)): wheel(b,k,x,z,.8,.95 if k[0]=='R' else .75)
 TRACK=[(-54,-60),(-54,-18),(-54,20),(-40,42),(-13,44),(2,26),(-9,6),(-21,-14),(-14,-34),(14,-39),(30,-21),(28,7),(39,35),(58,32),(60,-1),(58,-43),(45,-69),(10,-73),(-30,-77),(-49,-75)]
 def ribbon(b,pts,w,st,step=6,name='Track',kerb=True,y=0,loop=True):
@@ -125,9 +134,7 @@ def karts(b):
                         with b.at(x,0,z,turn=math.degrees(math.atan2(d[0],d[2]))): b.box(-.9,.9,-.1,1.9,-3.4,3.4,('red','whiteboard','aqua')[i%3],'TyreStack')
         # start line, arch and four gates for the lap clock
         with b.at(-54,0,-22): [b.box(-W/2+1.25*i,-W/2+1.25*(i+1),0,.05,-1.25+1.25*j,1.25*j,('dark','whiteboard')[(i+j)%2],'StartLine',nc=1) for i in range(16) for j in range(2)]
-        with b.group('StartArch'),b.at(-54,0,-22):
-            for s in(-1,1): b.box(s*12.4-.8,s*12.4+.8,-.1,15,-.8,.8,'coral','ArchPost')
-            b.box(-13.2,13.2,12,16,-.8,.8,'coral','ArchBeam',nc=1); [P(b,0,-.8*s,'F' if s>0 else 'B',lambda k:k.sign(0,14,0,22,3,'BAY KARTS',st='coral',color='#ffffff',d=.1)) for s in(1,-1)]; [b.ball(-4+4*i,11.2,0,1.4,('neon_red','neon_amber','neon_green')[i],name='StartLamp',nc=1) for i in range(3)]
+        with b.group('StartArch'),b.at(-54,-.1,-22): gates.raceway(b)
         for g,at in enumerate((0,.27,.52,.78)):
             i=min(range(len(seg)),key=lambda j:(seg[j][0][0]+54)**2+(seg[j][0][2]+22)**2) if g==0 else None; j=(i if g==0 else (I0+round(len(seg)*at)))%len(seg)
             if g==0: I0=j

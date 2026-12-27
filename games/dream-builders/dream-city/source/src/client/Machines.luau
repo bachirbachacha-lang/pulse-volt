@@ -164,25 +164,73 @@ function makers.airstairs(landing, group)
 	}
 end
 
+-- A fire never stands still: every tongue leans and stretches a little, and its light trembles.
+function makers.fire(flame, group)
+	if flame:GetAttribute("Look") ~= "tongues" then
+		return nil
+	end
+	local parts: { BasePart } = {}
+	local feet: { CFrame } = {}
+	local rest: { CFrame } = {}
+	local reach = flame.Size.Magnitude + 1.5
+	for _, part in partsOf(group, "FlameTongue") do
+		local home = Rides.homeOf(part)
+		if (home.Position - flame.Position).Magnitude < reach then
+			-- it turns around its foot
+			local foot = home * CFrame.new(0, -part.Size.Y / 2, 0)
+			table.insert(parts, part)
+			table.insert(feet, foot)
+			table.insert(rest, foot:Inverse() * home)
+		end
+	end
+	local light = flame:FindFirstChildWhichIsA("Light")
+	local bright = if light then light.Brightness else 0
+	local seed = flame.Position.X + flame.Position.Z
+	return {
+		part = flame,
+		reach = 70,
+		close = 35,
+		still = function()
+			return flame:GetAttribute("On") == false
+		end,
+		move = function(t)
+			local places = table.create(#parts)
+			for i, foot in feet do
+				local lean = 0.09 * math.sin(t * 7.3 + i * 1.7) + 0.05 * math.sin(t * 13.1 + i * 0.9)
+				local rise = 0.05 * math.sin(t * 9.7 + i * 2.3)
+				places[i] = foot * CFrame.Angles(0.06 * math.sin(t * 6.1 + i * 2.9), 0, lean) * CFrame.new(0, rise, 0) * rest[i]
+			end
+			workspace:BulkMoveTo(parts, places, Enum.BulkMoveMode.FireCFrameChanged)
+			if light then
+				light.Brightness = bright * (0.92 + 0.07 * math.sin(t * 11.3 + seed) + 0.05 * math.sin(t * 23.9 + seed * 2))
+			end
+		end,
+	}
+end
+
 -- The suitcases go round and round until somebody takes them.
 function makers.bagbelt(middle, group)
+	-- the belt has two straight sides and two round ends. A bag that goes round an end turns with it.
 	local hx, hz = middle:GetAttribute("HX"), middle:GetAttribute("HZ")
 	local centre = Rides.homeOf(middle)
-	local round = 4 * (hx + hz)
-	local function spot(s: number): Vector3
+	local side, bend = 2 * (hx - hz), math.pi * hz
+	local round = 2 * (side + bend)
+	local function spot(s: number): CFrame
 		local u = s % round
-		if u < 2 * hx then
-			return Vector3.new(-hx + u, 0, -hz)
-		elseif u < 2 * hx + 2 * hz then
-			return Vector3.new(hx, 0, -hz + (u - 2 * hx))
-		elseif u < 4 * hx + 2 * hz then
-			return Vector3.new(hx - (u - 2 * hx - 2 * hz), 0, hz)
+		if u < side then
+			return CFrame.new(u - side / 2, 0, -hz)
+		elseif u < side + bend then
+			local a = (u - side) / hz
+			return CFrame.new(side / 2 + hz * math.sin(a), 0, -hz * math.cos(a)) * CFrame.Angles(0, -a, 0)
+		elseif u < 2 * side + bend then
+			return CFrame.new(side / 2 - (u - side - bend), 0, hz) * CFrame.Angles(0, math.pi, 0)
 		end
-		return Vector3.new(-hx, 0, hz - (u - 4 * hx - 2 * hz))
+		local a = (u - 2 * side - bend) / hz
+		return CFrame.new(-side / 2 - hz * math.sin(a), 0, hz * math.cos(a)) * CFrame.Angles(0, math.pi - a, 0)
 	end
-	local bags: { { piece: Rides.Piece, at: number, home: Vector3 } } = {}
+	local bags: { { piece: Rides.Piece, at: number, home: CFrame } } = {}
 	for _, thing in group:GetChildren() do
-		if thing.Name == "Bag" then
+		if thing.Name == "Bag" or thing.Name == "BeltPlate" then
 			local one = Rides.piece(thing)
 			if one.homes[1] then
 				-- where on the round does this bag stand at the start?
@@ -190,12 +238,12 @@ function makers.bagbelt(middle, group)
 				local best, distance = 0, math.huge
 				for i = 0, 400 do
 					local s = i / 400 * round
-					local d = (spot(s) - Vector3.new(p.X, 0, p.Z)).Magnitude
+					local d = (spot(s).Position - Vector3.new(p.X, 0, p.Z)).Magnitude
 					if d < distance then
 						best, distance = s, d
 					end
 				end
-				table.insert(bags, { piece = one, at = best, home = spot(best) })
+				table.insert(bags, { piece = one, at = best, home = (centre * spot(best)):Inverse() })
 			end
 		end
 	end
@@ -205,7 +253,7 @@ function makers.bagbelt(middle, group)
 		close = 80,
 		move = function(t)
 			for _, bag in bags do
-				Rides.carry(bag.piece, CFrame.new(centre:VectorToWorldSpace(spot(bag.at + t * 3) - bag.home)))
+				Rides.carry(bag.piece, centre * spot(bag.at + t * 3) * bag.home)
 			end
 		end,
 	}

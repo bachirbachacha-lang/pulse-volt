@@ -1,0 +1,8 @@
+== weather_dry
+  emitters: rain 49, sand 9
+  cloudy  rain 0, sand 0, mist 0.0, brightness 1.98, puddles 0 of 246, road 0.29803923, 0.3019608, 0.3137255
+  fog     rain 0, sand 0, mist 7.4, brightness 1.50, puddles 0 of 246, road 0.29803923, 0.3019608, 0.3137255
+  sand    rain 0, sand 30, mist 0.0, brightness 1.80, puddles 0 of 246, road 0.29803923, 0.3019608, 0.3137255
+PASSED 6  FAILED 0
+ERRORS 0
+WARNINGS 0

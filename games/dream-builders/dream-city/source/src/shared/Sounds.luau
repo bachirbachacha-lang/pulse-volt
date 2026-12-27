@@ -28,6 +28,9 @@ local Sounds: { [string]: Sound } = {
 	music3 = sound(library .. "1840081722", 0.35, 1, 70),
 	music4 = sound(library .. "1840650601", 0.35, 1, 70),
 	city = sound(library .. "9112784190", 0.12),
+	rain = sound(library .. "1516791621", 0.4), -- the rain sound from Roblox's own guide
+	gale = sound(own .. "action_falling.mp3", 0.5, 0.55, 90),
+	thunder = sound(own .. "impact_explosion_03.mp3", 0.9, 0.4, 2000),
 	birds = sound(library .. "9112811947", 0.12),
 }
 

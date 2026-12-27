@@ -1,13 +1,13 @@
-DreamTower 5/8: tried 165, rays 35775, seconds 5467
+DreamTower 5/8: tried 165, rays 42807, seconds 4285
   pool              1  Move:=2 Show:pool=1
   order             1  Show:choose=1
-  slide             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:bell=1 Fx:door=3 Move:=5 UsePrompt.ActionText=3
+  slide             3  +Sound.Playing=3 DoorRail.CFrame=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:bell=1 Fx:door=3 Move:=5 UsePrompt.ActionText=3
   belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 Move:=2 UsePrompt.ActionText=1
   call              1  +Sound.Playing=1 Fx:ding=1 LiftDoor.CFrame=1 LiftDoor.CanCollide=1 Move:=2
   fridge            3  +FridgeInside.CFrame=3 +FridgeInside.CanCollide=3 +FridgeInside.Color=3 +FridgeInside.Material=3 +FridgeInside.Size=3 +FridgeInside.Transparency=3 +Sound.Playing=3 Fridge.CFrame=3 FridgeHandle.CFrame=3 Fx:door=3 Move:=6 Show:choose=3
-  hinge            20  +Sound.Playing=20 Door_Handle.CFrame=20 Door_Leaf.CFrame=20 Door_Leaf.CanCollide=20 Fx:ding=1 Fx:door=20 Move:=28 UsePrompt.ActionText=20
+  hinge            20  +Sound.Playing=20 DoorPanel.CFrame=19 Door_Handle.CFrame=20 Door_Leaf.CFrame=20 Door_Leaf.CanCollide=20 Fx:ding=1 Fx:door=20 KickPlate.CFrame=1 Move:=28 UsePrompt.ActionText=20
   note*             4  +Sound.Playing=4 Move:=2
-  fire F            1  +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame.Transparency=1 Flame@On=1 Fx:hiss=1 UsePrompt.ActionText=1
+  fire F            1  +FlameTongue@Clear=1 +Holder_steam.CFrame=1 +Particles_flame.Enabled=1 +Particles_steam.Color=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PointLight.Enabled=1 Flame@On=1 FlameTongue.Transparency=1 Fx:hiss=1 UsePrompt.ActionText=1
   washer            6  +Sound.Playing=6 +UsePrompt.Enabled=6 Fx:wash=6 Move:=4 Toast=1
   toilet            8  +Sound.Playing=8 Fx:flush=8 Move:=8
   tap              13  +Holder_drops.CFrame=13 +Loop_water.Playing=13 +Particles_drops.Color=13 +Particles_drops.Enabled=13 +Particles_drops.Size=13 +Particles_drops.Transparency=13 +Tap@On=13 Move:=4 Stream.Transparency=13 UsePrompt.ActionText=13
@@ -15,14 +15,14 @@ DreamTower 5/8: tried 165, rays 35775, seconds 5467
   button*          25  +Sound.Playing=3 Fx:ding=14 LiftDoor.CFrame=6 LiftDoor.CanCollide=6 Move:=74 Toast=2
   cook              2  Show:choose=2
   tv F              2  +Screen@Off=2 +Sound.Playing=2 Fx:click=2
-  curtain F         3  +Sound.Playing=3 CurtainL.CFrame=3 CurtainL.Size=3 CurtainR.CFrame=3 CurtainR.Size=3 Fx:rustle=3 Move:=6 UsePrompt.ActionText=3
+  curtain F         3  +Sound.Playing=3 CurtainL.CFrame=3 CurtainL.Size=3 CurtainR.CFrame=3 CurtainR.Size=3 FoldL.CFrame=3 FoldR.CFrame=3 Fx:rustle=3 Move:=36 UsePrompt.ActionText=3
   bath              3  +Loop_water.Playing=3 +UsePrompt.Enabled=3 Move:=3 Stream.Transparency=3 Water.Transparency=3
   shower            4  +Holder_mist.CFrame=4 +Holder_shower.CFrame=4 +Loop_water.Playing=4 +Particles_mist.Color=4 +Particles_mist.Enabled=4 +Particles_mist.Size=4 +Particles_mist.Transparency=4 +Particles_shower.Color=4 +Particles_shower.Enabled=4 +Particles_shower.Size=4 +Particles_shower.Transparency=4 +ShowerHead@On=4 Move:=2 UsePrompt.ActionText=4
   read              1  Show:book=1
   lamp F           12  +PointLight.Enabled=9 +Shade@GlowColour=12 +Shade@Off=12 +Sound.Playing=12 Fx:click=12 Move:=2 Shade.Color=12 Shade.Material=12
   wardrobe          9  Show:choose=9 Toast=1
   mail              1  +Sound.Playing=1 Fx:rustle=1 Show:letter=1
-  switch F         29  +Downlight@GlowColour=2 +Downlight@Off=2 +PointLight.Enabled=2 +Sound.Playing=29 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=2 Downlight.Material=2 Fx:click=29 Fx:ding=1 Loop_water.Playing=1 Move:=16 Particles_drops.Enabled=1 Stream.Transparency=1 Tap@On=1 Toast=3 UsePrompt.ActionText=1
+  switch F         29  +Downlight@GlowColour=2 +Downlight@Off=2 +PointLight.Enabled=2 +Sound.Playing=29 DoorRail.CFrame=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=2 Downlight.Material=2 Fx:click=29 Fx:ding=1 Loop_water.Playing=1 Move:=16 Particles_drops.Enabled=1 Stream.Transparency=1 Tap@On=1 Toast=3 UsePrompt.ActionText=1
   tv                5  +Sound.Playing=5 Fx:click=5 Screen@Channel=5
   bed               3  RESTING=3 Show:sleep=3
 NOT REACHABLE 0

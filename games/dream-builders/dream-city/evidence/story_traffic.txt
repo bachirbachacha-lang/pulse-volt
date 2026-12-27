@@ -1,0 +1,6 @@
+== traffic
+  120 s: the slowest car drove 1721 studs, fastest speed 25.0, closest two cars 4.5 studs, over a red light 0, standing 10% of the time
+  a player on the street: the car stops 8.4 studs away
+PASSED 29040  FAILED 0
+ERRORS 0
+WARNINGS 0

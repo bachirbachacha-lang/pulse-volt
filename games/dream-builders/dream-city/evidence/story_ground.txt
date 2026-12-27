@@ -1,0 +1,7 @@
+== ground
+  ready after 13 s, 5652 pieces written
+  squares 232402, grass with blades 25672, sand 135185, rock 62709, from -16.0 to 100.3
+  flat pieces under the ground: 272, lawns with real grass in the middle: 251
+PASSED 279  FAILED 0
+ERRORS 0
+WARNINGS 0

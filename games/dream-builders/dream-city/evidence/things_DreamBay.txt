@@ -1,4 +1,4 @@
-DreamBay: tried 39, rays 4442, seconds 5763
+DreamBay: tried 39, rays 5034, seconds 1524
   map               1  Show:map=1
   order             3  Show:choose=3 Toast=1
   fountain          2  +Holder_splash.CFrame=2 +Particles_splash.Color=2 +Particles_splash.Size=2 +Particles_splash.Transparency=2 +Sound.Playing=2 Fx:splash=2 Toast=2

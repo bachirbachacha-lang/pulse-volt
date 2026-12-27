@@ -445,4 +445,11 @@ Folder: `dream-city/`. Start with `dream-city/READ_ME_FIRST.md`; it has the chec
 - **Decision, marriages:** Roblox does not allow dating or romance between players. There is a party hall instead (Rose Hall). One of its four party styles is the wedding party of two story people. `Config.WeddingParty = false` removes it.
 - **Tested:** only in a test copy of Roblox written for this (`dream-city/source/test/`). **Not tested in Studio:** real driving, speed on a phone, looks, sounds, two real players.
 
+### 26 and 27 Dec 2026: version 2 of the same test place, more detail and more real; no live edits
+- **Owner's request (26 Dec):** "Not bad, but it needs more detail to be more realistic, more perfection, and more everything."
+- **New in the file:** real ground made by a script (grass that moves, dunes, a beach slope), Roblox's own detailed materials, sky and light for every hour, weather (sun, clouds, rain, thunder, fog, sand), 22 cars that drive by themselves and stop for red lights and people, a desert camp, new shapes for trees, cars, boats, the plane, people and animals, frames, skirting, cornices and roof machines on the buildings, and many more things in the rooms. 238,735 parts (version 1 had 77,377).
+- **Decision of the owner (26 Dec):** arcade prizes come back, up to $25 of game money. **Planned**, not in this file. It needs EconomyService, whose code is not on GitHub.
+- **Tested:** only in the test copy of Roblox: 4,098 tries on usable things and 38,576 story checks, none failed. **Not tested in Studio:** everything in the checklist, above all speed on a phone (the file is heavy).
+- **Being built now, not in this file (`dream-city/source_next/`):** the huge world. The owner said on 27 Dec: "And remember the map needs to be huge". 8,192 x 8,192 studs with both cities, mountains, a lake, a canyon, farms, new towns, a race track, a fun park, a port, a palm island and highways. **Partly done.**
+
 **Next step:** open `DreamBuilders_TEST_City.rbxl` in Studio, press Play, and go through the checklist in `dream-city/READ_ME_FIRST.md`.

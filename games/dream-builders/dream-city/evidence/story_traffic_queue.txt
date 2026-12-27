@@ -1,0 +1,5 @@
+== traffic_queue
+  after 75 s: 3 of 3 cars of this street wait, closest two 4.4 studs apart, 1 beeped
+PASSED 4  FAILED 0
+ERRORS 0
+WARNINGS 0

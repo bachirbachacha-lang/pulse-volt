@@ -1,0 +1,7 @@
+== folk
+  people with clothes and faces near the square: 21, pieces 1572
+  umbrellas near the square: 6 of 21 people, pieces of cloth 96
+  my umbrella: 48 pieces of cloth, middle -1.0 3.1 0.8 from the hand
+PASSED 19  FAILED 0
+ERRORS 0
+WARNINGS 0

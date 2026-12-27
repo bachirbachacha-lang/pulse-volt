@@ -1,10 +1,11 @@
-SunnyClinic: tried 22, rays 3825, seconds 5707
-  switch F          5  +Downlight@GlowColour=5 +Downlight@Off=5 +PointLight.Enabled=5 +Sound.Playing=5 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=1 Downlight.Color=5 Downlight.Material=5 Fx:click=5
-  hinge             3  +Sound.Playing=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:door=3 Move:=3 Toast=1 UsePrompt.ActionText=3
+SunnyClinic: tried 23, rays 4706, seconds 1354
+  switch F          5  +Downlight@GlowColour=5 +Downlight@Off=5 +PointLight.Enabled=5 +Sound.Playing=5 DoorRail.CFrame=2 Door_Handle.CFrame=2 Door_Leaf.CFrame=2 Door_Leaf.CanCollide=1 Downlight.Color=5 Downlight.Material=5 Fx:click=5
+  take              1  +Holder_sparkle.CFrame=1 +Particles_sparkle.Color=1 +Particles_sparkle.Size=1 +Particles_sparkle.Transparency=1 +Sound.Playing=1 Fx:sparkle=1 TOOL Umbrella=1 Toast=1
+  hinge             3  +Sound.Playing=3 DoorPanel.CFrame=3 Door_Handle.CFrame=3 Door_Leaf.CFrame=3 Door_Leaf.CanCollide=3 Fx:door=3 Move:=3 Toast=1 UsePrompt.ActionText=3
   wardrobe          1  Show:choose=1
-  lamp F            1  +DentistLamp@GlowColour=1 +DentistLamp@Off=1 +PointLight.Enabled=1 +Sound.Playing=1 DentistLamp.Color=1 DentistLamp.Material=1 Fx:click=1
+  lamp F            2  +DentistLamp@GlowColour=1 +DentistLamp@Off=1 +PointLight.Enabled=2 +Shade@GlowColour=1 +Shade@Off=1 +Sound.Playing=2 DentistLamp.Color=1 DentistLamp.Material=1 Fx:click=2 Shade.Color=1 Shade.Material=1
   tv                3  +Screen@Fed=1 +Sound.Playing=3 Fx:click=3 Screen@Channel=2
-  tap               3  +Holder_drops.CFrame=3 +Loop_water.Playing=3 +Particles_drops.Color=3 +Particles_drops.Enabled=3 +Particles_drops.Size=3 +Particles_drops.Transparency=3 +Tap@On=3 Stream.Transparency=3 UsePrompt.ActionText=3
+  tap               2  +Holder_drops.CFrame=2 +Loop_water.Playing=2 +Particles_drops.Color=2 +Particles_drops.Enabled=2 +Particles_drops.Size=2 +Particles_drops.Transparency=2 +Tap@On=2 Stream.Transparency=2 UsePrompt.ActionText=2
   bed               6  RESTING=6 Show:sleep=6
 NOT REACHABLE 0
 NO EFFECT 0

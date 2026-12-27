@@ -1,0 +1,8 @@
+== weather_wet
+  emitters: rain 49, sand 9
+  rain    rain 647, sand 0, mist 1.2, brightness 0.96, puddles 246 of 246, road 0.23123188, 0.23577854, 0.2512157
+  storm   rain 1067, sand 0, mist 2.4, brightness 0.48, puddles 246 of 246, road 0.16392158, 0.16909805, 0.1882353
+  clear   rain 0, sand 0, mist 0.0, brightness 3.00, puddles 246 of 246, road 0.174651, 0.17972706, 0.19827452
+PASSED 21  FAILED 0
+ERRORS 0
+WARNINGS 0

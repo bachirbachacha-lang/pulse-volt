@@ -1,11 +1,11 @@
-DreamTower 1/8: tried 164, rays 36691, seconds 5399
+DreamTower 1/8: tried 164, rays 43479, seconds 4011
   arcade            1  Show:arcade=1
   note*             3  +Sound.Playing=3 Move:=2
-  slide             4  +Sound.Playing=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
+  slide             4  +Sound.Playing=4 DoorRail.CFrame=4 Door_Handle.CFrame=4 Door_Leaf.CFrame=4 Door_Leaf.CanCollide=4 Fx:door=4 Move:=4 UsePrompt.ActionText=4
   belt              1  +Belt@Step=1 +Screen@Since=1 +Screen@Speed=1 +Sound.Playing=1 Belt@Speed=1 Fx:ding=1 Move:=2 UsePrompt.ActionText=1
-  switch F         26  +Downlight@GlowColour=1 +Downlight@Off=1 +Holder_steam.CFrame=1 +Particles_steam.Color=1 +Particles_steam.Enabled=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=2 +Sound.Playing=26 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Foam.Transparency=1 Fx:click=26 Loop_water.Playing=1 Move:=4 PendantLamp.Color=1 PendantLamp.Material=1 Stream.Transparency=1 Toast=1 UsePrompt.ActionText=1 UsePrompt.Enabled=1 Water.CFrame=1 Water.Size=1
+  switch F         26  +Downlight@GlowColour=1 +Downlight@Off=1 +Holder_steam.CFrame=1 +Particles_steam.Color=1 +Particles_steam.Enabled=1 +Particles_steam.Size=1 +Particles_steam.Transparency=1 +PendantLamp@GlowColour=1 +PendantLamp@Off=1 +PointLight.Enabled=2 +Sound.Playing=26 DoorRail.CFrame=1 Door_Handle.CFrame=1 Door_Leaf.CFrame=1 Downlight.Color=1 Downlight.Material=1 Foam.Transparency=1 Fx:click=26 Loop_water.Playing=1 Move:=4 PendantLamp.Color=1 PendantLamp.Material=1 Stream.Transparency=1 Toast=1 UsePrompt.ActionText=1 UsePrompt.Enabled=1 Water.CFrame=1 Water.Size=1
   fridge            2  +FridgeInside.CFrame=2 +FridgeInside.CanCollide=2 +FridgeInside.Color=2 +FridgeInside.Material=2 +FridgeInside.Size=2 +FridgeInside.Transparency=2 +Sound.Playing=2 Fridge.CFrame=2 FridgeHandle.CFrame=2 Fx:door=2 Move:=4 Show:choose=2
-  hinge            20  +Sound.Playing=20 Door_Handle.CFrame=20 Door_Leaf.CFrame=20 Door_Leaf.CanCollide=20 Fx:ding=3 Fx:door=20 Move:=36 UsePrompt.ActionText=20
+  hinge            20  +Sound.Playing=20 DoorPanel.CFrame=20 Door_Handle.CFrame=20 Door_Leaf.CFrame=20 Door_Leaf.CanCollide=20 Fx:ding=3 Fx:door=20 Move:=36 UsePrompt.ActionText=20
   TubSeat           1  +TubSeat.Occupant=1 SEATED=1
   washer            1  +Sound.Playing=1 +UsePrompt.Enabled=1 Fx:wash=1 Move:=2
   toilet            8  +Sound.Playing=8 Fx:flush=8 Move:=2
@@ -14,7 +14,7 @@ DreamTower 1/8: tried 164, rays 36691, seconds 5399
   button*          26  +Sound.Playing=2 Fx:ding=10 LiftDoor.CFrame=4 LiftDoor.CanCollide=4 Move:=62 Toast=1
   sit               2  +Holder_sparkle.CFrame=2 +MatSeat.Occupant=2 +Particles_sparkle.Color=2 +Particles_sparkle.Size=2 +Particles_sparkle.Transparency=2 +Sound.Playing=2 Fx:sparkle=2 Move:=2 SEATED=2 Toast=2
   tv F              2  +Screen@Off=2 +Sound.Playing=2 Fx:click=2
-  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 Fx:rustle=2 Move:=4 UsePrompt.ActionText=2
+  curtain F         2  +Sound.Playing=2 CurtainL.CFrame=2 CurtainL.Size=2 CurtainR.CFrame=2 CurtainR.Size=2 FoldL.CFrame=2 FoldR.CFrame=2 Fx:rustle=2 Move:=24 UsePrompt.ActionText=2
   bath              2  +Loop_water.Playing=2 +UsePrompt.Enabled=2 Move:=2 Stream.Transparency=2 Water.Transparency=2
   shower            6  +Holder_mist.CFrame=6 +Holder_shower.CFrame=6 +Loop_water.Playing=6 +Particles_mist.Color=6 +Particles_mist.Enabled=6 +Particles_mist.Size=6 +Particles_mist.Transparency=6 +Particles_shower.Color=6 +Particles_shower.Enabled=6 +Particles_shower.Size=6 +Particles_shower.Transparency=6 +ShowerHead@On=6 Move:=8 UsePrompt.ActionText=6
   read              3  Move:=2 Show:book=3

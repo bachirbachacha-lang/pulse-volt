@@ -1,9 +1,11 @@
 """Dream Bay, the second city: roads, sea, beach, promenade, street things and people. World coordinates; the tower of the first city stands at 0,0."""
 from bayprops import *
 from vehicles import car,van,bus
+import random, land, roads, roadside
 from streets import Ground,walker,bulbs,cart,signal,X1,BAY,SEA,SLOPE
 W0,E0,N0,S0=BAY
 ROAD=[(X1,760,-110,-74),(480,504,-564,150),(760,784,-564,150),(504,760,-344,-320),(504,760,-564,-540),(504,760,126,150)]
+LAY=[(528,552,-74,-69),(688,712,-115,-110),(784,789,-71,-49),(755,760,-211,-189),(475,480,-262,-238),(550,570,-320,-315),(629,651,-540,-535),(504,510,3,37),(579,601,150,155),(649,671,150,155)]   # parking bays at the kerb
 WALK=[(X1,790,-116,-68),(474,510,-570,156),(754,790,-570,156),(510,754,-350,-314),(510,754,-570,-534),(510,754,120,156)]
 # ground that belongs to a building: mall, stadium, karts, animals, hotel, water park, sky tower, car house, houses, beach houses, airport
 OWN=[(510,754,-314,-116),(510,754,-534,-350),(330,474,-330,-150),(330,474,-62,150),(790,890,-330,-180),(790,890,-50,120),(516,604,-66,16),(660,752,-66,16),(516,588,20,120),(596,668,20,120),(677,749,20,120),(790,890,-536,-464),(790,890,-456,-384),(330,890,156,440)]
@@ -11,6 +13,7 @@ def ground(b):
     g=Ground(b); g.take(*OWN)
     with b.group('Roads'):
         for r in ROAD: g.put(r,'asphalt','Road',-.6)
+        for r in LAY: g.put(r,'asphalt','CarPark',-.6)
     with b.group('Pavements'):
         for r in WALK: g.put(r,'paving','Pavement')
     with b.group('Squares'):
@@ -87,9 +90,8 @@ def sea(b):
         for s,z in((-1,z0+14),(1,z1-14)): [b.ball(1090+110*i,-3.6,z,3,'red' if i%2 else 'yellow',name='Buoy',nc=1) for i in range(6)]
     with b.group('SeaRocks'):
         r=random.Random(12)
-        for x,z,d,h in((1560,360,150,34),(1240,420,70,14)):                     # rock with a green top (Treasure Island is its own building)
-            b.ball(x,h-d/2-4,z,d,'rock',name='Island'); g=d*.35; b.ball(x,h+d*.02-g,z,2*g,'leaf3',name='IslandGreen',nc=1)
-            for i in range(3): u,v=r.uniform(-.12,.12)*d,r.uniform(-.12,.12)*d; P(b,x+u,z+v,'F',palm2,14+i,1,y=h+d*.02-g+math.sqrt(g*g-u*u-v*v)-.5)
+        for q in land.ISLES:                                                      # the rocks themselves are real ground (Land.luau), here only what grows on them
+            for i,(u,v) in enumerate(((0,0),(9,6),(-8,9),(4,-11))): k=q[2]/86; P(b,q[0]+u*k,q[1]+v*k,'F',palm2,13+i,1,y=float(land.isle(q,q[0]+u*k,q[1]+v*k))-.4)
 def beach(b):
     G=-.5
     with b.group('BeachThings'):
@@ -144,15 +146,35 @@ def promenade(b):
         with b.group('Letters'):                                                 # big letters to take a photo with
             for i,(t,c) in enumerate(zip('BAY',('coral','petal_yellow','aqua'))): b.sign(622+10*i,4.4,-46,8,8.6,t,st=c,color='#ffffff',d=1.6); b.box(617.9+10*i,626.1+10*i,G,.2,-48,-45.6,'stone','LetterFoot'); b.box(618+10*i,626+10*i,.1,8.7,-46,-45.2,c,'LetterBack')
         npc(b,642,-8,'L','Ravi','Photographer',['Stand by the letters and smile!'],'#33445e',y=G)
-CARS=[(car,540,-79.5,'R',-.6,('saloon','paint_yellow','char','taxi')),(car,700,-104.5,'L',-.6,('suv','paint_silver','char')),(car,776.5,-60,'B',-.6,('hatch','paint_blue','char')),(car,767.5,-200,'F',-.6,('sports','paint_yellow','char')),(car,487.5,-250,'F',-.6,('pickup','paint_red','char')),(car,560,-326,'L',-.6,('hatch','paint_green','cognac')),(car,640,-546,'L',-.6,('suv','paint_black','cognac')),(bus,497,20,'B',-.6,('paint_blue','Bay Bus')),(car,590,144.5,'R',-.6,('saloon','paint_yellow','char','taxi')),(car,660,144.5,'R',-.6,('saloon','paint_yellow','char','taxi'))]
+CARS=[(car,540,-73.0,'R',-.6,('saloon','paint_yellow','char','taxi')),(car,700,-111.0,'L',-.6,('suv','paint_silver','char')),(car,785.0,-60,'B',-.6,('hatch','paint_blue','char')),(car,759.0,-200,'F',-.6,('sports','paint_yellow','char')),(car,479.0,-250,'F',-.6,('pickup','paint_red','char')),(car,560,-319.0,'L',-.6,('hatch','paint_green','cognac')),(car,640,-539.0,'L',-.6,('suv','paint_black','cognac')),(bus,505.4,20,'B',-.6,('paint_blue','Bay Bus')),(car,590,151.0,'R',-.6,('saloon','paint_yellow','char','taxi')),(car,660,151.0,'R',-.6,('saloon','paint_yellow','char','taxi'))]
 def cars(b):
     with b.group('Cars'):
         for f,x,z,w,y,a in CARS: P(b,x,z,w,f,*a,y=y)
 def people(b):
     with b.group('Walkers'):
         W=lambda *a,**k:walker(b,*a,**k)
-        W([(900,-580),(900,-120),(900,-300)],'Runner Lena',['The sea air keeps me fast!'],'#f0806a','#2f3237',role='Runner'); W([(901,-60),(901,430)],'Jad',['I walk to the end every day.'],'#3f7fc4'); W([(514,-70),(740,-70)],'Noor',['The sky tower is so high my ears popped!'],'#8465b5')
-        W([(507,-300),(507,-140),(507,-300)],'Adam',['Did you see the football match?'],'#5aa469'); W([(757,-300),(757,-140)],'Lea',['The mall has an ice rink. Inside!'],'#ee9ab4','#3f7fc4'); W([(620,123),(740,123),(520,123)],'Captain Omar',['My plane leaves in a moment.'],'#fafafa','#2c3e5c',role='Pilot')
-        W([(808,-120),(880,-120),(880,-64),(808,-64)],'Yasmin',['I love the smell of the sea.'],'#f4c542'); W([(787,-520),(787,-380)],'Hugo',['These beach houses are my dream.'],'#3a9a98'); W([(477,-300),(477,-130),(477,-300)],'Malik',['The karts are so loud!'],'#cf4a3d','#2f3237')
+        W([(900,-580),(900,-120),(900,-300)],'Runner Lena',['The sea air keeps me fast!'],'#f0806a','#2f3237',role='Runner'); W([(901,-60),(901,430)],'Jad',['I walk to the end every day.'],'#3f7fc4'); W([(514,-66),(740,-66)],'Noor',['The sky tower is so high my ears popped!'],'#8465b5')
+        W([(507,-300),(507,-140),(507,-300)],'Adam',['Did you see the football match?'],'#5aa469'); W([(753,-300),(753,-140)],'Lea',['The mall has an ice rink. Inside!'],'#ee9ab4','#3f7fc4'); W([(620,123),(740,123),(520,123)],'Captain Omar',['My plane leaves in a moment.'],'#fafafa','#2c3e5c',role='Pilot')
+        W([(808,-120),(880,-120),(880,-64),(808,-64)],'Yasmin',['I love the smell of the sea.'],'#f4c542'); W([(787,-520),(787,-380)],'Hugo',['These beach houses are my dream.'],'#3a9a98'); W([(473,-300),(473,-130),(473,-300)],'Malik',['The karts are so loud!'],'#cf4a3d','#2f3237')
+def details(b):
+    r=random.Random(78); S=roadside
+    with b.group('Kerbs'): S.kerbs(b,ROAD+LAY+[(X1-20,X1,-110,-74)],skip=[('x',X1-20,-110,-74)]+[('z',v,X1-20,X1) for v in(-110,-74)])
+    with b.group('RoadDetail'):
+        S.patches(b,ROAD,r); [S.manhole(b,x,z) for x,z in((487,-20),(497,60),(487,-180),(497,-260),(487,-420),(497,-500),(767,30),(777,-40),(767,-160),(777,-250),(767,-430),(777,-500),(350,-83),(410,-102),(560,-83),(650,-102),(560,-327),(690,-337),(560,-547),(690,-557),(560,133),(690,143))]
+        for x in(480,504,760,784):
+            for i in range(13): z=-540+55*i; (S.drain(b,x+(.55 if x in(480,760) else -.55),z,'x') if not any(abs(z-v)<20 for v in(-92,-332,-552,138)) and not any(l[0]-1<x<l[1]+1 and l[2]-2<z<l[3]+2 for l in LAY) else None)
+        for z,s in((-344,1),(-320,-1),(-564,1),(-540,-1),(126,1),(150,-1)):
+            for x in(536,612,700): S.drain(b,x,z+.55*s,'z')
+        for x,z,w,ph in roads.STOPS:
+            if x>330: S.stopline(b,x,z,w)
+        for x,z,t in((497.4,-28,0),(486.6,-156,180),(777.4,-28,0),(766.6,-156,180),(434,-83,90),(550,-101.5,-90),(714,-83,90)): S.arrow(b,x,z,t)
+    with b.group('Puddles'):
+        for x0,x1,z0,z1 in ROAD:
+            for i in range(max(3,int(((x1-x0)*(z1-z0))/1700))): S.puddle(b,r,r.uniform(x0+3,x1-3),r.uniform(z0+3,z1-3),-.6,r.uniform(3.5,8))
+        for x0,x1,z0,z1,n in((790,890,-180,-50,10),(890,906,-590,430,14),(604,660,-68,20,4)):
+            for i in range(n): S.puddle(b,r,r.uniform(x0+2,x1-2),r.uniform(z0+2,z1-2),-.1,r.uniform(2.6,5.5))
+    with b.group('Kerbsides'):
+        S.sides(b,[('x',478.7,-560,146,'R'),('x',505.3,-530,120,'L'),('x',758.7,-530,120,'R'),('x',785.3,-560,146,'L'),('z',-111.3,340,466,'B'),('z',-72.7,340,466,'F'),('z',-111.3,530,736,'B'),('z',-72.7,530,736,'F'),('z',-345.3,530,736,'B'),('z',-318.7,530,736,'F'),('z',-565.3,530,736,'B'),('z',-538.7,530,736,'F'),('z',124.7,530,736,'B'),('z',151.3,530,736,'F')],('DreamBay',),r,ROAD)
+        for x,z,f,a in((372,-114,'B','drive'),(467,-520,'R','paws'),(796,-540,'L','splash')): P(b,x,z,f,S.poster,a,y=-.1)
 def bay(b):
-    b.start=(320,-70); ground(b); furniture_(b); sea(b); beach(b); promenade(b); cars(b); people(b)
+    b.start=(320,-70); ground(b); furniture_(b); sea(b); beach(b); promenade(b); cars(b); people(b); details(b)

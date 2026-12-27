@@ -1,5 +1,5 @@
 == cheat2
-  signs pressed from far away: 123 of 66 kinds
-PASSED 254  FAILED 0
+  signs pressed from far away: 125 of 67 kinds
+PASSED 258  FAILED 0
 ERRORS 0
 WARNINGS 0
