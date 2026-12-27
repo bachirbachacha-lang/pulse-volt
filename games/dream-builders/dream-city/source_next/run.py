@@ -5,6 +5,9 @@ import kit
 def make(name):
     m,f=NAMES[name]; b=kit.Kit(); getattr(importlib.import_module(m),f)(b); b.finish()
     if not name.startswith(('props','vehicles','bayrides','streets','bay')) or name in('bayvilla','bayfamily','baycourt'): import dress; q=dress.dress(b,name); b.warn.append(', '.join(f'{k} {v}' for k,v in q.items()))
+    if not name.startswith('props'): import rooftop; b.warn.append(f'on the roof {rooftop.fill(b,name)}')
+    if name not in('props','props2'):
+        import calm; n,left=calm.calm(b.parts,kit.STY); b.warn.append(f'flicker lifted {n}, left {left}')
     return b
 NAMES={'school':('school','school'),'props':('demo','demo')}
 import places; NAMES.update(places.P)

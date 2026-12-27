@@ -2383,8 +2383,8 @@ function W.new(file, options)
 	end
 	self.server = newRealm(self, "server", true)
 	self.realms = { self.server }
-	local place = rb.deserializePlace(fs.readFile(file))
-	local map = {}
+	local place: any = rb.deserializePlace(fs.readFile(file))
+	local map: any = {}
 	local function load(x, parent)
 		local cls = x.ClassName
 		local list = readList[cls]
@@ -2451,6 +2451,12 @@ function W.new(file, options)
 			node.refs = nil
 		end
 	end
+	-- the file itself is not needed any more: gives a lot of memory back
+	map = nil
+	for _, x in place:GetChildren() do
+		x:Destroy()
+	end
+	place = nil
 	local byName = {}
 	for _, c in self.game.children do
 		byName[c.class] = c

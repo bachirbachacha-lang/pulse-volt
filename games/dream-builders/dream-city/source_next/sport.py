@@ -38,7 +38,7 @@ def teamhouse(b):
     """origin: middle of the street side, 88 wide, 36 deep, the pitch is behind (+Z)"""
     W=dict(sto='whiteboard',sti='wall',fr='aqua'); g=lambda x,w=9:(x,w,10.6,'win',dict(sill=2.4,div=3))
     with b.group('TeamHouse'):
-        b.shell(-44,44,0,36,[g(-36),g(-24),(-3.05,6,10,'glass',dict(hinge=-1)),(3.05,6,10,'glass',dict(hinge=1)),g(16),g(26),g(36)],[(0,9,10.4),(-30,4.6,9,'door',dict(st='aqua')),g(20),g(34)],[g(10)],[g(9)],**W)
+        b.shell(-44,44,0,36,[g(-36),g(-24),(-3.05,6,10,'glass',dict(hinge=-1)),(3.05,6,10,'glass',dict(hinge=1)),g(16),g(26),g(36)],[(0,9,10.4),(-30,4.6,9,'door',dict(st='aqua')),g(34)],[g(10)],[g(9)],**W)
         b.room('Gate hall',-9,9,0,36,'terrazzo'); b.room('Changing room',-44,-9,0,36,'rubber_blue'); b.room('Fan shop',9,44,0,18,'gymfloor'); b.room('Press room',9,22,18,36,'carpet_navy'); D=restrooms(b,22.3,44,18,35.55)
         b.wall('z',-9,.45,35.55,[(28,4.6,9,'door',dict(st='aqua'))]); b.wall('z',9,.45,35.55,[(9,8,10),(27,4.4,9,'door',dict(st='navyp'))]); b.wall('x',18,9.3,43.55,D); b.wall('z',22,18.3,35.55)
         # gate hall
@@ -54,7 +54,8 @@ def teamhouse(b):
         P(b,20,11,'R',gondola,8,0,False,'Scarf'); P(b,28,11,'R',gondola,8,3,False,'Cap'); P(b,36,14.4,'F',rack,8,2); [P(b,x,2.2,'B',mannequin,c,'navyp') for x,c in((15,'aqua'),(35,'coral'))]
         with b.at(42.6,0,8,'L'): b.box(-2.6,2.6,0,3.3,-1.4,.2,'aqua','ShopDesk'); till(b,'Scarf|Cap|T-shirt|Football','Fan shop',3.3)
         npc(b,43,11.6,'L','Fay','Shop helper',['Blue scarf or red scarf?','I have every ticket since 2015.'],'#1f8a99'); b.downlight(18,9); b.downlight(34,9)
-        # press room
+        # press room; on the outside of its wall a painted board for everybody on the pitch
+        with b.group('PitchBoard'),b.at(14.6,0,36.47,'B'): b.box(-8.2,8.2,4.2,11,-.12,0,'navyp','Mural',nc=1); b.box(-8.2,8.2,4.2,4.5,-.16,0,'aqua','MuralLine',nc=1); b.box(-8.2,8.2,10.7,11,-.16,0,'aqua','MuralLine',nc=1); b.sign(0,8.6,-.12,14.6,2.5,'DREAM BAY',st='navyp',color='#ffffff',d=.04); b.sign(0,6,-.12,12.6,1.2,'OUR TEAM. OUR CITY.',st='navyp',color='#7fe3c4',d=.04)
         b.box(9.8,21.4,3,11,35.2,35.4,'navyp','PressWall',nc=1); [b.sign(11.7+3.9*i,9.4-2.6*j,35.2,3.5,1.1,('BAY','DREAM','GOAL')[(i+j)%3],st='navyp',color='#7fe3c4',d=.05) for i in range(3) for j in range(3)]
         P(b,15.6,31.4,'F',lambda k:(k.box(-4,4,0,3,-1,1,'aqua','PressDesk'),k.box(-4.2,4.2,3,3.2,-1.2,1.2,'whiteboard','PressTop'),[(k.cyl(x,3.7,-.3,.1,1,'black',name='Mic',nc=1),k.ball(x,4.2,-.3,.4,'dark',name='Mic',nc=1)) for x in(-2.4,0,2.4)])); [P(b,x,33.6,'F',chair,'navy','dark') for x in(13.8,17.4)]
         P(b,19,22,'B',camera); [P(b,x,23,'B',chair,'coral','dark') for x in(11.4,14.6)]; b.downlight(15.5,27)
