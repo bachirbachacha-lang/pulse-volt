@@ -21,25 +21,28 @@ RIDGES=[([(-4608,-3500),(-4000,-3150),(-3350,-2950),(-2650,-2750),(-2050,-2950),
         ([(-1450,-3250),(-1250,-2750),(-1000,-2350),(-760,-2120)],[430,330,240,150],420),
         ([(-4608,1000),(-4180,1500),(-3960,2150),(-4080,2800),(-3700,3400),(-3500,4096)],[330,300,340,260,290,220],640)]
 CANYON=(-2480,-60,900,980)                                                     # middle and half size of the red land
-# flat places: name, x0, x1, z0, z1, height, how far it blends out
-PADS=[('SkylineCity',-440,720,-2090,-1150,3.,170),('OldTown',-460,200,770,1270,2.4,120),('DreamPort',520,1010,1270,1890,0.,60),('Speedway',-1720,-900,230,840,1.4,130),
-      ('Village',-2060,-1560,1900,2420,11.,150),('Farm',-1420,-860,1290,1650,7.,110),('WonderPark',-640,-40,1500,1920,5.,110),
-      ('SkiBase',-2760,-2420,-2010,-1790,None,120),('Observatory',-905,-745,-2330,-2190,112.,110),('LakeCamp',-1180,-940,-1190,-1050,3.2,60),
-      ('CanyonView',-2090,-1990,-160,-40,126.,60),('Vineyard',-3150,-2750,1500,1850,24.,140)]
+# flat places: name, x0, x1, z0, z1, level of the town (its floors; always a multiple of 4, so lawns fit the grid of the ground), how far it blends out
+PADS=[('SkylineCity',-440,720,-2090,-1150,4,170),('OldTown',-460,200,770,1270,4,120),('DreamPort',520,1010,1270,1890,0,60),('Speedway',-1720,-900,230,840,4,130),
+      ('Village',-2060,-1560,1900,2420,12,150),('Farm',-1420,-860,1290,1650,8,110),('WonderPark',-640,-40,1500,1920,4,110),
+      ('SkiBase',-2760,-2420,-2010,-1790,20,120),('Observatory',-905,-745,-2330,-2190,112,110),('LakeCamp',-1180,-940,-1190,-1050,4,60),
+      ('CanyonView',-2200,-2060,-280,-190,152,60),('Vineyard',-3010,-2850,1560,1720,24,110),
+      ('FuelDesert',-1010,-850,40,160,8,60),('FuelForest',-1560,-1400,-1990,-1870,16,60),('FuelSouth',-600,-440,1300,1414,4,50),('PalmIsland',2120,2380,1370,1630,4,40)]
+DEEP=.9                                                                 # the ground of a flat place lies this much under its floors: roads (-.6) and pavements (-.1) stand out of it
 ISLANDS=[(2350,-1850,330,240,26,.2),(2010,-1560,120,90,9,.5),(2760,-1540,150,110,12,1.1),(2620,-2260,130,95,10,.3),(1930,-2150,90,70,8,0.),
          (2250,1500,300,300,3.2,0.),(3050,250,190,130,70,.4)]                    # x, z, half sizes, how high, turned
 def winding(cx,cz,r0,r1,a0,a1,n):
     """a piece of a road that winds round a hill: from angle a0 to a1 (degrees, 0 is east, 90 is south), slowly further out"""
     return [(cx+(r0+(r1-r0)*k/n)*math.cos(math.radians(a0+(a1-a0)*k/n)),cz+(r0+(r1-r0)*k/n)*math.sin(math.radians(a0+(a1-a0)*k/n))) for k in range(n+1)]
 # highways: name, width, points (x,z)
-ROADS=[('West Road',44,[(-240,94),(-330,94),(-520,120),(-760,176),(-1100,190),(-1500,196),(-1800,120),(-2050,20),(-2230,-10),(-2600,-10),(-2850,-120),(-3060,-420),(-3180,-850),(-3080,-1300),(-2900,-1620),(-2700,-1760),(-2440,-1770),(-2180,-1880),(-1850,-1930),(-1500,-1840),(-1150,-1790),(-820,-1740),(-440,-1620)]),
-       ('North Road',44,[(126,-478),(126,-620),(126,-900),(126,-1150)]),
-       ('Coast Road',44,[(772,-552),(772,-700),(800,-1000),(830,-1280),(800,-1500),(720,-1620)]),
+ROADS=[('West Road',44,[(-306,94),(-360,97),(-520,120),(-760,176),(-1100,190),(-1500,196),(-1800,120),(-2050,20),(-2230,-10),(-2600,-10),(-2850,-120),(-3060,-420),(-3180,-850),(-3080,-1300),(-2900,-1620),(-2700,-1760),(-2440,-1770),(-2180,-1880),(-1850,-1930),(-1500,-1840),(-1150,-1790),(-820,-1740),(-440,-1620)]),
+       ('North Road',44,[(126,-594),(126,-700),(126,-900),(126,-1150)]),
+       ('Coast Road',44,[(772,-602),(772,-700),(800,-1000),(830,-1280),(800,-1500),(720,-1620)]),
        ('South Road',44,[(-420,105),(-440,240),(-430,470),(-300,640),(-130,770)]),
        ('Harbour Road',44,[(-130,1270),(-130,1400),(60,1490),(300,1530),(520,1560)]),
        ('Valley Road',44,[(-130,1400),(-300,1440),(-640,1440),(-860,1330),(-1160,1240),(-1440,1300),(-1560,1450),(-1640,1660),(-1800,1900)]),
        ('Vine Road',44,[(-2060,2160),(-2300,2140),(-2560,1960),(-2820,1700),(-3100,1450),(-3180,1000),(-3080,500),(-2960,120),(-2850,-120)]),
        ('Lake Lane',30,[(-1150,-1790),(-1060,-1700),(-800,-1560),(-790,-1300),(-940,-1120)]),
+       ('Canyon Lane',30,[(-1640,170),(-1620,60),(-1650,-70),(-1710,-200),(-1800,-310),(-1930,-360),(-2030,-322),(-2060,-236)]),
        ('Star Hill Lane',30,[(-700,-1722),(-712,-1790),(-760,-1900),(-800,-2010)]+winding(-825,-2260,86,196,0,-266,9)[::-1]+[(-745,-2246)])]
 def grid():
     x=W[0]+S*np.arange(NX); z=W[2]+S*np.arange(NZ); return np.meshgrid(x.astype(float),z.astype(float),indexing='ij')
@@ -163,24 +166,33 @@ def core(X,Z):
     """how much the old land around the two cities counts here: 1 near them, 0 far away. The same sum is in World.luau"""
     far=np.minimum(land.outside(land.CITY,X,Z),land.outside(land.BAYR,X,Z)); camp=np.sqrt((X+470)**2+(Z+120)**2)-150; return sm((330-np.minimum(far,camp+60))/150)
 def flat(X,Z,H,q):
-    n,x0,x1,z0,z1,h,b=q; dx=np.maximum(np.maximum(x0-X,X-x1),0); dz=np.maximum(np.maximum(z0-Z,Z-z1),0); d=np.sqrt(dx*dx+dz*dz)
-    if h is None: h=float(np.median(H[d<=0]))
-    return np.where(d<b,h+(H-h)*sm((d-20)/(b-20)),H),h
+    n,x0,x1,z0,z1,y,b=q; h=y-DEEP; dx=np.maximum(np.maximum(x0-X,X-x1),0); dz=np.maximum(np.maximum(z0-Z,Z-z1),0); d=np.sqrt(dx*dx+dz*dz); return np.where(d<b,h+(H-h)*sm((d-20)/(b-20)),H)
 def sample(H,x,z): return ndimage.map_coordinates(H,[(A(x,float)-W[0])/S,(A(z,float)-W[2])/S],order=1,mode='nearest')
-def profile(H,P,most=.085,even=False):
+def profile(H,P,most=.085,even=False,ends=(None,None)):
     """how high a road runs: over the ground, but never too steep; over rivers and gorges it stays up (that is a bridge)"""
-    x=[p[0] for p in P]; z=[p[1] for p in P]; g=sample(ndimage.gaussian_filter(H,1.2),x,z); y=np.maximum(g,1.); y=ndimage.grey_closing(np.pad(y,30,mode='edge'),size=25)[30:-30]; L=np.hypot(np.diff(x),np.diff(z)); y0,y1=y[0],y[-1]
-    for _ in range(3):
+    x=[p[0] for p in P]; z=[p[1] for p in P]; g=sample(ndimage.gaussian_filter(H,1.2),x,z); y=np.maximum(g+.7,.6); y=ndimage.grey_closing(np.pad(y,30,mode='edge'),size=25)[30:-30]; L=np.hypot(np.diff(x),np.diff(z)); a=np.concatenate([[0],np.cumsum(L)]); T=a[-1]; y0=y[0] if ends[0] is None else ends[0]; y1=y[-1] if ends[1] is None else ends[1]
+    if even: u=a/T; return y0+(y1-y0)*(u-.06*np.sin(2*np.pi*u)),g
+    for _ in range(4):
+        y=ndimage.gaussian_filter1d(np.pad(y,30,mode='edge'),3)[30:-30]; y=np.minimum(y,np.minimum(y0+most*a,y1+most*(T-a))); y=np.maximum(y,np.maximum(y0-most*a,y1-most*(T-a)))   # never higher or lower than the ends allow
         for i in range(1,len(y)): y[i]=min(y[i],y[i-1]+most*L[i-1])
         for i in range(len(y)-2,-1,-1): y[i]=min(y[i],y[i+1]+most*L[i])
-        y=ndimage.gaussian_filter1d(np.pad(y,30,mode='edge'),3)[30:-30]
-    if even: a=np.concatenate([[0],np.cumsum(L)])/L.sum(); y=y0+(y1-y0)*(a+.06*np.sin(2*np.pi*a)*-1); return y,g
-    n=np.arange(len(y)); t=sm(np.minimum(n,n[::-1])/6.); y=np.where(n<len(y)/2,y0,y1)*(1-t)+y*t; return y,g
-def roads(X,Z,H):
+    k=5; t=np.clip(np.minimum(a,T-a)/40,0,1); y=np.where(a<T/2,y0,y1)*(1-sm(t))+y*sm(t); y[0]=y0; y[-1]=y1; return y,g
+def end(p,done,pads):
+    """how high the end of a road is, and what is there"""
+    x,z=p; 
+    for (cx,cz) in((-306,94),(126,-594),(772,-602)):
+        if math.hypot(x-cx,z-cz)<3: return -.6,'city'
+    for n,q in pads.items():
+        if q[0]-3<=x<=q[1]+3 and q[2]-3<=z<=q[3]+3: return q[4]-.6,n
+    best=min(((math.hypot(x-a[0],z-a[2]),a[1],r['name'],a) for r in done for a in r['P']),default=(1e9,0,'')); assert best[0]<40,('this road ends nowhere',p,best); return best[1],best[2],(best[3][0],best[3][2])
+def roads(X,Z,H,pads):
     out=[]
     for n,w,P in ROADS:
-        Q=soft(P,16); y,g=profile(H,Q,.125 if w<40 else .085,n=='Star Hill Lane'); under=np.array(g)<y-7; d,hy,al=near(X,Z,Q,list(y)); _,br,_=near(X,Z,Q,list(under.astype(float))); half=w/2+10; b=np.clip(abs(H-hy)*1.5,48,190); t=sm((d-half)/b); new=(hy-.7)+(H-hy+.7)*t; keep=(br>.35)&(H<hy-5); H=np.where((d<half+b)&~keep,new,H)
-        out.append(dict(name=n,w=w,P=[(round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)) for p,v in zip(Q,y)],bridge=[bool(v) for v in under]))
+        e0,e1=end(P[0],out,pads),end(P[-1],out,pads); P=[e0[2] if len(e0)>2 else P[0]]+list(P[1:-1])+[e1[2] if len(e1)>2 else P[-1]]; Q=soft(P,16); y,g=profile(H,Q,.125 if w<40 else .085,n in('Star Hill Lane','Canyon Lane'),(e0[0],e1[0])); under=np.array(g)<y-9; lab,k=ndimage.label(under)
+        for c in range(1,k+1):
+            if (lab==c).sum()<5: under[lab==c]=False                                       # a short hollow is filled up
+        under=ndimage.binary_dilation(under,iterations=1); d,hy,al=near(X,Z,Q,list(y)); _,br,_=near(X,Z,Q,list(under.astype(float))); half=w/2+12; b=np.clip(abs(H-hy)*1.5,48,190); t=sm((d-half)/b); new=(hy-.7)+(H-hy+.7)*t; keep=(br>.35)&(H<hy-5); H=np.where((d<half+b)&~keep,new,H)
+        out.append(dict(name=n,w=w,P=[(round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)) for p,v in zip(Q,y)],bridge=[bool(v) for v in under],ends=[e0[1],e1[1]]))
     return H,out
 def build():
     X,Z,H,kind,o=make(); H,kind=islands(X,Z,H,kind); pads={}
@@ -188,13 +200,13 @@ def build():
     c=core(X,Z); old,ok=land.height(X,Z); inb=(X<904)&(Z>-1200)&(Z<900); near_=c*inb; H=H*(1-near_)+old*near_; kind=np.where(near_>.5,np.where(ok==1,1,0),kind)
     # the beach of the bay goes on softly to both sides
     e=np.maximum(np.maximum(-1200-Z,Z-900),0); m=(X>=880)&(X<=1040); b=1-sm((e-10)/220); H=np.where(m,H*(1-b)+land.beach(X,Z)*b,H); m=(X>1040)&(X<1240); H=np.where(m,H*(1-b)+np.minimum(H,-13.)*b,H)
-    top=np.unravel_index(np.argmax(np.where(X<-1500,H,0)),H.shape); px,pz=float(X[top]),float(Z[top]); P=PADS+[('PeakTop',px-56,px+56,pz-48,pz+48,float(H[top])-16,90)]
-    for q in P: H,h=flat(X,Z,H,q); pads[q[0]]=[*q[1:5],round(h,2)]
-    H,R=roads(X,Z,H)
+    top=np.unravel_index(np.argmax(np.where(X<-1500,H,0)),H.shape); px,pz=float(X[top]),float(Z[top]); P=PADS+[('PeakTop',px-56,px+56,pz-48,pz+48,4*round((float(H[top])-16)/4),90)]
+    for q in P: H=flat(X,Z,H,q); pads[q[0]]=list(q[1:6])
+    H,R=roads(X,Z,H,pads)
     # rock where it is steep, snow high up, sand by the water
     gx,gz=np.gradient(H,S); sl=np.hypot(gx,gz); n=fbm(X,Z,1/160,4,101)-.5; kind=np.where((sl>.62+.5*n)&(H>14)&(o['red']<.3)&(kind!=0),5,kind); kind=np.where((sl>.62)&(kind==0)&(o['red']<.3)&(H>14),1,kind)
     snow=H+110*n-70*np.clip(sl-.9,0,1)>345; kind=np.where(snow&(kind!=0),6,kind); kind=np.where((o['red']>.45)&(H>-3.5),7,kind); wet=ndimage.gaussian_filter(o['river'].astype(float),1.4)>.12; kind=np.where(wet&(H<3)&(kind!=7),8,kind); kind=np.where((H<1.6)&(o['dc']<210)&(o['dc']>-60)&(kind!=5),10,kind); kind=np.where(H<SEA,11,kind)
-    for n_,q in pads.items(): kind=np.where((X>=q[0])&(X<=q[1])&(Z>=q[2])&(Z<=q[3])&(kind!=11),{'Village':3,'Farm':3,'Vineyard':3,'WonderPark':3,'LakeCamp':4,'SkylineCity':3,'PeakTop':6,'SkiBase':6,'Observatory':4,'CanyonView':7,'OldTown':0,'DreamPort':12,'Speedway':0}.get(n_,3),kind)
+    for n_,q in pads.items(): kind=np.where((X>=q[0])&(X<=q[1])&(Z>=q[2])&(Z<=q[3])&(kind!=11),{'Village':3,'Farm':3,'Vineyard':3,'WonderPark':3,'LakeCamp':4,'SkylineCity':3,'PeakTop':6,'SkiBase':6,'Observatory':4,'CanyonView':7,'OldTown':0,'DreamPort':12,'Speedway':0,'FuelDesert':0,'FuelForest':4,'PalmIsland':3}.get(n_,3),kind)
     kind,mix=grows(X,Z,H,kind,pads,R,o,sl)
     return X,Z,H,kind,mix,pads,R,o
 FIELDS=[(-1440+210*i,-1250+210*i,2140+250*j,2370+250*j,('wheat','sunflowers','greens','lavender','orchard','wheat','lavender','sunflowers','orchard','greens','wheat')[(3*i+5*j)%11]) for i in range(6) for j in range(3)]+[(-3150+0,-2750,1500,1850,'vines'),(-3560,-3190,1520,1840,'vines'),(-3120,-2780,1880,2120,'vines'),(-2470,-2130,2280,2520,'wheat'),(-2470,-2130,2540,2760,'orchard'),(-840,-670,1470,1660,'sunflowers'),(-1390,-1190,1690,1740,'greens')]

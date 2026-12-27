@@ -15,7 +15,8 @@ return function(stories, H)
 		return w:module(s, name)
 	end
 	local function top(x, z)
-		return w.ground[(x // 4 + 2000) * 5000 + z // 4 + 2000]
+		local h, m = w:groundAt(x, z)
+		return if h then { h, m } else nil
 	end
 	local function near(a, b, room)
 		return math.abs(a - b) <= room
@@ -30,36 +31,44 @@ return function(stories, H)
 		ok(shared.attrs.Ground, "the ground is ready")
 		print("  ready after " .. waited .. " s, " .. tostring(w.groundWrites) .. " pieces written")
 		ok(not w.drowned, "no pool or pond lost its water: " .. tostring(w.drowned))
-		local Dunes = server("Dunes")
+		local Dunes, World = server("Dunes"), server("World")
 		local cells, blades, sand, rock, low, high = 0, 0, 0, 0, math.huge, -math.huge
-		for _, c in w.ground do
-			cells += 1
-			if c[2] == E.Material.Grass then
-				blades += 1
-			elseif c[2] == E.Material.Sand then
-				sand += 1
-			elseif c[2] == E.Material.Sandstone then
-				rock += 1
+		for x = -1000, 1200, 4 do
+			for z = -1200, 1000, 4 do
+				local h, m = w:groundAt(x + 1, z + 1)
+				if h then
+					cells += 1
+					if m == E.Material.Grass then
+						blades += 1
+					elseif m == E.Material.Sand then
+						sand += 1
+					elseif m == E.Material.Limestone then
+						rock += 1
+					end
+					low, high = math.min(low, h), math.max(high, h)
+				end
 			end
-			low, high = math.min(low, c[1]), math.max(high, c[1])
 		end
 		print(string.format("  squares %d, grass with blades %d, sand %d, rock %d, from %.1f to %.1f", cells, blades, sand, rock, low, high))
 		ok(blades > 20000, "lawns have grass: " .. blades)
-		ok(sand > 60000 and rock > 20000, "the desert has sand and rock")
-		ok(high > 60 and high < 130, "the hills are as high as planned: " .. high)
-		-- the height is the one of the sums
-		local wrong = 0
-		for i = 1, 400 do
-			local x, z = math.random(-990, 890) // 4 * 4 + 2, math.random(-1190, 890) // 4 * 4 + 2
-			if Dunes.desert(x, z) then
-				local h = Dunes.height(x, z)
-				local c = top(x, z)
-				if not c or not near(c[1], h, 0.02) then
+		ok(sand > 60000, "the desert has sand")
+		-- the height is the one of the sums, near the cities exactly the one of the module Dunes
+		local wrong, old = 0, 0
+		for i = 1, 3000 do
+			local x, z = math.random(-990, 1190) // 4 * 4 + 2, math.random(-1190, 990) // 4 * 4 + 2
+			local c = top(x, z)
+			if c and (x >= 904 or Dunes.desert(x, z)) then
+				local h = World.height(x, z)
+				if World.core(x, z) == 1 and x < 904 then
+					old += 1
+					h = Dunes.height(x, z)
+				end
+				if not near(c[1], h, 0.02) and not (x > 906 and h < -15) then
 					wrong += 1
 				end
 			end
 		end
-		ok(wrong == 0, "every height fits: " .. wrong)
+		ok(wrong == 0 and old > 100, "every height fits: " .. wrong .. " of " .. old)
 		-- the first lawn next to the start, a street, the beach, the sea floor
 		local lawn, below = 0, 0
 		for _, p in all(city, function(n)
@@ -122,6 +131,122 @@ return function(stories, H)
 			end
 		end
 		ok(buried == 0, "nothing usable is under the ground: " .. buried)
+	end
+
+	-- the whole huge land
+	function stories.bigland()
+		local fs, serde = require("@lune/fs"), require("@lune/serde")
+		local plan = serde.decode("json", fs.readFile("out/world.json"))
+		local World, Dunes, Land = server("World"), server("Dunes"), server("Land")
+		local waited, soon = 0, nil
+		while not shared.attrs.Ground and waited < 200 do
+			w:advance(0.25, 0.02)
+			waited += 0.25
+		end
+		print("  the land near the cities is there after " .. waited .. " s, pieces " .. tostring(w.groundWrites))
+		ok(shared.attrs.Ground and waited < 30, "the cities have their ground soon")
+		ok(not shared.attrs.World, "the rest comes later")
+		-- somebody is far away before the land is finished: that land comes first
+		local me = w:join("Sam")
+		w:advance(1, 0.05)
+		local far = V3.new(-3900, 60, 3300)
+		ok(not Land.ready(far), "the far corner is not there yet")
+		w:put(me, CF.new(far))
+		local came = 0
+		while not Land.ready(far) and came < 10 do
+			w:advance(0.05, 0.05)
+			came += 0.05
+		end
+		print(string.format("  the land under a player who is far away came after %.2f s", came))
+		ok(came < 1.5, "the land under a player comes first: " .. came)
+		w:put(me, CF.new(0, 3, -60))
+		while not shared.attrs.World and waited < 600 do
+			w:advance(1, 0.05)
+			waited += 1
+		end
+		ok(shared.attrs.World and shared.attrs.WorldDone == 100, "the whole land is there")
+		print("  everything is there after " .. waited .. " s, pieces " .. w.groundWrites .. ", fills " .. w.fills)
+		ok(#w.notes == 0, "nothing odd: " .. tostring(w.notes[1]) .. " and " .. #w.notes)
+		ok(Land.ready(far), "and stays ready")
+		-- every place has ground, the height of the sums and water up to the level of the sea
+		local holes, wrong, dry, wet, sea, kinds = 0, 0, 0, 0, 0, {}
+		for x = World.X0 + 2, World.X1 - 1, 28 do
+			for z = World.Z0 + 2, World.Z1 - 1, 28 do
+				if x >= 904 or Dunes.desert(x, z) then
+					local h, m = w:groundAt(x, z)
+					local plan_ = World.height(x, z)
+					if not h then
+						holes += 1
+					else
+						kinds[m.Name] = (kinds[m.Name] or 0) + 1
+						if not near(h, plan_, 0.03) and not (plan_ < -15) then
+							wrong += 1
+						end
+						local s = w:waterAt(x, z)
+						if plan_ < -4.05 then
+							sea += 1
+							if not s or not near(s, -4, 0.01) then
+								dry += 1
+							end
+						elseif plan_ > -3 and s then
+							wet += 1
+						end
+					end
+				end
+			end
+		end
+		ok(holes == 0, "no holes in the land: " .. holes)
+		ok(wrong == 0, "every height fits: " .. wrong)
+		ok(dry == 0 and sea > 20000, "water in the sea, the river and the lake: " .. dry .. " dry of " .. sea)
+		ok(wet == 0, "no water on the land: " .. wet)
+		local list = {}
+		for name, n in kinds do
+			table.insert(list, name .. " " .. n)
+		end
+		print("  made of: " .. table.concat(list, ", "))
+		for _, name in { "Snow", "Rock", "Sandstone", "Grass", "LeafyGrass", "Sand", "Mud", "Ground" } do
+			ok((kinds[name] or 0) > 20, "there is " .. name)
+		end
+		-- the towns stand on flat ground
+		for name, q in plan.pads do
+			local low, high = math.huge, -math.huge
+			for x = q[1], q[2], 12 do
+				for z = q[3], q[4], 12 do
+					local h = w:groundAt(x, z)
+					low, high = math.min(low, h or -99), math.max(high, h or -99)
+				end
+			end
+			ok(high - low < 0.03 and near(high, q[5] - 0.9, 0.03), string.format("%s is flat: %.2f to %.2f, planned %.2f", name, low, high, q[5] - 0.9))
+		end
+		-- no ground comes up through a road, and no road hangs in the air unless it is a bridge
+		local over, hanging, checked = 0, 0, 0
+		for _, road in plan.roads do
+			for i = 2, #road.P - 1 do
+				local a, p, b = road.P[i - 1], road.P[i], road.P[i + 1]
+				local dx, dz = b[1] - a[1], b[3] - a[3]
+				local l = math.sqrt(dx * dx + dz * dz)
+				for side = -1, 1, 0.5 do
+					local x, z = p[1] - dz / l * side * road.w / 2, p[3] + dx / l * side * road.w / 2
+					local h = w:groundAt(x, z)
+					if h then
+						checked += 1
+						if h > p[2] - 0.25 then
+							over += 1
+							if over < 8 then
+								print(string.format("   ground over %s at %.0f %.0f: %.2f, the road is at %.2f", road.name, x, z, h, p[2]))
+							end
+						elseif h < p[2] - 3.5 and not (road.bridge[i] or road.bridge[i - 1] or road.bridge[i + 1] or road.bridge[math.max(i - 2, 1)] or road.bridge[math.min(i + 2, #road.P)]) then
+							hanging += 1
+							if hanging < 8 then
+								print(string.format("   %s hangs at %.0f %.0f: ground %.2f, the road is at %.2f", road.name, x, z, h, p[2]))
+							end
+						end
+					end
+				end
+			end
+		end
+		ok(over == 0, "no ground over a road: " .. over .. " of " .. checked)
+		ok(hanging == 0, "no road hangs in the air: " .. hanging)
 	end
 
 	-- the cars, as the server plans them

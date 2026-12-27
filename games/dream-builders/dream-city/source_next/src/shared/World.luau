@@ -5,6 +5,7 @@
 -- fields, islands and the sea. The big shape comes from a map with one height every 16 studs (Earth1 to Earth3, made by
 -- worldfile.py), the small bumps are sums. The same place always has the same height, on the server and on every device.
 local Dunes = require(script.Parent.Dunes)
+local Highways = require(script.Parent.Highways)
 
 local World = {}
 
@@ -49,6 +50,42 @@ local function runs(text: string, letter: buffer): buffer
 	return to
 end
 
+-- the roads and the flat places are exact. They are kept by squares of 128 studs, so only the ones that are close count
+local SQUARE = 128
+local DEEP = 0.9 -- the ground of a town lies this much under its floors
+local BESIDE, SOFT = 8, 40 -- next to a road the ground is flat for 8 studs and then goes over into the land for 40
+local ways: { [number]: { { number } } } = {}
+local pads: { [number]: { Highways.Pad } } = {}
+local function squares(x0: number, x1: number, z0: number, z1: number, add: (key: number) -> ())
+	for i = (x0 - X0) // SQUARE, (x1 - X0) // SQUARE do
+		for j = (z0 - Z0) // SQUARE, (z1 - Z0) // SQUARE do
+			add(i * 64 + j)
+		end
+	end
+end
+local function plan()
+	for _, pad in Highways.pads do
+		squares(pad.x0 - SOFT, pad.x1 + SOFT, pad.z0 - SOFT, pad.z1 + SOFT, function(key)
+			pads[key] = pads[key] or {}
+			table.insert(pads[key], pad)
+		end)
+	end
+	for _, road in Highways.roads do
+		local way, half = road.way, road.wide / 2 + BESIDE
+		for i = 1, #way - 5, 3 do
+			local x, y, z, u, v, w = way[i], way[i + 1], way[i + 2], way[i + 3], way[i + 4], way[i + 5]
+			local at = (i - 1) // 3 + 1
+			local bridge = road.bridge:sub(at, at) == "1" or road.bridge:sub(at + 1, at + 1) == "1"
+			local one = { x, z, u - x, w - z, (u - x) ^ 2 + (w - z) ^ 2, y, v - y, half, if bridge then 1 else 0 }
+			local far = half + SOFT
+			squares(math.min(x, u) - far, math.max(x, u) + far, math.min(z, w) - far, math.max(z, w) + far, function(key)
+				ways[key] = ways[key] or {}
+				table.insert(ways[key], one)
+			end)
+		end
+	end
+end
+
 -- reads the map. This happens once, the first time somebody asks for a height
 function World.load()
 	if ready then
@@ -67,6 +104,7 @@ function World.load()
 	end
 	local kinds = require(script.Parent.EarthKinds)
 	ground, grows = runs(kinds.ground, letter), runs(kinds.grows, letter)
+	plan()
 end
 
 local function outside(box: { number }, x: number, z: number): number
@@ -123,6 +161,56 @@ end
 
 local noise = math.noise
 
+-- the distance to the nearest road (0 on the road and right next to it), how high the road is there, and if it is a bridge
+local function road(key: number, x: number, z: number): (number, number, boolean)
+	local best, high, bridge = math.huge, 0, false
+	for _, one in ways[key] do
+		local px, pz = x - one[1], z - one[2]
+		local t = math.clamp((px * one[3] + pz * one[4]) / one[5], 0, 1)
+		px -= t * one[3]
+		pz -= t * one[4]
+		local by = math.sqrt(px * px + pz * pz) - one[8]
+		if by < best then
+			best, high, bridge = by, one[6] + t * one[7], one[9] == 1
+		end
+	end
+	return math.max(best, 0), high, bridge
+end
+
+-- the land with its flat places and roads: gives back the height and what the ground is made of
+local function level(x: number, z: number, h: number, kind: number): (number, number)
+	local key = (x - X0) // SQUARE * 64 + (z - Z0) // SQUARE
+	local flat = pads[key]
+	if flat then
+		for _, pad in flat do
+			local dx, dz = math.max(pad.x0 - x, 0, x - pad.x1), math.max(pad.z0 - z, 0, z - pad.z1)
+			local d = math.sqrt(dx * dx + dz * dz)
+			if d <= 4 then
+				return pad.y - DEEP, kind
+			elseif d < SOFT then
+				local t = (d - 4) / (SOFT - 4)
+				h = pad.y - DEEP + (h - pad.y + DEEP) * t * t * (3 - 2 * t)
+			end
+		end
+	end
+	if ways[key] then
+		local by, high, bridge = road(key, x, z)
+		if by < SOFT then
+			local t = by / SOFT
+			t = t * t * (3 - 2 * t)
+			if not bridge then
+				h = high - 0.7 + (h - high + 0.7) * t
+				if by < 1 and (kind == 3 or kind == 4) then
+					kind = 2
+				end
+			elseif h > high - 0.7 then
+				h = high - 0.7 + (h - high + 0.7) * t
+			end
+		end
+	end
+	return h, kind
+end
+
 -- how high the ground is here, and what it is made of (a number of World.KIND)
 function World.height(x: number, z: number): (number, number)
 	if not ready then
@@ -134,7 +222,8 @@ function World.height(x: number, z: number): (number, number)
 	end
 	local core = if x < 904 then World.core(x, z) else 0
 	if core >= 1 then
-		return Dunes.height(x, z)
+		local old, made = Dunes.height(x, z)
+		return level(x, z, old, made)
 	end
 	local h, ax, az = big(x, z)
 	local steep = math.sqrt(ax * ax + az * az)
@@ -153,7 +242,7 @@ function World.height(x: number, z: number): (number, number)
 				end
 			end
 		end
-		return h, if core > 0 then 0 else 11
+		return level(x, z, h, if core > 0 then 0 else 11)
 	end
 	-- small bumps: hardly any in a meadow, big ones on the rocks, none on the roads and in the towns
 	local free = wild(x, z)
@@ -170,12 +259,10 @@ function World.height(x: number, z: number): (number, number)
 		h += free * bumps
 	end
 	-- bare rock where it is steep, a little green where a rock is flat
-	if steep > 0.82 + 0.5 * jx and (kind == 3 or kind == 4) then
+	if (steep > 0.82 + 0.5 * jx and (kind == 3 or kind == 4)) or (kind == 6 and steep > 1.35 + 0.6 * jx) then
 		kind = 5
 	elseif kind == 5 and steep < 0.42 + 0.3 * jz and h < 300 then
 		kind = 4
-	elseif kind == 6 and steep > 1.35 + 0.6 * jx then
-		kind = 5
 	end
 	if core > 0 then
 		local near, made = Dunes.height(x, z)
@@ -184,7 +271,29 @@ function World.height(x: number, z: number): (number, number)
 			kind = made
 		end
 	end
-	return h, kind
+	return level(x, z, h, kind)
+end
+
+-- is this square nothing but deep sea? Then nobody has to work out its heights
+function World.open(x0: number, z0: number, size: number): boolean
+	World.load()
+	if x0 < 1040 then
+		return false
+	end
+	for _, isle in Dunes.ISLES do
+		local r = isle[3] * 1.4
+		if isle[1] + r > x0 and isle[1] - r < x0 + size and isle[2] + r > z0 and isle[2] - r < z0 + size then
+			return false
+		end
+	end
+	for i = (x0 - X0) // STEP - 1, (x0 + size - X0) // STEP + 1 do
+		for j = (z0 - Z0) // STEP - 1, (z0 + size - Z0) // STEP + 1 do
+			if i >= 0 and i < N and j >= 0 and j < N and buffer.readf32(heights, (i * N + j) * 4) > World.FLOOR + 0.06 then
+				return false
+			end
+		end
+	end
+	return true
 end
 
 -- is this place inside the map?

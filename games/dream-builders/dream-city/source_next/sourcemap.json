@@ -39,10 +39,45 @@
        ]
       },
       {
+       "name": "Earth1",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Earth1.luau"
+       ]
+      },
+      {
+       "name": "Earth2",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Earth2.luau"
+       ]
+      },
+      {
+       "name": "Earth3",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Earth3.luau"
+       ]
+      },
+      {
+       "name": "EarthKinds",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/EarthKinds.luau"
+       ]
+      },
+      {
        "name": "Folk",
        "className": "ModuleScript",
        "filePaths": [
         "src/shared/Folk.luau"
+       ]
+      },
+      {
+       "name": "Highways",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Highways.luau"
        ]
       },
       {
@@ -113,6 +148,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/shared/Umbrella.luau"
+       ]
+      },
+      {
+       "name": "World",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/World.luau"
        ]
       },
       {

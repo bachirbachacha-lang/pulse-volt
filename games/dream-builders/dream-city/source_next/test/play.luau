@@ -9,7 +9,7 @@ local deferred = names[1] == "deferred"
 if deferred then
 	table.remove(names, 1)
 end
-local w = W.new("../DreamBuilders_TEST_City.rbxl", { deferred = deferred })
+local w = W.new("../DreamBuilders_TEST_City.rbxl", { deferred = deferred, reach = if names[1] == "bigland" then 9999 else nil })
 local spots = serde.decode("json", fs.readFile("out/spots.json"))
 for _, s in w.services.ServerScriptService.children do
 	w:run(w.server, s)
@@ -422,7 +422,7 @@ function stories.lifts()
 end
 
 -- The map ----------------------------------------------------------------------------------------------------------------------------------------------------
-local OPEN_AIR = { ["Sunset Park"] = 1, ["Sunny Fair"] = 1, ["Old Town Square"] = 1 }
+local OPEN_AIR = { ["Sunset Park"] = 1, ["Sunny Fair"] = 1, ["Old Town Square"] = 1, ["Desert Camp"] = 1 }
 for _, name in { "Dream Bay Beach", "Boat Harbour", "Lighthouse", "Treasure Island", "Bay Karts", "Splash Bay", "Happy Paws", "Bay Square", "The Pier", "Dream Bay Stadium" } do
 	OPEN_AIR[name] = 1
 end

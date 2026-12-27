@@ -971,37 +971,43 @@ function W:raycast(realm, origin, direction, params)
 			end
 		end
 	end
-	-- the real ground: a height for every square of 4 studs
-	if next(self.ground) and not include then
+	-- the real ground and the water: a height for every square of 4 studs. Water counts too, unless the script says that it does not
+	if not include then
 		local n = if math.abs(dx) + math.abs(dz) < 0.5 then 1 else math.ceil(direction.Magnitude / 1.5)
+		local water = not (params and params.IgnoreWater)
 		for i = 0, n do
 			local t = i / n
-			local cell = self.ground[((ox + dx * t) // 4 + 2000) * 5000 + (oz + dz * t) // 4 + 2000]
-			if cell then
-				if n == 1 then
-					local u = (cell[1] - oy) / dy
+			local x, z = ox + dx * t, oz + dz * t
+			local h, m = self:groundAt(x, z)
+			local s, bed
+			if water then
+				s, bed = self:waterAt(x, z)
+			end
+			if n == 1 then
+				if h then
+					local u = (h - oy) / dy
 					if dy < 0 and u >= 0 and u <= 1 and u < bestT then
 						bestT, bestN, best = u, V3.yAxis, "ground"
-						self.groundMaterial = cell[2]
+						self.groundMaterial = m
 					end
+				end
+				if s then
+					local u = (s - oy) / dy
+					if dy < 0 and u >= 0 and u <= 1 and u < bestT then
+						bestT, bestN, best = u, V3.yAxis, "water"
+					end
+				end
+				break
+			elseif i > 0 and t < bestT then
+				local y = oy + dy * t
+				if h and y < h then
+					bestT, bestN, best = t, V3.yAxis, "ground"
+					self.groundMaterial = m
 					break
-				elseif oy + dy * t < cell[1] and i > 0 then
-					if t < bestT then
-						bestT, bestN, best = t, V3.yAxis, "ground"
-						self.groundMaterial = cell[2]
-					end
+				elseif s and y < s and y > bed and dy < 0 then
+					bestT, bestN, best = t, V3.yAxis, "water"
 					break
 				end
-			end
-		end
-	end
-	-- water counts too, unless the script says that it does not
-	if not (params and params.IgnoreWater) and not include then
-		for _, w in self.water do
-			local c, h = (w.low + w.high) / 2, (w.high - w.low) / 2
-			local t, n = hitBox({ c.X, c.Y, c.Z, 1, 0, 0, 0, 1, 0, 0, 0, 1, h.X, h.Y, h.Z }, ox, oy, oz, dx, dy, dz)
-			if t and t < bestT then
-				bestT, bestN, best = t, n, "water"
 			end
 		end
 	end
@@ -1734,6 +1740,77 @@ M["Workspace.BulkMoveTo"] = function(realm, _, parts, cframes, mode)
 		place(realm, nodeOf[p], cframes[i])
 	end
 end
+-- the real ground: for every square of 4 studs the height of the highest solid cube, what it is made of, and where water stands
+local GX, GZ, GN = -1152, -1024, 2048
+W.NONE = -10000
+local materials, materialNumber = {}, {}
+local function work(world, seconds)
+	if world.busyAt ~= world.time then
+		world.busyAt, world.busy = world.time, 0
+	end
+	world.busy += seconds
+end
+local function materialIndex(m)
+	if not materialNumber[m] then
+		table.insert(materials, m)
+		materialNumber[m] = #materials
+	end
+	return materialNumber[m]
+end
+local function newGround()
+	local g = { top = buffer.create(GN * GN * 4), kind = buffer.create(GN * GN), wet = buffer.create(GN * GN * 4), bed = buffer.create(GN * GN * 4), some = false }
+	for i = 0, GN * GN - 1 do
+		buffer.writef32(g.top, i * 4, W.NONE)
+		buffer.writef32(g.wet, i * 4, W.NONE)
+	end
+	return g
+end
+local function groundIndex(x, z)
+	local i, k = x // 4 - GX, z // 4 - GZ
+	if i < 0 or i >= GN or k < 0 or k >= GN then
+		return nil
+	end
+	return i * GN + k
+end
+-- height and material of the real ground here, or nil
+function W:groundAt(x, z)
+	local at = groundIndex(x, z)
+	local h = at and buffer.readf32(self.ground.top, at * 4)
+	if not h or h == W.NONE then
+		return nil
+	end
+	return h, materials[buffer.readu8(self.ground.kind, at)]
+end
+-- how high the water stands here and how deep it goes, or nil
+function W:waterAt(x, z)
+	local at = groundIndex(x, z)
+	local h = at and buffer.readf32(self.ground.wet, at * 4)
+	if not h or h == W.NONE then
+		return nil
+	end
+	return h, buffer.readf32(self.ground.bed, at * 4)
+end
+M["Terrain.FillBlock"] = function(realm, _, cf, size, material)
+	local world, low, high = realm.world, cf.Position - size / 2, cf.Position + size / 2
+	world.fills = (world.fills or 0) + 1
+	work(world, 0.0003)
+	if low.X % 4 ~= 0 or low.Z % 4 ~= 0 or low.Y % 4 ~= 0 or high.Y % 4 ~= 0 then
+		error("this fill does not fit the grid", 0)
+	end
+	-- it may never come up through the ground or the water that was written before
+	local g = world.ground
+	for x = low.X + 2, high.X, 16 do
+		for z = low.Z + 2, high.Z, 16 do
+			local at = groundIndex(x, z)
+			local top = at and buffer.readf32(g.top, at * 4)
+			if top and (top ~= W.NONE and top < high.Y or buffer.readf32(g.wet, at * 4) ~= W.NONE and buffer.readf32(g.bed, at * 4) < high.Y) then
+				table.insert(world.notes, string.format("a fill comes up through the ground at %.0f %.0f", x, z))
+				return
+			end
+		end
+	end
+	assert(material ~= nil, "a fill without a material")
+end
 M["Terrain.WriteVoxelChannels"] = function(realm, _, region, grid, channels)
 	local size = region.Size / grid
 	local nx, ny, nz = size.X, size.Y, size.Z
@@ -1753,43 +1830,55 @@ M["Terrain.WriteVoxelChannels"] = function(realm, _, region, grid, channels)
 	if nx * ny * nz > 4194304 then
 		error("Region is too large", 0)
 	end
-	-- real ground: only the highest solid cube of every column is remembered
+	work(world, nx * ny * nz * 4e-7)
 	local solid, amount, liquid = channels.SolidMaterial, channels.SolidOccupancy, channels.LiquidOccupancy
-	local ground, some, wet = world.ground, false, false
+	local g, some, drowned = world.ground, false, false
+	local lowX, lowY, lowZ, highY = low.X, low.Y, low.Z, high.Y
 	for i = 1, nx do
+		local a, l, m = amount[i], liquid[i], solid[i]
 		for k = 1, nz do
-			local key = ((low.X / 4 + i - 1) + 2000) * 5000 + (low.Z / 4 + k - 1) + 2000
-			local top
-			for j = ny, 1, -1 do
-				if amount and amount[i][j][k] > 0 then
-					if solid[i][j][k] == E.Material.Air then
-						table.insert(world.notes, "ground without a material")
+			local at = groundIndex(lowX + (i - 1) * 4, lowZ + (k - 1) * 4)
+			if at then
+				local top, wet, bed
+				for j = ny, 1, -1 do
+					if not top and a[j][k] > 0 then
+						if m[j][k] == E.Material.Air then
+							table.insert(world.notes, "ground without a material")
+						end
+						top = lowY + (j - 1 + a[j][k]) * 4
+						buffer.writeu8(g.kind, at, materialIndex(m[j][k]))
 					end
-					top = low.Y + (j - 1 + amount[i][j][k]) * 4
-					break
+					if l[j][k] > 0 then
+						wet = wet or lowY + (j - 1 + l[j][k]) * 4
+						bed = lowY + (j - 1) * 4
+					end
 				end
-			end
-			for j = 1, ny do
-				wet = wet or liquid[i][j][k] > 0
-			end
-			if top then
-				ground[key], some = { top, solid[i][math.ceil((top - low.Y) / 4 - 0.001)][k] }, true
-			elseif ground[key] and high.Y >= ground[key][1] and low.Y < ground[key][1] then
-				ground[key] = nil
+				local old = buffer.readf32(g.top, at * 4)
+				if top then
+					buffer.writef32(g.top, at * 4, top)
+					some = true
+				elseif old ~= W.NONE and highY >= old and lowY < old then
+					buffer.writef32(g.top, at * 4, W.NONE)
+				end
+				local before = buffer.readf32(g.wet, at * 4)
+				if wet then
+					buffer.writef32(g.wet, at * 4, wet)
+					buffer.writef32(g.bed, at * 4, bed)
+				elseif before ~= W.NONE and lowY < before and highY > buffer.readf32(g.bed, at * 4) then
+					-- ground written over water takes the water away, unless the same call writes it again
+					if top and top < before - 0.5 then
+						drowned = true
+					end
+					buffer.writef32(g.wet, at * 4, W.NONE)
+				end
 			end
 		end
 	end
+	g.some = g.some or some
 	world.groundWrites = (world.groundWrites or 0) + 1
-	if some then
-		-- ground written over water would take the water away, unless the same call writes it again
-		for _, w in world.water do
-			if not wet and w.low.X < high.X and w.high.X > low.X and w.low.Z < high.Z and w.high.Z > low.Z and w.low.Y < high.Y and w.high.Y > low.Y then
-				world.drowned = (world.drowned or 0) + 1
-				table.insert(world.notes, string.format("ground was written over water at %.0f %.0f %.0f", low.X, low.Y, low.Z))
-			end
-		end
-	elseif wet then
-		table.insert(world.water, { low = low, high = high })
+	if drowned then
+		world.drowned = (world.drowned or 0) + 1
+		table.insert(world.notes, string.format("ground was written over water at %.0f %.0f %.0f", low.X, low.Y, low.Z))
 	end
 end
 M["Terrain.SetMaterialColor"] = function(realm, _, material, colour)
@@ -2269,7 +2358,8 @@ local function environment(realm, scriptNode)
 		end,
 	}
 	env.os = setmetatable({ clock = function()
-		return 5000 + world.time
+		-- work on the ground takes time, so a script that watches the clock can take its little rests
+		return 5000 + world.time + (if world.busyAt == world.time then world.busy else 0)
 	end, time = function()
 		return 1.75e9 + world.time // 1
 	end }, { __index = os })
@@ -2367,7 +2457,7 @@ local READ = {
 local readList = {}
 function W.new(file, options)
 	options = options or {}
-	local self = setmetatable({ time = 0, seq = 0, heap = {}, later = {}, cancelled = setmetatable({}, { __mode = "k" }), errors = {}, warnings = {}, prints = {}, notes = {}, old = {}, guessed = {}, tagged = {}, clients = {}, realms = {}, moved = {}, dyn = {}, walkers = {}, flying = {}, tweens = {}, water = {}, ground = {}, messages = {}, deferred = options.deferred == true }, W)
+	local self = setmetatable({ time = 0, seq = 0, heap = {}, later = {}, cancelled = setmetatable({}, { __mode = "k" }), errors = {}, warnings = {}, prints = {}, notes = {}, old = {}, guessed = {}, tagged = {}, clients = {}, realms = {}, moved = {}, dyn = {}, walkers = {}, flying = {}, tweens = {}, ground = newGround(), messages = {}, deferred = options.deferred == true }, W)
 	for name in api do
 		class(name)
 	end
@@ -2404,7 +2494,8 @@ function W.new(file, options)
 		for _, n in list do
 			local v = x[n]
 			if n == "Source" then
-				node.source = v
+				-- the whole huge land takes long, so most tests only have the land near the cities
+				node.source = if x.Name == "Config" then v:gsub("WorldReach = %d+", "WorldReach = " .. (options.reach or 420)) else v
 			elseif robloxTypeof(v) == "Instance" then
 				node.props[n] = v
 			else

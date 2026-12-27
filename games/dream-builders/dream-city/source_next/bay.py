@@ -4,7 +4,7 @@ from vehicles import car,van,bus
 import random, land, roads, roadside
 from streets import Ground,walker,bulbs,cart,signal,X1,BAY,SEA,SLOPE
 W0,E0,N0,S0=BAY
-ROAD=[(X1,760,-110,-74),(480,504,-564,150),(760,784,-564,150),(504,760,-344,-320),(504,760,-564,-540),(504,760,126,150)]
+ROAD=[(X1,760,-110,-74),(480,504,-564,150),(760,784,-602,150),(504,760,-344,-320),(504,760,-564,-540),(504,760,126,150)]
 LAY=[(528,552,-74,-69),(688,712,-115,-110),(784,789,-71,-49),(755,760,-211,-189),(475,480,-262,-238),(550,570,-320,-315),(629,651,-540,-535),(504,510,3,37),(579,601,150,155),(649,671,150,155)]   # parking bays at the kerb
 WALK=[(X1,790,-116,-68),(474,510,-570,156),(754,790,-570,156),(510,754,-350,-314),(510,754,-570,-534),(510,754,120,156)]
 # ground that belongs to a building: mall, stadium, karts, animals, hotel, water park, sky tower, car house, houses, beach houses, airport
@@ -80,14 +80,9 @@ def sea(b):
     with b.group('Beach'):
         b.box(E0,a,-4,h0,-1200,900,'beach_sand','BeachSand')
         with b.at(a,0,-150,'R'): b.slope(-1050,1050,0,h0-k,-(c-a),h1-k,t,'beach_sand','BeachSlope')
-        with b.at(c,0,0): b.box(-.5,SEA[1]+8-c,h1-3,h1,-1200,900,'sea_floor','SeaFloor')
     with b.group('Sea'):
-        b.water(x0,x1,-16,-4,z0,z1)
-        for r in((x1+6,3200,-2100,1800),(c,x1+6,-2100,z0-3),(c,x1+6,z1+3,1800)): b.box(r[0],r[1],-6,-4.05,r[2],r[3],'sea','FarSea')
-        b.box(E0,c,-6,-4.05,-2100,-1200,'sea','FarSea'); b.box(E0,c,-6,-4.05,900,1800,'sea','FarSea')
-        for i in range(12):
-            z=z0+20+(z1-z0-40)*i/11; b.ball(x1-14,-3.6,z,3,'red' if i%2 else 'yellow',name='Buoy',nc=1); b.cyl(x1-14,-1.4,z,.5,2.6,'whiteboard',name='BuoyTop',nc=1)
-        for s,z in((-1,z0+14),(1,z1-14)): [b.ball(1090+110*i,-3.6,z,3,'red' if i%2 else 'yellow',name='Buoy',nc=1) for i in range(6)]
+        for i in range(12):                                                    # the line of buoys in front of the beach: swimmers stay inside, boats outside. The water itself is real (Land.luau)
+            z=-300+18*i; (b.ball(1052,-3.6,z,2.4,'red' if i%2 else 'yellow',name='Buoy',nc=1),b.cyl(1052,-2.0,z,.4,2.,'whiteboard',name='BuoyTop',nc=1)) if not -150<z<-60 else None
     with b.group('SeaRocks'):
         r=random.Random(12)
         for q in land.ISLES:                                                      # the rocks themselves are real ground (Land.luau), here only what grows on them
