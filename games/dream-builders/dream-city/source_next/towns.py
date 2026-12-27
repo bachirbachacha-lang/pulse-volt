@@ -8,7 +8,7 @@ R0=-.6
 N=dict(nc=1,noq=1)
 class Town:
     def __init__(s,b,name,pad,walk=12,road='asphalt',pave='paving',seed=5):
-        s.b=b; s.name=name; s.pad=pad; s.g=Ground(b); s.st=[]; s.yards=[]; s.squares=[]; s.green=[]; s.wild=[]; s.walk=walk; s.road=road; s.pave=pave; s.r=random.Random(seed); s.keep=[]; s.routes=[]; s.stops=[]; s.places=[]; s.deep=[]; s.holes=[]
+        s.b=b; s.name=name; s.pad=pad; s.g=Ground(b); s.st=[]; s.yards=[]; s.squares=[]; s.green=[]; s.wild=[]; s.walk=walk; s.road=road; s.pave=pave; s.r=random.Random(seed); s.keep=[]; s.routes=[]; s.stops=[]; s.places=[]; s.deep=[]; s.holes=[]; s.snow=[]
     def street(s,ax,c,w,a0,a1,main=False,lines=True,walk=None): s.st.append(dict(ax=ax,c=c,w=w,a0=a0,a1=a1,main=main,lines=lines,walk=s.walk if walk is None else walk))
     def yard(s,*r): s.yards.append(r)
     def square(s,x0,x1,z0,z1,st='paving',name='Plaza'): s.squares.append(((x0,x1,z0,z1),st,name))
@@ -99,6 +99,12 @@ class Town:
                 for on,v in((a,q['a0']),(c,q['a1'])):
                     if on: skip.append((q['ax'],v,q['c']-q['w']/2,q['c']+q['w']/2))
             with b.group('Kerbs'): S.kerbs(b,rects,skip=skip)
+        with b.group('Verges'):                                       # the narrow strip between a kerb and the real ground
+            own=[s.rect(q,max(q['walk'],0)) for q in s.st]+list(s.yards)+[q for q,_,_ in s.squares]; e=6.4
+            for q in list(s.yards)+[s.rect(q) for q in s.st if q['walk']<6]:
+                R=[max(q[0]-e,s.pad[0]),min(q[1]+e,s.pad[1]),max(q[2]-e,s.pad[2]),min(q[3]+e,s.pad[3])]
+                for u in b.cut(R,own): b.box(u[0],u[1],-1.3,-.42,u[2],u[3],'snow' if s.snow else 'grass','Verge')
+                own.append(tuple(R))
         with b.group('RoadDetail'):
             S.patches(b,[s.rect(q) for q in s.st],r,7000)
             for q in s.st:
@@ -131,7 +137,8 @@ class Town:
         cut=[]
         for q in [s.rect(q) for q in s.st]+list(s.yards)+s.deep: cut.append((math.floor((q[0]-2)/4)*4,math.ceil((q[1]+2)/4)*4,math.floor((q[2]-2)/4)*4,math.ceil((q[3]+2)/4)*4))
         green=[r for l in s.green for r in s.b.cut([math.ceil(l[0]/4)*4,math.floor(l[1]/4)*4,math.ceil(l[2]/4)*4,math.floor(l[3]/4)*4],cut)]
-        os.makedirs('out/towns',exist_ok=True); json.dump(dict(name=s.name,pad=s.pad,y=s.pad[4],green=green,holes=s.holes,wild=s.wild,routes=s.routes,stops=s.stops,places=s.places),open(f'out/towns/{s.name}.json','w'))
+        white=[(*r,s.pad[4]-.32,6) for l in s.snow for r in s.b.cut([math.floor(l[0]/4)*4,math.ceil(l[1]/4)*4,math.floor(l[2]/4)*4,math.ceil(l[3]/4)*4],cut)]
+        os.makedirs('out/towns',exist_ok=True); json.dump(dict(name=s.name,pad=s.pad,y=s.pad[4],green=green,holes=white+s.holes,wild=s.wild,routes=s.routes,stops=s.stops,places=s.places),open(f'out/towns/{s.name}.json','w'))
 def pit(b,x,z): b.box(x-2,x+2,-.14,-.07,z-2,z+2,'dark','TreeGrate',nc=1,noq=1,hx='#55524c',mat='DiamondPlate'); b.cyl(x,-.1,z,2.6,.1,'soil',name='TreeSoil',**N)
 def modernlamp(b):
     """a tall street lamp with a flat head, light on at night"""

@@ -21,6 +21,27 @@ local function pose(player: Player, name: string?)
 	player:SetAttribute("Pose", name)
 end
 
+-- a small wooden sledge under somebody who sits
+local function sledge(character: Model, root: BasePart): Part
+	local function piece(name: string, size: Vector3, offset: CFrame, colour: string, to: BasePart): Part
+		local part = Instance.new("Part")
+		part.Name, part.Size = name, size
+		part.Color, part.Material = Color3.fromHex(colour), Enum.Material.Wood
+		part.CanCollide, part.CanQuery, part.CanTouch, part.Massless = false, false, false, true
+		local weld = Instance.new("Weld")
+		weld.Part0, weld.Part1, weld.C0 = to, part, offset
+		weld.Parent = part
+		part.Parent = if to == root then character else to
+		return part
+	end
+	local board = piece("Sledge", Vector3.new(1.9, 0.14, 4.4), CFrame.new(0, -1.15, -0.9), "#c39f70", root)
+	for _, side in { -1, 1 } do
+		piece("Runner", Vector3.new(0.16, 0.3, 4.6), CFrame.new(side * 0.78, -0.22, 0), "#c0392b", board)
+		piece("Runner", Vector3.new(0.16, 0.3, 1), CFrame.new(side * 0.78, 0.02, -2.6) * CFrame.Angles(math.rad(35), 0, 0), "#c0392b", board)
+	end
+	return board
+end
+
 uses.slide = {
 	action = "Slide down",
 	object = "Slide",
@@ -74,6 +95,8 @@ uses.slide = {
 			weld.Parent = grip
 			grip.Parent = character
 			bar = grip
+		elseif root and mat:GetAttribute("Sled") == true then
+			bar = sledge(character, root)
 		end
 		Kit.show(player, "slide", { mat = mat })
 		Kit.fx("hop", mat, nil, 60)

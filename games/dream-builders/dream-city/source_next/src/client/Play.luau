@@ -10,6 +10,7 @@ local Clock = require(city.Clock)
 local RideMath = require(city.RideMath)
 local Body = require(script.Parent.Body)
 local Fx = require(script.Parent.Fx)
+local Quality = require(script.Parent.Quality)
 local Ui = require(script.Parent.Ui)
 local Remotes = city.Remotes
 
@@ -52,8 +53,8 @@ function Body.windows.slide(data)
 	end
 	sliding = true
 	local way = RideMath.way(path, mat:GetAttribute("Speed") or 40)
-	local frame, hang = mat.CFrame, mat:GetAttribute("Hang") == true
-	local studs, speed = 0, 14
+	local frame, hang, sled = mat.CFrame, mat:GetAttribute("Hang") == true, mat:GetAttribute("Sled") == true
+	local studs, speed, puff = 0, 14, 0
 	humanoid.PlatformStand = true
 	Fx.sound(mat, "wind", 1.4, 1.5)
 	while studs < way.trip.length and humanoid.Health > 0 and root.Parent do
@@ -70,6 +71,12 @@ function Body.windows.slide(data)
 		end
 		root.AssemblyLinearVelocity = look * speed
 		root.AssemblyAngularVelocity = Vector3.zero
+		puff += dt
+		if sled and puff > 0.16 then
+			-- the snow flies up behind a sledge
+			puff = 0
+			Fx.at(at - look * 2 - Vector3.new(0, 1.4, 0), "powder", if Quality.full() then 5 else 2)
+		end
 	end
 	sliding = false
 	local look = frame:VectorToWorldSpace(RideMath.tripLook(way.trip, way.trip.length - 1, 1.5))
@@ -79,6 +86,10 @@ function Body.windows.slide(data)
 		if mat:GetAttribute("Splash") then
 			Fx.at(root.Position - Vector3.new(0, 1.5, 0), "splash", 90)
 			root.AssemblyLinearVelocity = flat(look) * 16 + Vector3.new(0, 4, 0)
+		elseif sled then
+			Fx.at(root.Position - Vector3.new(0, 1.5, 0), "powder", 60)
+			root.AssemblyLinearVelocity = flat(look) * 10
+			humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
 		else
 			root.AssemblyLinearVelocity = flat(look) * 8
 			humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)

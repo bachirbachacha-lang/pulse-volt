@@ -4,7 +4,8 @@ from bits import *
 from vehicles import wheel,carseat,wheelhand,chassis
 from bayprops import rail2
 import gates,sport
-PAD=(-1720,-900,230,840,4); Y=PAD[4]; W=44
+from streets import cart
+PAD=(-1744,-876,230,860,4); Y=PAD[4]; W=44
 TRACK=[(-1080,490),(-1250,490),(-1430,490),(-1586,492),(-1662,526),(-1688,600),(-1662,684),(-1676,756),(-1622,804),(-1546,790),(-1504,724),(-1452,668),(-1376,662),(-1322,716),(-1268,786),(-1180,800),(-1112,754),(-1118,684),(-1078,632),(-1002,640),(-946,598),(-950,526),(-1002,492)]
 START=-1330
 def racer(b,paint='paint_red',c2='whiteboard',n=1):
@@ -17,7 +18,7 @@ def racer(b,paint='paint_red',c2='whiteboard',n=1):
         S=[(-8.2,.34,1.0,1.5),(-6.4,.62,.95,1.85),(-4.2,.95,.8,2.3),(-2.2,1.25,.8,2.6)]
         for (z0,w0,a0,t0),(z1,w1,a1,t1) in zip(S,S[1:]):
             b.quad((-w0,t0,z0),(w0,t0,z0),(w1,t1,z1),(-w1,t1,z1),paint,.12,'RaceNose'); [b.quad((s*w0,a0,z0),(s*w0,t0,z0),(s*w1,t1,z1),(s*w1,a1,z1),paint,.12,'RaceNose') for s in(-1,1)]
-        b.oval(0,1.24,-8.2,.76,.6,1.0,paint,'RaceNose'); b.box(-.16,.16,1.95,1.99,-6.2,-4.4,c2,'NoseStripe',R=None,**N) if hasattr(b,'zz') else None
+        b.oval(0,1.24,-8.2,.76,.6,1.0,paint,'RaceNose')
         for s in(-1,1):
             b.box(*sorted((s*1.2,s*1.45)),.8,2.62,-2.2,2.6,paint,'RaceTub',nc=1); b.oval(s*2.2,1.45,1.5,1.6,1.35,5.6,paint,'SidePod'); b.box(*sorted((s*1.45,s*2.85)),.8,1.3,-.8,3.9,paint,'SidePod',nc=1); b.box(*sorted((s*1.55,s*2.7)),1.05,1.85,-1.2,-1.0,'black','AirMouth',nc=1); b.box(*sorted((s*2.92,s*2.98)),1.1,1.7,.4,2.6,c2,'PodStripe',**N)
             b.box(*sorted((s*1.0,s*3.2)),.42,.56,-8.9,-7.6,paint,'FrontWing',nc=1); b.box(*sorted((s*1.1,s*3.2)),.62,.72,-8.3,-7.7,c2,'FrontWing',nc=1); b.box(*sorted((s*3.14,s*3.24)),.4,1.15,-9,-7.4,c2,'WingEnd',nc=1); b.box(*sorted((s*2.0,s*2.12)),.9,3.6,6.0,7.5,c2,'WingEnd',nc=1)
@@ -27,7 +28,6 @@ def racer(b,paint='paint_red',c2='whiteboard',n=1):
         b.rod((0,3.95,-1.1),(0,2.6,-1.7),.2,'dark','Halo',nc=1); b.quad((-.75,2.6,2.6),(.75,2.6,2.6),(.3,2.2,6.2),(-.3,2.2,6.2),paint,.14,'EngineCover'); [b.quad((s*.75,2.6,2.6),(s*1.2,1.0,2.8),(s*.5,1.0,6.4),(s*.3,2.2,6.2),paint,.14,'EngineCover') for s in(-1,1)]; b.oval(0,3.3,2.5,1.1,1.5,1.7,paint,'AirBox'); b.oval(0,3.45,1.72,.66,.6,.3,'black','AirMouth'); b.box(-.05,.05,2.3,3.6,3.0,5.6,paint,'SharkFin',nc=1)
         b.box(-2.05,2.05,3.42,3.54,6.3,7.4,paint,'RearWing',nc=1); b.slope(-2.0,2.0,6.9,3.55,7.5,3.95,.1,c2,'RearWing',nc=1); b.box(-2.0,2.0,1.5,1.6,6.6,7.2,'dark','RearWing',nc=1); [b.rod((s*.3,2.0,6.2),(s*.3,3.42,6.8),.14,'dark','WingPost',nc=1) for s in(-1,1)]; b.box(-.18,.18,1.7,2.1,6.6,6.7,'neon_red','TailLight',nc=1); b.cyl(0,1.75,6.5,.5,.5,'steel','z','Exhaust',nc=1)
         b.box(-1.2,1.2,.8,1.0,-2.2,2.6,'dark','CarFloor',nc=1); b.slope(-.85,.85,1.3,1.1,2.2,3.0,.3,'dark','SeatBack',nc=1); b.oval(0,3.05,2.05,1.0,.7,.5,'dark','HeadRest'); b.box(-.9,.9,1.0,1.25,-.3,1.7,'dark','DriverSeat',seat='drive',nc=1,tr=0); b.cyl(0,2.55,-1.05,1.0,.12,'dark','z','SteeringWheel',nc=1); b.rod((0,2.3,-1.7),(0,2.55,-1.1),.14,'steel','Column',nc=1); b.quad((-.7,2.62,-2.1),(.7,2.62,-2.1),(.55,3.1,-1.6),(-.55,3.1,-1.6),'carglass',.05,'WindScreen')
-        b.box(-.45,.45,2.0,2.04,-5.2,-4.3,'whiteboard','RaceNumber',nc=1,R=None) if hasattr(b,'zz') else None
         [b.box(*sorted((s*3.0,s*3.05)),1.0,1.9,-.4,.5,'whiteboard','RaceNumber',nc=1,text=str(n),tc='#1d2230') for s in(-1,1)]
         for k,x,z in(('FL',-2.75,-4.6),('FR',2.75,-4.6),('RL',-2.7,5.0),('RR',2.7,5.0)): wheel(b,k,x,z,1.2,1.15 if k[0]=='F' else 1.5,'paint_silver',2)
 def tyres(b,n=4,c='red'): [b.cyl(0,.45+.9*i,0,2.3,.86,'tyre',name='TyrePile',nc=i>0) for i in range(n)]; b.cyl(0,.92*n,0,1.1,.1,c,name='TyreTop',**N)
@@ -86,12 +86,11 @@ def ground(b):
             with b.at(x,-.1,452,'B'): tribune(b,60,5,c,False)
         for x,i,n_,c in((-1370,2,'Zaki','#cf4a3d'),(-1352,4,'Lena','#f4c542'),(-1318,3,'Oscar','#5b7fb0'),(-1296,1,'Mimi','#ee8a3c'),(-1280,5,'Farid','#cf4a3d')): npc(b,x,452-3.4*i-2.2,'B',n_,'Fan',['GO GO GO!','Number three! Did you SEE that?','I love the smell of sun cream and tyres.'],c,'#2c3e5c','sit',y=1.3+1.3*i+1.4)
     with b.group('RacePlaza'):
-        P(b,-1300,344,'F',welcome,'DREAM SPEEDWAY','fasten your seat belt',40,y=-.1) if False else None
         for x,z,f,c,it,w,t in((-1410,372,'F','coral','Hot dog|Popcorn|Lemonade|Fries','Race snacks','PIT STOP SNACKS'),(-1386,372,'F','aqua','Ice cream|Slush|Water','Cool drinks','ICE COLD'),(-1214,372,'F','mustard','Burger|Fries|Orange juice','Burgers','BURGER BOX'),(-1190,372,'F','teal','Cap|T-shirt|Toy car|Helmet','Fan shop','FAN SHOP')): P(b,x,z,f,cart,c,it,w,t,y=-.1)
         npc(b,-1410,374.4,'F','Pit Pete','Snack seller',['Hot dogs! Faster than the cars!'],'#ee8a3c',y=-.1); npc(b,-1190,374.4,'F','Cara','Shop helper',['A cap keeps the sun out and the speed in.'],'#1f8a99',y=-.1); [P(b,x,z,'F',picnic,y=-.1) for x in(-1400,-1380,-1220,-1200) for z in(392,410)]
         for i,c in enumerate(('red','whiteboard','navyp','mustard','coral','aqua')): P(b,-1360+24*i,352,'F',sport.flag,c,20,y=-.1)
         with b.at(-1300,-.1,392): [b.cyl(0,.4+.8*k,0,16-3*k,.8,'stone_dark' if k==0 else 'stone',name='TrophyFoot') for k in range(2)]; b.cyl(0,3.4,0,2.6,3.6,'gold',name='TrophyFoot2',nc=1); [b.cyl(0,5.4+1.2*k,0,3+1.5*k,1.2,'gold',name='BigTrophy',nc=1) for k in range(4)]; [b.cyl(s*5.4,8.2,0,3.4,.6,'gold','z','TrophyEar',nc=1) for s in(-1,1)]; b.sign(0,3.2,-1.6,5,1.4,'WINNERS',st='dark',color='#ffd75e',d=.2)
-        P(b,-1340,358,'F',signpost,(('Grandstand',180),('Pit lane',150),('Way out',0)),y=-.1); P(b,-1262,358,'F',busstop,'RACE BUS',y=-.1) if False else None
+        P(b,-1340,358,'F',signpost,(('Grandstand',180),('Pit lane',150),('Way out',0)),y=-.1)
         for x,z,f in((-1424,440,'F'),(-1240,440,'F'),(-1172,440,'F')): P(b,x,z,f,vending,y=-.1)
         with b.at(-1246,-.1,430,'F'): b.box(-7,7,0,11.6,.3,1,'dark','LapFrame'); b.box(-6.6,6.6,1.6,11,-.02,.3,'screen','LapScreen',nc=1,use='screen',ua=dict(Kind='laps',Track='Speedway'))
     with b.group('BridgeOver'),b.at(-1500,-.1,490,'R'): footbridge(b,74)
@@ -113,7 +112,7 @@ def pits(b):
         b.shell(-w/2,w/2,0,d,G+[(m-8,8,10.4,'glass'),(m+10,12,10.4,'win',dict(sill=1,div=3))],[(m-8,8,10.4,'glass')]+[(x0+15+30*i,8,10,'win',dict(sill=4,div=2)) for i in range(6)],(),[(22,10,10,'win',dict(sill=2,div=2))],**W2)
         for i in range(6):
             a=x0+30*i; b.room('Garage %d'%(i+1),a+.4,a+29.6,.4,d-.4,'tile_dark' if i%2 else 'lightgrey'); b.wall('z',a+30,.45,d-.45,st='wall') ; b.box(a+3,a+27,10.8,12.6,-.7,-.45,C[i],'GarageBand',nc=1); b.sign(a+15,11.7,-.75,8,1.4,'BOX %d'%(i+1),st=C[i],color='#ffffff',d=.08)
-            P(b,a+3,30,'R',lambda k:(k.box(-6,6,0,3,-2.4,0,C[i],'ToolChest'),k.box(-6,6,3,3.2,-2.5,0,'steel','ChestTop',nc=1),[k.box(-5.6+2.9*q,-3+2.9*q,.5+.8*v,1.1+.8*v,-2.46,-2.4,'steel','Drawer',nc=1) for q in range(4) for v in range(3)],k.box(-6,6,4.4,9.6,-.2,0,'dark','ToolWall',nc=1),[k.box(-5.2+1.2*q,-4.9+1.2*q,5+.7*(q%3),7.6+.5*(q%2),-.4,-.2,('red','steel','mustard')[q%3],'Tool',nc=1) for q in range(9)])); [P(b,a+24+2.6*(q%2),36+2.6*(q//2),'F',tyres,3+(q%2),('red','yellow','whiteboard')[i%3]) for q in range(3)]; b.downlight(a+15,12,r=26); b.downlight(a+15,30,r=26)
+            P(b,a+3,30,'R',lambda k:(k.box(-6,6,0,3,-2.4,0,C[i],'ToolChest'),k.box(-6,6,3,3.2,-2.5,0,'steel','ChestTop',nc=1),[k.box(-5.6,5.6,.5+.8*v,1.1+.8*v,-2.46,-2.4,'steel','Drawer',nc=1) for v in range(3)],k.box(-6,6,4.4,9.6,-.2,0,'dark','ToolWall',nc=1),[k.box(-4.8+2.4*q,-4.4+2.4*q,5+.7*(q%3),7.6+.5*(q%2),-.4,-.2,('red','steel','mustard')[q%3],'Tool',nc=1) for q in range(5)])); [P(b,a+24+2.6*(q%2),36+2.6*(q//2),'F',tyres,3+(q%2),('red','yellow','whiteboard')[i%3]) for q in range(3)]; b.downlight(a+15,12,r=26); b.downlight(a+15,30,r=26)
             if i in(1,4): P(b,a+15,20,'F',racer,('paint_black','paint_white')[i==4],('gold','red')[i==4],7+i)
             else: b.box(a+8,a+22,.02,.08,6,34,C[i],'GarageMat',nc=1)
         b.room('Pit hall',hx[0]+.4,hx[1]-.4,.4,d-.4,'terrazzo'); P(b,m-4,d-.6,'F',cafecounter,14,'Hot chocolate|Orange juice|Water','Hot dog|Muffin|Banana','red','oakw','RACER BAR',None,('Bruna','Barista',['One juice with extra speed?'],'#cf4a3d')); P(b,hx[0]+.9,14,'R',sofa,9,'red','whiteboard'); [P(b,x,20,'F',ctable,2,'red') for x in(m-6,m+4)]; [b.downlight(x,z) for x in(m-12,m+6) for z in(10,28)]

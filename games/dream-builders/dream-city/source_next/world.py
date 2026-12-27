@@ -22,7 +22,7 @@ RIDGES=[([(-4608,-3500),(-4000,-3150),(-3350,-2950),(-2650,-2750),(-2050,-2950),
         ([(-4608,1000),(-4180,1500),(-3960,2150),(-4080,2800),(-3700,3400),(-3500,4096)],[330,300,340,260,290,220],640)]
 CANYON=(-2480,-60,900,980)                                                     # middle and half size of the red land
 # flat places: name, x0, x1, z0, z1, level of the town (its floors; always a multiple of 4, so lawns fit the grid of the ground), how far it blends out
-PADS=[('SkylineCity',-440,720,-2090,-1150,4,170),('OldTown',-460,200,770,1270,4,120),('DreamPort',520,1100,1270,1890,0,60),('Speedway',-1720,-900,230,840,4,130),
+PADS=[('SkylineCity',-440,720,-2090,-1150,4,170),('OldTown',-460,200,770,1270,4,120),('DreamPort',520,1100,1270,1890,0,60),('Speedway',-1744,-876,230,860,4,130),
       ('Village',-2060,-1560,1900,2420,12,150),('Farm',-1420,-860,1290,1650,8,110),('WonderPark',-640,-40,1500,1920,4,110),
       ('SkiBase',-2760,-2420,-2010,-1790,20,120),('Observatory',-905,-745,-2330,-2190,112,110),('LakeCamp',-1180,-940,-1190,-1050,4,60),
       ('CanyonView',-2200,-2060,-280,-190,152,60),('Vineyard',-2940,-2780,1400,1540,36,90),
@@ -210,6 +210,21 @@ def roads(X,Z,H,pads):
         under=ndimage.binary_dilation(under,iterations=1); d,hy,al=near(X,Z,Q,list(y)); _,br,_=near(X,Z,Q,list(under.astype(float))); half=w/2+12; b=np.clip(abs(H-hy)*1.5,48,190); t=sm((d-half)/b); new=(hy-.7)+(H-hy+.7)*t; keep=(br>.35)&(H<hy-5); H=np.where((d<half+b)&~keep,new,H)
         out.append(dict(name=n,w=w,P=[(round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)) for p,v in zip(Q,y)],bridge=[bool(v) for v in under],ends=[e0[1],e1[1]]))
     return H,out
+# the sledge run from the top of Dream Peak down to the ski village: a smooth lane of snow in the mountain side
+RUNS=[('Peak Run',26,[(-2790,-2708),(-2712,-2672),(-2640,-2604),(-2676,-2528),(-2790,-2500),(-2868,-2440),(-2852,-2362),(-2766,-2338),(-2676,-2310),(-2640,-2250),(-2690,-2186),(-2768,-2150),(-2780,-2090),(-2736,-2036),(-2706,-2000)])]
+def runs(X,Z,H,kind,pads):
+    out=[]
+    for n,w,P in RUNS:
+        Q=soft(P,12); x=[p[0] for p in Q]; z=[p[1] for p in Q]; g=sample(ndimage.gaussian_filter(H,1.2),x,z); a,c=pads['PeakTop'][4]-DEEP,pads['SkiBase'][4]-DEEP; ds=np.concatenate([[0],np.hypot(np.diff(x),np.diff(z))]); L=np.cumsum(ds); T=L[-1]
+        y=ndimage.gaussian_filter1d(np.pad(np.asarray(g,float),40,mode='edge'),5)[40:-40]; u=L/T; line=a+(c-a)*u; y=.22*y+.78*line; y=np.where(L<T/2,a+(y-a)*sm(L/110),c+(y-c)*sm((T-L)/110))
+        for i in range(1,len(y)): y[i]=min(y[i],y[i-1]-.12*ds[i])
+        for i in range(len(y)-2,-1,-1): y[i]=max(y[i],y[i+1]+.12*ds[i+1])
+        y=ndimage.gaussian_filter1d(np.pad(y,40,mode='edge'),2.4)[40:-40]; y[0],y[-1]=a,c
+        d,hy,_=near(X,Z,Q,list(y)); half=w/2+8; t=sm((d-half)/46); new=hy+(H-hy)*t; keep=np.zeros(X.shape,bool)
+        for q in('PeakTop','SkiBase'): q=pads[q]; keep|=(X>=q[0]-8)&(X<=q[1]+8)&(Z>=q[2]-8)&(Z<=q[3]+8)
+        H=np.where((d<half+46)&~keep,new,H); out.append(dict(name=n,w=w,P=[(round(p[0],2),round(float(v),2),round(p[1],2)) for p,v in zip(Q,y)])); kind=np.where((d<w/2+26)&~keep,6,kind)
+        steep=max((y[i-1]-y[i])/ds[i] for i in range(1,len(y))); print(n,'long',round(T),'steepest',round(steep,2),'flattest',round(min((y[i-1]-y[i])/ds[i] for i in range(1,len(y))),2))
+    return H,kind,out
 def build():
     X,Z,H,kind,o=make(); H,kind=islands(X,Z,H,kind); pads={}
     e=np.minimum(np.minimum(X-W[0],Z-W[2]),W[3]-Z); rim=sm((250-e)/230)*sm((o['dc']-40)/200); H=H+rim*(70+70*fbm(X,Z,1/300,3,111))*(1-.8*o['mask'])
@@ -221,12 +236,16 @@ def build():
     # deep water along the quay of the port and in front of the landing of the palm island
     H=np.where((X>1016)&(X<1500)&(Z>1200)&(Z<1960),np.minimum(H,-16.),H); H=np.where((X>1780)&(X<1945)&(Z>1450)&(Z<1550),np.minimum(H,-12.),H)
     H,R=roads(X,Z,H,pads)
+    H,kind,U=runs(X,Z,H,kind,pads)
     # rock where it is steep, snow high up, sand by the water
     gx,gz=np.gradient(H,S); sl=np.hypot(gx,gz); n=fbm(X,Z,1/160,4,101)-.5; kind=np.where((sl>.62+.5*n)&(H>14)&(o['red']<.3)&(kind!=0),5,kind); kind=np.where((sl>.62)&(kind==0)&(o['red']<.3)&(H>14),1,kind)
-    snow=H+110*n-70*np.clip(sl-.9,0,1)>345; kind=np.where(snow&(kind!=0),6,kind); kind=np.where((o['red']>.45)&(H>-3.5),7,kind); wet=ndimage.gaussian_filter(o['river'].astype(float),1.4)>.12; kind=np.where(wet&(H<3)&(kind!=7),8,kind); kind=np.where((H<1.6)&(o['dc']<210)&(o['dc']>-60)&(kind!=5),10,kind); kind=np.where(H<SEA,11,kind)
+    q=pads['SkiBase']; dv=np.hypot(np.maximum(np.maximum(q[0]-X,X-q[1]),0),np.maximum(np.maximum(q[2]-Z,Z-q[3]),0)); du=np.minimum(dv,near(X,Z,[(p[0],p[2]) for p in U[0]['P']])[0]); winter=du+210*n<190+.25*np.clip(-1900-Z,0,400)
+    snow=(H+110*n-70*np.clip(sl-.9,0,1)>345)|winter; kind=np.where(snow&(kind!=0),6,kind); kind=np.where((o['red']>.45)&(H>-3.5),7,kind); wet=ndimage.gaussian_filter(o['river'].astype(float),1.4)>.12; kind=np.where(wet&(H<3)&(kind!=7),8,kind); kind=np.where((H<1.6)&(o['dc']<210)&(o['dc']>-60)&(kind!=5),10,kind); kind=np.where(H<SEA,11,kind)
     for n_,q in pads.items(): kind=np.where((X>=q[0])&(X<=q[1])&(Z>=q[2])&(Z<=q[3])&(kind!=11),{'Village':3,'Farm':3,'Vineyard':3,'WonderPark':3,'LakeCamp':4,'SkylineCity':3,'PeakTop':6,'SkiBase':6,'Observatory':4,'CanyonView':7,'OldTown':0,'DreamPort':12,'Speedway':0,'FuelDesert':0,'FuelForest':4,'PalmIsland':3}.get(n_,3),kind)
     kind,mix=grows(X,Z,H,kind,pads,R,o,sl)
-    return X,Z,H,kind,mix,pads,R,o
+    m=np.full(X.shape,1e9)
+    for u in U: m=np.minimum(m,near(X,Z,[(p[0],p[2]) for p in u['P']])[0]-u['w']/2)
+    mix=np.where(m<22,0,mix); return X,Z,H,kind,mix,pads,R,o,U
 FIELDS=[(-1440+210*i,-1250+210*i,2140+250*j,2370+250*j,('wheat','sunflowers','greens','lavender','orchard','wheat','lavender','sunflowers','orchard','greens','wheat')[(3*i+5*j)%11]) for i in range(6) for j in range(3)]+[(-3150+0,-2750,1500,1850,'vines'),(-3560,-3190,1520,1840,'vines'),(-3120,-2780,1880,2120,'vines'),(-2470,-2130,2280,2520,'wheat'),(-2470,-2130,2540,2760,'orchard'),(-840,-670,1470,1660,'sunflowers'),(-1390,-1190,1690,1740,'greens')]
 def grows(X,Z,H,kind,pads,R,o,sl):
     """what grows where, and nothing on roads, in towns, in the water and in the two cities"""
@@ -238,7 +257,7 @@ def grows(X,Z,H,kind,pads,R,o,sl):
     for n,q in pads.items(): m=np.where((X>=q[0]-14)&(X<=q[1]+14)&(Z>=q[2]-14)&(Z<=q[3]+14)&(n!='Vineyard'),0,m)
     c=core(X,Z); m=np.where((c>.5)&(X<1240)|(land.outside((-420,1000,-720,560),X,Z)<=0),0,m); m=np.where((far<16)|(H<SEA+.6)|(kind==K['pad']),0,m); return kind,m
 if __name__=='__main__':
-    X,Z,H,kind,mix,pads,R,o=build(); np.savez('out/world.npz',H=H.astype(np.float32),kind=kind.astype(np.uint8),mix=mix.astype(np.uint8)); json.dump(dict(pads=pads,roads=R),open('out/world.json','w'))
+    X,Z,H,kind,mix,pads,R,o,U=build(); np.savez('out/world.npz',H=H.astype(np.float32),kind=kind.astype(np.uint8),mix=mix.astype(np.uint8)); json.dump(dict(pads=pads,roads=R,runs=U),open('out/world.json','w'))
     print('land',H.shape,'from',round(float(H.min()),1),'to',round(float(H.max()),1)); print({k:v for k,v in pads.items()})
     for r in R: y=[p[1] for p in r['P']]; print(r['name'],'long',round(sum(math.dist(a,b) for a,b in zip(r['P'],r['P'][1:]))),'from',round(min(y),1),'to',round(max(y),1),'steepest',round(max(abs(b[1]-a[1])/math.hypot(b[0]-a[0],b[2]-a[2]) for a,b in zip(r['P'],r['P'][1:])),3),'bridge pieces',sum(r['bridge']))
     import world_view as v; v.picture(H,kind,2,True,ROADS,[(k,*q) for k,q in pads.items()],mix=mix).save('out/world.png')

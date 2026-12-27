@@ -484,7 +484,15 @@ uses.hair = {
 
 -- Ice skates ----------------------------------------------------------------------------------------------------------
 -- The skates only count on the ice: there your own device lets you glide (see Play).
-local rink: Vector3?
+local rinks: { Vector3 } = {}
+local function atRink(place: Vector3): boolean
+	for _, rink in rinks do
+		if (place - rink).Magnitude < 85 then
+			return true
+		end
+	end
+	return false
+end
 local function setSkates(player: Player, on: boolean)
 	player:SetAttribute("Skates", if on then true else nil)
 	local character = player.Character
@@ -498,7 +506,7 @@ uses.skate = {
 	distance = 9,
 	wait = 1,
 	start = function(button)
-		rink = button.Position
+		table.insert(rinks, button.Position)
 	end,
 	run = function(player, button)
 		local on = player:GetAttribute("Skates") ~= true
@@ -515,7 +523,7 @@ function Mall.start()
 			task.wait(1)
 			for _, player in Players:GetPlayers() do
 				local root = Kit.root(player)
-				if player:GetAttribute("Skates") and root and rink and (root.Position - rink).Magnitude > 85 then
+				if player:GetAttribute("Skates") and root and not atRink(root.Position) then
 					setSkates(player, false)
 					Kit.toast(player, "You gave the skates back.")
 				end

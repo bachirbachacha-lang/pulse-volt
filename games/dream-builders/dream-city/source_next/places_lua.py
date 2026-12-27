@@ -49,8 +49,9 @@ for i,r in enumerate(REGIONS):
     for m in M:
         if OF.get(m['name'])!=i or m['id'] in NOPLACE: continue
         e=[hi(q) for q in P if q['b']==m['id'] and q['n'] in('OuterWall','Slab','PodiumRoof')]; n=m['name']
+        if not e and n not in getattr(r,'BOX',{}): e=[hi(q) for q in P if q['b']==m['id'] and q.get('nc')!=1]; print('   no outer walls, its square comes from everything solid:',n)
         b=getattr(r,'BOX',{}).get(n) or [round(f(v[j] for v in e)) for j,f in enumerate((min,max,min,max))]
-        line(k,n,r.SHORT[n],*getattr(r,'DOOR',{}).get(n,m['door']),b,getattr(r,'COLOUR',{}).get(n,'#f3e2c4'),UP[m['file']])
+        line(k,n,r.SHORT[n],*getattr(r,'DOOR',{}).get(n,m['door']),b,getattr(r,'COLOUR',{}).get(n,'#f3e2c4'),g['y'] if n in getattr(r,'DOOR',{}) else UP[m['file']])
     f='out/towns/%s.json'%r.TOWN
     if os.path.exists(f):
         for n,short,x,z,b,c in json.load(open(f))['places']: line(k,n,short,x,z,b,c,g['y'])

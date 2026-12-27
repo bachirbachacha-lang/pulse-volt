@@ -28,6 +28,8 @@ for n_,f_ in dict(souk='ground',so_tea='teahouse',so_carpet='carpethall',so_inn=
 for n_,f_ in dict(village='ground',vi_hall='hall',vi_inn='inn',vi_mill='mill',vi_r1='r1',vi_r2='r2',vi_r3='r3',farm='farm',fa_barn='barn',fa_house='farmhouse',fa_green='greenhouse').items(): P[n_]=('valley',f_)
 for n_,f_ in dict(port='ground',po_ship='ship',po_cranes='cranes',po_ware='warehouse',po_office='office',po_fish='fishmarket',po_cafe='cafe',po_ferry='ferryhouse').items(): P[n_]=('port',f_)
 for n_,f_ in dict(speedway='ground',sp_pits='pits').items(): P[n_]=('speedway',f_)
+for n_,f_ in dict(peak='ground',pk_lodge='lodge',pk_base='base',pk_ch1='ch1',pk_ch2='ch2',pk_ch3='ch3',peaktop='topground',pk_summit='summit',pk_cloud='cloud').items(): P[n_]=('peak',f_)
+for n_,f_ in dict(star='star',ob_hall='observatory',lake='lake',canyon='canyon',cv_diner='diner',grape='grape',vy_press='press').items(): P[n_]=('hills',f_)
 P['needle']=('skyneedle','needle')
 P['showroom']=('showroom','showroom')
 P['beachhouse']=('beachhouse','beachhouse'); P['beachhouse2']=('places','beachhouse2'); P['bayvilla']=('places','bayvilla'); P['bayfamily']=('places','bayfamily'); P['baycourt']=('places','baycourt')
