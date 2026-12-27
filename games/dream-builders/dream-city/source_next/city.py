@@ -16,7 +16,8 @@ PL=[ # file, name on the map, x, z, way the front looks
  ('highway','Highways',0,0,'F'),('horizon','Horizon',0,0,'F')]
 # the towns of the big world. Every module has its list of sets (SETS: file, name, x, z, way, height of the floor) and says what its region is called (REGION)
 import importlib
-REGIONS=[importlib.import_module(m) for m in ('skycity',)]
+TOWNFILES=('skycity','souk','valley','port')
+REGIONS=[r for m in TOWNFILES for r in getattr(importlib.import_module(m),'REGIONS',[importlib.import_module(m)])]
 BIGWORLD=[q for m in REGIONS for q in m.SETS]
 PL+=[q[:5] for q in BIGWORLD]
 STREETS=[m.SETS[0][1].replace(' ','') for m in REGIONS]                    # the first set of every town is its ground

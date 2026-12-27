@@ -210,6 +210,19 @@ function World.clear(x: number, z: number): number
 	return best
 end
 
+-- the lawn or basin of a town at this place. A basin comes after the grass around it
+local function basin(key: number, x: number, z: number): { number }?
+	local special: { number }? = nil
+	if greens[key] then
+		for _, one in greens[key] do
+			if x > one[1] and x < one[2] and z > one[3] and z < one[4] then
+				special = one
+			end
+		end
+	end
+	return special
+end
+
 -- the land with its flat places and roads: gives back the height and what the ground is made of
 local function level(x: number, z: number, h: number, kind: number): (number, number)
 	local key = (x - X0) // SQUARE * 64 + (z - Z0) // SQUARE
@@ -219,14 +232,7 @@ local function level(x: number, z: number, h: number, kind: number): (number, nu
 			local dx, dz = math.max(pad.x0 - x, 0, x - pad.x1), math.max(pad.z0 - z, 0, z - pad.z1)
 			local d = math.sqrt(dx * dx + dz * dz)
 			if d <= 4 then
-				local special: { number }? = nil
-				if greens[key] then
-					for _, one in greens[key] do
-						if x > one[1] and x < one[2] and z > one[3] and z < one[4] then
-							special = one -- a basin comes after the grass around it
-						end
-					end
-				end
+				local special = basin(key, x, z)
 				if special then
 					if special[6] then
 						return special[5], special[6]
@@ -235,8 +241,14 @@ local function level(x: number, z: number, h: number, kind: number): (number, nu
 				end
 				return pad.y - DEEP, kind
 			elseif d < SOFT then
-				local t = (d - 4) / (SOFT - 4)
-				h = pad.y - DEEP + (h - pad.y + DEEP) * t * t * (3 - 2 * t)
+				local t, edge = (d - 4) / (SOFT - 4), pad.y - DEEP
+				-- where the harbour of a town goes on into the sea, the bed of the harbour goes on too
+				local nx, nz = math.clamp(x, pad.x0 + 1, pad.x1 - 1), math.clamp(z, pad.z0 + 1, pad.z1 - 1)
+				local by = basin((nx - X0) // SQUARE * 64 + (nz - Z0) // SQUARE, nx, nz)
+				if by and by[6] == 11 then
+					edge = by[5]
+				end
+				h = edge + (h - edge) * t * t * (3 - 2 * t)
 			end
 		end
 	end

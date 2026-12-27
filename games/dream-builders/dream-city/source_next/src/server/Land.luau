@@ -14,6 +14,7 @@ local Dunes = require(city.Dunes)
 local Highways = require(city.Highways)
 local World = require(city.World)
 local Lawns = require(script.Parent.Lawns)
+local Water = require(script.Parent.Water)
 
 local Land = {}
 
@@ -243,6 +244,7 @@ local function piece(index: number)
 	end
 	if all then
 		part(x0, z0, 0, CELLS - 1, 0, CELLS - 1, true)
+		Water.again(x0, z0, PIECE)
 	elseif some then
 		-- at the edge of the cities: only strips that are really land, so lawns and pools stay as they are
 		for a = 0, CELLS - 1 do

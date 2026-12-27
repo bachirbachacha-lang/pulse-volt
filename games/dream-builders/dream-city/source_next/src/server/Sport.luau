@@ -1,5 +1,5 @@
 --!strict
--- DREAM CITY: Bay Karts (lap times), the football match in Dream Bay Stadium, and the paint box of Dream Drive.
+-- DREAM CITY: lap times on Bay Karts and on the Speedway, the football match in Dream Bay Stadium, and the paint box of Dream Drive.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,19 +10,29 @@ local Kit = require(script.Parent.Kit)
 local uses = Kit.uses
 local Sport = {}
 
--- Bay Karts -----------------------------------------------------------------------------------------------------
--- Four gates lie across the track. Only somebody who passes them in the right order gets a lap time.
+-- Lap times -----------------------------------------------------------------------------------------------------
+-- Four gates lie across every track. Only somebody who passes them in the right order gets a lap time. The gates, the karts
+-- and the boards of one track carry its name in the attribute Track. Without it they belong to Bay Karts.
 type Lap = { player: Player, next: number, began: number?, last: Vector3?, at: number, best: number?, laps: number }
-type Kart = { chassis: BasePart, seat: VehicleSeat, lap: Lap? }
+type Track = { gates: { BasePart }, records: { { name: string, id: number, time: number } }, boards: { BasePart } }
+type Kart = { chassis: BasePart, seat: VehicleSeat, track: Track, lap: Lap? }
 local karts: { Kart } = {}
-local gates: { BasePart } = {}
-local records: { { name: string, id: number, time: number } } = {}
-local boards: { BasePart } = {}
+local tracks: { [string]: Track } = {}
 
-local function writeRecords()
-	for _, board in boards do
+local function trackOf(part: BasePart): Track
+	local name = part:GetAttribute("Track") or "Bay Karts"
+	local track = tracks[name]
+	if not track then
+		track = { gates = {}, records = {}, boards = {} }
+		tracks[name] = track
+	end
+	return track
+end
+
+local function writeRecords(track: Track)
+	for _, board in track.boards do
 		for i = 1, 5 do
-			local one = records[i]
+			local one = track.records[i]
 			board:SetAttribute("Name" .. i, if one then one.name else nil)
 			board:SetAttribute("Time" .. i, if one then one.time else nil)
 		end
@@ -30,7 +40,7 @@ local function writeRecords()
 end
 
 local function finished(kart: Kart, lap: Lap, time: number)
-	local player = lap.player
+	local player, records = lap.player, kart.track.records
 	lap.laps += 1
 	local better = lap.best == nil or time < (lap.best :: number)
 	if better then
@@ -55,7 +65,7 @@ local function finished(kart: Kart, lap: Lap, time: number)
 	while #records > 20 do
 		table.remove(records)
 	end
-	writeRecords()
+	writeRecords(kart.track)
 	Kit.fx("ding", kart.chassis, if better then 12 else 5, 80)
 	if records[1].id == player.UserId and records[1].time == time then
 		Kit.toast(player, string.format("%.1f seconds. The fastest lap of the day!", time))
@@ -90,6 +100,7 @@ local function watchKart(kart: Kart, now: number)
 	if not last or (place - last).Magnitude > 60 then
 		return
 	end
+	local gates = kart.track.gates
 	local gate = gates[me.next]
 	if not gate then
 		return
@@ -230,26 +241,26 @@ uses.paintcar = {
 function Sport.start()
 	for _, gate in CollectionService:GetTagged("DreamGate") do
 		if gate:IsA("BasePart") then
-			gates[gate:GetAttribute("Gate") or 0] = gate
+			trackOf(gate).gates[gate:GetAttribute("Gate") or 0] = gate
 		end
 	end
 	for _, chassis in CollectionService:GetTagged("DreamCar") do
 		local model = chassis.Parent
 		local seat = if model then model:FindFirstChild("DriverSeat", true) else nil
 		if chassis:IsA("BasePart") and chassis:GetAttribute("Kart") and seat and seat:IsA("VehicleSeat") then
-			table.insert(karts, { chassis = chassis, seat = seat, lap = nil })
+			table.insert(karts, { chassis = chassis, seat = seat, track = trackOf(chassis), lap = nil })
 		end
 	end
 	for _, screen in CollectionService:GetTagged("DreamScreen") do
 		if screen:IsA("BasePart") then
 			if screen:GetAttribute("Kind") == "laps" then
-				table.insert(boards, screen)
+				table.insert(trackOf(screen).boards, screen)
 			elseif screen:GetAttribute("Kind") == "match" then
 				startMatch(screen)
 			end
 		end
 	end
-	if #gates > 0 and #karts > 0 then
+	if #karts > 0 then
 		task.spawn(function()
 			while true do
 				task.wait(0.1)

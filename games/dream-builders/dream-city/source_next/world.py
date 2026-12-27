@@ -22,7 +22,7 @@ RIDGES=[([(-4608,-3500),(-4000,-3150),(-3350,-2950),(-2650,-2750),(-2050,-2950),
         ([(-4608,1000),(-4180,1500),(-3960,2150),(-4080,2800),(-3700,3400),(-3500,4096)],[330,300,340,260,290,220],640)]
 CANYON=(-2480,-60,900,980)                                                     # middle and half size of the red land
 # flat places: name, x0, x1, z0, z1, level of the town (its floors; always a multiple of 4, so lawns fit the grid of the ground), how far it blends out
-PADS=[('SkylineCity',-440,720,-2090,-1150,4,170),('OldTown',-460,200,770,1270,4,120),('DreamPort',520,1010,1270,1890,0,60),('Speedway',-1720,-900,230,840,4,130),
+PADS=[('SkylineCity',-440,720,-2090,-1150,4,170),('OldTown',-460,200,770,1270,4,120),('DreamPort',520,1100,1270,1890,0,60),('Speedway',-1720,-900,230,840,4,130),
       ('Village',-2060,-1560,1900,2420,12,150),('Farm',-1420,-860,1290,1650,8,110),('WonderPark',-640,-40,1500,1920,4,110),
       ('SkiBase',-2760,-2420,-2010,-1790,20,120),('Observatory',-905,-745,-2330,-2190,112,110),('LakeCamp',-1180,-940,-1190,-1050,4,60),
       ('CanyonView',-2200,-2060,-280,-190,152,60),('Vineyard',-2940,-2780,1400,1540,36,90),
@@ -218,6 +218,8 @@ def build():
     e=np.maximum(np.maximum(-1200-Z,Z-900),0); m=(X>=880)&(X<=1040); b=1-sm((e-10)/220); H=np.where(m,H*(1-b)+land.beach(X,Z)*b,H); m=(X>1040)&(X<1240); H=np.where(m,H*(1-b)+np.minimum(H,-13.)*b,H)
     top=np.unravel_index(np.argmax(np.where(X<-1500,H,0)),H.shape); px,pz=float(X[top]),float(Z[top]); P=PADS+[('PeakTop',px-56,px+56,pz-48,pz+48,4*round((float(H[top])-16)/4),90)]
     for q in P: H=flat(X,Z,H,q); pads[q[0]]=list(q[1:6])
+    # deep water along the quay of the port and in front of the landing of the palm island
+    H=np.where((X>1016)&(X<1500)&(Z>1200)&(Z<1960),np.minimum(H,-16.),H); H=np.where((X>1780)&(X<1945)&(Z>1450)&(Z<1550),np.minimum(H,-12.),H)
     H,R=roads(X,Z,H,pads)
     # rock where it is steep, snow high up, sand by the water
     gx,gz=np.gradient(H,S); sl=np.hypot(gx,gz); n=fbm(X,Z,1/160,4,101)-.5; kind=np.where((sl>.62+.5*n)&(H>14)&(o['red']<.3)&(kind!=0),5,kind); kind=np.where((sl>.62)&(kind==0)&(o['red']<.3)&(H>14),1,kind)

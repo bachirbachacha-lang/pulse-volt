@@ -75,7 +75,7 @@ def arcadehall(b,w,d):
 def grocer(b,w,d):
     base(b,w,d,'Corner shop','ctile_check'); B=.9+d
     for i,x in enumerate((-w/2+8,-w/2+15)): P(b,x,14,'L',gondola,10,i)
-    P(b,0,B-.3,'F',vending); P(b,w/2-3,B-.3,'F',cooler); P(b,w/2-4,10,'L',reception,8,'oakw','whiteboard','PAY'); npc(b,w/2-2.8,10,'L','Uncle Sam','Shopkeeper',['Milk is at the back. Milk is always at the back.'],'#5b7fb0'); [crate(b,w/2-10-2.6*i,3.6,c,5,2.4,it) for i,(c,it) in enumerate((('orange','Orange'),('red','Apple')))]
+    P(b,0,B-.3,'F',vending); P(b,w/2-3,B-.3,'F',cooler); P(b,w/2-4,10,'L',reception,8,'oakw','whiteboard','PAY'); npc(b,w/2-2.8,10,'L','Uncle Basil','Shopkeeper',['Milk is at the back. Milk is always at the back.'],'#5b7fb0'); [crate(b,w/2-10-2.6*i,3.6,c,5,2.4,it) for i,(c,it) in enumerate((('orange','Orange'),('red','Apple')))]
 def closed(b,w,d):
     """a flat entrance: post boxes, a bench, stairs with a rope"""
     base(b,w,d,'House hall','terrazzo'); B=.9+d; b.box(w/2-6.4,w/2-.4,3,6.6,B-.9,B-.2,'steel','PostBoxes'); [b.box(w/2-6.2+1.2*i,w/2-5.2+1.2*i,3.2+1.1*j,4.1+1.1*j,B-.96,B-.9,'zinc','PostDoor',**N) for i in range(5) for j in range(3)]; P(b,0,B-1.6,'F',parkbench); P(b,-w/2+3,B-3,'F',plant,6); P(b,w/2-.2,10,'L',art,5,3.4)

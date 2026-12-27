@@ -62,7 +62,8 @@ for n,c in G:
         if (q['b'] in('Streets','DreamBay','DreamBayAirport','ThePier') or q['b'] in TOWNS) and q['n']==n: R.append((n,[round(v) for v in hi(q)],c,TOWNS.get(q['b'],0)))
 R.sort(key=lambda r:order[r[0]])
 ground=[(1,(-302,-106,113,304),'#a5d68b',0),(1,(106,310,113,296),'#b7dd96',0),(2,(952,1478,-624,452),'#5cbfdf',0),(2,(906,952,-624,452),'#f3e0b0',0)]
-for i,r in enumerate(REGIONS): ground.append((3+i,tuple(r.REGION['edge']),r.REGION['ground'],0))
+for i,r in enumerate(REGIONS):
+    ground.append((3+i,tuple(r.REGION['edge']),r.REGION['ground'],0)); ground+=[(3+i,tuple(q),'#5cbfdf',0) for q in getattr(r,'WATER',())]
 ground+=[(t or (2 if a[0]>=312 else 1),a,c,0) for n,a,c,t in R]
 for q in P:
     if q['n']=='PoolWater' and q['b'] not in('DreamTower','SplashBay','HappyPaws','SeaBreezeHotel') and max(q['s'])<140 and q['c'][2]>-600 and q['c'][2]<450 and q['c'][0]>-310: a=[round(v) for v in hi(q)]; ground.append((2 if a[0]>=312 else 1,a,'#6cc4e6',1))

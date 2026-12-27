@@ -234,13 +234,13 @@ def net(b):
                     b.box(-o,o,top+11.4,top+12.4,-o-.5,-o+.5,'whiteboard','NetRing',nc=1)
         with b.group('RoofPool'),b.at(0,top,0):
             b.room('Roof pool deck',-h+.2,h-.2,-h+.2,h-.2,'deck',holes=()); [b.rail('x',s*(h-.5),-h+.4,h-.4,3.8,0,top='steel') for s in(-1,1)]; [b.rail('z',s*(h-.5),-h+.4,h-.4,3.8,0,top='steel') for s in(-1,1)]
-            lifts(b,2,2,BANK,names,14,'wall',10.6); b.box(-10,10,9.6,10.6,13.4,23.2,'whiteboard','LiftRoof'); b.sign(0,8.9,13.6,1,.2,'',st='whiteboard') if False else None
+            lifts(b,2,2,BANK,names,14,'wall',10.6); b.box(-10,10,9.6,10.6,13.4,23.2,'whiteboard','LiftRoof')
             P(b,-15,-14,'F',groundpool_up); [P(b,x,-6,'B',lounger,'linen') for x in(3,8)]; P(b,5.5,-10,'F',sunset,'aqua'); P(b,16,-16,'L',juicebar,10,4); P(b,20,4,'L',hottub_up); P(b,-20,16,'F',bush,1.4); npc(b,12,6,'F','Malik','Pool guard',['No running! It is a long way down.','The water is warm. Jump in!'],'#ee8a3c'); P(b,-22,6,'R',lsofa,11,8,'cream','teal')
 def hottub_up(b): from_=0; __import__('bayprops'); tubround(b)
 def tubround(b):
     """a round whirlpool that stands on the deck"""
     b.cyl(0,1.2,0,11,2.4,'walnut',name='TubWall'); b.cyl(0,2.45,0,11.4,.3,'marble',name='TubRim',nc=1); b.cyl(0,2.5,0,9,.34,'pool_tile',name='TubRing',nc=1)
-    b.cyl(0,2.72,0,8.8,.12,'water',name='HotTubWater',nc=1,use='hottub') if False else b.cyl(0,2.7,0,8.8,.1,'water',name='TubWater',nc=1)
+    b.cyl(0,2.7,0,8.8,.1,'water',name='TubWater',nc=1)
     for i in range(6): a=i*math.pi/3; b.seat(3.4*math.cos(a)-.8,3.4*math.cos(a)+.8,1.6,2.2,3.4*math.sin(a)-.8,3.4*math.sin(a)+.8,'pool_tile','TubSeat')
 def groundpool_up(b):
     """a pool with a raised wall and steps, real water inside"""
@@ -279,7 +279,6 @@ def blocks(b):
             if i<4: 
                 nx,nz,mx,mz=B[i+1][:4]; free=[(a,c) for a in(-1,1) for c in(-1,1) if abs(x+a*(hx-3)-nx)>mx+1.5 or abs(z+c*(hz-3)-nz)>mz+1.5]
                 for a,c in free: P(b,x+a*(hx-3.2),z+c*(hz-3.2),'F',tree,9,.5,y=y)
-        parapet(b,24,23,y,'whiteboard') if False else None
         with b.at(B[-1][0],0,B[-1][1]): parapet(b,24,23,y,'whiteboard',2.4); spire(b,y,34,1.4)
         with b.group('PlayLoft'),b.at(ox,Y,oz):
             b.room('Play loft',-27.7,27.7,-21.7,21.7,'rubber_blue'); lifts(b,2,2,BANK,names,10,'wall',x0=8); b.sign(8,11.3,9.65,15,1.4,'PLAY LOFT',st='orange',color='#ffffff',d=.08)
@@ -302,9 +301,9 @@ def wavehouse(b):
         with b.group('RoofGarden'),b.at(0,14*(F+1),0): parapet(b,34.4,20.4,0,'whiteboard',2.4); [P(b,x,z,'F',tree,h,.7) for x,z,h in((-24,8,12),(20,-6,13),(8,10,11))]; b.box(-10,10,-.1,9,-7,7,'whiteboard','RoofHouse')
         with b.group('ShowFlat'),b.at(0,14*11,0):
             b.room('Show flat',-33.7,33.7,-19.7,19.7,'oak'); lifts(b,2,2,BANK,names,9.6,'wall'); b.sign(0,11.3,9.25,15,1.4,'SHOW FLAT',st='dark',color='#ffffff',d=.08)
-            b.wall('z',12,-19.5,8,[(-2,4.4,8.5,'door',dict(st='oakw'))]); b.wall('x',8,12.3,33.5,[(24,4.4,8.5,'door',dict(st='oakw'))]); b.wall('z',9.6,8.3,19.5) if False else None
+            b.wall('z',12,-19.5,8,[(-2,4.4,8.5,'door',dict(st='oakw'))]); b.wall('x',8,12.3,33.5,[(24,4.4,8.5,'door',dict(st='oakw'))])
             P(b,-32.6,-4,'R',kitchen,13,'mint','marble','oakw'); P(b,-23.5,-4,'R',island,7,3,'marble','oakw','aqua'); P(b,-8,-13,'F',dining,3,'aqua','oakw','black'); P(b,-6,3,'F',lsofa,11,8,'cream','aqua'); P(b,-6,-3,'F',coffee); P(b,-22,18.6,'F',books,8,8,'oakw')
-            P(b,32,-8,'L',bed,6.4,'sand','aqua'); P(b,32.4,-14,'L',night,'oakw'); P(b,32.4,-2,'L',night,'oakw'); P(b,14,5.9,'R',wardrobe,4,'oakw') if False else None; P(b,20,-18,'B',armchair,'aqua'); P(b,29,17.6,'F',vanity,6,2,'oakw'); P(b,32.6,12,'L',toilet); P(b,18,16.2,'F',tub)
+            P(b,32,-8,'L',bed,6.4,'sand','aqua'); P(b,32.4,-14,'L',night,'oakw'); P(b,32.4,-2,'L',night,'oakw'); P(b,20,-18,'B',armchair,'aqua'); P(b,29,17.6,'F',vanity,6,2,'oakw'); P(b,32.6,12,'L',toilet); P(b,18,16.2,'F',tub)
             for x,z in((-26,-12),(-14,-6),(0,-12),(4,4),(-24,8),(22,-10),(26,2),(22,14)): b.downlight(x,z)
             npc(b,-14,-16,'F','Mona','Neighbour',['This could be your kitchen!','I hear the sea at night. No, wait, that is the traffic.'],'#59c3cf')
 # ---------------------------------------------------------------- 10 Sail Tower

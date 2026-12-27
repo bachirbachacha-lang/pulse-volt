@@ -84,12 +84,12 @@ def campfire(b,seats=6,r=6.5):
         [b.rod((1.5*math.cos(a),.3,1.5*math.sin(a)),(-.2*math.cos(a),1.5,-.2*math.sin(a)),.5,'trunk','FireLog',nc=1) for a in(0,1.26,2.5,3.8,5.0)]; b.box(-.9,.9,.4,2.6,-.9,.9,'neon_amber','Flame',nc=1,tr=.6,use='fire',light=[34,1.4])
         for i in range(seats):
             with b.at(0,0,0,turn=360*i/seats): b.cyl(0,.7,-r,1.4,4.2,'trunk','x','LogSeat'); b.seat(-1.5,1.5,1.35,1.5,-r-.5,-r+.5,'oakw')
-def container(b,c='#b5523b',L=20,open_=False):
+def container(b,c='#b5523b',L=20,open_=False,ribs=7):
     """a steel sea box, 8 wide and 8.5 high"""
     k=dict(hx=c); w,h=8,8.5
     if not open_: b.box(-w/2,w/2,0,h,-L/2,L/2,'zinc','Container',mat='CorrodedMetal' if False else 'Metal',**k)
     else: b.box(-w/2,w/2,0,.4,-L/2,L/2,'oakw','ContainerFloor'); b.box(-w/2,w/2,h-.3,h,-L/2,L/2,'zinc','ContainerRoof',**k); [b.box(*sorted((s*w/2,s*(w/2-.25))),.4,h-.3,-L/2,L/2,'zinc','ContainerSide',**k) for s in(-1,1)]; b.box(-w/2,w/2,.4,h-.3,L/2-.25,L/2,'zinc','ContainerSide',**k)
-    d=dict(hx=tint(c,.72)); [b.box(s*(w/2)-.25,s*(w/2)+.25,-.02,h+.02,t*(L/2)-.25,t*(L/2)+.25,'zinc','ContainerPost',**d,**N) for s in(-1,1) for t in(-1,1)]; [b.box(s*(w/2+.03)-.06,s*(w/2+.03)+.06,.6,h-.6,-L/2+L*(i+.5)/7-.5,-L/2+L*(i+.5)/7+.5,'zinc','ContainerRib',**d,**N) for s in(-1,1) for i in range(7)]
+    d=dict(hx=tint(c,.72)); [b.box(s*(w/2)-.25,s*(w/2)+.25,-.02,h+.02,t*(L/2)-.25,t*(L/2)+.25,'zinc','ContainerPost',**d,**N) for s in(-1,1) for t in(-1,1)]; [b.box(s*(w/2+.03)-.06,s*(w/2+.03)+.06,.6,h-.6,-L/2+L*(i+.5)/ribs-.5,-L/2+L*(i+.5)/ribs+.5,'zinc','ContainerRib',**d,**N) for s in(-1,1) for i in range(ribs)]
     if not open_: [b.rod((x,.5,-L/2-.12),(x,h-.5,-L/2-.12),.14,'steel','DoorBar',**N) for x in(-2.6,-1,1,2.6)]
 def polyroad(b,P,w,st='asphalt',name='Road',y=-.6,thick=.8,step=10,loop=False,kerb=None,line=None,over=.55):
     """a road along a soft line: flat plates that overlap a little on the outside of a bend. Returns the line"""

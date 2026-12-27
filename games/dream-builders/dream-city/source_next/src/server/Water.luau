@@ -47,11 +47,26 @@ local function fill(low: Vector3, high: Vector3, level: number)
 	Workspace.Terrain:WriteVoxelChannels(Region3.new(low, high), GRID, { SolidMaterial = solid, SolidOccupancy = amount, LiquidOccupancy = liquid } :: any)
 end
 
+type Pool = { low: Vector3, high: Vector3, level: number }
+local pools: { Pool } = {}
+
+-- the big land is written a square at a time, also over the pools that stand on it: their water comes back right after that
+function Water.again(x0: number, z0: number, size: number)
+	for _, pool in pools do
+		local low = Vector3.new(math.max(pool.low.X, x0), pool.low.Y, math.max(pool.low.Z, z0))
+		local high = Vector3.new(math.min(pool.high.X, x0 + size), pool.high.Y, math.min(pool.high.Z, z0 + size))
+		if high.X > low.X and high.Z > low.Z then
+			fill(low, high, pool.level)
+		end
+	end
+end
+
 Kit.uses.water = {
 	start = function(part)
 		local low, high = Water.cubes(corners(part))
 		if high.X > low.X and high.Y > low.Y and high.Z > low.Z then
 			local pieces, level = 0, part:GetAttribute("Level") or high.Y
+			table.insert(pools, { low = low, high = high, level = level })
 			for x = low.X, high.X - 1, PIECE do
 				for z = low.Z, high.Z - 1, PIECE do
 					fill(Vector3.new(x, low.Y, z), Vector3.new(math.min(x + PIECE, high.X), high.Y, math.min(z + PIECE, high.Z)), level)

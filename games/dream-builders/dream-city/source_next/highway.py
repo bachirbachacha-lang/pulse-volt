@@ -3,7 +3,7 @@ from common import *
 import world as W_, numpy as np, json, math, random
 from kit import yaw, tint, unit
 from roadside import roadsign
-LABEL={'SkylineCity':'Skyline City','OldTown':'Old Town Market','DreamPort':'Dream Port','Speedway':'Speedway','Village':'Green Valley','Farm':'Sunny Farm','WonderPark':'Wonder Park','SkiBase':'Dream Peak','Observatory':'Star Hill','LakeCamp':'Blue Lake','CanyonView':'Red Canyon','Vineyard':'Grape Hill','city':'Dream City'}
+LABEL={'SkylineCity':'Skyline City','OldTown':'Amber Souq','DreamPort':'Dream Port','Speedway':'Speedway','Village':'Green Valley','Farm':'Sunny Farm','WonderPark':'Wonder Park','SkiBase':'Dream Peak','Observatory':'Star Hill','LakeCamp':'Blue Lake','CanyonView':'Red Canyon','Vineyard':'Grape Hill','city':'Dream City'}
 def turn_to(dx,dz): return math.degrees(math.atan2(-dx,-dz))          # the front of a thing looks this way
 def km(d): return '%.1f km'%max(.1,d/1800)
 class Way:
