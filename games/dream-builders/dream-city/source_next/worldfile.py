@@ -27,5 +27,24 @@ def ways():
         v=[f(a) for p in r['P'] for a in p]
         for i in range(0,len(v),24): t+='\t\t\t\t'+', '.join(v[i:i+24])+',\n'
         t+='\t\t\t},\n\t\t},\n'
-    t+='\t} :: { Road },\n}\n'; open('src/shared/Highways.luau','w').write(t); print('roads',len(d['roads']),'points',sum(len(r['P']) for r in d['roads']),len(t),'letters')
-if __name__=='__main__': main(); ways()
+    import glob; TW=[json.load(open(q)) for q in sorted(glob.glob('out/towns/*.json'))]
+    t+='\t} :: { Road },\n\t-- grass between the streets of the towns: x0, x1, z0, z1 and the height of the floor of the town\n\tgreens = {\n'
+    for w_ in TW:
+        for g in w_['green']: t+='\t\t{ %s, %s, %s, %s, %s },\n'%(*map(f,g),f(w_['y']))
+    t+='\t} :: { { number } },\n\t-- basins and pits in the towns: x0, x1, z0, z1, the height of the ground in it and what the ground is made of\n\tholes = {\n'
+    for w_ in TW:
+        for g in w_.get('holes',[]): t+='\t\t{ %s },\n'%', '.join(map(f,g))
+    t+='\t} :: { { number } },\n}\n'; open('src/shared/Highways.luau','w').write(t); print('roads',len(d['roads']),'points',sum(len(r['P']) for r in d['roads']),len(t),'letters')
+def planted():
+    """the trees of the towns: src/shared/Planted.luau"""
+    import glob; names=[]; L=[]; f=lambda v:('%.2f'%v).rstrip('0').rstrip('.') if '.' in '%.2f'%v else '%.2f'%v
+    for q in sorted(glob.glob('out/towns/*.json')):
+        d=json.load(open(q))
+        for k,x,z,turn,y in d['wild']:
+            if k not in names: names.append(k)
+            L.append((names.index(k)+1,x,z,turn,d['y']+(-.32 if y is None else y)))
+    t='--!strict\n-- DREAM WORLD: the trees, palms and flowers of the towns: which one (a number of names), x, z, turn, height. Made by worldfile.py, not by hand.\nreturn {\n\tnames = { %s },\n\tlist = {\n'%', '.join('"%s"'%n for n in names)
+    v=[f(a) for q in L for a in q]
+    for i in range(0,len(v),25): t+='\t\t'+', '.join(v[i:i+25])+',\n'
+    t+='\t} :: { number },\n}\n'; open('src/shared/Planted.luau','w').write(t); print('planted in the towns',len(L),len(t),'letters'); assert len(t)<199000
+if __name__=='__main__': main(); ways(); planted()

@@ -52,10 +52,12 @@ end
 
 -- the roads and the flat places are exact. They are kept by squares of 128 studs, so only the ones that are close count
 local SQUARE = 128
+local LAWN = 0.32 -- the grass of a town lies this much under its floor
 local DEEP = 0.9 -- the ground of a town lies this much under its floors
 local BESIDE, SOFT = 8, 40 -- next to a road the ground is flat for 8 studs and then goes over into the land for 40
 local ways: { [number]: { { number } } } = {}
 local pads: { [number]: { Highways.Pad } } = {}
+local greens: { [number]: { { number } } } = {} -- grass and basins in the towns, by square
 local function squares(x0: number, x1: number, z0: number, z1: number, add: (key: number) -> ())
 	for i = (x0 - X0) // SQUARE, (x1 - X0) // SQUARE do
 		for j = (z0 - Z0) // SQUARE, (z1 - Z0) // SQUARE do
@@ -64,6 +66,14 @@ local function squares(x0: number, x1: number, z0: number, z1: number, add: (key
 	end
 end
 local function plan()
+	for _, list in { Highways.greens, Highways.holes } do
+		for _, one in list do
+			squares(one[1], one[2], one[3], one[4], function(key)
+				greens[key] = greens[key] or {}
+				table.insert(greens[key], one)
+			end)
+		end
+	end
 	for _, pad in Highways.pads do
 		squares(pad.x0 - SOFT, pad.x1 + SOFT, pad.z0 - SOFT, pad.z1 + SOFT, function(key)
 			pads[key] = pads[key] or {}
@@ -209,6 +219,20 @@ local function level(x: number, z: number, h: number, kind: number): (number, nu
 			local dx, dz = math.max(pad.x0 - x, 0, x - pad.x1), math.max(pad.z0 - z, 0, z - pad.z1)
 			local d = math.sqrt(dx * dx + dz * dz)
 			if d <= 4 then
+				local special: { number }? = nil
+				if greens[key] then
+					for _, one in greens[key] do
+						if x > one[1] and x < one[2] and z > one[3] and z < one[4] then
+							special = one -- a basin comes after the grass around it
+						end
+					end
+				end
+				if special then
+					if special[6] then
+						return special[5], special[6]
+					end
+					return special[5] - LAWN, 3
+				end
 				return pad.y - DEEP, kind
 			elseif d < SOFT then
 				local t = (d - 4) / (SOFT - 4)

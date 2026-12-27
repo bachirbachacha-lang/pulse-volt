@@ -5,9 +5,9 @@ local Routes = require(script.Parent.Routes)
 local Roads = {}
 
 export type Piece = { from: number, long: number, x: number, z: number, ux: number, uz: number, vx: number, vz: number, radius: number }
-export type Route = { name: string, length: number, pieces: { Piece }, stops: { { number } } }
+export type Route = { name: string, y: number, cars: number, length: number, pieces: { Piece }, stops: { { number } } }
 
-Roads.LEVEL = -0.6 -- the top of the asphalt
+local TOP = -0.6 -- the asphalt lies this much under the floor of its town
 
 local routes: { Route } = {}
 Roads.routes = routes
@@ -38,7 +38,7 @@ for _, plan in Routes do
 		at += r * math.pi / 2
 		lx, lz = here[1] + vx * r, here[2] + vz * r
 	end
-	table.insert(routes, { name = plan.name, length = at, pieces = pieces, stops = plan.stops })
+	table.insert(routes, { name = plan.name, y = plan.y + TOP, cars = plan.cars, length = at, pieces = pieces, stops = plan.stops })
 end
 
 -- which piece of the route is this, and how far into it
@@ -70,7 +70,7 @@ end
 function Roads.place(route: Route, s: number, axles: number): CFrame
 	local ax, az = Roads.at(route, s + axles / 2)
 	local bx, bz = Roads.at(route, s - axles / 2)
-	local middle = Vector3.new((ax + bx) / 2, Roads.LEVEL, (az + bz) / 2)
+	local middle = Vector3.new((ax + bx) / 2, route.y, (az + bz) / 2)
 	return CFrame.lookAlong(middle, Vector3.new(ax - bx, 0, az - bz))
 end
 

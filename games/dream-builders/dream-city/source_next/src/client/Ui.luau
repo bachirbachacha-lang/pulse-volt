@@ -7,7 +7,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local city = ReplicatedStorage:WaitForChild("DreamCity")
 local Config = require(city.Config)
+local Highways = require(city.Highways)
 local Places = require(city.Places)
+local World = require(city.World)
 local Quality = require(script.Parent.Quality)
 local Stories = require(city.Stories)
 local Remotes = city.Remotes
@@ -310,7 +312,8 @@ function windows.waiting(data)
 end
 
 -- The map -------------------------------------------------------------------------------------------
--- One page for every city. It opens on the page of the city where you are.
+-- One page for the whole world and one for every city. It opens on the page of the place where you are.
+local WORLD = 0
 local function cityAt(place: Vector3?): number
 	if place then
 		for i, one in Places.cities do
@@ -319,9 +322,136 @@ local function cityAt(place: Vector3?): number
 				return i
 			end
 		end
-		return if place.X > Places.cities[1].edge.x1 then 2 else 1
 	end
-	return 1
+	return WORLD
+end
+
+-- a red point that walks with you
+local function yourPoint(map: Frame, edge: { x0: number, x1: number, z0: number, z1: number })
+	local wide, tall = edge.z1 - edge.z0, edge.x1 - edge.x0
+	local you = make("Frame", { Name = "You", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), BackgroundColor3 = Color3.fromRGB(230, 57, 70), ZIndex = 9, Visible = false }, map)
+	make("UICorner", { CornerRadius = UDim.new(1, 0) }, you)
+	make("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 2 }, you)
+	task.spawn(function()
+		while map:IsDescendantOf(game) do
+			local here = rootPlace()
+			you.Visible = here ~= nil and here.X >= edge.x0 and here.X <= edge.x1 and here.Z >= edge.z0 - 40 and here.Z <= edge.z1 + 40
+			if here then
+				you.Position = UDim2.fromScale(math.clamp((here.Z - edge.z0) / wide, 0, 1), math.clamp((edge.x1 - here.X) / tall, 0, 1))
+			end
+			task.wait(0.2)
+		end
+	end)
+end
+
+-- the colours of the land on the big map, by the kind of ground (World.KIND)
+local LAND: { [number]: Color3 } = {
+	[0] = Color3.fromRGB(236, 212, 160),
+	[1] = Color3.fromRGB(222, 196, 146),
+	[2] = Color3.fromRGB(206, 184, 140),
+	[3] = Color3.fromRGB(158, 200, 120),
+	[4] = Color3.fromRGB(108, 164, 92),
+	[5] = Color3.fromRGB(160, 158, 156),
+	[6] = Color3.fromRGB(246, 249, 252),
+	[7] = Color3.fromRGB(210, 128, 86),
+	[8] = Color3.fromRGB(190, 176, 130),
+	[9] = Color3.fromRGB(196, 168, 110),
+	[10] = Color3.fromRGB(244, 226, 176),
+	[11] = Color3.fromRGB(110, 190, 220),
+	[12] = Color3.fromRGB(206, 206, 206),
+}
+local DEEP, SHALLOW = Color3.fromRGB(76, 158, 202), Color3.fromRGB(116, 196, 222)
+-- the whole world as a picture: small squares, and next to each other with the same colour they become one long piece
+local STEP = 128
+local function worldPicture(map: Frame)
+	local nx, nz = (World.X1 - World.X0) // STEP, (World.Z1 - World.Z0) // STEP
+	for i = 0, nx - 1 do
+		local x = World.X0 + (i + 0.5) * STEP
+		local from, last = 0, nil :: Color3?
+		for j = 0, nz do
+			local colour: Color3? = nil
+			if j < nz then
+				local h, kind = World.height(x, World.Z0 + (j + 0.5) * STEP)
+				if h < World.SEA then
+					colour = if h < World.SEA - 7 then DEEP else SHALLOW
+				else
+					-- higher land is a little lighter, in steps
+					colour = (LAND[kind] or LAND[3]):Lerp(Color3.new(1, 1, 1), math.clamp(h // 60 * 0.05, 0, 0.35))
+				end
+			end
+			if colour ~= last then
+				if last then
+					make("Frame", { Name = "Land", BackgroundColor3 = last, Position = UDim2.fromScale(from / nz, 1 - (i + 1) / nx), Size = UDim2.new((j - from) / nz, 1, 1 / nx, 1) }, map)
+				end
+				from, last = j, colour
+			end
+		end
+	end
+	-- the highways between the towns
+	local wide, tall = World.Z1 - World.Z0, World.X1 - World.X0
+	for _, road in Highways.roads do
+		local way = road.way
+		local i = 1
+		while i < #way - 2 do
+			local k = math.min(i + 15, #way - 2)
+			local ax, ay = (way[i + 2] - World.Z0) / wide, (World.X1 - way[i]) / tall
+			local bx, by = (way[k + 2] - World.Z0) / wide, (World.X1 - way[k]) / tall
+			local long = math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2)
+			make("Frame", {
+				Name = "Road",
+				BackgroundColor3 = Color3.fromRGB(92, 96, 108),
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale((ax + bx) / 2, (ay + by) / 2),
+				Size = UDim2.new(long, 2, 0, if road.wide > 40 then 4 else 2),
+				Rotation = math.deg(math.atan2(by - ay, bx - ax)),
+				ZIndex = 2,
+			}, map)
+			i = k
+		end
+	end
+end
+
+-- the page of the whole world: press a town to look at its own map
+local function worldPage(body: Frame, open: (which: number) -> ()): Frame
+	local page = make("Frame", { Name = "Page", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, body)
+	local holder = make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(0.7, -8, 1, 0) }, page)
+	local map = make("Frame", { Name = "World", BackgroundColor3 = DEEP, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ClipsDescendants = true }, holder)
+	local edge = { x0 = World.X0, x1 = World.X1, z0 = World.Z0, z1 = World.Z1 }
+	local wide, tall = edge.z1 - edge.z0, edge.x1 - edge.x0
+	make("UIAspectRatioConstraint", { AspectRatio = wide / tall }, map)
+	Ui.round(map, 10)
+	worldPicture(map)
+	local frame = list(page, 1, 44, UDim2.new(0.7, 8, 0, 46), UDim2.new(0.3, -8, 1, -46))
+	for i, one in Places.cities do
+		local e = one.edge
+		local spot = make("TextButton", {
+			BackgroundColor3 = Color3.fromHex(one.colour),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(((e.z0 + e.z1) / 2 - edge.z0) / wide, (edge.x1 - (e.x0 + e.x1) / 2) / tall),
+			Size = UDim2.fromScale((e.z1 - e.z0) / wide, (e.x1 - e.x0) / tall),
+			Text = "",
+			ZIndex = 4,
+		}, map)
+		make("UISizeConstraint", { MinSize = Vector2.new(24, 18) }, spot)
+		make("UICorner", { CornerRadius = UDim.new(0.18, 0) }, spot)
+		make("UIStroke", { Color = Color3.fromRGB(26, 32, 48), Thickness = 1.5 }, spot)
+		words(spot, tostring(i), UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.8), 17, { Font = BOLD, TextColor3 = Color3.fromRGB(26, 32, 48), ZIndex = 5 })
+		spot.Activated:Connect(function()
+			open(i)
+		end)
+		local button = Ui.button(frame, one.name, UDim2.new(), UDim2.new(), function()
+			open(i)
+		end, { LayoutOrder = i })
+		local name = button:FindFirstChildOfClass("TextLabel")
+		if name then
+			name.Position, name.Size = UDim2.new(0, 42, 0.12, 0), UDim2.new(1, -50, 0.76, 0)
+		end
+		local badge = make("Frame", { Name = "Number", BackgroundColor3 = Color3.fromHex(one.colour), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 7, 0.5, 0), Size = UDim2.fromOffset(30, 26) }, button)
+		Ui.round(badge, 6)
+		words(badge, tostring(i), UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.8), 15, { Font = BOLD, TextColor3 = Color3.fromRGB(26, 32, 48) })
+	end
+	yourPoint(map, edge)
+	return page
 end
 
 -- draws the page of one city. The map lies on its side, so it fits a wide screen: x goes up, z goes to the right.
@@ -330,7 +460,7 @@ local function mapPage(body: Frame, which: number, go: (i: number) -> ()): Frame
 	local edge = Places.cities[which].edge
 	local wide, tall = edge.z1 - edge.z0, edge.x1 - edge.x0
 	local holder = make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(0.7, -8, 1, 0) }, page)
-	local map = make("Frame", { BackgroundColor3 = Color3.fromRGB(196, 214, 170), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ClipsDescendants = true }, holder)
+	local map = make("Frame", { Name = "City", BackgroundColor3 = Color3.fromRGB(196, 214, 170), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ClipsDescendants = true }, holder)
 	make("UIAspectRatioConstraint", { AspectRatio = wide / tall }, map)
 	Ui.round(map, 10)
 	local function area(x0: number, x1: number, z0: number, z1: number): (UDim2, UDim2)
@@ -394,19 +524,7 @@ local function mapPage(body: Frame, which: number, go: (i: number) -> ()): Frame
 			words(badge, number, UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.8), 15, { Font = BOLD, TextColor3 = dark })
 		end
 	end
-	local you = make("Frame", { Name = "You", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), BackgroundColor3 = Color3.fromRGB(230, 57, 70), ZIndex = 6, Visible = false }, map)
-	make("UICorner", { CornerRadius = UDim.new(1, 0) }, you)
-	make("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 2 }, you)
-	task.spawn(function()
-		while map:IsDescendantOf(game) do
-			local here = rootPlace()
-			you.Visible = here ~= nil and cityAt(here) == which
-			if here then
-				you.Position = UDim2.fromScale(math.clamp((here.Z - edge.z0) / wide, 0, 1), math.clamp((edge.x1 - here.X) / tall, 0, 1))
-			end
-			task.wait(0.2)
-		end
-	end)
+	yourPoint(map, edge)
 	return page
 end
 
@@ -416,24 +534,30 @@ function windows.map(data)
 		Remotes.Answer:FireServer(data.token, i)
 		Ui.close()
 	end
-	local tabs: { TextButton } = {}
 	local page: Frame?
+	local whole: TextButton, here: TextButton
 	local function turnTo(which: number)
 		if page then
 			page:Destroy()
 		end
-		for i, tab in tabs do
-			tab.BackgroundColor3 = if i == which then Color3.fromRGB(74, 96, 150) else LOOK.soft
+		-- the two buttons above the list: the whole world, and the place you are looking at
+		here.Visible = which ~= WORLD
+		whole.BackgroundColor3 = if which == WORLD then Color3.fromRGB(74, 96, 150) else LOOK.soft
+		here.BackgroundColor3 = Color3.fromRGB(74, 96, 150)
+		if which == WORLD then
+			page = worldPage(window.body, turnTo)
+		else
+			local label = here:FindFirstChildOfClass("TextLabel")
+			if label then
+				label.Text = Places.cities[which].name
+			end
+			page = mapPage(window.body, which, go)
 		end
-		page = mapPage(window.body, which, go)
 	end
-	for i, one in Places.cities do
-		-- the buttons for the cities stand above the list, so the map can use the whole height
-		local share = 0.3 / #Places.cities
-		tabs[i] = Ui.button(window.body, one.name, UDim2.new(0.7 + (i - 1) * share, 8, 0, 0), UDim2.new(share, -13, 0, 38), function()
-			turnTo(i)
-		end, { Name = "City" .. i, ZIndex = 5 })
-	end
+	whole = Ui.button(window.body, "Whole world", UDim2.new(0.7, 8, 0, 0), UDim2.new(0.15, -13, 0, 38), function()
+		turnTo(WORLD)
+	end, { Name = "Whole", ZIndex = 5 })
+	here = Ui.button(window.body, "Here", UDim2.new(0.85, 8, 0, 0), UDim2.new(0.15, -13, 0, 38), function() end, { Name = "Here", ZIndex = 5 })
 	turnTo(cityAt(rootPlace()))
 end
 

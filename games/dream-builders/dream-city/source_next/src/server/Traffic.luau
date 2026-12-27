@@ -12,10 +12,9 @@ local Roads = require(city.Roads)
 local Traffic = {}
 
 type Auto = { route: Roads.Route, motion: Roads.Motion, long: number, state: Instance, waited: number, passing: BasePart? }
-type Thing = { x: number, z: number, what: BasePart, wide: number, empty: boolean }
+type Thing = { x: number, y: number, z: number, what: BasePart, wide: number, empty: boolean }
 
--- how many cars on every route, and which kinds
-local HOW_MANY: { [string]: number } = { Tower = 2, ["Old Town"] = 3, ["Palm Lane"] = 2, ["Sky Needle"] = 2, Mall = 3, Stadium = 2, ["Big Loop"] = 8 }
+-- which kinds of cars there are
 local KINDS = { "Saloon", "Taxi", "Small", "Family", "Van", "Saloon", "Pickup", "Small", "Taxi", "Family" }
 local LONG: { [string]: number } = { Saloon = 17, Taxi = 17, Small = 13.8, Family = 16.8, Van = 20, Pickup = 18.6 }
 local COLOURS = { "f2f2f0", "20242b", "8f969e", "a3262c", "2b4a7d", "c9ccd0", "5f6b58", "d9cdb6", "b9612f", "f2f2f0", "3d4a55" }
@@ -36,9 +35,7 @@ local function things(): { Thing }
 	local function person(root: Instance?)
 		if root and root:IsA("BasePart") then
 			local p = root.Position
-			if p.Y > -4 and p.Y < 9 then
-				table.insert(list, { x = p.X, z = p.Z, what = root, wide = SIDE, empty = false })
-			end
+			table.insert(list, { x = p.X, y = p.Y, z = p.Z, what = root, wide = SIDE, empty = false })
 		end
 	end
 	for _, player in Players:GetPlayers() do
@@ -49,13 +46,13 @@ local function things(): { Thing }
 		person(root)
 	end
 	for _, chassis in CollectionService:GetTagged("DreamCar") do
-		if chassis:IsA("BasePart") and chassis.Position.Y < 8 and chassis:IsDescendantOf(workspace) then
+		if chassis:IsA("BasePart") and chassis:IsDescendantOf(workspace) then
 			local seat = if chassis.Parent then chassis.Parent:FindFirstChild("DriverSeat") else nil
 			local empty = not (seat and seat:IsA("VehicleSeat") and seat.Occupant)
 			local half = chassis.Size / 2
 			for _, corner in { { 1, 1 }, { 1, 0 }, { 1, -1 }, { 0, 1 }, { 0, -1 }, { -1, 1 }, { -1, 0 }, { -1, -1 } } do
 				local p = chassis.CFrame:PointToWorldSpace(Vector3.new(half.X * corner[1], 0, half.Z * corner[2]))
-				table.insert(list, { x = p.X, z = p.Z, what = chassis, wide = 3.9, empty = empty })
+				table.insert(list, { x = p.X, y = p.Y, z = p.Z, what = chassis, wide = 3.9, empty = empty })
 			end
 		end
 	end
@@ -68,7 +65,7 @@ local function ahead(auto: Auto, s: number, list: { Thing }): (number, Thing?)
 	local fx, fz = Roads.at(route, s + auto.long / 2)
 	local near: { Thing } = {}
 	for _, thing in list do
-		if math.abs(thing.x - fx) < SEE and math.abs(thing.z - fz) < SEE and thing.what ~= auto.passing then
+		if math.abs(thing.x - fx) < SEE and math.abs(thing.z - fz) < SEE and math.abs(thing.y - route.y - 3) < 6.5 and thing.what ~= auto.passing then
 			table.insert(near, thing)
 		end
 	end
@@ -185,7 +182,7 @@ function Traffic.start()
 	folder.Name = "TrafficNow"
 	local n, now = 0, Clock.elapsed()
 	for r, route in Roads.routes do
-		local count = HOW_MANY[route.name] or 0
+		local count = route.cars
 		local line: { Auto } = {}
 		for i = 1, count do
 			n += 1

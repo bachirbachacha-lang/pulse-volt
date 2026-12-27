@@ -14,14 +14,20 @@ PL=[ # file, name on the map, x, z, way the front looks
  ('needle','Sky Needle',560,-25,'F'),('showroom','Dream Drive',706,-25,'F'),('beachhouse','Blue Beach House',790,-420,'L'),('beachhouse2','Yellow Beach House',790,-500,'L'),('bayvilla','Bay Villa',552,120,'B'),('baycourt','Bay Courtyard',632,120,'B'),('bayfamily','Bay Family House',713,120,'B'),
  # the big world around them
  ('highway','Highways',0,0,'F'),('horizon','Horizon',0,0,'F')]
-OUTSIDE=('Streets','DreamBay','Highways','Horizon')                       # ground and street things, not buildings
-NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides','Highways','Horizon')   # nothing you travel to
-UP={'island':-4,'camp':-.3}                                     # stands at sea level
+# the towns of the big world. Every module has its list of sets (SETS: file, name, x, z, way, height of the floor) and says what its region is called (REGION)
+import importlib
+REGIONS=[importlib.import_module(m) for m in ('skycity',)]
+BIGWORLD=[q for m in REGIONS for q in m.SETS]
+PL+=[q[:5] for q in BIGWORLD]
+STREETS=[m.SETS[0][1].replace(' ','') for m in REGIONS]                    # the first set of every town is its ground
+OUTSIDE=('Streets','DreamBay','Highways','Horizon',*STREETS)                       # ground and street things, not buildings
+NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides','Highways','Horizon',*STREETS)   # nothing you travel to
+UP={'island':-4,'camp':-.3,**{q[0]:q[5] for q in BIGWORLD}}                                     # stands at sea level
 SKIP=('TestGround',)
-WET=('Road','Pavement','CarPark','Forecourt','ParkPath','FairPath','OldTownPaving','TownSquare','Promenade','PierSquare','CitySquare','Court','PlayGround','BandstandSquare','BeachPath','Driveway','Terrace','Plaza','StadiumGround','MallSquare','AirportSquare','NeedleGround','Apron','Runway','Taxiway','Track','KartPaddock','PierDeck','ParkFloor','Foundation')
-def ground(p):
+WET=('Road','Pavement','CarPark','Forecourt','ParkPath','FairPath','OldTownPaving','TownSquare','Promenade','PierSquare','CitySquare','Court','PlayGround','BandstandSquare','BeachPath','Driveway','Terrace','Plaza','StadiumGround','MallSquare','AirportSquare','NeedleGround','Apron','Runway','Taxiway','Track','KartPaddock','PierDeck','ParkFloor','Foundation','ParkPath2','QuayFloor','SoukStreet')
+def ground(p,base=0):
     """what the scripts must know about the ground: the pieces that get real ground on top, and the ones that get wet in the rain"""
-    top=p['c'][1]+p['s'][1]/2; w='lawn' if land.is_lawn(p) else 'desert' if p['n']=='Sand' and p['s'][0]*p['s'][2]>4000 else 'beach' if p['n'] in('BeachSand','BeachSlope') else None
+    top=p['c'][1]+p['s'][1]/2-base; w='lawn' if land.is_lawn(p) else 'desert' if p['n']=='Sand' and p['s'][0]*p['s'][2]>4000 else 'beach' if p['n'] in('BeachSand','BeachSlope') else None
     if w and 'tag' not in p and 'use' not in p: p['tag']='DreamGround'; p['ua']=dict(p.get('ua') or {},Ground=w)
     if p['n'] in WET and p['sh']=='Block' and p['s'][0]*p['s'][2]>30 and top<3 and p['s'][1]<6 and p['R'][1][1]>.99: p['wet']=1
 def main():
@@ -33,7 +39,7 @@ def main():
             if p['n'] in SKIP: continue
             q=dict(p); q['c']=[round(a+b,4) for a,b in zip(mv(Q,p['c']),t)]; q['R']=[[round(v,6)+0.0 for v in r] for r in mm(Q,p['R'])]; q['path']=g+('/'+p['path'] if p['path'] else ''); q['b']=g
             if 'room' in q: q['room']+=sw; k=max(k,q['room'])
-            ground(q); P.append(q)
+            ground(q,UP.get(f,0)); P.append(q)
         sw=max(sw,k)
         for r in d['rooms']:
             a=mv(Q,[r['x'][0],0,r['z'][0]]); c=mv(Q,[r['x'][1],0,r['z'][1]]); R.append(dict(r,n=g+'/'+r['n'],y=r['y']+t[1],x=sorted((a[0]+x,c[0]+x)),z=sorted((a[2]+z,c[2]+z))))

@@ -4,6 +4,7 @@
 -- DREAM WORLD: what grows where on the open land. Every device works out the same trees, rocks, flowers and crops from the same
 -- numbers, so nothing has to be saved in the file or sent by the server. The shapes themselves are in the folder WildThings.
 local Highways = require(script.Parent.Highways)
+local Planted = require(script.Parent.Planted)
 local World = require(script.Parent.World)
 
 local Growth = {}
@@ -85,7 +86,7 @@ local BIG = { Pine = true, SnowPine = true, Oak = true, Birch = true, Acacia = t
 -- the two cities and the camp keep their own plants
 local KEEP = { { -316, 324, -604, 316 }, { 320, 918, -612, 452 }, { -585, -350, -235, -10 } }
 
--- the posts with reflectors along the roads, by cell
+-- the posts with reflectors along the roads and the trees of the towns, by cell
 local posts: { [number]: { Thing } }? = nil
 local function key(i: number, j: number): number
 	return i * 4096 + j
@@ -117,6 +118,14 @@ local function roads(): { [number]: { Thing } }
 				table.insert(found[k], { name = "RoadPost", x = x, y = way[i + 1] - 0.7, z = z, turn = math.atan2(-dx * side, -dz * side), lean = 0, side = 0, far = false })
 			end
 		end
+	end
+	-- the trees of the towns
+	local list = Planted.list
+	for i = 1, #list - 4, 5 do
+		local name, x, z = Planted.names[list[i]], list[i + 1], list[i + 2]
+		local k = key((x - World.X0) // CELL, (z - World.Z0) // CELL)
+		found[k] = found[k] or {}
+		table.insert(found[k], { name = name, x = x, y = list[i + 4], z = z, turn = list[i + 3], lean = 0, side = 0, far = BIG[(name:gsub("%d+$", ""))] == true })
 	end
 	return found
 end

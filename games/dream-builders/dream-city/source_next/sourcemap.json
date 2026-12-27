@@ -102,6 +102,13 @@
        ]
       },
       {
+       "name": "Planted",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/shared/Planted.luau"
+       ]
+      },
+      {
        "name": "PoolSim",
        "className": "ModuleScript",
        "filePaths": [
