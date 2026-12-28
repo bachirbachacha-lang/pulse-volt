@@ -141,10 +141,10 @@ local function screen(me)
 	return W.nodeOf[Ui(me).screen]
 end
 -- presses the button with these words
-local function pick(me, words)
+local function pick(me, words, inList)
 	local last = nil
 	for _, b in w:findAll(me, screen(me), function(n)
-		return n.class == "TextButton"
+		return n.class == "TextButton" and (not inList or n.parent.class == "ScrollingFrame")
 	end) do
 		for _, l in b.children do
 			if l.class == "TextLabel" and get(me, l, "Text") == words then

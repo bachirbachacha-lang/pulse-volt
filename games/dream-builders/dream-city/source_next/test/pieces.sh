@@ -15,4 +15,4 @@ job(){
 export -f job
 python3 test/pieces.py | sed 's/ *$//' > out/pieces.txt; [ -n "$ONLY" ] && { grep -E "$ONLY" out/pieces.txt > out/pieces2.txt; mv out/pieces2.txt out/pieces.txt; }
 sha256sum ../DreamBuilders_TEST_City.rbxl >> out/pieces.log; echo "$(wc -l < out/pieces.txt) tests" >> out/pieces.log
-xargs -P${JOBS:-4} -L1 bash -c 'job $0 $1 $2 $3' < out/pieces.txt; echo "all done $(date +%H:%M:%S)" >> out/pieces.log
+python3 test/order.py; xargs -P${JOBS:-4} -L1 bash -c 'job $0 $1 $2 $3' < out/pieces.txt; echo "all done $(date +%H:%M:%S)" >> out/pieces.log

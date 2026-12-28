@@ -233,6 +233,12 @@ local function level(x: number, z: number, h: number, kind: number): (number, nu
 			local d = math.sqrt(dx * dx + dz * dz)
 			if d <= 4 then
 				local special = basin(key, x, z)
+				if not special then
+					-- at the edge of the flat place: where a harbour goes on into the sea there is no wall of sand
+					local nx, nz = math.clamp(x, pad.x0 + 1, pad.x1 - 1), math.clamp(z, pad.z0 + 1, pad.z1 - 1)
+					local by = basin((nx - X0) // SQUARE * 64 + (nz - Z0) // SQUARE, nx, nz)
+					special = if by and by[6] == 11 then by else nil
+				end
 				if special then
 					if special[6] then
 						return special[5], special[6]
