@@ -164,12 +164,12 @@ def rowhouse(b,w,d,n,wall='brick',trim='stone',k=0,shop=None,name='SHOP',c='teal
                 pw=(1.5,2.3,1.,1.9)[k%4]
                 for i in range(cols+1): a=x0+u*i; q=(max(x0,a-pw/2-(pw/2 if i in(0,cols) else 0)),min(x1,a+pw/2+(pw/2 if i in(0,cols) else 0))); b.box(q[0],q[1],13.9,H,*sorted((z+s*.62,z-s*.2)),wall,'Pier')
                 for f in range(n+1):
-                    y=13.9+F*f; lo,hi=(y-.05,y+(2.6 if k%4!=2 else 1.3)) if f<n else (H-1.6,H); b.box(x0+.02,x1-.02,lo,hi,*sorted((z+s*.5,z-s*.2)),wall if k%4!=2 else trim,'Spandrel')
+                    y=13.9+F*f; lo,hi=(y-.05,y+(2.6 if k%4!=2 else 1.3)) if f<n else (H-1.6,H); b.box(x0+.02,x1-.02,lo,hi,*sorted((z+s*.5,z-s*.23)),wall if k%4!=2 else trim,'Spandrel')
                     if f<n and s<0: b.box(x0,x1,hi,hi+.22,z+s*.78,z+s*.1,trim,'WindowSill',nc=1)
                 if s<0:
                     for i in range(cols): a=x0+u*(i+.5); b.box(a-.13,a+.13,13.9,H-1.4,z-.32,z-.05,'whiteboard' if k%2 else 'dark','WindowBar',**N)
-                for _ in range(max(2,n*cols//5)):
-                    f,i=r.randrange(n),r.randrange(cols); a=x0+u*(i+.5); b.box(a-u/2+pw/2+.1,a+u/2-pw/2-.1,16.6+F*f,13.8+F*f+F-.4,z-s*.5-.1,z-s*.5+.1,'neon','FlatLight',tag='DreamNight',hx=r.choice(('#ffd9a0','#ffe6c0','#fff0d8','#ffcf8a')),**N)
+                for q in r.sample(range(n*cols),min(n*cols,max(2,n*cols//5))):
+                    f,i=divmod(q,cols); a=x0+u*(i+.5); b.box(a-u/2+pw/2+.1,a+u/2-pw/2-.1,16.6+F*f,13.8+F*f+F-.4,z-s*.5-.1,z-s*.5+.1,'neon','FlatLight',tag='DreamNight',hx=r.choice(('#ffd9a0','#ffe6c0','#fff0d8','#ffcf8a')),**N)
                 if s<0 and k%4 in(1,3):
                     for f in range(n):
                         for i in range(cols):

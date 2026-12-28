@@ -11,11 +11,14 @@ for a in [('tower_blue','#4f7f9e','Glass',.26,.3),('tower_green','#5a8f88','Glas
 N=dict(nc=1,noq=1)
 def lit(b,r,hx,hz,y0,n,cols,cnt,skip=()):
     """rooms with their light on at night, right behind the glass"""
+    taken=[]
     for _ in range(cnt):
         f=r.randrange(n); 
         if f in skip: continue
         y=y0+14*f; s=r.randrange(4); W=hx if s<2 else hz; w=r.choice((7,10,14)); a=r.uniform(-W+w/2+1,W-w/2-1); c=r.choice(('#ffd9a0','#ffe6c0','#fff0d8','#ffcf8a')); d=.35; e=.55
         q=(a-w/2,a+w/2,y+1.2,y+11.4)
+        if any(t[0]==f and t[1]==s and q[0]<t[3]+.3 and t[2]<q[1]+.3 for t in taken): continue          # two lights in one place would flicker
+        taken.append((f,s,q[0],q[1]))
         if s<2: z=(-1,1)[s]*(hz-e); b.box(q[0],q[1],q[2],q[3],z-d/2,z+d/2,'neon','TowerLight',tag='DreamNight',hx=c,**N)
         else: x=(-1,1)[s-2]*(hx-e); b.box(x-d/2,x+d/2,q[2],q[3],q[0],q[1],'neon','TowerLight',tag='DreamNight',hx=c,**N)
 def box(b,hx,hz,y0,n,gl='tower_blue',nx=5,nz=5,fin='steel',fw=.5,fd=.8,plate='whiteboard',core=True,lights=8,k=0,open_=(),top=True,over=0.,cx=0,cz=0,ph=None,gate=None):
@@ -59,7 +62,7 @@ def hall(b,hx,hz,name,bank,names,who,lines,floor='marble',wall='wall',stone='sto
         elif mid=='piano': P(b,-1,-5,'F',piano)
         elif mid=='aquarium': P(b,0,-5,'F',aquarium,9,4.4,1.6)
         elif mid=='sculpture': P(b,0,-6,'F',sculpture)
-        P(b,0,-hz+9,'F',chandelier,13,2.2,6.4); P(b,-15,lz-9,'F',leaflets)
+        P(b,0,-hz+9,'F',chandelier,13,2.2,6.4); P(b,-15,lz-9,'F',leaflets) if hx>22 else None          # in the small halls it would stand behind the desk
         for x in(-hx+8,hx-8): [b.downlight(x,z) for z in(-hz+7,0,hz-7)]
         b.downlight(0,lz-5)
     with b.group('Entrance'):
@@ -96,12 +99,15 @@ def crystal(b):
             b.box(-15,15,14,348.9,-15,15,'char','TowerCore',mat='SmoothPlastic',hx='#4b5258'); b.box(-11,11,364,447,-11,11,'char','TowerCore',mat='SmoothPlastic',hx='#4b5258'); spire(b,498,44,2.2)
         with b.group('CrystalLounge'),b.at(0,350,0):
             h=22.6; b.room('Crystal lounge',-h,h,-h,h,'oak'); lifts(b,2,2,BANK,names,6,'wall_navy')
+            for t in range(4):
+                with b.at(turn=90*t): b.box(-13,13,-.1,12,-23.4,-23.1,'glass','LoungeEdge',tr=1,noq=1); b.box(-13,13,3.3,3.5,-23.3,-23.1,'steel','LoungeRail',nc=1); [b.box(x-.08,x+.08,0,3.3,-23.28,-23.12,'steel','LoungeRailPost',nc=1) for x in(-12.6,-6.3,0,6.3,12.6)]
+                with b.at(turn=90*t+45): b.box(-7.6,7.6,-.1,12,-25.6,-25.3,'glass','LoungeEdge',tr=1,noq=1); b.box(-7.6,7.6,3.3,3.5,-25.5,-25.3,'steel','LoungeRail',nc=1); [b.box(x-.08,x+.08,0,3.3,-25.48,-25.32,'steel','LoungeRailPost',nc=1) for x in(-7.2,0,7.2)]
             b.sign(0,11.3,5.65,15,1.4,'CRYSTAL LOUNGE',st='navyp',color='#bfe3ff',d=.08)
             P(b,-13,-10,'R',lsofa,11,8,'cream','navy'); P(b,-8.4,-10,'R',coffee); P(b,-10,-10,'R',rug,13,12,'sand','navy'); P(b,14,-12,'L',armchair,'navy'); P(b,14,-6,'L',armchair,'navy'); P(b,14.4,-9,'F',side_table)
             for x,z,f,w in((0,-20,'F','The city'),(-20,6,'L','Snow mountain'),(20,6,'R','The sea')): P(b,x,z,f,telescope,w)
             P(b,14,17,'B',juicebar,10,4); npc(b,-14,16,'F','Layan','Guide',['Look west: the snow never melts up there.','The blue roof far away is Dream Bay.'],'#4f7f9e')
             for x,z in((-15,-15),(15,-15),(0,-9),(-15,14),(15,12)): b.downlight(x,z)
-            P(b,-19,-19,'F',plant,6.4); P(b,19,-19,'F',plant,6.4)
+            P(b,-17,-17,'F',plant,6.4); P(b,17,-17,'F',plant,6.4)
 # ---------------------------------------------------------------- 2 Spiral Tower
 def spiral(b):
     """every floor is turned a little: a quarter turn from the ground to the top"""
@@ -144,7 +150,7 @@ def garden(b):
             for i in range(1,7): y=98+14*i; x=(-28,-2,-16)[i%3]; green(b,x,x+22,-3.6,y,-1,i); b.box(x-.3,x+22.3,y-1,y-.15,-4.7,-2.1,'whiteboard','BalconyPlate')
             for i in range(1,6): y=196+14*i; x=(-26,-14)[i%2]; green(b,x,x+16,2.4,y,-1,i); b.box(x-.3,x+16.3,y-1,y-.15,1.3,3.9,'whiteboard','BalconyPlate')
         with b.group('TerracePark'),b.at(0,98,0):                       # floor 8: a park in the open air in front of the lifts
-            b.room('Terrace park',-35,35,-29,-2.4,'deck'); parapet(b,36,30,0,'whiteboard',1.2); [b.rail('x',-29.6,-35.4,35.4,3.6,1.2,top='steel')]; [b.rail('z',s*35.6,-29.3,-2,3.6,1.2,top='steel') for s in(-1,1)]
+            b.room('Terrace park',-35,35,-29,-2.4,'deck'); parapet(b,36,30,0,'whiteboard',1.2); [b.rail('x',-29.6,-35.4,35.4,3.6,1.2,top='steel')]; [b.rail('z',s*35.6,-29.3,29.6,3.6,1.2,top='steel') for s in(-1,1)]; [b.rail('x',29.6,*sorted((s*30.2,s*35.4)),3.6,1.2,top='steel') for s in(-1,1)]
             for x0,x1,z0,z1 in((-34,-20,-28,-18),(20,34,-28,-18),(-8,8,-28,-22)): b.box(x0,x1,0,1.4,z0,z1,'stone','ParkBed'); b.box(x0+.4,x1-.4,1.4,1.5,z0+.4,z1-.4,'grass','ParkBedGrass',nc=1)
             for x,z,h in((-28,-23,14),(27,-23,15),(-30,-9,12),(31,-9,12)): P(b,x,z,'F',tree,h,.8,y=1.4 if z<-20 else 0)
             for x in(-4,4): P(b,x,-25,'F',flowerbed,6,3,y=1.4)
@@ -222,7 +228,7 @@ def pearl(b):
 # ---------------------------------------------------------------- 6 Net Tower
 def net(b):
     """dark glass in a white net, with a pool on the roof"""
-    b.start=(0,-46); BANK='Net'; names=('L','27'); h=28; F=24
+    b.start=(0,-46); BANK='Net'; names=('L','28'); h=28; F=25   # 25 floors: the roof is on Roblox's 4-stud water grid
     with b.group('NetTower'):
         hall(b,31,31,'Net Tower',BANK,names,('Ziad','Front desk'),['The white net carries the whole tower.','There is a pool on the roof. Yes, really.'],'terrazzo','wall','stone','teal','walnut','sculpture',canopy='whiteboard',glow='#2c3e5c')
         box(b,h,h,14,F,'tower_dark',4,4,None,plate='grey',lights=26,k=20); top=14+14*F
@@ -239,17 +245,22 @@ def net(b):
         with b.group('RoofPool'),b.at(0,top,0):
             b.room('Roof pool deck',-h+.2,h-.2,-h+.2,h-.2,'deck',holes=()); [b.rail('x',s*(h-.5),-h+.4,h-.4,3.8,0,top='steel') for s in(-1,1)]; [b.rail('z',s*(h-.5),-h+.4,h-.4,3.8,0,top='steel') for s in(-1,1)]
             lifts(b,2,2,BANK,names,14,'wall',10.6); b.box(-10,10,9.6,10.6,13.4,23.2,'whiteboard','LiftRoof')
-            P(b,-15,-14,'F',groundpool_up); [P(b,x,-6,'B',lounger,'linen') for x in(3,8)]; P(b,5.5,-10,'F',sunset,'aqua'); P(b,16,-16,'L',juicebar,10,4); P(b,20,4,'L',hottub_up); P(b,-20,16,'F',bush,1.4); npc(b,12,6,'F','Malik','Pool guard',['No running! It is a long way down.','The water is warm. Jump in!'],'#ee8a3c'); P(b,-22,6,'R',lsofa,11,8,'cream','teal')
-def hottub_up(b): from_=0; __import__('bayprops'); tubround(b)
+            P(b,-14,-12,'F',groundpool_up); [P(b,x,-6,'B',lounger,'linen') for x in(3,8)]; P(b,5.5,-10,'F',sunset,'aqua'); P(b,16,-16,'L',juicebar,10,4); P(b,20,4,'L',hottub_up); P(b,-20,16,'F',bush,1.4); npc(b,12,6,'F','Malik','Pool guard',['No running! It is a long way down.','The water is warm. Jump in!'],'#ee8a3c'); P(b,-22,6,'R',lsofa,11,8,'cream','teal')
+def hottub_up(b):
+    with b.group('RoundTub'): tubround(b)
 def tubround(b):
     """a round whirlpool that stands on the deck"""
     b.cyl(0,1.2,0,11,2.4,'walnut',name='TubWall'); b.cyl(0,2.45,0,11.4,.3,'marble',name='TubRim',nc=1); b.cyl(0,2.5,0,9,.34,'pool_tile',name='TubRing',nc=1)
-    b.cyl(0,2.7,0,8.8,.1,'water',name='TubWater',nc=1)
+    b.cyl(0,2.7,0,8.8,.1,'water',name='TubWater',nc=1); b.box(-2.9,2.9,1.6,2.6,-2.9,2.9,'water','HotTubWater',nc=1,noq=1,tr=1,light=[14,1]); b.box(-.9,.9,2.6,2.8,4.6,5.4,'steel','TubPanel',nc=1,use='hottub')
     for i in range(6): a=i*math.pi/3; b.seat(3.4*math.cos(a)-.8,3.4*math.cos(a)+.8,1.6,2.2,3.4*math.sin(a)-.8,3.4*math.sin(a)+.8,'pool_tile','TubSeat')
 def groundpool_up(b):
-    """a pool with a raised wall and steps, real water inside"""
-    b.box(-10,10,0,3.4,-10,-9.2,'stone','PoolWall'); b.box(-10,10,0,3.4,9.2,10,'stone','PoolWall'); [b.box(s*9.6-.4,s*9.6+.4,0,3.4,-9.2,9.2,'stone','PoolWall') for s in(-1,1)]; b.box(-9.2,9.2,0,.06,-9.2,9.2,'pool_tile','PoolFloor'); b.box(-9.2,9.2,.06,2.9,-9.2,9.2,'water_deep','PoolWater',nc=1,noq=1,use='water')
-    with b.at(10,0,0,'L'): b.box(-3,3,0,1.2,-3.4,0,'stone','PoolStep'); b.box(-3,3,1.2,2.4,-1.9,0,'stone','PoolStep')
+    """a pool with a raised wall, steps outside and real water inside: 16 x 16 and 4 deep, so it fits Roblox's water grid"""
+    for z0,z1 in((-8.8,-8),(8,8.8)): b.box(-8.8,8.8,0,4.5,z0,z1,'stone','PoolWall'); b.box(-9,9,4.5,4.65,z0-.2,z1+.2,'marble','PoolRim',nc=1)
+    for x0,x1 in((-8.8,-8),(8,8.8)): b.box(x0,x1,0,4.5,-8,8,'stone','PoolWall'); b.box(x0-.2,x1+.2,4.5,4.65,-7.8,7.8,'marble','PoolRim',nc=1)
+    b.box(-8,8,0,.06,-8,8,'pool_tile','PoolFloor'); [b.box(*q,.06,4.4,*z,'pool_tile','PoolTiles',**N) for q,z in(((-8,-7.94),(-8,8)),((7.94,8),(-8,8)),((-7.94,7.94),(-8,-7.94)),((-7.94,7.94),(7.94,8)))]; b.box(-8,8,0,4,-8,8,'water_deep','PoolWater',nc=1,noq=1,use='water')
+    with b.at(8.8,0,0,'R'):
+        for i in range(4): b.box(-3,3,0,.9*(i+1),-1.2*(4-i),-1.2*(3-i),'stone','PoolStep')
+        for s in(-1,1): b.rod((s*3.2,4.0,-4.6),(s*3.2,7.4,0),.16,'steel','PoolHandrail',**N); b.rod((s*3.2,0,-4.6),(s*3.2,4.0,-4.6),.16,'steel','PoolHandrail',**N); b.rod((s*3.2,3.6,-.1),(s*3.2,7.4,-.1),.16,'steel','PoolHandrail',**N)
 # ---------------------------------------------------------------- 7 Golden Hour Tower
 def goldtower(b):
     """steps, bronze ribs and a lantern on top, like the towers of a hundred years ago"""
@@ -323,7 +334,7 @@ def sail(b):
                 with b.at(0,0,cz,turn=-a):
                     top=14*(n+1); b.box(-w/2,w/2,14.2,top,-R-.14,-R+.14,'tower_silver','TowerGlass'); b.box(-w/2-.3,-w/2+.3,14.2,top+3,-R-1.1,-R+.2,'whiteboard','SailRib',nc=1)
                     if i==7: b.box(w/2-.3,w/2+.3,14.2,top+3,-R-1.1,-R+.2,'whiteboard','SailRib',nc=1)
-                    for f in range(1,n+2): b.box(-w/2,w/2,14*f-1.1,14*f-.1,-R-.6,-R+3.2,'whiteboard','SailPlate',nc=1)
+                    for f in range(1,n+2): b.box(-w/2,w/2,14*f-1.1,14*f-.1,-R-.6,-R+(9 if f==15 else 3.2),'whiteboard','SailPlate',nc=int(f!=15))
                     for f in range(1,n):
                         if r.random()<.3 and f!=15: b.box(-w/2+.8,w/2-.8,14*f+1.2,14*f+11,-R+.9,-R+1.2,'neon','TowerLight',tag='DreamNight',hx='#ffe2b4',**N)
                     x_=0

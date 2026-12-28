@@ -157,7 +157,7 @@ function Town.travel(player: Player, index: number)
 		Land.hurry(spot, 320)
 		Kit.toast(player, "One moment, " .. place.name .. " is being built ...")
 		local started = os.clock()
-		while not Land.ready(spot) and os.clock() - started < 15 do
+		while not Land.ready(spot) and os.clock() - started < 40 do
 			task.wait(0.1)
 		end
 	end

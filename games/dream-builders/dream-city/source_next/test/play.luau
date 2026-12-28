@@ -14,7 +14,14 @@ local place, around = process.env.PLACE, nil
 if place then
 	around = serde.decode("json", fs.readFile("out/cuts_area.json"))[place:match("([%w_]+)%.rbxl$")]
 end
-local w = W.new(place or "../DreamBuilders_TEST_City.rbxl", { deferred = deferred, reach = if names[1] == "bigland" then 9999 elseif around then 0 else nil, around = around })
+if not place and names[1] and names[1]:sub(1, 6) == "travel" then
+	-- the whole game: the land near the cities and around every other town, like it is when a player arrives
+	around = {}
+	for _, list in serde.decode("json", fs.readFile("out/cuts_area.json")) do
+		table.move(list, 1, #list, #around + 1, around)
+	end
+end
+local w = W.new(place or "../DreamBuilders_TEST_City.rbxl", { deferred = deferred, reach = if names[1] == "bigland" then 9999 elseif place and around then 0 else nil, around = around })
 local spots = serde.decode("json", fs.readFile("out/spots.json"))
 for _, s in w.services.ServerScriptService.children do
 	w:run(w.server, s)
@@ -135,18 +142,22 @@ local function screen(me)
 end
 -- presses the button with these words
 local function pick(me, words)
+	local last = nil
 	for _, b in w:findAll(me, screen(me), function(n)
 		return n.class == "TextButton"
 	end) do
 		for _, l in b.children do
 			if l.class == "TextLabel" and get(me, l, "Text") == words then
 				local good, why = w:tap(me, b)
-				w:advance(0.3, 0.1)
-				return good, why
+				if good then
+					w:advance(0.3, 0.1)
+					return true
+				end
+				last = why -- a hidden button with the same words: look for the next one
 			end
 		end
 	end
-	return false, "no button " .. words
+	return false, last or "no button " .. words
 end
 local function options(me)
 	local list = {}
@@ -669,6 +680,7 @@ function stories.people()
 					end
 				end
 				w:put(me, CF.new(place))
+				landed(place)
 				w:advance(0.3, 0.1)
 				local good, why = press(me, r)
 				ok(good, "talk to " .. spot.attrs.Name .. ": " .. tostring(why))
@@ -884,6 +896,18 @@ end
 
 -- Cars -------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- all 53 cars, karts and boats, in five parts that can run side by side
+-- the huge land is written piece by piece, near the players first. Wait for it here, like the travel map does
+function landed(position)
+	local Land = w:module(s, "Land")
+	for _ = 1, 240 do
+		if Land.ready(position) then
+			return true
+		end
+		w:advance(0.5, 0.1)
+	end
+	return false
+end
+
 local function garage(share)
 	local me, you = w:join("Sam"), w:join("Lina")
 	w:advance(2, 0.1)
@@ -904,6 +928,7 @@ local function garage(share)
 		local size = get(s, chassis, "Size")
 		w:put(me, home * CF.new(size.X / 2 + 3, 1, 0))
 		w:put(you, home * CF.new(-size.X / 2 - 3, 1, 0))
+		ok(landed(home.Position), title .. ": the land is there")
 		w:advance(0.5, 0.1)
 		ok(press(me, chassis, "E"), title .. ": drive sign")
 		w:advance(0.5, 0.1)

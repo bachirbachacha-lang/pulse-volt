@@ -116,10 +116,10 @@ def pits(b):
             if i in(1,4): P(b,a+15,20,'F',racer,('paint_black','paint_white')[i==4],('gold','red')[i==4],7+i)
             else: b.box(a+8,a+22,.02,.08,6,34,C[i],'GarageMat',nc=1)
         b.room('Pit hall',hx[0]+.4,hx[1]-.4,.4,d-.4,'terrazzo'); P(b,m-4,d-.6,'F',cafecounter,14,'Hot chocolate|Orange juice|Water','Hot dog|Muffin|Banana','red','oakw','RACER BAR',None,('Bruna','Barista',['One juice with extra speed?'],'#cf4a3d')); P(b,hx[0]+.9,14,'R',sofa,9,'red','whiteboard'); [P(b,x,20,'F',ctable,2,'red') for x in(m-6,m+4)]; [b.downlight(x,z) for x in(m-12,m+6) for z in(10,28)]
-        with b.at(hx[1]-4.1,0,12.2): b.stairs(5.4,14,1.5,1,'steel','L')
+        with b.at(hx[1]-6.8,0,12.2): b.stairs(5.4,14,1.5,1,'steel','L')
         b.slab(-w/2+.45,w/2-.45,.45,d-.45,[hole],top=14)
         with b.at(0,14,0):
-            b.shell(-w/2,w/2,14,d,[(x0+14+20*i,16,10.4,'win',dict(sill=.8,div=3)) for i in range(5)]+[(x0+112,8,10.4,'glass')]+[(x0+130+20*i,16,10.4,'win',dict(sill=.8,div=3)) for i in range(5)],[(x0+20+38*i,10,10,'win',dict(sill=2.6,div=2)) for i in range(5)],[(30,10,10,'win',dict(sill=2.6,div=2))],[(24,8,10.4,'glass')],**W2)
+            b.shell(-w/2,w/2,14,d,[(x0+14+20*i,16,10.4,'win',dict(sill=.8,div=3)) for i in range(5)]+[(x0+112,8,10.4,'glass')]+[(x0+130+20*i,16,10.4,'win',dict(sill=.8,div=3)) for i in range(5)],[(x0+20+38*i,10,10,'win',dict(sill=2.6,div=2)) for i in range(5)],[(30,10,10,'win',dict(sill=2.6,div=2))],[(30,10,10,'win',dict(sill=2.6,div=2))],**W2)
             b.room('Racing lounge',x0+.4,x0+150,14.4,d-.4,'carpet_red'); b.room('Race control',x0+150,w/2-.4,14.4,d-.4,'carpet_navy',holes=[hole]); b.wall('z',x0+150,14.45,d-.45,[(24,6,9.6)]); b.rail('z',hole[0]-.2,14.6,34); b.rail('x',12.0,hole[0],hole[1])
             for i in range(4): P(b,x0+22+32*i,24,'B',sofa,10,('navy','red')[i%2],'whiteboard'); P(b,x0+22+32*i,17.4,'F',lambda k:(k.box(-3,3,1.2,1.5,-1.2,1.2,'oakw','LowTable'),[k.box(x-.2,x+.2,0,1.2,-.8,.8,'dark','Leg',nc=1) for x in(-2.4,2.4)]))
             P(b,x0+40,d-.6,'F',tv,12,'dark','wall_dark'); P(b,x0+90,d-.6,'F',cafecounter,16,'Lemonade|Iced tea|Coffee','Mini pizza|Donut|Fruit cup','navy','oakw','WINNERS BAR',None,('Sergio','Waiter',['From up here you see every bend.'],'#ffffff')); P(b,x0+128,d-.7,'F',vending); P(b,x0+6,38,'R',plant,6); [b.downlight(x0+12+26*i,z,r=26) for i in range(6) for z in(20,36)]

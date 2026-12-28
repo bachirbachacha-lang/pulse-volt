@@ -144,7 +144,7 @@ def xylophone(b,n=10):
         for k in range(2): b.rod((-.6+.5*k,2.88,-1.75),(.2+.5*k,2.95,-.5),.05,'oakw','Mallet',**N); b.ball(.2+.5*k,2.96,-.5,.2,('red','blue')[k],name='Mallet',**N)
 def globe(b,y=0,d=2.2):
     with b.group('Globe'):
-        b.cyl(0,y+.1,0,d*.7,.2,'walnut',name='Foot',nc=1); b.cyl(0,y+.5,0,.15,.8,'brass',name='Pin',nc=1); b.ball(0,y+.7+d/2,0,d,'blue',name='Earth',nc=1,use='globe')
+        b.cyl(0,y+.1,0,d*.7,.2,'walnut',name='Foot',nc=1); b.cyl(0,y+.5,0,.15,.8,'brass',name='Pin',nc=1); b.ball(0,y+.7+d/2,0,d,'blue',name='Earth',nc=1,use='globe'); b.cyl(0,y+.7+d/2,0,d*.8,d*.8+1.2,'white',name='GlobeSolid',tr=1,noq=1)
         for x,yy,z,q,e in((-.25,.2,-.38,.42,.8),(.28,-.15,-.36,.36,1.4),(.42,.2,.2,.34,1.),(-.35,-.2,.34,.4,.7),(.05,.46,.05,.3,.6),(-.44,.0,-.1,.24,1.5),(.1,-.44,.1,.34,.5)): b.ball(x*d,y+.7+d/2+yy*d,z*d,q*d,'green' if yy<.4 and yy>-.4 else 'white',name='Land',nc=1)
 def aquarium(b,w=6,h=3.4,y=2.6):
     """fish tank with stones, plants, a small castle, bubbles and fish; the light works"""
@@ -152,7 +152,7 @@ def aquarium(b,w=6,h=3.4,y=2.6):
     with b.group('Aquarium'):
         b.box(-w/2,w/2,.2,y-.12,-2,0,'walnut','Cabinet'); b.box(-w/2+.1,w/2-.1,0,.2,-1.9,0,'dark','CabinetFoot',**N); b.box(-w/2-.06,w/2+.06,y-.12,y,-2.07,0,'dark','CabinetTop',**N); n=max(2,round(w/1.7)); hx=tint(STY['walnut']['hex'],1.12)
         [b.box(-w/2+.05+i*(w-.1)/n+.03,-w/2+.05+(i+1)*(w-.1)/n-.03,.3,y-.2,-2.05,-2,'walnut','CabinetDoor',hx=hx,**N) for i in range(n)]; [b.box(-w/2+.05+(i+(.86 if i%2==0 else .14))*(w-.1)/n-.04,-w/2+.05+(i+(.86 if i%2==0 else .14))*(w-.1)/n+.04,y*.45,y*.45+.5,-2.11,-2.05,'steel','DoorHandle',**N) for i in range(n)]
-        b.box(-w/2,w/2,y,y+h,-2,0,'water_clear','Tank',**N); b.box(-w/2,w/2,y+h,y+h+.3,-2.05,.02,'dark','Lid',**N); b.box(-w/2+.3,w/2-.3,y+h-.05,y+h,-1.3,-.7,'neon_white','TankLight',light=[12,.6],**N); b.box(-w/2+.04,w/2-.04,y+.02,y+.24,-1.95,-.05,'sand_floor','Gravel',**N)
+        b.box(-w/2,w/2,y,y+h,-2,0,'water_clear','Tank',**N); b.box(-w/2,w/2,y,y+h,-1.9,-.1,'glass','TankSolid',tr=1,noq=1); b.box(-w/2,w/2,y+h,y+h+.3,-2.05,.02,'dark','Lid',**N); b.box(-w/2+.3,w/2-.3,y+h-.05,y+h,-1.3,-.7,'neon_white','TankLight',light=[12,.6],**N); b.box(-w/2+.04,w/2-.04,y+.02,y+.24,-1.95,-.05,'sand_floor','Gravel',**N)
         [b.box(s*(w/2-.03),s*(w/2+.03),y,y+h,q-.03,q+.03,'dark','TankEdge',**N) for s in(-1,1) for q in(-2.0,-.02)]
         b.box(-w/2+.05,w/2-.05,y+.24,y+h,-.15,-.05,'blue','Screen',use='tv',ua=dict(Kind='fish'),**N)
         for i in range(max(5,round(w*1.5))): x=r.uniform(-w/2+.3,w/2-.3); z=r.uniform(-1.75,-.4); q=r.uniform(.2,.5); b.oval(x,y+.26,z,q,q*.6,q*.8,'stone','TankStone',hx=tint('#8d877c',r.uniform(.75,1.2)))

@@ -162,7 +162,7 @@ def sledge(b,x=0,c='red'):
 def mapboard(b):
     """a big wooden board with the mountain on it"""
     with b.group('MountainMap'):
-        [b.box(s*6.2-.35,s*6.2+.35,0,9.6,-.3,.4,'charwood','BoardPost') for s in(-1,1)]; b.box(-6,6,2.6,8.8,-.1,.3,'sky','BoardBack',nc=1); b.box(-6.4,6.4,8.8,9.3,-.5,.6,'charwood','BoardRoof',nc=1); b.box(-6.2,6.2,9.3,9.6,-.5,.6,'snow','BoardSnow',nc=1); b.sign(0,8.2,-.12,9,.9,'DREAM PEAK',st='red',color='#ffffff',d=.05)
+        [b.box(s*6.2-.35,s*6.2+.35,0,9.6,-.3,.4,'charwood','BoardPost') for s in(-1,1)]; b.box(-6,6,2.6,8.8,-.1,.3,'sky','BoardBack'); b.box(-6.4,6.4,8.8,9.3,-.5,.6,'charwood','BoardRoof',nc=1); b.box(-6.2,6.2,9.3,9.6,-.5,.6,'snow','BoardSnow',nc=1); b.sign(0,8.2,-.12,9,.9,'DREAM PEAK',st='red',color='#ffffff',d=.05)
         b.tri((-5.6,2.8,-.14),(2.6,2.8,-.14),(-1.6,7.4,-.14),'rock',.04,'MapHill',**N); b.tri((-.8,2.8,-.17),(5.6,2.8,-.17),(2.8,5.6,-.17),'rock',.04,'MapHill',hx='#9a948c',**N); b.tri((-2.9,6.0,-.2),(-.2,5.9,-.2),(-1.6,7.42,-.2),'snow',.04,'MapSnow',**N)
         L=[(-1.6,7.1),(-.6,6.4),(-2.2,5.8),(-.9,5.1),(-2.6,4.5),(-1.2,3.7),(-2.4,3.1)]; [b.rod((*p,-.24),(*q,-.24),.12,'red','MapLine',**N) for p,q in zip(L,L[1:])]; b.rod((3.6,3.0,-.24),(-1.4,7.1,-.24),.07,'dark','MapLine',**N); b.box(-1.2+2.0,-.4+2.0,4.6,5.1,-.3,-.2,'yellow','MapCabin',**N)
 def lodge(b):
@@ -258,7 +258,7 @@ def topground(b):
     with b.group('SledgeStart'):
         Q=runpath(); x,y,z=-2790,0,-2717.5; pts=[(p[0],p[1]-YT+1.62,p[2]) for p in Q]
         b.box(-2795,-2785,-.5,.0,-2726,-2716.4,'deck','StartDeck'); b.box(x-1.5,x+1.5,y,y+.12,z-1.5,z+1.5,'red','SledgeMat',nc=1,use='slide',ua=dict(Path=trip.text([(round(p[0]-x,2),round(p[1]-y-.06,2),round(p[2]-z,2)) for p in pts]),Speed=64,What='Peak Run',Do='Sledge down',Sled=True,Reach=9))
-        [b.box(x+s*7-.4,x+s*7+.4,-.4,12,-2719.4,-2718.6,'red','GatePost') for s in(-1,1)]; b.sign(x,11,-2719.1,14.6,2.6,'PEAK RUN',st='red',color='#ffffff',d=.3); [P(b,x+q,-2723.4,'F',sledge,0,c) for q,c in((-7,'aqua'),(7,'lime'))]; npc(b,-2783.4,-2724,'L','Lotta','Sledge helper',['Sit down, feet up, hold on. That is the whole course.','1,184 studs of snow. My record? I forgot to look.'],'#e88aa8','#2c3e5c'); P(b,-2800,-2724,'R',skirack,4)
+        [b.box(x+s*7-.4,x+s*7+.4,-.4,12,-2719.4,-2718.6,'red','GatePost') for s in(-1,1)]; b.sign(x,11,-2719.1,14.6,2.6,'PEAK RUN',st='red',color='#ffffff',d=.3); [P(b,x+q,-2723.4,'F',sledge,0,c) for q,c in((-7,'aqua'),(7,'lime'))]; npc(b,-2786.3,-2724.8,'L','Lotta','Sledge helper',['Sit down, feet up, hold on. That is the whole course.','1,184 studs of snow. My record? I forgot to look.'],'#e88aa8','#2c3e5c'); P(b,-2800,-2724,'R',skirack,4)
     with b.group('SnowHeaps'): [heap(b,r,x,z,r.uniform(4,8),r.uniform(.8,1.8),r.uniform(4,7)) for x,z in((-2880,-2800),(-2884,-2770),(-2872,-2748),(-2862,-2730),(-2880,-2730),(-2812,-2810),(-2790,-2808),(-2780,-2764),(-2782,-2742),(-2866,-2726),(-2804,-2764))]
     P(b,-2806,-2760,'R',signpost,(('Sledge run',180),('Cafe',270),('Sky Step',0),('Cable car',180)),y=-.1); [P(b,x,z,'F',lampstep,10,y=-.1) for x,z in((-2860,-2756),(-2802,-2756),(-2808,-2772))]; P(b,-2872,-2760,'F',snowman,'red',1.,y=-.3)
     T.places=[('Sky Step','SKY STEP',-2782,-2784,(-2806,-2752,-2796,-2772),'#8fe0ea'),('Peak Run Start','SLEDGES',-2790,-2728,(-2796,-2784,-2726,-2716),'#ff8a75')]

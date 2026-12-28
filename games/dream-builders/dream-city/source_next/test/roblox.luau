@@ -2792,8 +2792,8 @@ function W:step(dt)
 	end
 	-- thrown things
 	for node, r in self.flying do
-		if node.dead or not node.live or get(r, node, "Anchored") then
-			self.flying[node] = nil
+		if node.dead or not node.live or get(r, node, "Anchored") or node.props.Name == "Chassis" then
+			self.flying[node] = nil -- a car stands on its wheels
 		else
 			local v = get(r, node, "AssemblyLinearVelocity") - V3.new(0, get(r, self.workspace, "Gravity") * dt, 0)
 			local cf = get(r, node, "CFrame")

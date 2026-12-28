@@ -160,6 +160,27 @@ for _, id in names do
 			-- still try it from close by
 			found = at + V3.new(0, 0, 2)
 		end
+		if part.props.Name == "BathSeat" and not get(s, prompt, "Enabled") then
+			-- nobody can get into an empty bath, so the water comes first
+			local tap, close = nil, 12
+			for _, q in w:findAll(s, node, function(x)
+				return x.attrs.Use == "bath"
+			end) do
+				local far = (get(s, q, "CFrame").Position - at).Magnitude
+				if far < close then
+					tap, close = q, far
+				end
+			end
+			local sign_ = tap and w:findAll(s, tap, function(x)
+				return x.class == "ProximityPrompt"
+			end)[1]
+			if sign_ then
+				w:put(me, CF.new(get(s, tap, "CFrame").Position + V3.new(0, 1.5, 0.5)))
+				w:advance(0.45, 0.15)
+				w:press(me, sign_)
+				w:advance(6, 0.2)
+			end
+		end
 		local flat = V3.new(at.X, found.Y, at.Z)
 		w:put(me, if (flat - found).Magnitude > 0.1 then CF.lookAt(found, flat) else CF.new(found))
 		w:advance(0.45, 0.15)

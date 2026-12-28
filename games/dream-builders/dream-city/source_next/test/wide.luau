@@ -554,7 +554,7 @@ return function(stories, H)
 				ok(pick(me, "Whole world"), "the page of the whole world")
 				ok(pick(me, town), "the page of " .. town)
 				ok(pick(me, place.name), "a button for " .. place.name)
-				local arrived, waited = till(20, function()
+				local arrived, waited = till(48, function()
 					local p = root(me).Position
 					return math.abs(p.X - place.doorX) < 0.1 and math.abs(p.Z - place.doorZ) < 0.1
 				end, 0.2)
