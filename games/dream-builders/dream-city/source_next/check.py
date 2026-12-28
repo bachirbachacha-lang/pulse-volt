@@ -24,6 +24,11 @@ for p in solid:
             elif T:
                 n=R[:,1]; y=c[1]-(n[0]*(X0+i*RES-c[0])+n[2]*(Z0+j*RES-c[2]))/n[1]; h=p['s'][1]/2/abs(n[1]); row[j].append((max(iv[0],y-h-.3),min(iv[1],y+h+.3)))
             else: row[j].append(iv)
+if not any(p['n'] in('Ground','TestGround') for p in P) or NAME=='sk_blocks':   # a building without its own ground: the pavement of the town lies around it (not under its rooms)
+    for i in range(nx):
+        for j in range(nz):
+            x,z=X0+i*RES,Z0+j*RES
+            if not any(r['x'][0]<x<r['x'][1] and r['z'][0]<z<r['z'][1] for r in d['rooms']): cols[i][j].append((-.6,-.1))
 stand=[[None]*nz for _ in range(nx)]
 def levels(i,j):
     s=stand[i][j]
@@ -67,9 +72,11 @@ while q:
         for p in L:
             e=ext(p)
             if abs(X0+i*RES-p['c'][0])<e[0] and abs(Z0+j*RES-p['c'][2])<e[2] and abs(y-(p['c'][1]-e[1]))<.4:
-                for o in L:
-                    m=[h for h in levels(i,j) if abs(h-(o['c'][1]-ext(o)[1]))<.4]
-                    if m and (i,j,m[0]) not in seen: seen.add((i,j,m[0])); q.append((i,j,m[0]))
+                for o in L:                                             # the lift brings you to the same place in the other cabin, also when its shaft stands somewhere else up there
+                    u,v=i+round((o['c'][0]-p['c'][0])/RES),j+round((o['c'][2]-p['c'][2])/RES)
+                    if not(0<=u<nx and 0<=v<nz): continue
+                    m=[h for h in levels(u,v) if abs(h-(o['c'][1]-ext(o)[1]))<.4]
+                    if m and (u,v,m[0]) not in seen: seen.add((u,v,m[0])); q.append((u,v,m[0]))
                 L.clear()
 at=collections.defaultdict(set)
 INROOM=np.zeros((nx+2,nz+2),bool)

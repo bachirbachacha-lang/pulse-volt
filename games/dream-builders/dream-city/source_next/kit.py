@@ -315,19 +315,19 @@ class Kit:
         if s.fine and a1-a0>1.5:
             s.strip(ax,p-.17,p+.17,a0-.02,a1+.02,y-.02,y+.24,'RailShoe',top); n=max(1,round((a1-a0)/5))
             for i in range(n+1): a=a0+.12+(a1-a0-.24)*i/n; s.strip(ax,p-.15,p+.15,a-.07,a+.07,y+.2,y+h,'RailPost',top)
-    def stairs(s,w,n,run=1.4,rise=1,st='oak',rails='LR',gl='glass_rail',top='brass',under=None):
-        """climbs towards +Z from z=0, x from 0 to w"""
+    def stairs(s,w,n,run=1.4,rise=1,st='oak',rails='LR',gl='glass_rail',top='brass',under=None,low=0,high=0):
+        """climbs towards +Z from z=0, x from 0 to w. low, high: so many steps at the bottom and at the top have no railing, so you can step on and off at the side"""
         with s.group('Stairs'):
             for i in range(n):
                 s.box(0,w,max(0,rise*i-.1) if i else 0,rise*(i+1)-(.1 if i==n-1 else 0),run*i,run*(i+1)+(.15 if i<n-1 else 0),st,'Step')
                 if s.fine: e=rise*(i+1)-(.1 if i==n-1 else 0); s.box(.02,w-.02,e-.13,e-.004,run*i-.11,run*i+.04,st,'Nosing',nc=1,noq=1,hx=tint(STY[st]['hex'],.80))
             for q in rails:
-                x=-.1 if q=='L' else w+.1; m=max(2,round(n/3)); u=n/m
-                for i in range(m): s.box(x-.08,x+.08,rise*u*i,rise*u*(i+1)+3.4,run*u*i,run*u*(i+1),gl,'Rail',**(dict(tr=1,noq=1) if s.fine else {}))
+                x=-.1 if q=='L' else w+.1; n_=n-low-high; m=max(2,round(n_/3)); u=n_/m
+                for i in range(m): s.box(x-.08,x+.08,rise*(low+u*i),rise*(low+u*(i+1))+3.4,run*(low+u*i),run*(low+u*(i+1)),gl,'Rail',**(dict(tr=1,noq=1) if s.fine else {}))
                 if s.fine:                                          # what you see: a sloping glass panel between two posts, with a round handrail
-                    L,H=run*n,rise*n; a=(x,rise+.15,.1); c=(x,H+rise-.05,L-.1)
-                    s.quad(a,c,(x,c[1]+3.05,c[2]),(x,a[1]+3.05,a[2]),gl,.12,'StairGlass'); s.rod((x,rise+3.36,-.15),(x,H+rise+3.16,L+.1),.26,top,'StairRail',nc=1); s.beam((x,rise+.02,.05),(x,H+rise-.18,L-.05),.24,.2,top,'StairShoe',nc=1)
-                    for k in range(3): z=.12+(L-.24)*k/2; y=rise+(H-.2)*z/L; s.box(x-.11,x+.11,y-.9,y+3.3,z-.09,z+.09,top,'StairPost',nc=1)
+                    L,H=run*n_,rise*n_; Z_,Y_=run*low,rise*low; a=(x,Y_+rise+.15,Z_+.1); c=(x,Y_+H+rise-.05,Z_+L-.1)
+                    s.quad(a,c,(x,c[1]+3.05,c[2]),(x,a[1]+3.05,a[2]),gl,.12,'StairGlass'); s.rod((x,Y_+rise+3.36,Z_-.15),(x,Y_+H+rise+3.16,Z_+L+.1),.26,top,'StairRail',nc=1); s.beam((x,Y_+rise+.02,Z_+.05),(x,Y_+H+rise-.18,Z_+L-.05),.24,.2,top,'StairShoe',nc=1)
+                    for k in range(3): z=.12+(L-.24)*k/2; y=Y_+rise+(H-.2)*z/L; s.box(x-.11,x+.11,y-.9,y+3.3,Z_+z-.09,Z_+z+.09,top,'StairPost',nc=1)
     def spot(s,x0,x1,y0,y1,z0,z1,name,**k): return s.box(x0,x1,y0,y1,z0,z1,'white',name,tr=1,nc=1,noq=1,**k)
     def water(s,x0,x1,y0,y1,z0,z1):
         """swimming water, filled with real Roblox water when the game starts. Edges must be multiples of 4."""

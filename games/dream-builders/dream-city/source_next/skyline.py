@@ -18,14 +18,14 @@ def lit(b,r,hx,hz,y0,n,cols,cnt,skip=()):
         q=(a-w/2,a+w/2,y+1.2,y+11.4)
         if s<2: z=(-1,1)[s]*(hz-e); b.box(q[0],q[1],q[2],q[3],z-d/2,z+d/2,'neon','TowerLight',tag='DreamNight',hx=c,**N)
         else: x=(-1,1)[s-2]*(hx-e); b.box(x-d/2,x+d/2,q[2],q[3],q[0],q[1],'neon','TowerLight',tag='DreamNight',hx=c,**N)
-def box(b,hx,hz,y0,n,gl='tower_blue',nx=5,nz=5,fin='steel',fw=.5,fd=.8,plate='whiteboard',core=True,lights=8,k=0,open_=(),top=True,over=0.,cx=0,cz=0,ph=None):
-    """a piece of a glass tower: floor plates, tall sheets of glass, posts between them, a dark middle. open_: floors that are real rooms"""
+def box(b,hx,hz,y0,n,gl='tower_blue',nx=5,nz=5,fin='steel',fw=.5,fd=.8,plate='whiteboard',core=True,lights=8,k=0,open_=(),top=True,over=0.,cx=0,cz=0,ph=None,gate=None):
+    """a piece of a glass tower: floor plates, tall sheets of glass, posts between them, a dark middle. open_: floors that are real rooms. gate: number of the sheet at the front that leaves an opening of 10.4 high on the lowest floor"""
     r=random.Random(100+k); H=14*n; y1=y0+H
     with b.at(cx,0,cz):
         for i in range(n+(1 if top else 0)): b.box(-hx+.06-over,hx-.06+over,y0+14*i-1.1,y0+14*i-.1,-hz+.06-over,hz-.06+over,plate,'FloorPlate',hx=ph)
         for s in(-1,1):
             for i in range(nx):
-                u=2*hx/nx; a=-hx+u*i; b.box(a+.02,a+u-.02,y0-.1,y1-1.1,s*hz-.12,s*hz+.12,gl,'TowerGlass')
+                u=2*hx/nx; a=-hx+u*i; b.box(a+.02,a+u-.02,y0-.1 if s>0 or i!=gate else y0+10.4,y1-1.1,s*hz-.12,s*hz+.12,gl,'TowerGlass')
             for i in range(nz): u=2*hz/nz; a=-hz+u*i; b.box(s*hx-.12,s*hx+.12,y0-.1,y1-1.1,a+.14,a+u-.14,gl,'TowerGlass')
             if fin:
                 for i in range(nx+1): a=-hx+2*hx/nx*i; b.box(a-fw/2,a+fw/2,y0-1.1,y1-.05,s*hz+(0 if s>0 else -fd),s*hz+(fd if s>0 else 0),fin,'TowerFin',**N)
@@ -138,7 +138,7 @@ def garden(b):
     b.start=(0,-48); BANK='Garden'; names=('L','8','15'); r=random.Random(5)
     with b.group('GardenTower'):
         hall(b,36,30,'Garden Tower',BANK,names,('Salma','Gardener'),['Two hundred plants live in this tower.','The park is on floor 8. Bring a book!'],'oak','wall_sage','oakw','sage','oakw',mid='flowers',fr='charwood',canopy='charwood',lz=16)
-        box(b,36,30,14,6,'tower_green',6,5,'oakw',.7,1.,'whiteboard',lights=10,k=1); box(b,30,16,98,7,'tower_green',5,3,'oakw',.7,1.,'whiteboard',lights=9,k=2,open_=(0,),cz=14); box(b,20,13,196,6,'tower_green',4,3,'oakw',.7,1.,'whiteboard',lights=7,k=3,open_=(0,),cz=17,cx=-8)
+        box(b,36,30,14,6,'tower_green',6,5,'oakw',.7,1.,'whiteboard',lights=10,k=1); box(b,30,16,98,7,'tower_green',5,3,'oakw',.7,1.,'whiteboard',lights=9,k=2,open_=(0,),cz=14,gate=2); box(b,20,13,196,6,'tower_green',4,3,'oakw',.7,1.,'whiteboard',lights=7,k=3,open_=(0,),cz=17,cx=-8)
         with b.group('GreenBalconies'):
             for i in range(1,6): y=14+14*i; [green(b,x,x+20,-31.6,y,-1,i) for x in((-34,8) if i%2 else (-12,))]; green(b,-10 if i%2 else -30,12 if i%2 else -8,31.6,y,1,i); [b.box(x-.3,x+20.3,y-1,y-.15,-32.7,-30.1,'whiteboard','BalconyPlate') for x in((-34,8) if i%2 else (-12,))]
             for i in range(1,7): y=98+14*i; x=(-28,-2,-16)[i%3]; green(b,x,x+22,-3.6,y,-1,i); b.box(x-.3,x+22.3,y-1,y-.15,-4.7,-2.1,'whiteboard','BalconyPlate')
@@ -150,7 +150,7 @@ def garden(b):
             for x in(-4,4): P(b,x,-25,'F',flowerbed,6,3,y=1.4)
             P(b,-14,-20,'B',parkbench); P(b,14,-20,'B',parkbench); P(b,-20,-7,'R',lsofa,11,8,'cream','sage'); P(b,16,-8,'L',ctable,3,'sage'); P(b,24,-7,'L',ctable,2,'sage'); npc(b,2,-13,'F','Hana','Gardener',['Smell this one. Jasmine!','The tree on the left is as old as the tower.'],'#5a8a4a')
         with b.group('TerraceHall'),b.at(0,98,14):
-            b.room('Garden cafe',-29.7,29.7,-15.7,15.7,'oak'); lifts(b,2,3,BANK,names,2,'wall_sage'); b.sign(0,11.3,1.65,15,1.4,'TERRACE PARK',st='charwood',color='#d8f0c0',d=.08)
+            b.room('Garden cafe',-29.7,29.7,-15.7,15.7,'oak'); [b.box(s*4.4-.3,s*4.4+.3,0,10.4,-16.3,-15.7,'oakw','GateFrame') for s in(-1,1)]; b.box(-6,6,10.0,10.5,-16.3,-15.7,'oakw','GateFrame'); [b.box(*sorted((s*4.7,s*5.96)),0,10.0,-16.1,-15.9,'glass','GateGlass') for s in(-1,1)]; b.box(-6,6,-.1,.02,-16.5,-15.6,'steel','GateSill',nc=1); lifts(b,2,3,BANK,names,2,'wall_sage'); b.sign(0,11.3,1.65,15,1.4,'TERRACE PARK',st='charwood',color='#d8f0c0',d=.08)
             P(b,-28.9,-2,'R',cafecounter,16,'Mint tea|Lemonade|Hot chocolate','Croissant|Cupcake|Fruit cup','sage','oakw','GREEN CUP',None,('Basil','Barista',['Fresh mint, from the balcony!','Everything here grows upstairs.'],'#7c9a76'))
             for x,z in((14,-9),(22,-9),(14,2),(23,3)): P(b,x,z,'F',ctable,2,'sage')
             for x,z in((-15,-10),(0,-9),(15,-10),(20,8)): b.downlight(x,z)
@@ -201,7 +201,7 @@ def pearl(b):
         b.box(-31.4,31.4,12.9,14.2,-29.4,29.4,'whiteboard','PodiumRoof'); parapet(b,31.4,29.4,14.2,'whiteboard',1.6); [P(b,s*27.6,z,'F',bush,1.3,y=14.2) for s in(-1,1) for z in(-24,-8,8,24)]
         with b.group('PearlSkin'):
             top=14*(F+1); 
-            for y0,y1 in((14,top+14-1.1),): b.cyl(0,(y0+y1)/2,0,2*R,y1-y0,'tower_silver',name='TowerGlass'); b.cyl(0,(y0+top-1.1)/2,0,R*1.1,top-1.1-y0,'char',name='TowerCore',mat='SmoothPlastic',hx='#4b5258')
+            for y0,y1 in((14,top-.12),): b.cyl(0,(y0+y1)/2,0,2*R,y1-y0,'tower_silver',name='TowerGlass'); b.cyl(0,(y0+top-1.1)/2,0,R*1.1,top-1.1-y0,'char',name='TowerCore',mat='SmoothPlastic',hx='#4b5258')
             for i in range(1,F+3):
                 w=2*R+2.6+1.5*math.sin(i*.55); b.cyl(0,14*i-.6,0,w,1.5,'whiteboard',name='PearlRing',nc=1)
                 if i<=F and r.random()<.8:
@@ -209,6 +209,10 @@ def pearl(b):
                     with b.at(turn=a): b.box(-5,5,14*i+1.2,14*i+11,-R*.95,-R*.95+.3,'neon','TowerLight',tag='DreamNight',hx='#ffe2b4',**N)
             for i in range(20):
                 a=2*math.pi*(i+.5)/20; x,z=(R+.15)*math.cos(a),(R+.15)*math.sin(a); b.cyl(x,(14+top+13)/2,z,.5,top-1,'steel',name='TowerFin',**N)
+            w=2*R*math.tan(math.pi/20)+.05                                          # the tea room: a ring of clear glass and a round ceiling
+            for i in range(20):
+                with b.at(0,top,0,turn=18*i): b.box(-w/2,w/2,-.12,13,-R-.02,-R+.22,'glass_ext','TeaRoomGlass')
+            b.cyl(0,top+13.4,0,2*R+.4,.9,'ceiling',name='Slab')
             Y=top+14; b.cyl(0,Y+.2,0,2*R+3,1.6,'whiteboard',name='PearlRing'); b.cyl(0,Y+3,0,20,5,'steel',name='PearlCup'); b.ball(0,Y+23,0,40,'paint_white',name='Pearl',refl=.2); [b.cyl(0,Y+23+h,0,2*math.sqrt(400-h*h)+.7,.5,'neon_blue',name='PearlGlow',tag='DreamNight',**N) for h in(-9,0,9)]; spire(b,Y+42,26,1.4)
         with b.group('PearlTeaRoom'),b.at(0,top,0):
             h=R; octaplate(b,h*.985,-.1,0,'marble','Pearl tea room floor'); octaroom(b,'Pearl tea room',16.5); lifts(b,2,2,BANK,names,4.5,'wall_navy'); b.sign(0,11.3,4.15,15,1.4,'PEARL TEA ROOM',st='navyp',color='#e8f6ff',d=.08)

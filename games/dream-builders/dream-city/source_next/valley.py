@@ -83,7 +83,7 @@ def hall(b):
             # square spiral: 4 flights a round, 14 a flight? every flight climbs 7 in 7 steps
             f=q-1.2; R=4.4; y=0; k=0
             while y<H-.5:
-                with b.at(0,0,0,turn=-90*(k%4)):
+                with b.at(0,0,0,turn=90*(k%4)):
                     for i in range(8): b.box(-f+R+(2*f-2*R)*i/8,-f+R+(2*f-2*R)*(i+1)/8+.1,max(0,y+i-.6) if y+i>.6 else 0,y+i+1,f-R,f,'oakw','TowerStep')
                     b.box(f-R,f,y+7.4,y+8,f-R,f,'oakw','TowerLanding'); b.box(-f+R,f-R,y+8,y+11.2,f-R-.2,f-R,'white','TowerGuard',tr=1,noq=1); b.beam((-f+R,y+4,f-R),(f-R,y+11,f-R),.2,.3,'charwood','TowerRail',nc=1)
                 y+=8; k+=1
@@ -101,14 +101,14 @@ def inn(b):
     with b.group('ValleyInn'):
         S_=dict(sto='stone',sti='wall_warm',fr='charwood'); b.shell(-w/2,w/2,0,d,[(-16,9,9.6,'win',dict(sill=2.6,div=3)),(0,6,9.4,'door',dict(st='green')),(16,9,9.6,'win',dict(sill=2.6,div=3))],[(-14,6,9.6,'win',dict(sill=2.6,div=2)),(18,5,9.6,'win',dict(sill=5))],[(12,6,9.6,'win',dict(sill=2.6,div=2))],[(12,6,9.6,'win',dict(sill=2.6,div=2))],**S_)
         b.room('Dining room',-w/2+.4,w/2-.4,.4,24,'walnut_floor'); b.room('Fireside',-w/2+.4,8,24,d-.4,'walnut_floor'); b.room('Stair hall',8,w/2-.4,24,d-.4,'walnut_floor'); b.wall('x',24,8,w/2-.5,[(12.4,5,9.4)]); b.wall('z',8,24,d-.5)
-        with b.at(18.6,0,24.6): b.stairs(5.6,14,.9,1,'oakw','L')
-        hole=(18.4,24.4,24.6,37.4); b.slab(-w/2+.45,w/2-.45,.45,d-.45,[hole],top=14)
+        with b.at(11,0,37.2,'L'): b.stairs(5.4,14,.9,1,'oakw','R')
+        hole=(10.8,23.5,31.6,37.4); b.slab(-w/2+.45,w/2-.45,.45,d-.45,[hole],top=14)
         P(b,-14,d-.5,'F',fireplace,10,13); P(b,-22,31,'R',sofa,7,'cognac','sage'); P(b,-6,31,'L',sofa,7,'cognac','sage'); P(b,-14,31,'F',rug,9,9,'sage','cognac'); P(b,-14,30.4,'R',coffee); [P(b,x,z,'F',ctable,4,'sage','walnut',3.4,'black',1) for x,z in((-18,8),(-18,17),(-6,17),(16,8),(16,17))]; P(b,4,23.4,'F',cafecounter,12,'Hot chocolate|Mint tea|Milk','Pancakes|Soup|Bread','green','oakw','THE FOX MENU',None,('Hanna','Inn keeper',['Soup of the day: potato. Yesterday: potato.','The fox sleeps in room two. Do not wake it.'],'#7c9a76'))
         with b.at(0,14,0):
             b.shell(-w/2,w/2,0,d,wins(-w/2+2,w/2-2,5,5,3,9.4,div=2),wins(-w/2+2,w/2-2,4,5,3,9.4,div=2),[(12,5,9.4,'win',dict(sill=3))],[(12,5,9.4,'win',dict(sill=3))],sto='plaster_white',sti='wall_warm',fr='charwood'); b.slab(-w/2+.45,w/2-.45,.45,d-.45,top=14)
             b.wall('x',22,-w/2+.5,w/2-.5,[(-21,4.2,8.6,'door',dict(st='green')),(-3,4.2,8.6,'door',dict(st='green')),(13,4.2,8.6,'door',dict(st='green'))]); b.wall('z',-9,.5,22); b.wall('z',9,.5,22)
             for k,(x0,x1) in enumerate(((-w/2+.4,-9.3),(-8.7,8.7),(9.3,w/2-.4)),1): m=(x0+x1)/2; b.room('Guest room %d'%k,x0,x1,.4,21.7,'carpet_green' if k%2 else 'carpet_cream'); P(b,x1-.4 if k<3 else x1-.2,9,'L',bed,5.8,'cream',('sage','cognac','navy')[k-1],'oakw'); P(b,x1-.4,15,'L',night,'oakw'); P(b,x0+.3,8,'R',wardrobe,6,'oakw','oakw'); b.downlight(m,12); P(b,m-1,9,'F',rug,6,8,('sage','cognac','navy')[k-1],'cream')
-            b.room('Landing',-w/2+.4,w/2-.4,22.3,d-.4,'walnut_floor',holes=[hole]); b.rail('z',18.2,24.6,37.2); P(b,-10,d-.6,'F',books,8,8,'oakw'); P(b,-22,31,'R',armchair,'sage'); P(b,-2,d-3.4,'F',parkbench); b.downlight(-10,30); b.downlight(4,30)
+            b.room('Landing',-w/2+.4,w/2-.4,22.3,d-.4,'walnut_floor',holes=[hole]); b.rail('x',31.45,10.7,23.5); b.rail('z',10.65,31.5,37.3); P(b,-10,d-.6,'F',books,8,8,'oakw'); P(b,-22,31,'R',armchair,'sage'); P(b,-2,d-3.4,'F',parkbench); b.downlight(-10,30); b.downlight(4,30)
             [b.box(x-.35,x+.35,0,13.4,-.72,-.42,'charwood','Beam',nc=1) for x in[-w/2+w*i/8 for i in range(9)]]; [b.box(-w/2-.4,w/2+.4,y,y+.6,-.74,-.42,'charwood','Beam',nc=1) for y in(0,2.2,12.8)]
             b.gable(-w/2-.4,w/2+.4,-.4,d+.4,14,16,'roof_brown','plaster_white',2.2)
         b.beam((-26,11.6,-.4),(-26,11.6,-4.6),.3,.3,'dark','SignArm',nc=1); b.box(-26.2,-25.8,7.4,11.2,-4.5,-.9,'charwood','HangSign',nc=1); b.sign(0,12.2,-.6,24,1.8,'THE SLEEPING FOX',st='charwood',color='#fff3dc',d=.14); [P(b,x,-7,'F',picnic) for x in(-18,18)]; [P(b,x,-1.6,'F',planter,7,2,1.6,'oakw') for x in(-9,9)]

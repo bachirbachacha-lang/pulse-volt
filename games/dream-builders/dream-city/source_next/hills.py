@@ -55,15 +55,15 @@ def observatory(b):
     """the star hall: planets that hang from the ceiling, a small star cinema, a round tower room with the giant telescope"""
     b.start=(0,-8); w,d=64,40; W=dict(sto='white',sti='wall',fr='black')
     with b.group('Observatory'):
-        hole=(19.6,25.8,20.6,34.0)
+        hole=(10.6,16.8,13.0,26.4)
         b.shell(-w/2,w/2,0,d,[(-20,10,10.2,'win',dict(sill=1.4,div=3)),(0,9,10.6,'glass'),(20,10,10.2,'win',dict(sill=1.4,div=3))],[(0,10,10.2,'win',dict(sill=2,div=3))],[],[(8,8,10.2,'win',dict(sill=2,div=2))],**W)
         b.room('Planet hall',-11.7,w/2-.4,.4,d-.4,'marble_dark'); b.room('Star cinema',-w/2+.4,-12.3,.4,d-.4,'carpet_navy'); b.wall('z',-12,.5,d-.5,[(9,6,9.4,'door',dict(st='navyp'))],st='wall_navy'); b.slab(-w/2+.45,w/2-.45,.45,d-.45,[hole],top=14,st='wall_navy')
-        with b.at(20,0,20.8): b.stairs(5.4,14,.94,1,'zinc_dark','L')
+        with b.at(11,0,13.2): b.stairs(5.4,14,.94,1,'zinc_dark','LR')
         # planets on ropes: small ones near the lamp in the middle
         with b.at(3,0,17):
             b.ball(0,9.6,0,3.4,'neon_amber',name='SunBall',nc=1,light=[34,1.4]); b.rod((0,11.2,0),(0,13.1,0),.08,'dark','PlanetRope',**N)
             for x,y,z,s,c,g in((3.4,9.4,-1,.7,'clay',None),(-4.6,10,1.6,1.1,'petal_yellow',None),(5.6,9.0,4.2,1.2,'blue',None),(-7,9.4,-4,.9,'red',None),(1,9.8,-9,2.4,'sand',None),(9.4,9.8,-6.4,2.0,'mustard','sand'),(-6,9.0,10,1.5,'sky',None),(7,9.4,12.4,1.4,'navy',None)): planetball(b,x,y,z,s,c,g,13.1-y-s/2)
-        P(b,12.4,26,'F',reception,10,'navy','marble','STAR HILL','neon_blue'); npc(b,12.4,28,'F','Professor Nova','Star researcher',['Up the stairs is the giant eye. It can see yesterday!','A year on the little red planet has 687 days. Think of the birthdays.'],'#2c3e5c'); P(b,-6,34,'F',globe,1.2,4);
+        P(b,23,25,'F',reception,10,'navy','marble','STAR HILL','neon_blue'); npc(b,23,27,'F','Professor Nova','Star researcher',['Up the stairs is the giant eye. It can see yesterday!','A year on the little red planet has 687 days. Think of the birthdays.'],'#2c3e5c'); P(b,-6,34,'F',globe,1.2,4);
         with b.at(26,0,8): b.box(-3,3,0,2.6,-2,2,'dark','StoneCase'); b.box(-2.9,2.9,2.6,5.6,-1.9,1.9,'glass','CaseGlass',nc=1); b.oval(0,3.4,0,2.6,1.6,1.8,'charwood','SkyStone',hx='#4b4643'); b.sign(0,1.6,-2.02,4.6,1.2,'A STONE THAT FELL\nFROM THE SKY',st='navyp',color='#ffffff',d=.05)
         P(b,-11.4,24,'R',noticeboard,8,4,4.6,2); P(b,-3,d-.6,'F',art,8,5,('navy','petal_yellow','coral')); [b.downlight(x,z,13,18,.6) for x in(-4,14,26) for z in(6,)]
         # the star cinema: lie back and look at the ceiling
@@ -86,7 +86,7 @@ def observatory(b):
                 a=360*i/n; v=(a+180)%360-180
                 with b.at(0,0,0,turn=a): b.box(-w_/2,w_/2,0,7.6,-R-.5,-R,'white','DomeWall'); b.box(-w_/2,w_/2,7.6,8.3,-R-.7,-R+.1,'zinc_dark','DomeTrack',nc=1); b.box(-w_/2,w_/2,3.0,6.4,-R-.52,-R+.02,'glass_ext','DomeWindow',**N) if i%4==2 else None
             with b.at(0,0,0,turn=20): dome(b,R+.1,8.3,'whiteboard',n); P(b,0,0,'F',bigscope)
-            b.rail('z',hole[0]-4.15,hole[2]-20,hole[3]-20); b.rail('x',hole[2]-20.15,hole[0]-4,hole[1]-4); P(b,-13,-6,'R',workdesk,'white','navy'); P(b,-14.4,5,'R',lambda k:whiteb(k)); [b.cyl(x,.05,z,1.2,.1,'neon_red',name='FloorLamp',nc=1,light=[16,.5]) for x,z in((-9,-11),(9,-11),(-9,11))]
+            b.rail('z',hole[0]-4.15,hole[2]-20,hole[3]-20); b.rail('z',hole[1]-3.85,hole[2]-20,hole[3]-20); b.rail('x',hole[2]-20.15,hole[0]-4,hole[1]-4); P(b,-13,-6,'R',workdesk,'white','navy'); P(b,-14.4,5,'R',lambda k:whiteb(k)); [b.cyl(x,.05,z,1.2,.1,'neon_red',name='FloorLamp',nc=1,light=[16,.5]) for x,z in((-9,-11),(9,-11),(-9,11))]
             b.rooms.append(dict(n='/'.join(b.path+['Dome room']),x=sorted((b.pt(-12,0,0)[0],b.pt(12,0,0)[0])),z=sorted((b.pt(0,0,-12)[2],b.pt(0,0,12)[2])),y=b.pt(0,0,0)[1],area=576))
         cut=[(4-R-.6,4+R+.6,20-R-.6,20+R+.6)]; [b.box(q[0],q[1],13.9,14.6,q[2],q[3],'concrete','RoofDeck') for q in b.cut([-w/2-.3,w/2+.3,-.3,d+.3],cut)]; [b.box(*q,13.9,15.6,*z,'white','RoofEdge',nc=1) for q,z in(((-w/2-.5,w/2+.5),(-.5,.1)),((-w/2-.5,w/2+.5),(d-.1,d+.5)),((-w/2-.5,-w/2+.1),(0,d)),((w/2-.1,w/2+.5),(0,d)))]
 def whiteb(b): b.box(-4,4,2.6,7.4,-.1,.1,'whiteboard','Board',nc=1); b.box(-4.2,4.2,2.4,2.6,-.4,.1,'zinc','BoardTray',nc=1); [b.box(s*3.6-.1,s*3.6+.1,0,2.6,-.1,.1,'zinc','BoardLeg',nc=1) for s in(-1,1)]; [b.ball(-3+1.1*i,5+.9*math.sin(i*1.3),-.14,.24,'navy',name='BoardStar',**N) for i in range(6)]; [b.beam((-3+1.1*i,5+.9*math.sin(i*1.3),-.13),(-1.9+1.1*i,5+.9*math.sin((i+1)*1.3),-.13),.06,.03,'coral','BoardLine',up=(0,0,1),**N) for i in range(5)]

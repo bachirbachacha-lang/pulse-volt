@@ -9,7 +9,12 @@ local deferred = names[1] == "deferred"
 if deferred then
 	table.remove(names, 1)
 end
-local w = W.new(process.env.PLACE or "../DreamBuilders_TEST_City.rbxl", { deferred = deferred, reach = if names[1] == "bigland" then 9999 else nil })
+-- PLACE=out/cut/park.rbxl : only a piece of the game, with the land around its towns
+local place, around = process.env.PLACE, nil
+if place then
+	around = serde.decode("json", fs.readFile("out/cuts_area.json"))[place:match("([%w_]+)%.rbxl$")]
+end
+local w = W.new(place or "../DreamBuilders_TEST_City.rbxl", { deferred = deferred, reach = if names[1] == "bigland" then 9999 elseif around then 0 else nil, around = around })
 local spots = serde.decode("json", fs.readFile("out/spots.json"))
 for _, s in w.services.ServerScriptService.children do
 	w:run(w.server, s)
@@ -1526,6 +1531,7 @@ end
 local tools = { w = w, s = s, W = W, ok = ok, get = get, see = see, put = put, city = city, at = at, building = building, all = all, users = users, named = named, signOf = signOf, go = go, press = press, use = use, screen = screen, pick = pick, options = options, toasts = toasts, shows = shows, tool = tool, activate = activate, root = root, humanoid = humanoid, jump = jump, free = free, floorBelow = floorBelow, Ui = Ui, where = where, key = key }
 require("./bay")(stories, tools)
 require("./world")(stories, tools)
+require("./wide")(stories, tools)
 for _, name in names do
 	local t = os.clock()
 	print("== " .. name)

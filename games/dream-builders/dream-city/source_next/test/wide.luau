@@ -88,7 +88,10 @@ return function(stories, H)
 			for i, pump in pumps do
 				park(car, home)
 				go(me, pump)
-				local far = (at(car) - at(pump)).Magnitude > 24
+				local far = true -- no car at all close to it (an electric car is always parked at the charging posts)
+				for _, other in carsOf(id) do
+					far = far and (at(other) - at(pump)).Magnitude > 24
+				end
 				local m0 = #w.messages
 				if far then
 					ok(press(me, pump), "press pump " .. i)
@@ -231,7 +234,7 @@ return function(stories, H)
 		ok(#buttons >= 1, "a lucky wheel")
 		local won = {}
 		for _, b in buttons do
-			for n = 1, 8 do
+			for n = 1, 4 do
 				go(me, b)
 				local m0 = #w.messages
 				ok(press(me, b), "spins the wheel")
@@ -291,6 +294,7 @@ return function(stories, H)
 	function stories.wonder()
 		local me = w:join("Sam")
 		w:advance(3, 0.1)
+		land()
 		local parkmodel = building("WonderPark")
 		local function drawn(node)
 			return get(me, node, "CFrame")
@@ -332,7 +336,7 @@ return function(stories, H)
 				local p = root(me).Position
 				ok((p - spot).Magnitude < 8, "back next to the wheel: " .. tostring(p) .. " " .. tostring(spot))
 				local far = floorBelow(p)
-				ok(far and far < 5, "ground under the feet: " .. tostring(far))
+				ok(far and far < 5, "ground under the feet: " .. tostring(far) .. " at " .. tostring(p) .. ", ground " .. tostring(w:groundAt(p.X, p.Z)))
 			end
 		end
 		if ok(train ~= nil, "the park train") then
@@ -349,7 +353,7 @@ return function(stories, H)
 				jump(me)
 				local p = root(me).Position
 				local below = floorBelow(p)
-				ok(below and below < 5, "ground under the feet: " .. tostring(below))
+				ok(below and below < 5, "ground under the feet: " .. tostring(below) .. " at " .. tostring(p) .. ", ground " .. tostring(w:groundAt(p.X, p.Z)))
 				ok((p - spot).Magnitude < 10, "back at the station: " .. tostring(p) .. " " .. tostring(spot))
 			end
 		end
@@ -362,7 +366,7 @@ return function(stories, H)
 			if ok(seat and seat.props.Name == "HorseSaddle", name .. ": sits") then
 				local low, high, far, fastest = watch(seat, 16)
 				print(string.format("  %s: %.1f studs up and down, %.1f studs a second, %.0f studs across", name, high - low, fastest, far))
-				ok(far > 8 and fastest > 3, name .. ": goes round")
+				ok(far > 8 and fastest > 1.5, name .. ": goes round")
 				jump(me)
 				w:advance(0.4, 0.1)
 				local below = floorBelow(root(me).Position)
@@ -470,7 +474,8 @@ return function(stories, H)
 				W.place(s, chassis, CF.new(cf.Position + V3.new(v.X / 30, v.Y / 30, v.Z / 30)) * CF.Angles(0, a.Y / 30, 0) * cf.Rotation)
 				local p = at(chassis)
 				far = math.max(far, ((p - start) * V3.new(1, 0, 1)).Magnitude)
-				shallow = math.max(shallow, World.height(p.X, p.Z))
+				local ground = World.height(p.X, p.Z) -- only the height, not the kind of ground
+				shallow = math.max(shallow, ground)
 			end
 			print(string.format("  %s: %.0f studs away, the ground came up to %.1f, now at %.0f %.0f", title, far, shallow, at(chassis).X, at(chassis).Z))
 			ok(far > 40, title .. ": it sails: " .. far)

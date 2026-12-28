@@ -3,7 +3,8 @@ import json, numpy as np, collections, sys
 from streets import X0,X1,Z0,Z1,BAY
 from city import OUTSIDE
 X1,Z0,Z1=1240,min(Z0,BAY[2]),max(Z1,BAY[3])        # both cities and the pier
-D=json.load(open('out/city.json')); P=D['parts']; M=json.load(open('out/map.json'))
+D=json.load(open('out/city.json')); M=json.load(open('out/map.json'))
+P=[p for p in D['parts'] if X0-90<p['c'][0]<1500 and Z0-90<p['c'][2]<Z1+90 or p['s'][0]>400]      # the two old cities, not the big world around them
 C=np.array([p['c'] for p in P]); S=np.array([p['s'] for p in P]); R=np.abs(np.array([p['R'] for p in P])); E=np.einsum('nij,nj->ni',R,S)/2; LO=C-E; HI=C+E
 B=[p['b'] for p in P]; nc=np.array([bool(p.get('nc')) for p in P]); door=np.array(['door' in p for p in P]); rot=np.array([not np.allclose(np.sort(r,axis=None)[-3:],1,atol=1e-3) for r in R]); sh=[p['sh'] for p in P]
 W,H=int(X1-X0),int(Z1-Z0); gx=X0+.5+np.arange(W); gz=Z0+.5+np.arange(H)

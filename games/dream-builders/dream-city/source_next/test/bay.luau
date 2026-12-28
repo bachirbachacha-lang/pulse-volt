@@ -78,8 +78,8 @@ return function(stories, H)
 		end
 		return signs, count
 	end
-	local OPEN = { LazyRiver = true, CamelRide = true } -- short rides, no other place is loaded for them
-	for _, plan in { { "SkyTrain", 45, 460 }, { "DreamPlane", 170, 400 }, { "SkyTour", 170, 400 }, { "TourBoat", 220, 460 }, { "LazyRiver", 60, 120 }, { "CamelRide", 80, 200 } } do
+	local OPEN = { LazyRiver = true, CamelRide = true, SkyDrop = true } -- short rides, no other place is loaded for them
+	for _, plan in { { "SkyTrain", 45, 460 }, { "DreamPlane", 170, 400 }, { "SkyTour", 170, 400 }, { "TourBoat", 220, 460 }, { "LazyRiver", 60, 120 }, { "CamelRide", 80, 200 }, { "CableCar", 75, 200 }, { "CableCar2", 75, 200 }, { "PortFerry", 90, 200 }, { "BalloonRide", 118, 200 }, { "FlyingCarpet", 88, 180 }, { "Comet", 70, 180 }, { "SkyDrop", 45, 120 } } do
 		local name, ride, most = plan[1], plan[2], plan[3]
 		stories["ride" .. name] = function()
 			local me = w:join("Sam")

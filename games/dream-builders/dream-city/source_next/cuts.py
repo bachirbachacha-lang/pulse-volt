@@ -11,3 +11,9 @@ if __name__=='__main__':
     left=[n for n in names if n not in [x for v in want.values() for x in v]]; print('in no piece:',left)
     for g,v in want.items(): G[g]=['Streets','WorldRides']+[i for n in v if n in R for i in R[n]]
     json.dump(G,open('out/cuts.json','w'),indent=0); print({k:len(v) for k,v in G.items()})
+    I=json.load(open('out/parts/index.json'))['index']; A={'city':[],'bay':[]}
+    for g,v in want.items():
+        A[g]=[]
+        for n in v:
+            q=[I[i] for i in R[n] if i in I]; A[g].append([int(min(a[0][0] for a in q))-300,int(max(a[1][0] for a in q))+300,int(min(a[0][2] for a in q))-300,int(max(a[1][2] for a in q))+300])
+    json.dump(A,open('out/cuts_area.json','w'),indent=0); print({k:len(v) for k,v in A.items()})

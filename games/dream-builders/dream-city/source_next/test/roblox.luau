@@ -2496,6 +2496,18 @@ function W.new(file, options)
 			if n == "Source" then
 				-- the whole huge land takes long, so most tests only have the land near the cities
 				node.source = if x.Name == "Config" then v:gsub("WorldReach = %d+", "WorldReach = " .. (options.reach or 420)) else v
+				-- a small piece of the game (test/cut.luau) also gets the land around its own towns
+				if x.Name == "Land" and options.around then
+					local more = ""
+					for _, q in options.around do
+						more ..= string.format(" or (x > %d and x < %d and z > %d and z < %d)", q[1], q[2], q[3], q[4])
+					end
+					local count
+					node.source, count = v:gsub("if far <= Config.WorldReach then", function()
+						return "if far <= Config.WorldReach" .. more .. " then"
+					end)
+					assert(count == 1, "the land has no WorldReach any more")
+				end
 			elseif robloxTypeof(v) == "Instance" then
 				node.props[n] = v
 			else

@@ -11,7 +11,12 @@ if #names > 1 and names[#names]:find("/") then
 	share, shares = tonumber(a), tonumber(b)
 	table.remove(names)
 end
-local w = W.new(process.env.PLACE or "../DreamBuilders_TEST_City.rbxl", { deferred = names[1] == "deferred" })
+-- PLACE=out/cut/park.rbxl : only a piece of the game, with the land around its towns
+local place, around = process.env.PLACE, nil
+if place then
+	around = serde.decode("json", fs.readFile("out/cuts_area.json"))[place:match("([%w_]+)%.rbxl$")]
+end
+local w = W.new(place or "../DreamBuilders_TEST_City.rbxl", { deferred = names[1] == "deferred", reach = if around then 0 else nil, around = around })
 if names[1] == "deferred" then
 	table.remove(names, 1)
 end
