@@ -290,13 +290,36 @@ return function(stories, H)
 		end
 		-- no ground comes up through a road, and no road hangs in the air unless it is a bridge
 		local over, hanging, checked = 0, 0, 0
+		local streets = {}
 		for _, road in plan.roads do
+			streets[road.name] = true
+		end
+		for _, road in plan.roads do
+			local along = { 0 }
+			for i = 2, #road.P do
+				along[i] = along[i - 1] + math.sqrt((road.P[i][1] - road.P[i - 1][1]) ^ 2 + (road.P[i][3] - road.P[i - 1][3]) ^ 2)
+			end
+			-- half of the width that is really there: a highway gets narrower where it comes to a town, a drive is always narrow
+			local function wide(i)
+				local half = road.w / 2
+				if road.name:find("Drive") then
+					return 12
+				end
+				for k, far in { along[i], along[#along] - along[i] } do
+					if not streets[road.ends[k]] then
+						local t = math.clamp((far - 8) / 72, 0, 1)
+						half = math.min(half, 12 + (road.w / 2 - 12) * t * t * (3 - 2 * t))
+					end
+				end
+				return half
+			end
 			for i = 2, #road.P - 1 do
 				local a, p, b = road.P[i - 1], road.P[i], road.P[i + 1]
+				local half = wide(i)
 				local dx, dz = b[1] - a[1], b[3] - a[3]
 				local l = math.sqrt(dx * dx + dz * dz)
-				for _, side in { -0.93, -0.5, 0, 0.5, 0.93 } do -- right at the edge the lawn of a town may begin
-					local x, z = p[1] - dz / l * side * road.w / 2, p[3] + dx / l * side * road.w / 2
+				for _, side in { -0.96, -0.5, 0, 0.5, 0.96 } do
+					local x, z = p[1] - dz / l * side * half, p[3] + dx / l * side * half
 					local h = w:groundAt(x, z)
 					if h then
 						checked += 1
