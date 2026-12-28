@@ -12,6 +12,7 @@ Nothing here is needed to play. It is for changing the cities later without star
 3. `python3 places_lua.py` writes `src/shared/Places.luau` (the travel map).
 4. `lune run build` writes `../DreamBuilders_TEST_City.rbxl` and `../models/`.
 5. Checks: `python3 citycheck.py` (ground, pavements, lifts, water grid), `python3 flicker.py city` (surfaces in the same place), `python3 routes.py` (do the train, plane, helicopter, boat and animals hit anything on their way), `python3 roam.py` (do animals walk through walls), `./lint.sh` (scripts).
+   - Also: `python3 edges.py <name>` (open edges high up, where a player could fall), `python3 through.py <name>` (solid looking things that a player walks through), `python3 landcheck.py` (thin walls of ground in the water of a town), `python3 check.py <name>` (rooms a player cannot reach).
 6. `python3 spots.py` finds the places to stand for the tests. Always run it after a rebuild. `python3 npcfloor.py` tells which people do not stand on a floor.
 7. `./test/everything.sh` runs every test, four at a time, and writes `../TEST_RESULTS.md`. Parts of it: `ONLY="BayMall:1/3" ./test/all.sh` uses every thing in a place; `lune run test/play <story>` plays one story. Put `deferred` before the story to run it with deferred signals, like a new Roblox place.
    - Stories for Dream City: home, lifts, travel, school, party, people, rides, cars1 to cars5, pool, cheat, two, day.

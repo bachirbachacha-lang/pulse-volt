@@ -82,7 +82,7 @@ def sea(b):
         with b.at(a,0,-150,'R'): b.slope(-1050,1050,0,h0-k,-(c-a),h1-k,t,'beach_sand','BeachSlope')
     with b.group('Sea'):
         for i in range(12):                                                    # the line of buoys in front of the beach: swimmers stay inside, boats outside. The water itself is real (Land.luau)
-            z=-300+18*i; (b.ball(1052,-3.6,z,2.4,'red' if i%2 else 'yellow',name='Buoy',nc=1),b.cyl(1052,-2.0,z,.4,2.,'whiteboard',name='BuoyTop',nc=1)) if not -150<z<-60 else None
+            z=-300+18*i; (b.ball(1052,-3.6,z,2.4,'red' if i%2 else 'yellow',name='Buoy',nc=1),b.cyl(1052,-2.0,z,.4,2.,'whiteboard',name='BuoyTop',nc=1)) if not -200<z<-60 else None     # the way of the tour boat stays free
     with b.group('SeaRocks'):
         r=random.Random(12)
         for q in land.ISLES:                                                      # the rocks themselves are real ground (Land.luau), here only what grows on them

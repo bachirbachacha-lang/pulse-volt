@@ -207,13 +207,26 @@ return function(stories, H)
 		for _, name in { "Snow", "Rock", "Sandstone", "Grass", "LeafyGrass", "Sand", "Mud", "Ground" } do
 			ok((kinds[name] or 0) > 20, "there is " .. name)
 		end
-		-- the towns stand on flat ground
+		-- the towns stand on flat ground. Lawns, ponds, fields and the harbour have heights of their own (checked above against the sums)
+		local Highways = server("Highways")
+		local function special(x: number, z: number): boolean
+			for _, list in { Highways.greens, Highways.holes } do
+				for _, one in list do
+					if x > one[1] - 4 and x < one[2] + 4 and z > one[3] - 4 and z < one[4] + 4 then
+						return true
+					end
+				end
+			end
+			return false
+		end
 		for name, q in plan.pads do
 			local low, high = math.huge, -math.huge
 			for x = q[1], q[2], 12 do
 				for z = q[3], q[4], 12 do
-					local h = w:groundAt(x, z)
-					low, high = math.min(low, h or -99), math.max(high, h or -99)
+					if not special(x, z) then
+						local h = w:groundAt(x, z)
+						low, high = math.min(low, h or -99), math.max(high, h or -99)
+					end
 				end
 			end
 			ok(high - low < 0.03 and near(high, q[5] - 0.9, 0.03), string.format("%s is flat: %.2f to %.2f, planned %.2f", name, low, high, q[5] - 0.9))

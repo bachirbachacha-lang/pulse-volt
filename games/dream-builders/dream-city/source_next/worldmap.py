@@ -28,8 +28,8 @@ for y,p,hx in P:
 im=big.resize(im.size,Image.LANCZOS); d=ImageDraw.Draw(im)
 N=[('Dream City',-40,-690,46),('Dream Bay',650,500,46),('Skyline City',150,-2180,54),('Amber Souq',480,1000,46),('Dream Port',800,1950,40),('Dream Speedway',-1310,930,44),('Wonder Park',-330,1985,38),('Sunny Farm',-1500,1480,34),('Green Valley',-2290,2170,44),
 ('Dream Peak',-2830,-2930,46),('Snow Village',-2600,-1690,38),('Star Hill',-825,-2420,34),('Blue Lake',-1600,-1400,38),('Red Canyon',-2760,-600,46),('Canyon Bridge',-2330,90,30),('Grape Hill',-2860,1320,36),('Palm Island',2250,1850,46),('Desert Camp',-560,-265,30),
-('Gas station',-930,-10,24),('Gas station',-1480,-2060,24),('Gas station',-520,1210,24),('Lighthouse',1290,-20,26),('Treasure Island',1420,-660,26)]
+('Gas station',-930,-10,24),('Gas station',-1480,-2060,24),('Gas station',-520,1210,24),('Lighthouse',1290,-20,26),('Boardwalk',1240,150,26),('Treasure Island',1420,-660,26)]
 for t,x,z,s in N:
     f=font(s,800); L=d.textlength(t,font=f); a,b=T2=((x-w.W[0])/(16/Z)-L/2,(z-w.W[2])/(16/Z)-s*.6); d.text((a,b),t,font=f,fill='white',stroke_width=max(2,s//11),stroke_fill='#1d2a3d')
-top=110; O=Image.new('RGB',(im.width,im.height+top),'#f7f4ee'); O.paste(im,(0,top)); d=ImageDraw.Draw(O); d.text((28,18),'The huge world',font=font(64,800),fill='#1d2a3d'); d.text((60+d.textlength('The huge world',font=font(64,800)),44),'8,192 x 8,192 studs. Computer picture from above, still being built.',font=font(30,500),fill='#6b7280')
+top=110; O=Image.new('RGB',(im.width,im.height+top),'#f7f4ee'); O.paste(im,(0,top)); d=ImageDraw.Draw(O); d.text((28,18),'The huge world',font=font(64,800),fill='#1d2a3d'); d.text((60+d.textlength('The huge world',font=font(64,800)),44),'8,192 x 8,192 studs. Computer picture from above, version 3.',font=font(30,500),fill='#6b7280')
 O.save('../HugeWorld_Map.jpg',quality=88); print(O.size)
