@@ -153,7 +153,7 @@ def people(b):
         W([(808,-120),(880,-120),(880,-64),(808,-64)],'Yasmin',['I love the smell of the sea.'],'#f4c542'); W([(787,-520),(787,-380)],'Hugo',['These beach houses are my dream.'],'#3a9a98'); W([(473,-300),(473,-130),(473,-300)],'Malik',['The karts are so loud!'],'#cf4a3d','#2f3237')
 def details(b):
     r=random.Random(78); S=roadside
-    with b.group('Kerbs'): S.kerbs(b,ROAD+LAY+[(X1-20,X1,-110,-74)],skip=[('x',X1-20,-110,-74)]+[('z',v,X1-20,X1) for v in(-110,-74)])
+    with b.group('Kerbs'): S.kerbs(b,ROAD+LAY+[(X1-20,X1,-110,-74)],skip=[('x',X1-20,-110,-74),('z',-602,760,784)]+[('z',v,X1-20,X1) for v in(-110,-74)])
     with b.group('RoadDetail'):
         S.patches(b,ROAD,r); [S.manhole(b,x,z) for x,z in((487,-20),(497,60),(487,-180),(497,-260),(487,-420),(497,-500),(767,30),(777,-40),(767,-160),(777,-250),(767,-430),(777,-500),(350,-83),(410,-102),(560,-83),(650,-102),(560,-327),(690,-337),(560,-547),(690,-557),(560,133),(690,143))]
         for x in(480,504,760,784):

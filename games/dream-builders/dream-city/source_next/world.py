@@ -39,7 +39,7 @@ ROADS=[('West Road',44,[(-306,94),(-360,97),(-520,120),(-760,176),(-1100,190),(-
        ('Coast Road',44,[(772,-602),(772,-700),(800,-1000),(830,-1280),(800,-1500),(720,-1620)]),
        ('South Road',44,[(-420,105),(-440,240),(-430,470),(-300,640),(-130,770)]),
        ('Harbour Road',44,[(-130,1270),(-130,1400),(60,1490),(300,1530),(520,1560)]),
-       ('Valley Road',44,[(-130,1400),(-300,1440),(-640,1440),(-860,1330),(-1160,1240),(-1440,1300),(-1560,1450),(-1640,1660),(-1800,1900)]),
+       ('Valley Road',44,[(-130,1400),(-300,1440),(-640,1440),(-720,1368),(-800,1280),(-900,1226),(-1030,1222),(-1160,1236),(-1320,1230),(-1450,1258),(-1540,1350),(-1600,1480),(-1660,1680),(-1800,1900)]),
        ('Vine Road',44,[(-2060,2160),(-2300,2140),(-2560,1960),(-2820,1700),(-3100,1450),(-3180,1000),(-3080,500),(-2960,120),(-2850,-120)]),
        ('Lake Lane',30,[(-1150,-1790),(-1060,-1700),(-800,-1560),(-790,-1300),(-940,-1120)]),
        ('Canyon Lane',30,[(-1640,170),(-1600,50),(-1560,-110),(-1590,-280),(-1700,-400),(-1850,-420),(-1950,-345),(-1990,-250),(-2060,-236)]),
@@ -172,43 +172,64 @@ def core(X,Z):
 def flat(X,Z,H,q):
     n,x0,x1,z0,z1,y,b=q; h=y-DEEP; dx=np.maximum(np.maximum(x0-X,X-x1),0); dz=np.maximum(np.maximum(z0-Z,Z-z1),0); d=np.sqrt(dx*dx+dz*dz); return np.where(d<b,h+(H-h)*sm((d-20)/(b-20)),H)
 def sample(H,x,z): return ndimage.map_coordinates(H,[(A(x,float)-W[0])/S,(A(z,float)-W[2])/S],order=1,mode='nearest')
-def profile(H,P,most=.085,even=False,ends=(None,None),calm=()):
+def profile(H,P,most=.085,even=False,ends=(None,None),calm=(),fix=({},{})):
     """how high a road runs: over the ground, but never too steep; over rivers and gorges it stays up (that is a bridge)"""
     x=[p[0] for p in P]; z=[p[1] for p in P]; g=sample(ndimage.gaussian_filter(H,1.2),x,z); y=np.maximum(g+.7,.6); y=ndimage.grey_closing(np.pad(y,30,mode='edge'),size=25)[30:-30]; L=np.hypot(np.diff(x),np.diff(z)); a=np.concatenate([[0],np.cumsum(L)]); T=a[-1]; y0=y[0] if ends[0] is None else ends[0]; y1=y[-1] if ends[1] is None else ends[1]
-    if even: u=a/T; return y0+(y1-y0)*(u-.06*np.sin(2*np.pi*u)),g
-    for _ in range(4):
-        y=ndimage.gaussian_filter1d(np.pad(y,30,mode='edge'),3)[30:-30]; 
-        for i in calm: t=sm((abs(a-a[i])-40)/70); y=y[i]*(1-t)+y*t
-        y=np.minimum(y,np.minimum(y0+most*a,y1+most*(T-a))); y=np.maximum(y,np.maximum(y0-most*a,y1-most*(T-a)))   # never higher or lower than the ends allow
-        for i in range(1,len(y)): y[i]=min(y[i],y[i-1]+most*L[i-1])
-        for i in range(len(y)-2,-1,-1): y[i]=min(y[i],y[i+1]+most*L[i])
-    for i in calm: t=sm((abs(a-a[i])-26)/40); y=y[i]*(1-t)+y*t                          # level where another road joins
-    k=5; t=np.clip(np.minimum(a,T-a)/40,0,1); y=np.where(a<T/2,y0,y1)*(1-sm(t))+y*sm(t); y[0]=y0; y[-1]=y1; return y,g
+    if even: u=a/T; y=y0+(y1-y0)*(u-.06*np.sin(2*np.pi*u)); most=.19                       # the lanes up to the hill and the canyon climb all the way
+    else:
+        for _ in range(4):
+            y=ndimage.gaussian_filter1d(np.pad(y,30,mode='edge'),3)[30:-30]
+            for i,to in calm: t=sm((abs(a-a[i])-40)/70); y=(y[i] if to is None else to)*(1-t)+y*t
+            y=np.minimum(y,np.minimum(y0+most*a,y1+most*(T-a))); y=np.maximum(y,np.maximum(y0-most*a,y1-most*(T-a)))   # never higher or lower than the ends allow
+            for i in range(1,len(y)): y[i]=min(y[i],y[i-1]+most*L[i-1])
+            for i in range(len(y)-2,-1,-1): y[i]=min(y[i],y[i+1]+most*L[i])
+        for i,_ in calm: t=sm((abs(a-a[i])-30)/40); y=y[i]*(1-t)+y*t                        # level where another road joins
+        t=np.clip(np.minimum(a,T-a)/40,0,1); y=np.where(a<T/2,y0,y1)*(1-sm(t))+y*sm(t); y[0]=y0; y[-1]=y1
+    # as long as a side road lies on the main road it is exactly as high, after that it may go up or down, but not too steep
+    for f,way in((fix[0],1),(fix[1],-1)):
+        if not f: continue
+        for i,v in f.items(): y[i]=v
+        i=max(f) if way>0 else min(f); room=[k for k in range(len(y)) if (k>i if way>0 else k<i) and k not in fix[0] and k not in fix[1]]
+        for k in (room if way>0 else room[::-1]): d=abs(a[k]-a[k-way]); y[k]=min(max(y[k],y[k-way]-most*d),y[k-way]+most*d)
+    return y,g
+def held(Q,w,e,out,back):
+    """the points of a side road that still lie on the main road, and how high the main road is there"""
+    m=next((r for r in out if r['name']==e[1]),None) if len(e)>2 else None
+    if m is None: return {},0.
+    M=[(p[0],p[2]) for p in m['P']]; Y=[p[1] for p in m['P']]; q=A(Q,float); d,v,al=near(q[:,0],q[:,1],M,Y); L=np.concatenate([[0],np.cumsum([math.dist(a,b) for a,b in zip(M,M[1:])])]); f={}; run=0.; n=len(Q); R=range(n-1,-1,-1) if back else range(n); last=None
+    for i in R:
+        if last is not None: run+=math.dist(Q[i],Q[last])
+        j=min(max(int(np.searchsorted(L,al[i],'right'))-1,0),len(M)-2); u=(M[j+1][0]-M[j][0],M[j+1][1]-M[j][1]); i0,i1=max(i-1,0),min(i+1,n-1); s=(Q[i1][0]-Q[i0][0],Q[i1][1]-Q[i0][1]); c=abs(u[0]*s[0]+u[1]*s[1])/math.hypot(*u)/math.hypot(*s)
+        f[i]=float(v[i]); last=i
+        if d[i]-w/2*c>m['w']/2+1: break                                               # this one is the first point behind the edge of the main road
+    return f,run+abs(Q[1][0]-Q[0][0])*0
 def end(p,done,pads):
     """how high the end of a road is, and what is there"""
     x,z=p; 
     for (cx,cz) in((-306,94),(126,-594),(772,-602)):
         if math.hypot(x-cx,z-cz)<3: return -.6,'city'
     for n,q in pads.items():
-        if q[0]-3<=x<=q[1]+3 and q[2]-3<=z<=q[3]+3: return q[4]-.6,n
+        if q[0]-3<=x<=q[1]+3 and q[2]-3<=z<=q[3]+3: return q[4]-(.15 if n=='Farm' else .6),n                                          # the farm has a yard and no streets
     best=min(((math.hypot(x-a[0],z-a[2]),a[1],r['name'],a) for r in done for a in r['P']),default=(1e9,0,'')); assert best[0]<40,('this road ends nowhere',p,best); return best[1],best[2],(best[3][0],best[3][2])
-def joins(n,Q):
-    """the points of a road where other roads begin or end"""
-    o=[]
+def joins(n,Q,pads={}):
+    """the points of a road where other roads begin or end. A short drive into a place: there the road is as high as the place"""
+    o={}
     for m,_,P in ROADS:
         if m==n: continue
         for e in (P[0],P[-1]):
             d=[math.hypot(q[0]-e[0],q[1]-e[1]) for q in Q]; i=int(np.argmin(d))
-            if d[i]<40 and 3<i<len(Q)-4: o.append(i)
-    return sorted(set(o))
+            if d[i]<40 and 3<i<len(Q)-4:
+                e_=P[-1] if e==P[0] else P[0]; to=next((q[4]-.6 for q in pads.values() if q[0]-3<=e_[0]<=q[1]+3 and q[2]-3<=e_[1]<=q[3]+3),None) if 'Drive' in m and math.dist(P[0],P[-1])<70 else None
+                if o.get(i) is None: o[i]=to
+    return sorted(o.items())
 def roads(X,Z,H,pads):
     out=[]
     for n,w,P in ROADS:
-        e0,e1=end(P[0],out,pads),end(P[-1],out,pads); P=[e0[2] if len(e0)>2 else P[0]]+list(P[1:-1])+[e1[2] if len(e1)>2 else P[-1]]; Q=soft(P,16); y,g=profile(H,Q,.125 if w<40 else .085,n in('Star Hill Lane','Canyon Lane'),(e0[0],e1[0]),joins(n,Q)); under=np.array(g)<y-9; lab,k=ndimage.label(under)
+        e0,e1=end(P[0],out,pads),end(P[-1],out,pads); P=[e0[2] if len(e0)>2 else P[0]]+list(P[1:-1])+[e1[2] if len(e1)>2 else P[-1]]; Q=soft(P,16); hw=24 if 'Drive' in n else w; f0,l0=held(Q,hw,e0,out,0); f1,l1=held(Q,hw,e1,out,1); y,g=profile(H,Q,.125 if w<40 else .085,n in('Star Hill Lane','Canyon Lane'),(e0[0],e1[0]),joins(n,Q,pads),(f0,f1)); under=np.array(g)<y-9; lab,k=ndimage.label(under)
         for c in range(1,k+1):
             if (lab==c).sum()<5 or n=='Star Hill Lane': under[lab==c]=False                 # a short hollow is filled up, and the lane round the hill lies on a wide bank
         under=ndimage.binary_dilation(under,iterations=1); d,hy,al=near(X,Z,Q,list(y)); _,br,_=near(X,Z,Q,list(under.astype(float))); half=w/2+12; b=np.clip(abs(H-hy)*1.5,48,190); t=sm((d-half)/b); new=(hy-.7)+(H-hy+.7)*t; keep=(br>.35)&(H<hy-5); H=np.where((d<half+b)&~keep,new,H)
-        out.append(dict(name=n,w=w,P=[(round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)) for p,v in zip(Q,y)],bridge=[bool(v) for v in under],ends=[e0[1],e1[1]]))
+        out.append(dict(name=n,w=w,P=[(round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)) for p,v in zip(Q,y)],bridge=[bool(v) for v in under],ends=[e0[1],e1[1]],hold=[round(l0,1),round(l1,1)]))
     return H,out
 # the sledge run from the top of Dream Peak down to the ski village: a smooth lane of snow in the mountain side
 RUNS=[('Peak Run',26,[(-2790,-2708),(-2712,-2672),(-2640,-2604),(-2676,-2528),(-2790,-2500),(-2868,-2440),(-2852,-2362),(-2766,-2338),(-2676,-2310),(-2640,-2250),(-2690,-2186),(-2768,-2150),(-2780,-2090),(-2736,-2036),(-2706,-2000)])]

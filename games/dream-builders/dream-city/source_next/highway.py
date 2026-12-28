@@ -9,7 +9,7 @@ def km(d): return '%.1f km'%max(.1,d/1800)
 class Way:
     """one road: points, how far along they are, which way it runs there, how wide it is"""
     def __init__(s,r):
-        s.name,s.w,s.P,s.bridge,s.ends=r['name'],r['w'],[tuple(p) for p in r['P']],r['bridge'],r['ends']; s.a=[0]
+        s.name,s.w,s.P,s.bridge,s.ends=r['name'],r['w'],[tuple(p) for p in r['P']],r['bridge'],r['ends']; s.hold=r.get('hold',[0,0]); s.a=[0]
         for p,q in zip(s.P,s.P[1:]): s.a.append(s.a[-1]+math.hypot(q[0]-p[0],q[2]-p[2]))
         s.T=s.a[-1]; s.drive='Drive' in s.name; s.small=s.w<40; s.joins=[]
         s.dir=[]
@@ -57,10 +57,10 @@ def strip(b,p,q,off,wide,up,st,name,over=0,thick=.05,**k):
     n=(-sl*dx/math.hypot(1,sl),1/math.hypot(1,sl),-sl*dz/math.hypot(1,sl)); A=[u-thick/2*v for u,v in zip(A,n)]; B=[u-thick/2*v for u,v in zip(B,n)]
     return b.beam(A,B,wide,thick,st,name,**k)
 def mouth(w,a,sd):
-    """is there an opening for another road on this side"""
+    """is there an opening for another road on this side. A lane that leaves at a slant needs a longer one, further along"""
     for t,o,k in w.joins:
-        d=o.dir[0] if k==0 else (-o.dir[-1][0],-o.dir[-1][1]); r=side(w.at(t)[1]); s_=1 if d[0]*r[0]+d[1]*r[1]>0 else -1
-        if s_==sd and abs(a-t)<27+(6 if o.w>40 else 0): return True
+        d=o.at(24)[1] if k==0 else tuple(-v for v in o.at(o.T-24)[1]); u=w.at(t)[1]; r=side(u); sn=d[0]*r[0]+d[1]*r[1]; cs=d[0]*u[0]+d[1]*u[1]; s_=1 if sn>0 else -1; sn=max(.45,abs(sn))
+        if s_==sd and abs(a-t-w.half(t)*cs/sn)<(o.half(30) if not o.drive else 15)/sn+12: return True
     return False
 def surface(b,w):
     C=cuts(w); n=len(C); line='line'
@@ -68,7 +68,7 @@ def surface(b,w):
         p,q=w.P[i],w.P[j]; L=w.a[j]-w.a[i]; u=((q[0]-p[0])/L,(q[2]-p[2])/L); ext=.04
         for k in(c-1,c+1):
             if 0<=k<n: a,z=w.P[C[k][0]],w.P[C[k][1]]; M=math.hypot(z[0]-a[0],z[2]-a[2]); v=((z[0]-a[0])/M,(z[2]-a[2])/M); ext=max(ext,math.tan(math.acos(max(-1,min(1,u[0]*v[0]+u[1]*v[1])))/2))
-        h0,h1=w.half(w.a[i]),w.half(w.a[j]); lo=min(h0,h1); up=(-.05 if (not w.town(0) and w.a[i]<30 or not w.town(1) and w.a[j]>w.T-30) else 0)-(.015 if c%2 else 0)
+        h0,h1=w.half(w.a[i]),w.half(w.a[j]); lo=min(h0,h1); up=(-.05 if (not w.town(0) and w.a[i]<max(30,w.hold[0]) or not w.town(1) and w.a[j]>w.T-max(30,w.hold[1])) else 0)-(.015 if c%2 else 0)
         strip(b,p,q,0,2*lo,up,'asphalt','Road',ext*lo,1.)
         if abs(h0-h1)>.1:                                               # it gets wider: a flat wedge on both sides
             r=side(u)
@@ -78,10 +78,15 @@ def surface(b,w):
         if not w.bridge[i]:                                             # gravel next to the road, it goes down into the land
             for s_ in(-1,1):
                 m=(w.a[i]+w.a[j])/2; h=max(h0,h1)
-                if mouth(w,m,s_) or (not w.town(0) and w.a[i]<w.joinhalf0) or (not w.town(1) and w.a[j]>w.T-w.joinhalf1): continue
+                if mouth(w,m,s_) or (not w.town(0) and w.a[i]<max(w.joinhalf0,w.hold[0]-14)) or (not w.town(1) and w.a[j]>w.T-max(w.joinhalf1,w.hold[1]-14)): continue
                 sh(b,p,q,s_,h,up,ext)
+    # where the road comes to a town at a slant, a piece goes on under the first street, so there is no gap on one side
+    for k in(0,1):
+        if w.ends[k] not in PAD: continue
+        q=PAD[w.ends[k]]; E=w.P[0 if k==0 else -1]; d=w.dir[0 if k==0 else -1]; d=(-d[0],-d[1]) if k==0 else d; gx=min(abs(E[0]-q[0]),abs(E[0]-q[1])); gz=min(abs(E[2]-q[2]),abs(E[2]-q[3])); c,s_=(abs(d[0]),abs(d[1])) if gx<gz else (abs(d[1]),abs(d[0])); h=w.half(0 if k==0 else w.T); g=h*s_/max(.3,c)
+        if g>.5: strip(b,E,(E[0]+d[0]*(g+1),E[1],E[2]+d[1]*(g+1)),0,2*h,-.07,'asphalt','Road',.3,1.)
     # lines
-    big=not w.small; e0=8 if w.town(0) else w.joinhalf0+3; e1=w.T-8 if w.town(1) else w.T-w.joinhalf1-3
+    big=not w.small; e0=8 if w.town(0) else max(w.joinhalf0+3,w.hold[0]-11) if not w.drive else w.joinhalf0+3; e1=w.T-8 if w.town(1) else w.T-max(w.joinhalf1+3,w.hold[1]-11)
     for c,(i,j) in enumerate(C):
         a0,a1=max(w.a[i],e0),min(w.a[j],e1)
         if a1-a0<1: continue
@@ -109,7 +114,7 @@ def corners(b,w):
             det=dm[0]*(-d[1])-dm[1]*(-d[0]); x=((E[0]-base[0])*(-d[1])-(E[1]-base[1])*(-d[0]))/det; C=(base[0]+dm[0]*x,base[1]+dm[1]*x); c_=max(-1,min(1,u[0]*d[0]+u[1]*d[1])); phi=math.acos(c_); R=15.; tl=R/math.tan(phi/2)
             if tl>26: R*=26/tl; tl=26
             bis=unit([u[0]+d[0],0,u[1]+d[1]]); O=(C[0]+bis[0]*R/math.sin(phi/2),C[1]+bis[2]*R/math.sin(phi/2)); T1=(C[0]+u[0]*tl,C[1]+u[1]*tl); T2=(C[0]+d[0]*tl,C[1]+d[1]*tl); a1=math.atan2(T1[1]-O[1],T1[0]-O[0]); a2=math.atan2(T2[1]-O[1],T2[0]-O[0]); da=(a2-a1+math.pi)%(2*math.pi)-math.pi; K=4; A=[(O[0]+R*math.cos(a1+da*i/K),O[1]+R*math.sin(a1+da*i/K)) for i in range(K+1)]
-            y1=m.at(t+e*(abs(x)+tl))[0][1]; yc=m.at(t+e*abs(x))[0][1]; y2=(w.at(hm+tl) if k==0 else w.at(w.T-hm-tl))[0][1]
+            y1=m.at(t+x+e*tl)[0][1]; yc=m.at(t+x)[0][1]; sc=max(0,(C[0]-P0[0])*d[0]+(C[1]-P0[2])*d[1])+tl; y2=(w.at(sc) if k==0 else w.at(w.T-sc))[0][1]
             for i in range(K):
                 p,q=A[i],A[i+1]; yp,yq=y1+(y2-y1)*i/K,y1+(y2-y1)*(i+1)/K
                 f=b.tri((C[0],yc-.02,C[1]),(p[0],yp-.02,p[1]),(q[0],yq-.02,q[1]),'asphalt',1.,'Road',nc=0); [z['c'].__setitem__(1,round(z['c'][1]+drop(z),4)) for z in f]

@@ -166,7 +166,53 @@ return function(stories, H)
 		end
 		ok(shared.attrs.World and shared.attrs.WorldDone == 100, "the whole land is there")
 		print("  everything is there after " .. waited .. " s, pieces " .. w.groundWrites .. ", fills " .. w.fills)
-		ok(#w.notes == 0, "nothing odd: " .. tostring(w.notes[1]) .. " and " .. #w.notes)
+		-- every pool, basin and fountain: the land is written over them and their water comes back right after that
+		local basins, Water, dryPools, columns = {}, server("Water"), 0, 0
+		for _, part in all(city, function(n)
+			return n.attrs.Use == "water"
+		end) do
+			local cf, size = get(s, part, "CFrame"), get(s, part, "Size") / 2
+			local x, y, z = cf.XVector * size.X, cf.YVector * size.Y, cf.ZVector * size.Z
+			local reach = V3.new(math.abs(x.X) + math.abs(y.X) + math.abs(z.X), math.abs(x.Y) + math.abs(y.Y) + math.abs(z.Y), math.abs(x.Z) + math.abs(y.Z) + math.abs(z.Z))
+			local low, high = Water.cubes(cf.Position - reach, cf.Position + reach)
+			local level = part.attrs.Level or high.Y
+			table.insert(basins, { low.X, high.X, low.Z, high.Z, level, W.fullName(part) })
+		end
+		local lake = Dunes.LAKE
+		for _, q in basins do
+			local lost = 0
+			for x = q[1] + 2, q[2], 4 do
+				for z = q[3] + 2, q[4], 4 do
+					-- the pond of the park has real banks inside its square, and the big sea is checked further down
+					if not (x > lake[1] and x < lake[2] and z > lake[3] and z < lake[4]) and q[2] - q[1] < 400 then
+						columns += 1
+						local stands = w:waterAt(x, z)
+						local own = false
+						for _, other in basins do
+							if stands and x > other[1] and x < other[2] and z > other[3] and z < other[4] and near(stands, other[5], 0.02) then
+								own = true
+							end
+						end
+						if not own then
+							lost += 1
+						end
+					end
+				end
+			end
+			if lost > 0 then
+				dryPools += 1
+				print("   the water is gone in " .. q[6] .. ": " .. lost)
+			end
+		end
+		print("  pools, basins and fountains: " .. #basins .. ", cubes of water looked at " .. columns)
+		ok(#basins >= 14 and dryPools == 0, "every pool has its water: " .. dryPools .. " dry of " .. #basins)
+		local odd = {}
+		for _, note in w.notes do
+			if dryPools > 0 or not note:find("written over water", 1, true) then
+				table.insert(odd, note)
+			end
+		end
+		ok(#odd == 0, "nothing odd: " .. tostring(odd[1]) .. " and " .. #odd)
 		ok(Land.ready(far), "and stays ready")
 		-- every place has ground, the height of the sums and water up to the level of the sea
 		local holes, wrong, dry, wet, sea, kinds = 0, 0, 0, 0, 0, {}
@@ -189,7 +235,14 @@ return function(stories, H)
 								dry += 1
 							end
 						elseif plan_ > -3 and s then
-							wet += 1
+							local pool = false
+							for _, q in basins do
+								pool = pool or x > q[1] and x < q[2] and z > q[3] and z < q[4]
+							end
+							if not pool then
+								wet += 1
+								print(string.format("   water on the land at %d %d: %.1f, the ground is planned at %.1f", x, z, s, plan_))
+							end
 						end
 					end
 				end
@@ -229,7 +282,11 @@ return function(stories, H)
 					end
 				end
 			end
-			ok(high - low < 0.03 and near(high, q[5] - 0.9, 0.03), string.format("%s is flat: %.2f to %.2f, planned %.2f", name, low, high, q[5] - 0.9))
+			if low == math.huge then
+				print("  " .. name .. " has only lawns and basins, no plain ground")
+			else
+				ok(high - low < 0.03 and near(high, q[5] - 0.9, 0.03), string.format("%s is flat: %.2f to %.2f, planned %.2f", name, low, high, q[5] - 0.9))
+			end
 		end
 		-- no ground comes up through a road, and no road hangs in the air unless it is a bridge
 		local over, hanging, checked = 0, 0, 0
@@ -238,7 +295,7 @@ return function(stories, H)
 				local a, p, b = road.P[i - 1], road.P[i], road.P[i + 1]
 				local dx, dz = b[1] - a[1], b[3] - a[3]
 				local l = math.sqrt(dx * dx + dz * dz)
-				for side = -1, 1, 0.5 do
+				for _, side in { -0.93, -0.5, 0, 0.5, 0.93 } do -- right at the edge the lawn of a town may begin
 					local x, z = p[1] - dz / l * side * road.w / 2, p[3] + dx / l * side * road.w / 2
 					local h = w:groundAt(x, z)
 					if h then

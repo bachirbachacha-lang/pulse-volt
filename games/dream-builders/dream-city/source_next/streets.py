@@ -99,6 +99,7 @@ def furniture_(b):
         [P(b,x,Z0+9,'F',cypress,13) for x in(-280,-240,-196,-150,-116,100,152,190,230,270)]
         for i in range(20): z=Z0+22+45*i; (None if -126<z<-92 or 74<z<114 else P(b,X0+9,z,'F',cypress,14)); (None if -150<z<-60 else P(b,X1-9,z,'F',cypress,14))
 def desert(b):
+    import json,os; WAY=[(p[0],p[2],w['w']) for w in json.load(open('out/world.json'))['roads'] for p in w['P'] if -480<p[0]<960 and -790<p[2]<640] if os.path.exists('out/world.json') else []
     with b.group('Desert'):
         for px,pz,pr,_ in land.PONDS: LID=(px-pr-2,px+pr+2,pz-pr-4,pz+pr+4); b.box(LID[0],LID[1],-3,-.3,LID[2],LID[3],'sand_floor','PondLid',tag='DreamGround',ua=dict(Ground='pond'))
         for r in(*b.cut([-1000,X0-2,-1200,900],[LID]),(X0-2,X1+2,-1200,Z0-2),(X0-2,X1+2,Z1+2,900),(X1+2,BAY[0],-1200,-116),(X1+2,BAY[0],-68,900),(BAY[0],BAY[1],-1200,BAY[2]),(BAY[0],BAY[1],BAY[3],900)): b.box(r[0],r[1],-3,-.3,r[2],r[3],'sand_floor','Sand')
@@ -109,8 +110,9 @@ def desert(b):
             if not 7<d<90 or 300<x<340 or x>880: continue
             h=float(land.height(x,z)[0])
             if h>2.4: continue
-            n+=1; k=r.random()
-            with b.at(x,h-.1,z,turn=r.uniform(0,360)): boulder(b,r.uniform(1.6,4.6),r.choice(('stone_dark','sandstone','stone')),0,n%5) if k<.42 else tuft(b,0,0,0,r.uniform(1.3,2.1),('#a59a5c','#b8a868','#8f8f55'))
+            n+=1; k=r.random(); q=(r.uniform(0,360),r.uniform(1.6,4.6),r.choice(('stone_dark','sandstone','stone'))) if k<.42 else (r.uniform(0,360),r.uniform(1.3,2.1))
+            if any(math.hypot(x-u,z-v)<w/2+11 for u,v,w in WAY): continue                       # nothing lies on the highways
+            with b.at(x,h-.1,z,turn=q[0]): boulder(b,q[1],q[2],0,n%5) if k<.42 else tuft(b,0,0,0,q[1],('#a59a5c','#b8a868','#8f8f55'))
 def stall(b,c,goods,sign,n='Market'):
     """market stall. origin the middle, front -Z"""
     with b.group('MarketStall'):
@@ -311,7 +313,7 @@ def people(b):
         W([(-126,120),(-126,144),(-200,144),(-280,144),(-200,144)],'Runner Ali',['Five more laps!'],'#ee8a3c','#2f3237',role='Runner'); W([(-280,244),(-200,244),(-140,244)],'Noura',['The ducks are called Bill and Quackie.'],'#3a9a98'); W([(130,142),(220,142),(290,142)],'Sami',['Let us try the fair train!'],'#f4c542'); W([(186,160),(186,280)],'Reem',['I won at the hoop game!'],'#b9714f'); W([(-141,-300),(-141,-190),(-141,-120)],'Majid',['Fresh Basket has the best mangoes.'],'#77543f'); W([(141,-120),(141,-186),(141,-300)],'Nurse Amal',['Off to the clinic. Stay healthy!'],'#fafafa','#3a9a98')
 def details(b):
     r=random.Random(77); A=ROAD+YARD+LAY; S=roadside
-    with b.group('Kerbs'): S.kerbs(b,A+[(X1,X1+20,-110,-74)],skip=[('x',X1+20,-110,-74)])
+    with b.group('Kerbs'): S.kerbs(b,A+[(X1,X1+20,-110,-74)],skip=[('x',X1+20,-110,-74),('x',-306,82,106),('z',-594,114,138)])   # no kerb across the highways that begin here
     with b.group('RoadDetail'):
         S.patches(b,ROAD,r); [S.manhole(b,x,z) for x,z in((-120.5,-20),(-131,-150),(-121,-230),(-131,-310),(-121,-420),(120.5,30),(131,-40),(120.5,-160),(131,-240),(121,-300),(131,-420),(-60,88.5),(40,99.5),(-70,-82),(60,-102),(-50,-340.5),(66,-351.5),(-40,-474),(56,-482),(190,-83),(250,-102),(-215,94),(-172,-160))]
         for x in(-138,-114,114,138):
