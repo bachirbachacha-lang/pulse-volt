@@ -63,6 +63,7 @@ return {
 		{ city = 1, name = "Sunny Fair", short = "FAIR", x = 245, z = 253, doorX = 126, doorY = 0, doorZ = 122, x0 = 190, x1 = 300, z0 = 216, z1 = 290, colour = "#ffc9de" },
 		{ city = 1, name = "Train to Dream Bay", short = "TRAIN", x = 268, z = -147, doorX = 268, doorY = 0, doorZ = -168, x0 = 228, x1 = 308, z0 = -158, z1 = -136, colour = "#b9e3dc" },
 		{ city = 2, name = "The Pier", short = "PIER", x = 1046, z = -66, doorX = 898, doorY = 0, doorZ = -92, x0 = 906, x1 = 1186, z0 = -104, z1 = -28, colour = "#d9b88a" },
+		{ city = 2, name = "Boardwalk", short = "BOARDWALK", x = 954, z = 131.5, doorX = 963, doorY = 0, doorZ = -16, x0 = 922, x1 = 986, z0 = -80, z1 = 343, colour = "#e3b57a" },
 		{ city = 2, name = "Lighthouse", short = "LIGHT", x = 1219, z = -91.5, doorX = 1192, doorY = 0, doorZ = -92, x0 = 1186, x1 = 1252, z0 = -125, z1 = -58, colour = "#ff8a75" },
 		{ city = 2, name = "Treasure Island", short = "ISLAND", x = 1407, z = -560, doorX = 1386, doorY = -3.2, doorZ = -560, x0 = 1348, x1 = 1466, z0 = -606, z1 = -514, colour = "#f3d98b" },
 		{ city = 2, name = "Dream Bay Airport", short = "AIRPORT", x = 600, z = 208, doorX = 555, doorY = 0, doorZ = 160, x0 = 500, x1 = 700, z0 = 178, z1 = 238, colour = "#9fd0f0" },

@@ -9,7 +9,7 @@ PL=[ # file, name on the map, x, z, way the front looks
  ('villa','Palm Villa',-72,-464,'F'),('courtyard','Courtyard House',0,-464,'F'),('family','Family House',72,-464,'F'),('cottage','Garden Cottage',-72,-492,'B'),('villa2','Garden Villa',0,-492,'B'),('cabin','Pine Cabin',72,-492,'B'),
  ('townrow','Town Houses',-144,-412,'R'),('family2','Brick House',144,-412,'L'),('camp','Desert Camp',-470,-120,'F'),('streets','Streets',0,0,'F'),
  # the second city by the sea
- ('bay','Dream Bay',0,0,'F'),('train','Sky Train Line',0,0,'F'),('bayrides','Bay Rides',0,0,'F'),('pier','The Pier',0,0,'F'),('lighthouse','Lighthouse',1216,-92,'L'),('island','Treasure Island',1420,-560,'F'),
+ ('bay','Dream Bay',0,0,'F'),('train','Sky Train Line',0,0,'F'),('bayrides','Bay Rides',0,0,'F'),('pier','The Pier',0,0,'F'),('boardwalk','Boardwalk',0,0,'F'),('lighthouse','Lighthouse',1216,-92,'L'),('island','Treasure Island',1420,-560,'F'),
  ('airport','Dream Bay Airport',600,178,'F'),('mall','Bay Mall',632,-162,'B'),('hotel','Sea Breeze Hotel',804,-256,'L'),('stadium','Dream Bay Stadium',632,-442,'F'),('karts','Bay Karts',402,-240,'F'),('waterpark','Splash Bay',840,36,'F'),('animalpark','Happy Paws',400,44,'F'),
  ('needle','Sky Needle',560,-25,'F'),('showroom','Dream Drive',706,-25,'F'),('beachhouse','Blue Beach House',790,-420,'L'),('beachhouse2','Yellow Beach House',790,-500,'L'),('bayvilla','Bay Villa',552,120,'B'),('baycourt','Bay Courtyard',632,120,'B'),('bayfamily','Bay Family House',713,120,'B'),
  # the big world around them
@@ -25,7 +25,7 @@ OUTSIDE=('Streets','DreamBay','Highways','Horizon',*STREETS)                    
 NOPLACE=('Streets','DreamBay','SkyTrainLine','BayRides','WorldRides','Highways','Horizon',*STREETS)   # nothing you travel to
 UP={'island':-4,'camp':-.3,**{q[0]:q[5] for q in BIGWORLD}}                                     # stands at sea level
 SKIP=('TestGround',)
-WET=('Road','Pavement','CarPark','Forecourt','ParkPath','FairPath','OldTownPaving','TownSquare','Promenade','PierSquare','CitySquare','Court','PlayGround','BandstandSquare','BeachPath','Driveway','Terrace','Plaza','StadiumGround','MallSquare','AirportSquare','NeedleGround','Apron','Runway','Taxiway','Track','KartPaddock','PierDeck','ParkFloor','Foundation','ParkPath2','QuayFloor','SoukStreet')
+WET=('Road','Pavement','CarPark','Forecourt','ParkPath','FairPath','OldTownPaving','TownSquare','Promenade','PierSquare','CitySquare','Court','PlayGround','BandstandSquare','BeachPath','Driveway','Terrace','Plaza','StadiumGround','MallSquare','AirportSquare','NeedleGround','Apron','Runway','Taxiway','Track','KartPaddock','PierDeck','ParkFloor','Foundation','ParkPath2','QuayFloor','SoukStreet','BoardwalkDeck')
 def ground(p,base=0):
     """what the scripts must know about the ground: the pieces that get real ground on top, and the ones that get wet in the rain"""
     top=p['c'][1]+p['s'][1]/2-base; w='lawn' if land.is_lawn(p) else 'desert' if p['n']=='Sand' and p['s'][0]*p['s'][2]>4000 else 'beach' if p['n'] in('BeachSand','BeachSlope') else None

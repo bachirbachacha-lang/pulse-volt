@@ -249,6 +249,9 @@ local list: { [string]: Item } = {
 	["Room key"] = { kind = "key", bits = { box(0, 0.15, -0.45, 0.6, 0.86, 0.05, "#223a5e"), box(0, 0.38, -0.48, 0.44, 0.14, 0.03, "#ffd75e"), box(-0.1, -0.08, -0.48, 0.24, 0.1, 0.03, "#fafafa") } },
 	["Boarding pass"] = { kind = "pass", bits = { box(0, 0.2, -0.45, 1, 0.5, 0.03, "#fafafa"), box(0, 0.4, -0.47, 1, 0.12, 0.02, "#2f7fd6"), box(0.28, 0.14, -0.47, 0.02, 0.36, 0.02, "#b9c2d3"), box(-0.16, 0.16, -0.47, 0.5, 0.08, 0.02, "#3a4a66") } },
 	["Umbrella"] = { kind = "umbrella", bits = {} }, -- made in build()
+	["Bait box"] = { kind = "toy", bits = { box(0, -0.1, -0.5, 0.9, 0.5, 0.6, "#3a9a98"), box(0, 0.19, -0.5, 0.94, 0.1, 0.64, "#2c6f6e"), box(0, 0.32, -0.5, 0.4, 0.1, 0.08, "#2f3237"), box(0, 0.04, -0.82, 0.5, 0.2, 0.03, "#ffe7a8"), ball(-0.1, 0.04, -0.84, 0.12, "#e58fa0"), ball(0.02, 0.07, -0.84, 0.12, "#e58fa0"), ball(0.13, 0.04, -0.84, 0.12, "#e58fa0") } },
+	["Fishing rod"] = { kind = "toy", bits = { can(0, 0, -0.1, 0.17, 1.2, "#b98a5a", { rx = -35 }), can(0, 1.85, -1.4, 0.09, 3.4, "#6b4d36", { rx = -35 }), can(0, 4.1, -2.98, 0.05, 2.2, "#8a6742", { rx = -35 }), can(0.14, 0.62, -0.62, 0.34, 0.2, "#c9ced4", { rz = 90, mat = Enum.Material.Metal }), box(0.3, 0.62, -0.62, 0.2, 0.06, 0.06, "#2f3237"), box(0, 3.75, -3.62, 0.02, 2.5, 0.02, "#f4f8fa"), ball(0, 2.45, -3.62, 0.2, "#ff5e4a") } },
+	["Fishing hat"] = { kind = "wear", bits = { can(0, 0.05, -0.55, 1.05, 0.07, "#c9b58a"), can(0, 0.25, -0.55, 0.66, 0.36, "#c9b58a"), can(0, 0.14, -0.55, 0.69, 0.12, "#c4503f") }, note = "fisher" },
 	["Dumbbell"] = { kind = "weight", bits = { box(0, 0, 0, 1.1, 0.14, 0.14, "#b9bec6", { mat = Enum.Material.Metal }), can(-0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }), can(0.55, 0, 0, 0.56, 0.26, "#26282c", { rz = 90 }) } },
 }
 
@@ -490,7 +493,7 @@ function acts.wear(player, tool, item)
 	local colour = colours[math.random(#colours)]
 	if item.note == "cap" then
 		Looks.add(character, "cap", colour)
-	elseif item.note == "pillow" or item.note == "phones" or item.note == "racer" then
+	elseif item.note == "pillow" or item.note == "phones" or item.note == "racer" or item.note == "fisher" then
 		Looks.add(character, item.note, colour)
 	elseif item.note == "scarf" then
 		Looks.scarf(character, colour)

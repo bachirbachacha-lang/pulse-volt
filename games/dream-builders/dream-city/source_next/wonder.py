@@ -16,7 +16,7 @@ def comet():
     lift=(6,9); n=len(P)
     for i in range(1,15):                                              # the helix: round and round, smaller and lower
         a=45*i; u=i/14; R=54-14*u; P.append((round(HX+R*math.cos(math.radians(a)),1),round(25-17*u,1),round(HZ-R*math.sin(math.radians(a)),1)))
-    P+=[(-468,7.4,1798),(-440,7.1,1799),(-419,7,1794),(-409.5,7,1780),(CX,7,1764)]
+    P+=[(-468,7.4,1799),(-444,7.1,1804),(-424,7,1805.5),(-411.6,7,1799),(CX,7,1786),(CX,7,1764)]
     v2=100.; out=[]
     for i,p in enumerate(P):
         if i==0: out.append((*p,0,14)); continue
@@ -101,7 +101,7 @@ def droptower(b):
                 with b.at(0,0,0,f): b.rod((-2.6,y0,-2.6),(2.6,y1,-2.6),.34,'coral' if i%2 else 'petal_yellow','DropCross',**N); b.box(-2.6,2.6,y1-.2,y1+.2,-2.8,-2.4,'whiteboard','DropBeam',**N)
         b.cyl(0,H+1,0,9,2,'coral',name='DropTop'); b.cyl(0,H+3.4,0,6,2.8,'petal_yellow',name='DropTop',nc=1); b.rod((0,H+4.6,0),(0,H+13,0),.3,'steel','DropPole',nc=1); b.ball(0,H+13.4,0,1.4,'neon_red',name='Beacon',nc=1,light=[40,1],tag='DreamNight'); [b.ball(4.6*math.cos(a),H+1,4.6*math.sin(a),.8,'neon_amber',name='DropBulb',nc=1,tag='DreamNight') for a in[math.pi*i/6 for i in range(12)]]
         for f in('F','B'):
-            with b.at(0,0,0,f): b.sign(0,H-9,-3.2,9,3.6,'SKY\nDROP',st='navyp',color='#ffd75e',d=.3)
+            with b.at(0,0,0,f): b.sign(0,H+7.6,-.4,11,4.2,'SKY\nDROP',st='navyp',color='#ffd75e',d=.3)
         P(b,-13,-15.6,'F',ticket,'SkyDrop',1,'Sky Drop','Up, up ... and down','navyp',14,y=.5); getoff(b,'SkyDrop',1,'Sky Drop',13,-14,.5); npc(b,-9,-17,'F','Milo','Drop master',['Three, two ... I never say one.','From the top you can see the ships in the port.'],'#4a5fb0',y=.5)
         for i in range(12):
             a=math.radians(30*i+15)

@@ -44,7 +44,7 @@ def pier(b):
         for x in(1104,1134,1164):
             for z in(-56,-31): b.cyl(x,-8,z,1.5,13.6,'trunk',name='PierPost')
         for a,c in((930,1111),(1129,1186)): rail2(b,'x',-103.6,a,c,G,3.2,'whiteboard',8)
-        for a,c in((930,1043),(1051,1100),(1168,1186)): rail2(b,'x',-80.4,a,c,G,3.2,'whiteboard',8)
+        for a,c in((930,951.6),(974.4,1043),(1051,1100),(1168,1186)): rail2(b,'x',-80.4,a,c,G,3.2,'whiteboard',8)
         rail2(b,'z',1100.4,-80,-28.4,G,3.2,'whiteboard',8); rail2(b,'z',1167.6,-80,-28.4,G,3.2,'whiteboard',8); rail2(b,'x',-28.4,1100.4,1167.6,G,3.2,'whiteboard',8)
         for i in range(7): P(b,940+38*i,-102.4 if i%2 else -81.6,'B' if i%2 else 'F',streetlamp,12,2.6)
         for x in(1104,1164): P(b,x,-31,'F',streetlamp,12,2.6)

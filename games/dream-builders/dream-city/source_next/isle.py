@@ -48,8 +48,8 @@ def isle(b):
     with b.group('FerryLanding'):
         L=-2.7-Y; b.box(1946,1972,-4.4,-4.0,1494,1506,'deck','LandingDeck'); [b.box(1946-1.3*(i+1),1946-1.3*i,-4.4-.9*(i+1),-4.0-.9*(i+1)+.0,1495,1505,'deck','LandingStep') for i in range(3)]; b.box(1930,1944,L-.6,L,1470,1530,'deck','Pontoon'); [b.cyl(x,-9,z,1.1,13,'trunk',name='PontoonPost') for x in(1931,1943) for z in(1471,1490,1510,1529)]; [b.cyl(1929.6,L-.6,z,1.6,3,'tyre','z','Fender',nc=1) for z in(1476,1488,1512,1524)]; P(b,1932.4,1506,'R',ticket,'PortFerry',2,'Dream Port Ferry','Get on','teal',16,y=L); getoff(b,'PortFerry',2,'Palm Island',1938,1496,L); P(b,1941,1480,'L',parkbench,y=L); P(b,1941,1520,'L',parkbench,y=L); P(b,1935,1474,'F',lifebuoy,y=L); [b.rail('z',1943.8,a,c,3.4,L) for a,c in((1470,1494),(1506,1530))]; P(b,1936,1527,'B',telescope,'Dream Port',y=L)
         for i,(z,c) in enumerate(((1540,'coral'),(1552,'petal_yellow'))):
-            with b.at(1934,-2*Y,z,'R'): canoe(b,c,'Kayak')
-        with b.at(1934,-2*Y,1454,'R'): boat(b,'speed','paint_white','teal')
+            with b.at(1937,-2*Y,z,'R'): canoe(b,c,'Kayak')
+        with b.at(1936,-2*Y,1443,'R'): boat(b,'speed','paint_white','teal')
     with b.group('BeachBeds'):
         for i in range(7):
             x,z=2032,1418+22*i

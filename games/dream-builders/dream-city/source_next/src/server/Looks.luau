@@ -130,6 +130,12 @@ function hats.cap(t, c)
 	t.head(0, 0.28, 0.04, 1.16, 1.02, 1.16, c, M.Fabric, "Ball")
 	t.head(0, 0.3, -0.72, 0.78, 0.07, 0.6, c)
 end
+function hats.fisher(t, c)
+	t.head(0, 0.3, 0.03, 1.72, 0.1, 1.72, "#c9b58a", M.Fabric, "Cylinder")
+	t.head(0, 0.58, 0.03, 1.14, 0.5, 1.14, "#c9b58a", M.Fabric, "Cylinder")
+	t.head(0, 0.42, 0.03, 1.18, 0.16, 1.18, c, M.Fabric, "Cylinder")
+	t.head(0.42, 0.46, -0.4, 0.12, 0.26, 0.12, "#ffd75e", M.SmoothPlastic, "Ball")
+end
 function hats.party(t, c)
 	for i = 0, 4 do
 		t.head(0, 0.58 + 0.17 * i, 0, 0.72 - 0.15 * i, 0.18, 0.72 - 0.15 * i, if i % 2 == 0 then c else "#ffffff", M.SmoothPlastic, "Cylinder")

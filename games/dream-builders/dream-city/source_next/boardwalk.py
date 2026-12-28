@@ -70,8 +70,6 @@ def baitshop(b):
     with b.group('BaitShop'):
         b.ceil=11; b.shell(-w/2,w/2,0,d,[(-8,8,8.6,'win',dict(sill=2.6,div=3)),(1.6,6,9,'door',dict(st='teal')),(9.6,6,8.6,'win',dict(sill=2.6,div=2))],[(-6,6,8.4,'win',dict(sill=4,div=2)),(8,6,8.4,'win',dict(sill=4,div=2))],[(d/2,6,8.4,'win',dict(sill=3.4,div=2))],[(d/2,6,8.4,'win',dict(sill=3.4,div=2))],sto='oakw',sti='oakw',fr='whiteboard')
         b.room('Bait shop',-w/2+.4,w/2-.4,.4,d-.4,'walnut_floor')
-        for f,z,s in((-1,0,0),(1,d,0)):                                       # boards on the outside
-            [b.box(-w/2-.06,w/2+.06,1.1*i+.98,1.1*i+1.08,z+f*.02-.05,z+f*.02+.05,'charwood','BoardLine',hx='#7a5a3a',**N) for i in range(0)]
         b.gable(-w/2-.4,w/2+.4,-.4,d+.4,11.2,6,'roof_blue','oakw',1.8,.6)
         # the sign with the worm
         b.box(-11,11,11.6,15.4,-1.0,-.6,'navy','ShopBoard',nc=1); [b.box(-11.2,11.2,y-.12,y+.12,-1.12,-.6,'whiteboard','ShopBoardEdge',**N) for y in(11.6,15.4)]; b.sign(-1.8,14.0,-1.02,17,1.7,'THE HAPPY WORM',st='navy',color='#ffe7a8',d=.06); b.sign(-1.8,12.4,-1.02,15,1.0,'BAIT  -  RODS  -  GOOD ADVICE',st='navy',color='#ffffff',d=.06); worm(b,9.4,12.0,-1.4,.62)
@@ -82,9 +80,7 @@ def baitshop(b):
             till(b,'Bait box|Fishing hat|Snack bar|Water','Bait and snacks'); b.box(3.0,5.4,3.45,4.7,-.6,.6,'glass','LureBox',**N); [b.oval(3.4+.5*i,3.62,(-.2,.25)[i%2],.36,.2,.7,('red','yellow','lime','sky')[i%4],'Lure',noq=1) for i in range(4)]
             b.cyl(-4.4,3.95,0,1.,1.,'navy',name='Mug',**N); [b.rod((-4.4+.12*q,4.2,0),(-4.4+.4*q,5.4,.1*q),.07,('coral','yellow','teal')[q+1],'Pencil',**N) for q in(-1,0,1)]
         npc(b,-7.6,d-4.6,'F','Barnaby','Bait seller',['Worms? They live better than I do!','Best time to fish? When you feel like it.','Wait for the float to dip, then pull. Not before!'],'#3a9a98','#6b4d36')
-        # the wall with lures, behind the counter
-        with b.group('LureWall'),b.at(-5.5,0,d-.6):
-            b.box(-5.6,5.6,6.6 if 0 else 5.0,9.6,-.16,0,'cork','PegBoard',nc=1) if False else None
+        # the wall with lures
         with b.group('LureWall'),b.at(13.4,0,4.6,'L'):
             b.box(-3,3,3.0,9.0,-.2,0,'cork','PegBoard',nc=1)
             for i in range(24): x=-2.5+(i%6)*1.0; y=8.3-(i//6)*1.4; b.rod((x,y+.45,-.26),(x,y+.2,-.3),.05,'steel','LureHook',**N); b.oval(x,y-.1,-.34,.3,.72,.2,r.choice(('red','yellow','lime','sky','orange','petal_pink')),'Lure',noq=1)
@@ -167,7 +163,6 @@ def sunset_deck(b):
         for a,t in((35,'The sea'),(145,'The city')): u,v=(R-3.2)*math.cos(math.radians(a)),(R-3.2)*math.sin(math.radians(a)); P(b,u,v,'F',lambda k,t=t:telescope(k,t),y=G) if t=='The sea' else P(b,u,v,'B',lambda k,t=t:telescope(k,t),y=G)
         from furniture import lounger
         for u,c in((-9,'coral'),(-3,'cream'),(3,'aqua'),(9,'mustard')): P(b,u,16.6,'B',lounger,c,y=G)
-        b.sign(0,0,0,.1,.1,'',st='deck',d=.01) if False else None
     npc(b,x-8,z+9,'F','Suri','Storyteller',['Sit down, the best stories need a fire.','Watch the planes: they wave with their wings!','At sunset the whole sea turns gold.'],'#d98a3d','#4a3a5c',y=G)
 def landing(b):
     """a small landing on the water with two rowing boats"""

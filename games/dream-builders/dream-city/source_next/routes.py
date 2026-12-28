@@ -1,10 +1,10 @@
 """python3 routes.py [name ...] : drives every long ride along its whole route and looks whether any part of it goes through the city.
 The same sums as src/client/Trips.luau. Lists what is hit, and what is closer than MARGIN."""
-import json,math,sys,collections,numpy as np, trip
+import json,math,re,sys,collections,numpy as np, trip
 P=json.load(open('out/city.json'))['parts']; SH=[p['sh'] for p in P]
 C=np.array([p['c'] for p in P],float); H=np.array([p['s'] for p in P],float)/2; R=np.array([p['R'] for p in P],float)
 E=np.einsum('nij,nj->ni',np.abs(R),H); LO=C-E; HI=C+E
-SOFT=dict(train=6,plane=16,heli=10,boat=10,rings=4,camel=5,animal=3); G=16
+SOFT=dict(train=6,plane=16,heli=10,boat=10,rings=4,camel=5,animal=3); SOFT.update({k:float(v) for k,v in re.findall(r'\n\t(\w+) = \{ soft = ([\d.]+)',open('src/client/Trips.luau').read())}); G=16
 SKIP={'WaterBlock','Sea','CloudPuff','AirStep','AirLanding','AirRail','AirPost','FenceBlock'}   # the last ones go down into the ground before the plane leaves
 solid=[i for i,p in enumerate(P) if p.get('tr')!=1 and p.get('use')!='water' and p['n'] not in SKIP and '/TripCar' not in p['path']]
 grid=collections.defaultdict(list)

@@ -155,7 +155,7 @@ def teahouse(b):
     with b.group('TeaHouse'):
         b.shell(-w/2,w/2,0,d,[(-20,9,9.6,'arch'),(-8,9,9.6,'arch'),(8,9,9.6,'arch'),(20,9,9.6,'arch')],[(-16,6,9,'win',dict(sill=3,div=2)),(16,6,9,'win',dict(sill=3,div=2))],[(14,6,9,'win',dict(sill=3,div=2)),(30,6,9,'win',dict(sill=3,div=2))],[(14,6,9,'win',dict(sill=3,div=2)),(30,6,9,'win',dict(sill=3,div=2))],sto='mudbrick2',sti='plaster_sand',fr='charwood'); b.room('Tea house',-w/2+.4,w/2-.4,.4,d-.4,'ctile_check')
         for x in(-20,-8,8,20): arch(b,x-4.5,x+4.5,6.4,9.6,-.5,-.38,'mudbrick2')
-        flatroof(b,-w/2-.4,w/2+.4,-.4,d+.4,14,'mudbrick2','mudbrick3',2.4,'sandstone'); merlons(b,-w/2,w/2,-.1,16.7); [b.box(-w/2+.4,w/2-.4,12,12.8,z-.3,z+.3,'charwood','RoofBeam',nc=1) for z in range(6,42,7)]; b.sign(0,12.2,-.6,24,1.8,'THE GOLDEN TEAPOT',st='charwood',color='#ffd79a',d=.12)
+        flatroof(b,-w/2-.4,w/2+.4,-.4,d+.4,14,'mudbrick2','mudbrick3',2.4,'sandstone',gaps=((w/2-1,w/2+1.2,27.8,31.8),)); merlons(b,-w/2,w/2,-.1,16.7); [b.box(-w/2+.4,w/2-.4,12,12.8,z-.3,z+.3,'charwood','RoofBeam',nc=1) for z in range(6,42,7)]; b.sign(0,12.2,-.6,24,1.8,'THE GOLDEN TEAPOT',st='charwood',color='#ffd79a',d=.12)
         P(b,0,d-.6,'F',cafecounter,20,'Mint tea|Arabic coffee|Lemonade','Baklava|Dates|Flat bread','teal','oakw','TEA HOUSE',None,('Abu Layth','Tea master',['Seven leaves of mint. Not six. Not eight.','Stories are free with every tea.'],'#2f7f80'))
         for s,c in((-1,'carpet_red'),(1,'carpet_teal')): P(b,s*(w/2-.6),14,'R' if s<0 else 'L',floorsofa,16,c,'mustard'); P(b,s*(w/2-6.4),14,'F',coffeetray); P(b,s*(w/2-6),14,'R',rug,14,8,c,'mustard'); P(b,s*(w/2-.6),32,'R' if s<0 else 'L',floorsofa,12,c,'mustard'); P(b,s*(w/2-6.4),32,'F',coffeetray)
         for x,z in((-8,12),(8,12),(-8,24),(8,24)): P(b,x,z,'F',ctable,4,'mustard','walnut',3.2,'brass',1)
@@ -169,6 +169,7 @@ def stairsup(b,h,w=4.6,st='mudbrick3'):
     """stairs outside along a wall, up to the roof"""
     n=h; [b.box(0,w,max(0,i-.0),i+1,1.4*i,1.4*(i+1),st,'Step') for i in range(n)]
     for i in range(n//2): b.box(w,w+.5,0,2*i+5,2.8*i,2.8*(i+1),st,'StairWall')
+    e=1.4*n; b.box(-.2,w,0,h,e,e+4.4,st,'StairLanding'); b.box(w,w+.5,0,h+3.2,e,e+4.9,st,'StairWall'); b.box(-.2,w,0,h+3.2,e+4.4,e+4.9,st,'StairWall')
 def carpethall(b):
     b.start=(0,-8); w,d=52,48
     with b.group('CarpetHall'):

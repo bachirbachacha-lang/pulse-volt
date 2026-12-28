@@ -65,7 +65,8 @@ def ground(b):
         b.box(1021,1033,-3.4,-2.7,1650,1846,'deck','Pontoon'); [b.box(1033,1063,-3.4,-2.72,z-3,z+3,'deck','PontoonArm') for z in(1660,1690,1720)]; [b.cyl(x,-5,z,1,9,'trunk',name='PontoonPost') for x in(1022.4,1032.4) for z in range(1652,1850,28)]; [b.cyl(x,-5,z,1,9,'trunk',name='PontoonPost') for x in(1048,1062) for z in(1656.4,1686.4,1716.4)]
         for z in(1700,1780):
             for i in range(3): b.box(QX+2-.0+1.0*i,QX+3+1.0*i+.2,-3.0,-.55-.72*i,z-4,z+4,'concrete','LandingStep')
-        [P(b,1027,z,'L',parkbench,y=-2.7) for z in(1740,1812)]; P(b,1031,1766,'L',ticket,'PortFerry',1,'Palm Island Ferry','Get on','teal',16,y=-2.7); getoff(b,'PortFerry',1,'Dream Port',1025.6,1758,-2.7)
+        b.box(1032.6,1036.4,-2.7,-2.5,1793.6,1798.4,'oakw','GangPlank',nc=0); [b.rod((1033,.6,z),(1036,.3,z),.16,'rope','PlankRope',**N) for z in(1793.7,1798.3)]; [b.cyl(x,-1.2 if x<1035 else -1.4,z,.3,3.4,'whiteboard',name='PlankPost',nc=1) for x in(1033,1036) for z in(1793.7,1798.3)]
+        [P(b,1027,z,'L',parkbench,y=-2.7) for z in(1740,1812)]; P(b,1031,1794,'L',ticket,'PortFerry',1,'Palm Island Ferry','Get on','teal',16,y=-2.7); getoff(b,'PortFerry',1,'Dream Port',1025.6,1786,-2.7)
         for (x,z,k,c,c2) in((1048,1675,'fish','paint_white','teal'),(1048,1705,'speed','paint_red','cream'),(1048,1735,'jet','paint_yellow','navy')): P(b,x,z,'R',boat,k,c,c2,y=-4)
     with b.group('ContainerYard'):
         k=0
